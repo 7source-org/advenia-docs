@@ -1,0 +1,92 @@
+name: Documentation correction or wording improvement
+description: Report a factual error, outdated screenshot, broken link, or propose a better localized wording for a passage.
+title: "[Docs] "
+labels: ["documentation", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep Advenia documentation accurate and clear.
+        Links opened from a documentation page prefill the page identifier, URL, and active language automatically.
+
+  - type: input
+    id: page_id
+    attributes:
+      label: Permanent page identifier
+      description: Internal page identifier shared across English, Brazilian Portuguese, and Latin American Spanish.
+      placeholder: getting-started-join-church
+    validations:
+      required: true
+
+  - type: input
+    id: page_url
+    attributes:
+      label: Page URL
+      description: Full address of the page where you spotted the issue.
+      placeholder: https://advenia.7source.org/pt/docs/primeiros-passos/entrar-em-uma-igreja
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Active language
+      description: Language version you were reading.
+      options:
+        - en
+        - pt-BR
+        - es-419
+    validations:
+      required: true
+
+  - type: dropdown
+    id: correction_type
+    attributes:
+      label: Kind of report
+      options:
+        - Factual or product behavior error
+        - Wording or translation improvement
+        - Outdated screenshot, example, or broken link
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: quoted_passage
+    attributes:
+      label: Quoted passage or problem description
+      description: Paste the exact sentence, heading, or passage that needs attention, or describe the error you found.
+      placeholder: |
+        > Paste the current wording or describe what did not match Advenia...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_replacement
+    attributes:
+      label: Proposed replacement or expected behavior
+      description: Suggest a clearer phrasing or describe the expected behavior in Advenia.
+      placeholder: |
+        Proposed wording or expected steps...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: wording_scope
+    attributes:
+      label: Suggested scope (for wording improvements)
+      description: Maintainers confirm whether an accepted change applies only to this passage or to the language-wide glossary.
+      options:
+        - Single passage only (keep other occurrences unchanged)
+        - Language-wide glossary preference
+        - Not applicable / let maintainers decide
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Optional notes, screenshots, or Advenia release details.
+    validations:
+      required: false

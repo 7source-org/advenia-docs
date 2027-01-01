@@ -1,0 +1,76 @@
+name: CI Quality Gates
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Check, build, and verify public site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check commit messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TIP: ${{ github.event.pull_request.head.sha || github.sha }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -eo pipefail
+          merge=$(git rev-list --merges --max-count=1 "$TIP")
+          if [[ -n "$merge" ]]; then
+            echo "::error::Merge commit $merge found. Rebase the topic branch onto main."
+            exit 1
+          fi
+          if [[ -n "$TITLE" ]]; then printf '%s\n' "$TITLE" | npx commitlint; fi
+          if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+            npx commitlint --from "$BASE" --to "$TIP"
+          else
+            root=$(git rev-list --max-parents=0 "$TIP")
+            git show -s --format=%B "$root" | npx commitlint
+            if [[ "$root" != "$TIP" ]]; then npx commitlint --from "$root" --to "$TIP"; fi
+          fi
+
+      - name: Run lint, Markdown lint, typecheck, format check, and unit tests
+        run: npm run check
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Verify preview builds exclude external search indexing
+        env:
+          VERCEL_ENV: preview
+          ALLOW_INDEXING: "false"
+        run: |
+          npm run build
+          ./node_modules/.bin/next start -H 127.0.0.1 -p 4173 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 40); do
+            if curl -sf http://127.0.0.1:4173/en >/dev/null; then break; fi
+            sleep 0.5
+          done
+          npm run smoke-test -- --base-url http://127.0.0.1:4173 --expect-preview
