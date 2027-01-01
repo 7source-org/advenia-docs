@@ -4,6 +4,7 @@ import { Check, Languages } from "lucide-react";
 import { useI18n } from "fumadocs-ui/contexts/i18n";
 import { useEffect, useRef } from "react";
 import { usePageInEachLanguage } from "@/components/site-provider";
+import { Flag } from "./flag";
 import { getLocaleDisplayName, ROUTE_LOCALES, toLanguageTag, type RouteLocale } from "@/lib/i18n/config";
 
 interface LanguageMenuProps {
@@ -37,10 +38,11 @@ export function LanguageMenu({ locale, label, showName = false }: LanguageMenuPr
 
     return (
         <details ref={menu} className="language-menu">
-            <summary className={showName ? "language-menu__named" : "round-button"} title={label}>
+            <summary className={showName ? "language-menu__named" : "round-button language-menu__button"} title={label}>
                 <Languages className="icon" aria-hidden />
+                <Flag locale={locale} />
                 {showName && <span lang={toLanguageTag(locale)}>{getLocaleDisplayName(locale)}</span>}
-                <span className="sr-only">{label}</span>
+                <span className="sr-only">{showName ? label : `${label}: ${getLocaleDisplayName(locale)}`}</span>
             </summary>
             <ul>
                 {ROUTE_LOCALES.map((option) => (
@@ -56,6 +58,7 @@ export function LanguageMenu({ locale, label, showName = false }: LanguageMenuPr
                                 if (menu.current) menu.current.open = false;
                                 onChange(option);
                             }}>
+                            <Flag locale={option} />
                             {getLocaleDisplayName(option)}
                             {option === locale && <Check className="icon" aria-hidden />}
                         </a>

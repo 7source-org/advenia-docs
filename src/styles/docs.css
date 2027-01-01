@@ -160,6 +160,7 @@ details[open] > summary > .chevron {
 }
 
 .docs-side__bottom {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -184,14 +185,23 @@ details[open] > summary > .chevron {
     background: #ffffff1c;
 }
 
+/* The list spans the sidebar, wherever the button falls. */
+.docs-side__bottom .language-menu {
+    position: static;
+}
+
 .docs-side__bottom .language-menu ul {
     top: auto;
-    right: auto;
-    bottom: calc(100% + 6px);
-    left: -60px;
+    right: 0;
+    bottom: calc(100% - 10px);
+    left: 0;
+    width: auto;
 }
 
 .docs-side__bottom .language-menu a {
+    gap: 10px;
+    padding: 0 10px;
+    font-size: 15px;
     --focus-ring: var(--royal-text);
 }
 
