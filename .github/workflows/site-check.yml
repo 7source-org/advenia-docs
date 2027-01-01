@@ -34,7 +34,8 @@ jobs:
             exit 0
           fi
           [[ -n "$BRANCH" && "$HOST_SUFFIX" =~ ^[a-z0-9-]+$ ]]
-          slug=$(tr '[:upper:]' '[:lower:]' <<< "$BRANCH" | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')
+          # Vercel drops the dots of a branch name and turns the other symbols into hyphens.
+          slug=$(tr '[:upper:]' '[:lower:]' <<< "$BRANCH" | sed -E 's/\.//g; s/[^a-z0-9]+/-/g; s/^-+|-+$//g')
           host="advenia-docs-git-$slug-$HOST_SUFFIX"
           if (( ${#host} > 63 )); then
             echo "::error::Vercel shortens the preview address of this branch. Use a shorter branch name."
