@@ -1,0 +1,572 @@
+{
+    "member-church-home": {
+        "en": {
+            "height": 1245,
+            "targets": {
+                "church": [2, 66, 259, 44],
+                "navigation": [2, 58, 267, 1121],
+                "header-controls": [1290, 6, 140, 52],
+                "greeting": [334, 99, 292, 50],
+                "assignments": [334, 168, 1036, 394],
+                "status": [693, 397, 128, 36],
+                "response": [1163, 397, 186, 52],
+                "conflict": [402, 481, 419, 36],
+                "next-service": [334, 838, 1036, 373],
+                "user-menu": [2, 1175, 259, 68]
+            }
+        },
+        "pt-BR": {
+            "height": 1205,
+            "targets": {
+                "church": [2, 66, 259, 44],
+                "navigation": [2, 58, 267, 1081],
+                "header-controls": [1290, 6, 140, 52],
+                "greeting": [334, 99, 273, 50],
+                "assignments": [334, 168, 1036, 394],
+                "status": [625, 397, 144, 36],
+                "response": [1141, 397, 208, 52],
+                "conflict": [402, 481, 367, 36],
+                "next-service": [334, 798, 1036, 373],
+                "user-menu": [2, 1135, 259, 68]
+            }
+        },
+        "es-419": {
+            "height": 1245,
+            "targets": {
+                "church": [2, 66, 259, 44],
+                "navigation": [2, 58, 267, 1121],
+                "header-controls": [1290, 6, 140, 52],
+                "greeting": [334, 99, 288, 50],
+                "assignments": [334, 168, 1036, 394],
+                "status": [625, 397, 140, 36],
+                "response": [1132, 397, 217, 52],
+                "conflict": [402, 481, 363, 36],
+                "next-service": [334, 838, 1036, 373],
+                "user-menu": [2, 1175, 259, 68]
+            }
+        }
+    },
+    "member-assistant": {
+        "en": { "height": 900, "targets": { "assistant": [1075, 299, 101, 60] } },
+        "pt-BR": { "height": 900, "targets": { "assistant": [1071, 299, 101, 60] } },
+        "es-419": { "height": 900, "targets": { "assistant": [1056, 299, 101, 60] } }
+    },
+    "member-chat": {
+        "en": { "height": 900, "targets": {} },
+        "pt-BR": { "height": 900, "targets": {} },
+        "es-419": { "height": 900, "targets": {} }
+    },
+    "member-settings": {
+        "en": {
+            "height": 1056,
+            "targets": {
+                "photo": [306, 267, 1092, 125],
+                "save": [306, 621, 139, 60],
+                "email": [1288, 721, 110, 60],
+                "unavailability": [282, 817, 1140, 205],
+                "unavailability-add": [1287, 841, 111, 60],
+                "unavailability-list": [306, 913, 1092, 84],
+                "unavailability-edit": [1205, 929, 193, 52]
+            }
+        },
+        "pt-BR": {
+            "height": 1077,
+            "targets": {
+                "photo": [306, 267, 1092, 125],
+                "save": [306, 642, 142, 60],
+                "email": [1292, 742, 106, 60],
+                "unavailability": [282, 838, 1140, 205],
+                "unavailability-add": [1246, 862, 152, 60],
+                "unavailability-list": [306, 934, 1092, 84],
+                "unavailability-edit": [1187, 950, 211, 52]
+            }
+        },
+        "es-419": {
+            "height": 1077,
+            "targets": {
+                "photo": [306, 267, 1092, 125],
+                "save": [306, 642, 156, 60],
+                "email": [1281, 742, 117, 60],
+                "unavailability": [282, 838, 1140, 205],
+                "unavailability-add": [1256, 862, 142, 60],
+                "unavailability-list": [306, 934, 1092, 84],
+                "unavailability-edit": [1176, 950, 222, 52]
+            }
+        }
+    },
+    "member-privacy-notice": {
+        "en": {
+            "height": 900,
+            "targets": { "navigation": [2, 328, 259, 58], "version": [306, 218, 254, 80], "public-page": [1217, 82, 205, 60] }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": { "navigation": [2, 328, 259, 58], "version": [306, 218, 283, 80], "public-page": [1212, 82, 210, 60] }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": { "navigation": [2, 328, 259, 58], "version": [306, 218, 271, 80], "public-page": [1208, 82, 214, 60] }
+        }
+    },
+    "member-swaps": {
+        "en": {
+            "height": 900,
+            "targets": {
+                "handover": [298, 274, 320, 112],
+                "swap": [298, 380, 320, 112],
+                "before-after": [663, 297, 734, 236],
+                "withdraw": [663, 745, 206, 60]
+            }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": {
+                "handover": [298, 274, 320, 112],
+                "swap": [298, 380, 320, 112],
+                "before-after": [663, 297, 734, 236],
+                "withdraw": [663, 745, 181, 60]
+            }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": {
+                "handover": [298, 274, 320, 112],
+                "swap": [298, 380, 320, 112],
+                "before-after": [663, 297, 734, 236],
+                "withdraw": [663, 745, 191, 60]
+            }
+        }
+    },
+    "member-history": {
+        "en": {
+            "height": 900,
+            "targets": { "download": [1254, 82, 168, 52], "counts": [282, 170, 1140, 94], "status": [1327, 323, 82, 36] }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": { "download": [1279, 82, 143, 52], "counts": [282, 170, 1140, 94], "status": [1319, 323, 90, 36] }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": { "download": [1251, 82, 171, 52], "counts": [282, 170, 1140, 94], "status": [1316, 323, 93, 36] }
+        }
+    },
+    "ministry-leader-schedules": {
+        "en": {
+            "height": 900,
+            "targets": {
+                "navigation": [2, 58, 267, 776],
+                "month-actions": [987, 82, 435, 60],
+                "notice-board": [987, 82, 147, 60],
+                "ministry-filter": [1166, 146, 256, 88],
+                "month": [282, 174, 241, 60],
+                "next-month": [338, 174, 60, 60],
+                "service-name": [298, 254, 184, 40],
+                "draft": [1338, 586, 68, 36],
+                "conflict": [1232, 723, 87, 36],
+                "published": [1315, 326, 91, 36],
+                "swaps": [2, 282, 259, 58],
+                "delivery-log": [2, 420, 259, 58]
+            }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": {
+                "navigation": [2, 58, 267, 776],
+                "month-actions": [943, 82, 479, 60],
+                "notice-board": [943, 82, 160, 60],
+                "ministry-filter": [1121, 146, 301, 88],
+                "month": [282, 174, 255, 60],
+                "next-month": [338, 174, 60, 60],
+                "service-name": [298, 254, 99, 40],
+                "draft": [1316, 586, 90, 36],
+                "conflict": [1232, 723, 85, 36],
+                "published": [1313, 326, 93, 36],
+                "swaps": [2, 282, 259, 58],
+                "delivery-log": [2, 420, 259, 58]
+            }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": {
+                "navigation": [2, 58, 267, 776],
+                "month-actions": [917, 82, 505, 60],
+                "notice-board": [917, 82, 176, 60],
+                "ministry-filter": [1117, 146, 305, 88],
+                "month": [282, 174, 245, 60],
+                "next-month": [338, 174, 60, 60],
+                "service-name": [298, 254, 99, 40],
+                "draft": [1316, 586, 90, 36],
+                "conflict": [1227, 723, 91, 36],
+                "published": [1314, 326, 92, 36],
+                "swaps": [2, 282, 259, 58],
+                "delivery-log": [2, 420, 259, 58]
+            }
+        }
+    },
+    "ministry-leader-ministry": {
+        "en": {
+            "height": 1552,
+            "targets": {
+                "name-leader": [282, 300, 176, 60],
+                "note": [282, 518, 684, 241],
+                "positions": [282, 771, 684, 254],
+                "new-position": [818, 771, 148, 60],
+                "default-coverage": [407, 835, 212, 190],
+                "position-actions": [619, 896, 279, 52],
+                "people": [282, 1037, 684, 481]
+            }
+        },
+        "pt-BR": {
+            "height": 1572,
+            "targets": {
+                "name-leader": [282, 300, 178, 60],
+                "note": [282, 538, 684, 241],
+                "positions": [282, 791, 684, 254],
+                "new-position": [821, 791, 145, 60],
+                "default-coverage": [414, 855, 210, 190],
+                "position-actions": [623, 916, 287, 52],
+                "people": [282, 1057, 684, 481]
+            }
+        },
+        "es-419": {
+            "height": 1668,
+            "targets": {
+                "name-leader": [282, 300, 184, 60],
+                "note": [282, 538, 684, 241],
+                "positions": [282, 791, 684, 350],
+                "new-position": [809, 791, 157, 60],
+                "default-coverage": [431, 855, 247, 286],
+                "position-actions": [678, 916, 156, 100],
+                "people": [282, 1153, 684, 481]
+            }
+        }
+    },
+    "ministry-leader-schedule-draft": {
+        "en": {
+            "height": 900,
+            "targets": {
+                "draft": [487, 152, 68, 36],
+                "coverage": [298, 296, 143, 93],
+                "override": [298, 386, 1108, 88],
+                "add-person": [298, 578, 136, 60],
+                "move-remove": [1100, 482, 306, 88]
+            }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": {
+                "draft": [451, 152, 90, 36],
+                "coverage": [298, 296, 157, 93],
+                "override": [298, 386, 1108, 88],
+                "add-person": [298, 578, 177, 60],
+                "move-remove": [1096, 482, 310, 88]
+            }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": {
+                "draft": [504, 152, 90, 36],
+                "coverage": [298, 296, 157, 93],
+                "override": [298, 386, 1108, 88],
+                "add-person": [298, 578, 176, 60],
+                "move-remove": [1097, 482, 309, 88]
+            }
+        }
+    },
+    "ministry-leader-reports": {
+        "en": {
+            "height": 916,
+            "targets": {
+                "reports": [282, 130, 252, 454],
+                "downloads": [546, 144, 504, 52],
+                "filters": [546, 208, 876, 306],
+                "table": [546, 632, 876, 250]
+            }
+        },
+        "pt-BR": {
+            "height": 916,
+            "targets": {
+                "reports": [282, 130, 252, 454],
+                "downloads": [546, 144, 429, 52],
+                "filters": [546, 208, 876, 306],
+                "table": [546, 632, 876, 250]
+            }
+        },
+        "es-419": {
+            "height": 916,
+            "targets": {
+                "reports": [282, 130, 252, 454],
+                "downloads": [546, 144, 513, 52],
+                "filters": [546, 208, 876, 306],
+                "table": [546, 632, 876, 250]
+            }
+        }
+    },
+    "church-admin-services": {
+        "en": {
+            "height": 903,
+            "targets": {
+                "navigation": [2, 58, 267, 779],
+                "administration": [2, 420, 259, 288],
+                "new-service": [1250, 82, 172, 60],
+                "calendar": [1088, 255, 334, 140],
+                "plan": [298, 773, 1003, 44],
+                "service-actions": [298, 817, 345, 52]
+            }
+        },
+        "pt-BR": {
+            "height": 903,
+            "targets": {
+                "navigation": [2, 58, 267, 779],
+                "administration": [2, 420, 259, 288],
+                "new-service": [1264, 82, 158, 60],
+                "calendar": [1088, 255, 334, 140],
+                "plan": [298, 773, 984, 44],
+                "service-actions": [298, 817, 345, 52]
+            }
+        },
+        "es-419": {
+            "height": 903,
+            "targets": {
+                "navigation": [2, 58, 267, 779],
+                "administration": [2, 420, 259, 288],
+                "new-service": [1256, 82, 166, 60],
+                "calendar": [1088, 255, 334, 140],
+                "plan": [298, 773, 1094, 44],
+                "service-actions": [298, 817, 356, 52]
+            }
+        }
+    },
+    "church-admin-knowledge": {
+        "en": { "height": 900, "targets": {} },
+        "pt-BR": { "height": 900, "targets": {} },
+        "es-419": { "height": 900, "targets": {} }
+    },
+    "church-admin-assistant": {
+        "en": { "height": 900, "targets": { "enabled": [306, 198, 636, 36] } },
+        "pt-BR": { "height": 900, "targets": { "enabled": [306, 198, 636, 36] } },
+        "es-419": { "height": 900, "targets": { "enabled": [306, 198, 636, 36] } }
+    },
+    "church-admin-settings": {
+        "en": {
+            "height": 1252,
+            "targets": {
+                "tabs": [282, 170, 304, 60],
+                "details": [282, 250, 588, 575],
+                "save": [306, 741, 148, 60],
+                "deadline": [282, 829, 588, 389]
+            }
+        },
+        "pt-BR": {
+            "height": 1252,
+            "targets": {
+                "tabs": [282, 170, 321, 60],
+                "details": [282, 250, 588, 575],
+                "save": [306, 741, 204, 60],
+                "deadline": [282, 829, 588, 389]
+            }
+        },
+        "es-419": {
+            "height": 1252,
+            "targets": {
+                "tabs": [282, 170, 343, 60],
+                "details": [282, 250, 588, 575],
+                "save": [306, 741, 215, 60],
+                "deadline": [282, 829, 588, 389]
+            }
+        }
+    },
+    "church-admin-people": {
+        "en": {
+            "height": 900,
+            "targets": {
+                "register": [1226, 82, 196, 60],
+                "filters": [282, 170, 988, 168],
+                "status": [1023, 398, 399, 240],
+                "person": [302, 639, 145, 44]
+            }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": {
+                "register": [1214, 82, 208, 60],
+                "filters": [282, 170, 1108, 168],
+                "status": [981, 398, 441, 240],
+                "person": [302, 639, 145, 44]
+            }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": {
+                "register": [1211, 82, 211, 60],
+                "filters": [282, 170, 1140, 212],
+                "status": [976, 442, 446, 240],
+                "person": [302, 683, 145, 44]
+            }
+        }
+    },
+    "church-admin-ministries": {
+        "en": {
+            "height": 900,
+            "targets": {
+                "catalog": [1042, 82, 207, 60],
+                "new-ministry": [1245, 82, 177, 60],
+                "ministry": [1045, 242, 377, 152],
+                "ministry-actions": [1346, 262, 60, 60]
+            }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": {
+                "catalog": [282, 186, 239, 60],
+                "new-ministry": [517, 186, 196, 60],
+                "ministry": [282, 486, 377, 124],
+                "ministry-actions": [583, 506, 60, 60]
+            }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": {
+                "catalog": [282, 186, 233, 60],
+                "new-ministry": [511, 186, 204, 60],
+                "ministry": [282, 486, 377, 124],
+                "ministry-actions": [583, 506, 60, 60]
+            }
+        }
+    },
+    "church-admin-unified-schedule": {
+        "en": {
+            "height": 900,
+            "targets": {
+                "back": [282, 82, 182, 60],
+                "download": [1231, 278, 167, 52],
+                "ministries": [282, 362, 1140, 456],
+                "open-slot": [871, 707, 52, 32]
+            }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": {
+                "back": [282, 82, 173, 60],
+                "download": [1256, 278, 142, 52],
+                "ministries": [282, 362, 1140, 428],
+                "open-slot": [299, 767, 87, 32]
+            }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": {
+                "back": [282, 82, 184, 60],
+                "download": [1228, 278, 170, 52],
+                "ministries": [282, 362, 1140, 428],
+                "open-slot": [299, 707, 71, 32]
+            }
+        }
+    },
+    "church-admin-delivery-log": {
+        "en": {
+            "height": 900,
+            "targets": {
+                "filters": [282, 194, 1140, 86],
+                "kind": [666, 292, 231, 495],
+                "channel": [885, 292, 103, 495],
+                "status": [976, 292, 84, 495]
+            }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": {
+                "filters": [282, 194, 1140, 86],
+                "kind": [676, 292, 215, 478],
+                "channel": [879, 292, 85, 478],
+                "status": [952, 292, 106, 478]
+            }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": {
+                "filters": [282, 194, 1140, 86],
+                "kind": [669, 292, 236, 478],
+                "channel": [893, 292, 98, 478],
+                "status": [979, 292, 106, 478]
+            }
+        }
+    },
+    "church-admin-export": {
+        "en": {
+            "height": 1229,
+            "targets": {
+                "tab": [488, 174, 95, 52],
+                "steps": [306, 323, 732, 46],
+                "warning": [306, 381, 732, 146],
+                "scope": [306, 539, 732, 656]
+            }
+        },
+        "pt-BR": {
+            "height": 1277,
+            "targets": {
+                "tab": [470, 174, 130, 52],
+                "steps": [306, 323, 732, 46],
+                "warning": [306, 381, 732, 170],
+                "scope": [306, 563, 732, 680]
+            }
+        },
+        "es-419": {
+            "height": 1277,
+            "targets": {
+                "tab": [488, 174, 134, 52],
+                "steps": [306, 323, 732, 46],
+                "warning": [306, 381, 732, 170],
+                "scope": [306, 563, 732, 680]
+            }
+        }
+    },
+    "instance-admin-churches": {
+        "en": {
+            "height": 900,
+            "targets": { "create": [1236, 82, 186, 60], "church": [282, 290, 1140, 85], "actions": [1334, 303, 60, 60] }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": { "create": [1258, 82, 164, 60], "church": [282, 290, 1140, 85], "actions": [1340, 303, 60, 60] }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": { "create": [1249, 82, 173, 60], "church": [282, 290, 1140, 85], "actions": [1333, 303, 60, 60] }
+        }
+    },
+    "instance-admin-ai": {
+        "en": { "height": 1098, "targets": { "checks": [306, 947, 661, 116] } },
+        "pt-BR": { "height": 1178, "targets": { "checks": [306, 971, 679, 172] } },
+        "es-419": { "height": 1178, "targets": { "checks": [306, 971, 680, 172] } }
+    },
+    "instance-admin-whatsapp-settings": {
+        "en": {
+            "height": 900,
+            "targets": { "navigation": [2, 58, 267, 776], "tabs": [282, 198, 289, 60], "provider": [282, 254, 588, 422] }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": { "navigation": [2, 58, 267, 776], "tabs": [282, 198, 289, 60], "provider": [282, 254, 588, 422] }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": { "navigation": [2, 58, 267, 776], "tabs": [282, 198, 289, 60], "provider": [282, 254, 588, 422] }
+        }
+    },
+    "instance-admin-users": {
+        "en": {
+            "height": 900,
+            "targets": { "invite": [1266, 82, 156, 60], "status": [785, 170, 341, 332], "actions": [1323, 231, 60, 60] }
+        },
+        "pt-BR": {
+            "height": 900,
+            "targets": { "invite": [1219, 82, 203, 60], "status": [764, 170, 356, 332], "actions": [1328, 231, 60, 60] }
+        },
+        "es-419": {
+            "height": 900,
+            "targets": { "invite": [1238, 82, 184, 60], "status": [747, 170, 381, 332], "actions": [1317, 231, 60, 60] }
+        }
+    }
+}

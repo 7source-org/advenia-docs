@@ -85,6 +85,14 @@ export function extractScreenshotReferences(mdxBody: string): ScreenshotReferenc
     return refs;
 }
 
+/** The marked elements of every screenshot, in reading order. */
+export function extractScreenshotTargets(mdxBody: string): { screenId: string; target: string }[] {
+    return [...mdxBody.matchAll(/<AnnotatedScreenshot\b([\s\S]*?)\/>/g)].flatMap(([, attrs = ""]) => {
+        const screenId = /\bscreenId\s*=\s*"([^"]+)"/.exec(attrs)?.[1] ?? "";
+        return [...attrs.matchAll(/\btarget:\s*"([^"]+)"/g)].map(([, target = ""]) => ({ screenId, target }));
+    });
+}
+
 export function extractScreenshotIds(mdxBody: string): string[] {
     return extractScreenshotReferences(mdxBody).map((ref) => ref.screenId);
 }

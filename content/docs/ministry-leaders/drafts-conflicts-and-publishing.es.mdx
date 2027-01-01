@@ -4,7 +4,7 @@ slug: lideres-de-ministerio/borradores-conflictos-y-publicacion
 title: Crear turnos en borrador, resolver conflictos y publicar
 description: Prepara un turno en borrador privado manualmente o con Autocompletar, resuelve asignaciones superpuestas, indisponibilidades y cobertura incompleta, elimina bloqueos y publica un turno o todo el mes.
 release: "0.1.0"
-sourceHash: "73bc7357879b"
+sourceHash: "f888759afe7b"
 ---
 
 ## Objetivo [#goal]
@@ -39,24 +39,18 @@ Los **líderes de ministerio** pueden crear, editar, usar **Autocompletar**, des
     caption="Cada ministerio muestra su estado: Publicado, Borrador o con conflicto."
     annotations={[
         {
-            number: 1,
-            x: 87,
-            y: 11,
+            target: "month-actions",
             label: "Tablero de avisos, Autocompletar y Publicar mes",
             description:
                 "Imprime turnos mensuales, previsualiza sugerencias automáticas del mes o publica todos los borradores listos en un paso.",
         },
         {
-            number: 2,
-            x: 91,
-            y: 19,
+            target: "ministry-filter",
             label: "Filtro de Ministerio",
             description: "Enfoca la lista del mes en un ministerio específico antes de revisar o publicar.",
         },
         {
-            number: 3,
-            x: 23.3,
-            y: 20,
+            target: "next-month",
             label: "Mes siguiente",
             description: "Avanza al mes siguiente. Mes actual te trae de vuelta.",
         },
@@ -83,30 +77,22 @@ Los **líderes de ministerio** pueden crear, editar, usar **Autocompletar**, des
     caption="Editando el borrador privado de Sonido y Medios para el Culto Joven de Puesta de Sol antes de publicarlo."
     annotations={[
         {
-            number: 1,
-            x: 35,
-            y: 16,
+            target: "draft",
             label: "Etiqueta Borrador",
             description: "Indica que este turno es privado para líderes y administradores de la iglesia hasta publicarse.",
         },
         {
-            number: 2,
-            x: 25,
-            y: 36,
+            target: "coverage",
             label: "Meta de cobertura y Vacantes",
             description: "Muestra si cada función ya cumplió su Meta de cobertura o aún tiene Vacantes abiertas.",
         },
         {
-            number: 3,
-            x: 24,
-            y: 60,
+            target: "add-person",
             label: "Agregar persona",
             description: "Abre la búsqueda ordenando primero a quienes están disponibles y mostrando avisos de conflicto antes de asignar.",
         },
         {
-            number: 4,
-            x: 88,
-            y: 55,
+            target: "move-remove",
             label: "Mover a y Quitar",
             description: "Reubica a un voluntario en otra función del mismo ministerio o lo quita del borrador.",
         },

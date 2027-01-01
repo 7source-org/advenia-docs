@@ -2,7 +2,9 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium, type Page } from "playwright";
+import sharp from "sharp";
 import { captureFrames, SHOWCASE_SCREENS, showcaseRoute } from "../src/lib/capture/frames";
+import { cropAround, markAround, SCREEN_TARGETS, type CaptureMarks, type ScreenMarks } from "../src/lib/capture/marks";
 import {
     CAPTURE_LOCALES,
     DESKTOP_CAPTURE_VIEWPORT,
@@ -187,6 +189,55 @@ async function runPostNavigationAction(
     return undefined;
 }
 
+/** Headings, paragraphs and list items fill their row, so the mark goes around their content instead. */
+function elementBox(element: Element) {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const { x, y, width, height } = (element.matches("h1, h2, h3, p, li:not(:has(button))") ? range : element).getBoundingClientRect();
+    return width > 0 && height > 0 ? { x, y, width, height } : null;
+}
+
+/** Measures every target of a screen, on a page tall enough to show them all. Leaves the page at that height. */
+async function measureMarks(page: Page, screenId: string): Promise<ScreenMarks> {
+    const targets = Object.entries(SCREEN_TARGETS[screenId] ?? {});
+    const measure = () =>
+        Promise.all(
+            targets.map(async ([name, selectors]) => {
+                const boxes = await Promise.all(
+                    selectors.map(async (selector) => {
+                        const box = await page
+                            .locator(selector)
+                            .first()
+                            .evaluate(elementBox, null, { timeout: 5_000 })
+                            .catch(() => null);
+                        if (!box) throw new Error(`Screen "${screenId}" has no element for the target "${name}": ${selector}`);
+                        return box;
+                    }),
+                );
+                return { name, boxes };
+            }),
+        );
+
+    const { width } = DESKTOP_CAPTURE_VIEWPORT;
+    const bottom = Math.max(0, ...(await measure()).flatMap(({ boxes }) => boxes.map((box) => box.y + box.height)));
+    const height = Math.max(DESKTOP_CAPTURE_VIEWPORT.height, Math.ceil(bottom) + 40);
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(300);
+    return {
+        height,
+        targets: Object.fromEntries((await measure()).map(({ name, boxes }) => [name, markAround(boxes, { width, height })])),
+    };
+}
+
+/** One close-up for each target, at twice the size so the text stays sharp. */
+async function captureCrops(page: Page, marks: ScreenMarks, toFile: (target: string) => string): Promise<void> {
+    for (const [target, mark] of Object.entries(marks.targets)) {
+        const [x, y, width, height] = cropAround(mark, { width: DESKTOP_CAPTURE_VIEWPORT.width, height: marks.height });
+        const image = await page.screenshot({ clip: { x, y, width, height } });
+        await sharp(image).webp({ quality: 82 }).toFile(toFile(target));
+    }
+}
+
 async function deleteExistingSeededChurches(
     browser: Awaited<ReturnType<typeof chromium.launch>>,
     options: CliOptions,
@@ -218,6 +269,7 @@ async function runCapture(options: CliOptions): Promise<void> {
     const browser = await chromium.launch({ headless: true });
     try {
         const captures: CaptureEntry[] = [];
+        const marks: CaptureMarks = {};
         const personas: CapturePersona[] = ["member", "ministryLeader", "churchAdministrator", "instanceAdministrator"];
         const allLocaleSlugs = CAPTURE_LOCALES.map((loc) => churchSlugForLocale(loc));
 
@@ -246,7 +298,7 @@ async function runCapture(options: CliOptions): Promise<void> {
                 if (policies.length === 0) continue;
 
                 const creds = credentialsForPersona(persona, options);
-                const context = await signInOrSignUpPersona(browser, options.baseUrl, creds, false);
+                const context = await signInOrSignUpPersona(browser, options.baseUrl, creds, false, options.showcase ? 1 : 2);
                 try {
                     const prefRes = await context.request.patch("/api/v1/me/preferences", {
                         data: { locale },
@@ -311,7 +363,15 @@ async function runCapture(options: CliOptions): Promise<void> {
 
                             let sha256: string | undefined;
                             if (check.verified) {
-                                await page.screenshot({ path: outputFile, clip: frame.clip });
+                                const screen = options.showcase ? undefined : await measureMarks(page, policy.id);
+                                await page.screenshot({ path: outputFile, clip: frame.clip, scale: "css" });
+                                if (screen) {
+                                    (marks[policy.id] ??= {})[locale] = screen;
+                                    await captureCrops(page, screen, (target) =>
+                                        path.join(path.dirname(outputFile), `${locale}-${target}.webp`),
+                                    );
+                                    await page.setViewportSize(DESKTOP_CAPTURE_VIEWPORT);
+                                }
                                 sha256 = createHash("sha256").update(readFileSync(outputFile)).digest("hex");
                             } else {
                                 console.error(`Skipping unverified screenshot ${policy.id} (${locale}):`, check.errors);
@@ -359,6 +419,10 @@ async function runCapture(options: CliOptions): Promise<void> {
 
         const manifestPath = path.join(options.outDir, "capture-manifest.json");
         writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+
+        if (!options.showcase) {
+            writeFileSync(path.join(options.outDir, "marks.json"), `${JSON.stringify(marks)}\n`, "utf8");
+        }
 
         const validation = validateCaptureManifest(manifest, options.outDir, options.showcase ? SHOWCASE_SCREENS : []);
         if (!validation.valid) {
