@@ -3,7 +3,7 @@ import type { Conversation, Exchange } from "@/lib/home/types";
 
 export const TYPING_INTERVAL = 24;
 
-export interface ConversationMoment {
+interface ConversationMoment {
     exchange: number;
     phase: "typing" | "sent" | "thinking" | "answer";
     /** How many parts of the answer are visible. */

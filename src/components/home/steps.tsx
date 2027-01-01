@@ -9,7 +9,8 @@ import { fill } from "@/lib/home/fill";
 import type { HomeContent } from "@/lib/home/types";
 import { AnswerButtons } from "./answer-buttons";
 
-const LIT_MARKS = every(5, 2400);
+const LIT_TIME = 2400;
+const LIT_MARKS = every(5, LIT_TIME);
 const MINISTRY_MARKS = every(3, 500, 300);
 const DAY_MARKS = every(5, 260, 2650);
 const NAME_MARKS = [5300, 5900];
@@ -30,7 +31,7 @@ const SCENES: Scene[] = [
             CONFIRMED_MARK,
             REPLACEMENT_MARK,
             UPDATED_MARK,
-            LIT_MARKS[4] + 2400,
+            LIT_MARKS[4] + LIT_TIME,
         ].sort((a, b) => a - b),
         length: 14200,
     },
@@ -121,7 +122,7 @@ export function Steps({ content }: { content: HomeContent["steps"] }) {
                 <h2>{content.heading}</h2>
                 <ol ref={ref}>
                     {content.items.map(({ title, text }, index) => {
-                        const lit = playing && reached(Math.max(1, LIT_MARKS[index])) && !reached(LIT_MARKS[index] + 2400);
+                        const lit = playing && reached(Math.max(1, LIT_MARKS[index])) && !reached(LIT_MARKS[index] + LIT_TIME);
                         return (
                             <li key={title} data-lit={lit || undefined}>
                                 <div className="steps__picture">{drawings[index]}</div>

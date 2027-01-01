@@ -1,13 +1,13 @@
 /** Everything the home says, in one language. A missing translation fails the type check. */
 
-export interface TitledText {
+interface TitledText {
     title: string;
     text: string;
 }
 
 export type RoleId = "welcome" | "music" | "preaching" | "sound" | "projection" | "prayer" | "streaming";
 
-export interface BoardDay {
+interface BoardDay {
     service: string;
     date: string;
     team: readonly { role: RoleId; person: string }[];
@@ -41,7 +41,7 @@ export type FeatureId =
     | "audit"
     | "law";
 
-export type ResponseStatus = "confirmed" | "declined" | "pending";
+type ResponseStatus = "confirmed" | "declined" | "pending";
 
 export interface ResponsesScene {
     ministry: string;
@@ -66,7 +66,7 @@ export interface SheetScene {
 }
 
 /** An outcome of the assistant. "done" gets a check mark and "note" an information mark. */
-export interface Outcome {
+interface Outcome {
     kind: "done" | "note";
     text: string;
 }

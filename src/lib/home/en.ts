@@ -20,7 +20,7 @@ export const en: HomeContent = {
                 team: [
                     { role: "welcome", person: "Mateus" },
                     { role: "music", person: "Camila" },
-                    { role: "preaching", person: "Pr. Marcos" },
+                    { role: "preaching", person: "Pastor Marcos" },
                     { role: "sound", person: "Tiago" },
                     { role: "projection", person: "Sofia" },
                 ],
@@ -389,7 +389,7 @@ export const en: HomeContent = {
                 rows: [
                     ["Singing", "Camila Silva"],
                     ["Piano", "Beatriz Lima"],
-                    ["Sermon", "Pr. Marcos Oliveira"],
+                    ["Sermon", "Pastor Marcos Oliveira"],
                     ["Welcome", "Mateus Souza"],
                     ["Audio desk", "Tiago Nunes"],
                     ["Projection", "Sofia Almeida"],

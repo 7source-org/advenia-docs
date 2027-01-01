@@ -4,7 +4,7 @@ import type { HomeContent, RoleId } from "@/lib/home/types";
 export type SeatStatus = "confirmed" | "declined" | "waiting";
 export type BoardNoteKind = "ready" | "sent" | "calendar" | "alert" | "swap" | "generating";
 
-export interface Seat {
+interface Seat {
     role: RoleId;
     /** Null while the seat is still empty. */
     person: string | null;
