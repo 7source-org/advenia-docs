@@ -61,6 +61,6 @@ export interface DocsContent {
         next: string;
     };
     code: { copy: string; copied: string; failed: string; label: string; file: string; terminal: string };
-    figure: { enlarge: string; close: string; enlarged: string };
+    figure: { enlarge: string; whole: string; close: string; enlarged: string };
     glossary: { filter: string; example: string; empty: string; seeAlso: string };
 }

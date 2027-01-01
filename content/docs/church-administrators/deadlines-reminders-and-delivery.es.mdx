@@ -4,7 +4,7 @@ slug: administradores-de-iglesia/plazos-recordatorios-y-envios
 title: Plazos de confirmación, recordatorios y envíos por correo y WhatsApp
 description: Configura plazos de confirmación y recordatorios antes de los cultos, conecta el WhatsApp de la iglesia, rastrea envíos en el registro de envíos y distingue preferencias personales de fallos de servicio que requieren al administrador de la instalación.
 release: "0.1.0"
-sourceHash: "dab964cd4fa5"
+sourceHash: "205efa39b39f"
 ---
 
 ## Objetivo [#goal]
@@ -64,31 +64,23 @@ Solo los **administradores de la iglesia** pueden modificar **Plazo de confirmac
     caption="Registro de envíos en la Iglesia Esperanza Central con historial de 90 días filtrable por rango de fechas, estado y ministerio."
     annotations={[
         {
-            number: 1,
-            x: 45,
-            y: 25,
+            target: "filters",
             label: "Filtros de fechas, estado y ministerio",
             description: "Filtra los últimos 90 días por fechas, estado de entrega (como Falló) o ministerio específico.",
         },
         {
-            number: 2,
-            x: 52,
-            y: 37,
+            target: "kind",
             label: "Tipo de notificación",
             description:
                 "Distingue Asignaciones, Recordatorios, Recordatorios de plazo, Cambios/Traspasos, Consentimiento y Aviso de privacidad.",
         },
         {
-            number: 3,
-            x: 65,
-            y: 37,
+            target: "channel",
             label: "Canal",
             description: "Muestra filas separadas para Correo, En la app y WhatsApp para ver exactamente qué canal funcionó o falló.",
         },
         {
-            number: 4,
-            x: 71,
-            y: 37,
+            target: "status",
             label: "Estado de entrega",
             description:
                 "Indica Enviando, Enviado, Aceptado por Resend, Entregado al servidor de correo, Falló, Falló la entrega o Desconocido con sus motivos.",

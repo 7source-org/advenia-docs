@@ -4,7 +4,7 @@ slug: administradores-da-igreja/prazos-lembretes-e-envios
 title: Prazos de confirmação, lembretes e envios por e-mail e WhatsApp
 description: Configure prazos de confirmação e lembretes antes dos cultos, conecte o WhatsApp da igreja, acompanhe envios no registro de envios e distinga preferências pessoais de falhas de serviço que exigem o administrador da instalação.
 release: "0.1.0"
-sourceHash: "dab964cd4fa5"
+sourceHash: "205efa39b39f"
 ---
 
 ## Objetivo [#goal]
@@ -64,30 +64,22 @@ Apenas **administradores da igreja** podem alterar **Prazo de confirmação**, *
     caption="Registro de envios na Igreja Esperança Central exibindo histórico de 90 dias filtrável por período, situação e ministério."
     annotations={[
         {
-            number: 1,
-            x: 45,
-            y: 25,
+            target: "filters",
             label: "Filtros de período, situação e ministério",
             description: "Filtre os últimos 90 dias por data, situação do envio (como Falhou) ou ministério específico.",
         },
         {
-            number: 2,
-            x: 52,
-            y: 37,
+            target: "kind",
             label: "Tipo de notificação",
             description: "Identifica Escalações, Lembretes, Lembretes de prazo, Trocas/Repasses, Consentimento e Aviso de privacidade.",
         },
         {
-            number: 3,
-            x: 65,
-            y: 37,
+            target: "channel",
             label: "Canal de envio",
             description: "Separa linhas de E-mail, No app e WhatsApp para mostrar exatamente qual canal entregou ou falhou.",
         },
         {
-            number: 4,
-            x: 71,
-            y: 37,
+            target: "status",
             label: "Situação do envio",
             description:
                 "Exibe Enviando, Enviado, Aceito pelo Resend, Entregue ao servidor de e-mail, Falhou, Falha na entrega ou Desconhecido com motivos.",

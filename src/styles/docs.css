@@ -852,133 +852,67 @@ details[open] > summary > .chevron {
 /* Screens */
 
 .screen {
-    --pin-room: 20px;
+    --mark: #c22a2a;
     margin: 28px 0;
     padding: 14px;
     border-radius: 28px;
     background: var(--mist);
-    font-size: 16.5px;
-}
-
-.screen__frame {
-    position: relative;
-    border-radius: 18px;
-    background: #fff;
-    overflow: hidden;
-}
-
-.screen__image {
-    position: relative;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.screen__image img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.screen[data-zoomed] .screen__image {
-    transform: scale(var(--zoom, 2.1));
-}
-
-.screen__pin {
-    position: absolute;
-    width: 32px;
-    height: 32px;
-    margin: -16px;
-    border: 3px solid #fff;
-    border-radius: 50%;
-    background: #2457d6;
-    color: #fff;
     font-size: 16px;
-    font-weight: 600;
-    line-height: 1;
-    text-align: center;
-    box-shadow: 0 3px 10px #14254d59;
-    transition:
-        transform 0.3s,
-        background 0.2s;
-}
-
-.screen__pin::after {
-    position: absolute;
-    inset: -9px;
-    content: "";
-}
-
-.screen__pin:hover,
-.screen__pin[data-current] {
-    background: #14254d;
-}
-
-.screen[data-zoomed] .screen__pin {
-    transform: scale(calc(1.1 / var(--zoom, 2.1)));
-}
-
-.screen__caption {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px 20px;
-}
-
-.screen__enlarge {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 16px;
-    border-radius: 99px;
-    background: #14254d;
-    color: #fff;
-    font-size: 15.5px;
-    font-weight: 500;
-}
-
-.screen__enlarge:hover {
-    background: #2457d6;
 }
 
 .screen figcaption {
-    padding: 16px 10px 6px;
-}
-
-.screen__caption p {
-    flex: 1 1 260px;
+    padding: 6px 10px 16px;
+    font-size: 16.5px;
     font-weight: 500;
 }
 
 .screen ol {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 14px;
-    margin-top: 10px;
-}
-
-.screen li button {
-    display: flex;
     gap: 12px;
-    width: 100%;
+}
+
+.screen ol:not(.screen__legend) > li {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 18px;
     padding: 10px;
-    border-radius: 16px;
-    color: var(--text-quiet);
-    font-size: 16px;
-    line-height: 1.4;
-    text-align: left;
-}
-
-.screen li button:hover {
-    background: color-mix(in srgb, var(--paper) 50%, transparent);
-}
-
-.screen li button[aria-pressed="true"] {
+    border-radius: 18px;
     background: var(--paper);
 }
 
-.screen li b {
+/* The product keeps its light screen in both themes, so the mark and its ring keep their colors too. */
+.screen__frame,
+.screen__crop {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.screen__frame img,
+.screen__crop img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.screen__mark {
+    position: absolute;
+    border: 3px solid var(--mark);
+    border-radius: 10px;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+.screen__text {
+    display: flex;
+    gap: 12px;
+    color: var(--text-quiet);
+    line-height: 1.45;
+}
+
+.screen__text b {
     display: block;
     color: var(--ink);
 }
@@ -990,10 +924,46 @@ details[open] > summary > .chevron {
     width: 27px;
     height: 27px;
     border-radius: 50%;
-    background: #2457d6;
+    background: var(--mark);
     color: #fff;
     font-size: 15px;
     font-weight: 600;
+    line-height: 1;
+}
+
+.screen__mark .screen__number {
+    position: absolute;
+    top: calc(50% - 13.5px);
+    left: -35px;
+    box-shadow: 0 0 0 2px #fff;
+}
+
+.screen__mark .screen__number[data-side="right"] {
+    right: -35px;
+    left: auto;
+}
+
+.screen__mark .screen__number[data-side="inside"] {
+    right: 6px;
+    left: auto;
+}
+
+.screen__enlarge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0 18px;
+    border-radius: 99px;
+    background: #14254d;
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 500;
+}
+
+.screen__enlarge:hover {
+    background: #2457d6;
 }
 
 /* Tables never scroll sideways. Wide ones show one card for each row, here or on phones. */
@@ -1700,7 +1670,7 @@ a.endpoint .method {
     background: var(--mist);
 }
 
-/* The strip above the picture holds the close button, which would cover a pin. */
+/* The strip above the picture holds the close button, which would cover a mark. */
 .docs-viewer .screen {
     margin: 0;
     padding: 72px 16px 16px;
@@ -1714,8 +1684,10 @@ a.endpoint .method {
     color: #fff;
 }
 
-.docs-viewer ol {
+.docs-viewer .screen__legend {
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px 24px;
+    padding: 18px 10px 6px;
 }
 
 /* Smaller screens */
@@ -1869,7 +1841,7 @@ a.endpoint .method {
     }
 
     .docs-hub__tasks,
-    .screen ol,
+    .screen ol:not(.screen__legend) > li,
     .recipes > div {
         grid-template-columns: 1fr;
     }
@@ -1930,23 +1902,38 @@ a.endpoint .method {
     }
 
     .screen {
-        --zoom: 3;
-        --pin-room: 13px;
         margin-inline: -8px;
         padding: 10px;
         border-radius: 24px;
     }
 
-    .screen__pin {
-        width: 22px;
-        height: 22px;
-        margin: -11px;
+    .screen__mark {
         border-width: 2px;
-        font-size: 12px;
+        border-radius: 7px;
     }
 
-    .screen__pin::after {
-        inset: -4px;
+    /* The whole screen is small on a phone, so its marks and numbers shrink with it. */
+    .screen__frame .screen__mark {
+        border-width: 1.5px;
+        border-radius: 3px;
+        box-shadow: none;
+    }
+
+    .screen__frame .screen__number {
+        top: calc(50% - 8px);
+        left: -18px;
+        width: 16px;
+        height: 16px;
+        font-size: 10.5px;
+        box-shadow: 0 0 0 1px #fff;
+    }
+
+    .screen__frame .screen__number[data-side="right"] {
+        right: -18px;
+    }
+
+    .screen__frame .screen__number[data-side="inside"] {
+        right: 2px;
     }
 
     .table-box[data-cards] tr {

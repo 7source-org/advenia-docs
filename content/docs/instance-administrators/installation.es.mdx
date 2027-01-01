@@ -4,7 +4,7 @@ slug: instalacion
 title: Instalación
 description: Despliega una instalación autohospedada de Advenia con tres recetas probadas, configura HTTPS, correo y WhatsApp opcional, verifica las sondas de salud e invita al primer administrador de la iglesia.
 release: "0.1.0"
-sourceHash: "d6df88557099"
+sourceHash: "42d1da05da2b"
 ---
 
 ## Objetivo [#goal]
@@ -406,25 +406,19 @@ WhatsApp es opcional y se configura a nivel de instalación en **Configurar What
     caption="Pantalla Configuración de WhatsApp de la instalación (/churches/whatsapp-settings), donde el administrador de la instalación habilita EvolutionAPI o Meta Cloud API antes de que las iglesias puedan elegirlos."
     annotations={[
         {
-            number: 1,
-            x: 9,
-            y: 24,
+            target: "navigation",
             label: "Navegación de la instalación",
             description:
                 "Agrupa Iglesias, Configurar WhatsApp, Usuarios y Auditoría exclusivamente para administradores de la instalación.",
         },
         {
-            number: 2,
-            x: 27,
-            y: 22,
+            target: "tabs",
             label: "Pestañas de proveedor",
             description:
                 "Alterna entre EvolutionAPI (vinculación por QR por iglesia) y Meta Cloud API (remitente compartido y plantillas de Utilidad).",
         },
         {
-            number: 3,
-            x: 36,
-            y: 46,
+            target: "provider",
             label: "Credenciales y disponibilidad",
             description:
                 "Ingresa las credenciales del servidor o de Meta y habilita el proveedor antes de que las iglesias activen notificaciones por WhatsApp.",
@@ -468,25 +462,19 @@ WhatsApp es opcional y se configura a nivel de instalación en **Configurar What
     caption="Pantalla Iglesias (/churches) tras crear la primera iglesia e invitar a su administrador de la iglesia."
     annotations={[
         {
-            number: 1,
-            x: 93,
-            y: 11,
+            target: "create",
             label: "Crear iglesia",
             description:
                 "Crea una iglesia nueva desde cero (con su primer administrador de la iglesia) o importa una iglesia desde otra instalación.",
         },
         {
-            number: 2,
-            x: 54,
-            y: 32,
+            target: "church",
             label: "Fila de la iglesia y estado",
             description:
                 "Muestra el nombre de la iglesia, dirección /{slug}, país, estado Activa o Inactiva, personas activas y administradores.",
         },
         {
-            number: 3,
-            x: 94,
-            y: 32,
+            target: "actions",
             label: "Acciones del ciclo de vida",
             description: "Abre el menú Acciones para desactivar, reactivar, activar una iglesia importada o eliminar permanentemente.",
         },

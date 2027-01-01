@@ -89,10 +89,12 @@ export async function signInOrSignUpPersona(
     baseUrl: string,
     person: PersonaCredentials,
     allowSignUp: boolean,
+    deviceScaleFactor = 1,
 ): Promise<BrowserContext> {
     const context = await browser.newContext({
         baseURL: baseUrl,
         viewport: DESKTOP_CAPTURE_VIEWPORT,
+        deviceScaleFactor,
         storageState: { cookies: [], origins: [] },
     });
 

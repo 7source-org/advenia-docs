@@ -4,7 +4,7 @@ slug: lideres-de-ministerio/rascunhos-conflitos-e-publicacao
 title: Criar escalas em rascunho, resolver conflitos e publicar
 description: Monte uma escala em rascunho privado manualmente ou com Gerar escala, resolva escalações sobrepostas, indisponibilidades e cobertura incompleta, elimine bloqueios e publique uma escala ou o mês inteiro.
 release: "0.1.0"
-sourceHash: "73bc7357879b"
+sourceHash: "f888759afe7b"
 ---
 
 ## Objetivo [#goal]
@@ -39,23 +39,17 @@ Montar uma **escala** viável em modo **Rascunho** privado (manualmente ou usand
     caption="Cada ministério mostra sua situação: Publicada, Rascunho ou com conflito."
     annotations={[
         {
-            number: 1,
-            x: 87,
-            y: 11,
+            target: "month-actions",
             label: "Mural da igreja, Gerar escalas e Publicar mês",
             description: "Baixe escalas mensais, visualize sugestões automáticas do mês ou publique todos os rascunhos prontos de uma vez.",
         },
         {
-            number: 2,
-            x: 91,
-            y: 19,
+            target: "ministry-filter",
             label: "Filtro de Ministério",
             description: "Foca a lista do mês em um ministério específico antes de revisar ou publicar.",
         },
         {
-            number: 3,
-            x: 23.3,
-            y: 20,
+            target: "next-month",
             label: "Próximo mês",
             description: "Avança para o mês seguinte. Mês atual traz você de volta.",
         },
@@ -82,30 +76,22 @@ Montar uma **escala** viável em modo **Rascunho** privado (manualmente ou usand
     caption="Editando o rascunho privado de Som e Mídia para o Culto Jovem de Pôr do Sol antes da publicação."
     annotations={[
         {
-            number: 1,
-            x: 35,
-            y: 16,
+            target: "draft",
             label: "Selo Rascunho",
             description: "Indica que a escala é privada para líderes e administradores da igreja até ser publicada.",
         },
         {
-            number: 2,
-            x: 25,
-            y: 36,
+            target: "coverage",
             label: "Meta de cobertura e Vagas",
             description: "Mostra se cada função já atingiu sua Meta de cobertura ou ainda possui Vagas abertas.",
         },
         {
-            number: 3,
-            x: 24,
-            y: 60,
+            target: "add-person",
             label: "Adicionar pessoa",
             description: "Abre a busca com pessoas disponíveis primeiro e exibe selos de conflito antes de escalar.",
         },
         {
-            number: 4,
-            x: 88,
-            y: 55,
+            target: "move-remove",
             label: "Mover para e Remover",
             description: "Transfere um voluntário para outra função do mesmo ministério ou remove-o do rascunho.",
         },

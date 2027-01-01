@@ -4,7 +4,7 @@ slug: membros/consultar-escala
 title: Consultar sua escala e responder às escalações
 description: Encontre sua escalação publicada para o sábado no Início da igreja ou em Escalas, confirme ou recuse no Advenia ou pelo link de resposta, confira sua resposta salva e resolva escalações ausentes.
 release: "0.1.0"
-sourceHash: "3827d4cd383f"
+sourceHash: "d5a705c26333"
 ---
 
 ## Objetivo [#goal]
@@ -36,31 +36,23 @@ Qualquer membro ativo pode ver escalas publicadas na igreja, abrir a **Escala ge
     caption="Consultando as escalações de sábado e respondendo diretamente no Início da igreja."
     annotations={[
         {
-            number: 1,
-            x: 13,
-            y: 10,
+            target: "church",
             label: "Nome da igreja",
             description:
                 "A igreja em que você está. Quem serve em mais de uma igreja na mesma instalação também vê o seletor de igreja na barra superior.",
         },
         {
-            number: 2,
-            x: 42,
-            y: 27,
+            target: "status",
             label: "Selo da resposta registrada",
             description: "Mostra Confirmada, Aguarda resposta ou Recusada ao lado do nome do culto.",
         },
         {
-            number: 3,
-            x: 86,
-            y: 43,
+            target: "response",
             label: "Botões Confirmar e Recusar",
             description: "Registram sua resposta diretamente no Início sem precisar abrir outra tela.",
         },
         {
-            number: 4,
-            x: 43,
-            y: 51,
+            target: "conflict",
             label: "Aviso pessoal de conflito",
             description:
                 "Alerta você (por exemplo, Você está indisponível nesse horário) se uma escalação coincidir com sua indisponibilidade.",

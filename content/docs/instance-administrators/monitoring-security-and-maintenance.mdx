@@ -97,23 +97,17 @@ Open **Users** (`/users`) as an Instance administrator to inspect every login ac
     caption="Instance Users screen (/users) where Instance administrators invite operators, grant or revoke Instance administrator privileges, and deactivate compromised accounts."
     annotations={[
         {
-            number: 1,
-            x: 94,
-            y: 11,
+            target: "invite",
             label: "Invite user",
             description: "Send an Instance-level Invitation email when AUTH_SIGN_UP_ENABLED=false.",
         },
         {
-            number: 2,
-            x: 62,
-            y: 31,
+            target: "status",
             label: "Role and Status columns",
             description: "Distinguish Instance administrators from standard users and verify Active vs. Inactive account status.",
         },
         {
-            number: 3,
-            x: 94,
-            y: 26,
+            target: "actions",
             label: "Account actions",
             description:
                 "Name or remove Instance administrator access, or deactivate an account to immediately revoke sessions and API keys.",

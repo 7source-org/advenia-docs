@@ -7,7 +7,9 @@ import { CodeBox, CodeText } from "@/components/docs/code-box";
 import { GuideIcon } from "@/components/docs/guide-icon";
 import { DocsHub } from "@/components/docs/hub";
 import { DOCS_CONTENT } from "@/lib/docs/content";
-import type { RouteLocale } from "@/lib/i18n/config";
+import type { CaptureMarks, ScreenMarks } from "@/lib/capture/marks";
+import { toLanguageTag, type RouteLocale } from "@/lib/i18n/config";
+import captureMarks from "../public/images/guides/marks.json";
 
 /** Links inside the page stay native, so the browser moves and opens the section. */
 function GuideLink({ href = "", children, ...props }: ComponentProps<"a">) {
@@ -30,6 +32,12 @@ function GuideLink({ href = "", children, ...props }: ComponentProps<"a">) {
             {children}
         </Link>
     );
+}
+
+function marksOf(screenId: string, locale: RouteLocale): ScreenMarks {
+    const marks = (captureMarks as unknown as CaptureMarks)[screenId]?.[toLanguageTag(locale)];
+    if (!marks) throw new Error(`No capture of screen "${screenId}" in ${locale}.`);
+    return marks;
 }
 
 const LANGUAGE_NAMES: Record<string, string> = {
@@ -60,7 +68,9 @@ export function getMDXComponents(locale: RouteLocale): MDXComponents {
             </CodeBox>
         ),
         GuideIcon,
-        AnnotatedScreenshot: (props: AnnotatedScreenshotProps) => <AnnotatedScreenshot {...props} content={figure} />,
+        AnnotatedScreenshot: (props: AnnotatedScreenshotProps) => (
+            <AnnotatedScreenshot {...props} content={figure} marks={marksOf(props.screenId, props.locale)} />
+        ),
         ApiReferenceGroup,
         ApiReferenceWebhooks,
         Cards: ({ children }: { children: ReactNode }) => <div className="link-cards">{children}</div>,

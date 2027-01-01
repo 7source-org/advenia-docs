@@ -3,13 +3,19 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { frontmatter } from "fumadocs-core/content/md/frontmatter";
+import type { CaptureMarks } from "@/lib/capture/marks";
 import type { CaptureManifest } from "@/lib/capture/policy";
 import { isInternalDocPath } from "@/lib/docs/filtering";
 import { validateDocsMetaOrder } from "@/lib/docs/navigation";
 import { DOCS_CORRECTION_TEMPLATE, extractIssueTemplateFieldIds } from "@/lib/editorial/correction-link";
-import { validateEditorialParity, type EditorialPageDocument, type EditorialParityResult } from "@/lib/editorial/parity";
+import {
+    extractScreenshotTargets,
+    validateEditorialParity,
+    type EditorialPageDocument,
+    type EditorialParityResult,
+} from "@/lib/editorial/parity";
 import { EDITORIAL_GLOSSARY, PASSAGE_OVERRIDES_STORE } from "@/lib/editorial/passage-overrides";
-import type { RouteLocale } from "@/lib/i18n/config";
+import { toLanguageTag, type RouteLocale } from "@/lib/i18n/config";
 import { RELEASE_MANIFEST } from "@/lib/release/manifest";
 
 function localeFromMdxFilename(filePath: string): RouteLocale {
@@ -127,6 +133,17 @@ export function runWorkspaceEditorialChecks(rootDir: string = process.cwd()): Wo
         glossary: EDITORIAL_GLOSSARY,
     });
     errors.push(...parity.errors, ...assistantCoverageErrors(RELEASE_MANIFEST.product.assistantShipped, pages));
+
+    const marks = JSON.parse(readFileSync(path.join(publicImagesDir, "marks.json"), "utf8")) as CaptureMarks;
+    for (const page of pages) {
+        for (const { screenId, target } of extractScreenshotTargets(page.body)) {
+            const locale = toLanguageTag(page.locale);
+            const closeUp = `${screenId}/${locale}-${target}.webp`;
+            if (!marks[screenId]?.[locale]?.targets[target] || !existsSync(path.join(publicImagesDir, closeUp))) {
+                errors.push(`${page.filePath}: the capture has no close-up for the target "${target}" (${closeUp}).`);
+            }
+        }
+    }
 
     return {
         valid: errors.length === 0,

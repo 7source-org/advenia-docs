@@ -4,7 +4,7 @@ slug: administradores-da-instalacao/monitoramento-seguranca-e-manutencao
 title: Monitoramento, segurança, controle de acesso e manutenção
 description: Monitore o Advenia com verificações de saúde, métricas Prometheus, logs JSON sem dados pessoais e rastreamento OpenTelemetry; endureça o controle de acesso e execute a manutenção de rotina.
 release: "0.1.0"
-sourceHash: "b8d199e6359d"
+sourceHash: "e01733289a2f"
 ---
 
 ## Objetivo [#goal]
@@ -98,23 +98,17 @@ Abra **Usuários** (`/users`) como administrador da instalação para inspeciona
     caption="Tela Usuários (/users), onde administradores da instalação convidam operadores, nomeiam ou removem administradores da instalação e desativam contas comprometidas."
     annotations={[
         {
-            number: 1,
-            x: 94,
-            y: 11,
+            target: "invite",
             label: "Convidar usuário",
             description: "Envia um convite de nível de instalação por e-mail quando AUTH_SIGN_UP_ENABLED=false.",
         },
         {
-            number: 2,
-            x: 62,
-            y: 31,
+            target: "status",
             label: "Colunas Perfil e Situação",
             description: "Diferencia administradores da instalação de usuários comuns e mostra contas Ativas vs. Inativas.",
         },
         {
-            number: 3,
-            x: 94,
-            y: 26,
+            target: "actions",
             label: "Ações da conta",
             description:
                 "Torne ou remova administrador da instalação, ou desative uma conta para revogar sessões e chaves de API imediatamente.",

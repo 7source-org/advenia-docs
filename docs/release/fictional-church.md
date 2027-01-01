@@ -86,6 +86,20 @@ Assignment responses, Unavailability, Swaps, and Handovers) via Advenia's API, s
 in `en`, `pt-BR`, and `es-419`, and exits non-zero if any screen fails HTTP/console checks, misses a locale, or renders
 an inaccessible control for the active persona.
 
+### Close-ups and marks
+
+Guides never hold coordinates. Each annotation names a `target`, and `src/lib/capture/marks.ts` says which elements that
+target is on each screen. During the capture the script measures them, makes the page taller when one sits below the
+first fold, and writes:
+
+- `<screen>/<locale>.png`, the whole screen;
+- `<screen>/<locale>-<target>.webp`, one close-up for each target at twice the size;
+- `marks.json`, the position of every target.
+
+The capture fails when a target no longer exists, so a product change shows up here and not as a mark on the wrong
+place. To publish a capture, replace the contents of `public/images/guides` with the output folder. To mark something
+new, add its target, capture again, and use the name in the guide in the three languages.
+
 ### 7Source showcase
 
 Use a disposable Instance with the same settings as above. No assistant configuration is needed. Set

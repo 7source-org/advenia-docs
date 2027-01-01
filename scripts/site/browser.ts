@@ -106,14 +106,15 @@ const JOURNEYS: Record<string, { options?: BrowserContextOptions; run: Journey }
             await page.locator(".docs-drawer[open]").waitFor({ state: "detached" });
         },
     },
-    "zooms and enlarges a screen": {
+    "shows close-ups and the whole screen": {
         run: async (page) => {
             await page.goto(PAGES.pt.guide, { waitUntil: "networkidle" });
             const screen = page.locator("main .screen").first();
-            await screen.locator(".screen__pin").first().click();
-            await page.locator("main .screen[data-zoomed]").waitFor();
+            await screen.scrollIntoViewIfNeeded();
+            await screen.locator(".screen__crop .screen__mark").first().waitFor();
+            await page.waitForFunction(() => (document.querySelector<HTMLImageElement>(".screen__crop img")?.naturalWidth ?? 0) > 0);
             await screen.locator(".screen__enlarge").click();
-            await page.locator(".docs-viewer[open] img").waitFor();
+            await page.locator(".docs-viewer[open] .screen__number").first().waitFor();
             await page.keyboard.press("Escape");
             await page.locator(".docs-viewer[open]").waitFor({ state: "detached" });
         },

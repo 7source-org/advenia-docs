@@ -117,7 +117,7 @@ export const DOCS_CONTENT: Record<RouteLocale, DocsContent> = {
             file: "Arquivo",
             terminal: "Terminal",
         },
-        figure: { enlarge: "Ampliar", close: "Fechar", enlarged: "Imagem ampliada" },
+        figure: { enlarge: "Ampliar", whole: "Ver a tela inteira", close: "Fechar", enlarged: "Imagem ampliada" },
         glossary: {
             filter: "Procurar no glossário",
             example: "Procure uma palavra, como “repasse”",
@@ -233,7 +233,7 @@ export const DOCS_CONTENT: Record<RouteLocale, DocsContent> = {
             next: "Next",
         },
         code: { copy: "Copy", copied: "Copied!", failed: "Could not copy", label: "Code", file: "File", terminal: "Terminal" },
-        figure: { enlarge: "Enlarge", close: "Close", enlarged: "Enlarged image" },
+        figure: { enlarge: "Enlarge", whole: "See the whole screen", close: "Close", enlarged: "Enlarged image" },
         glossary: {
             filter: "Search the glossary",
             example: "Look for a word, like “Handover”",
@@ -356,7 +356,7 @@ export const DOCS_CONTENT: Record<RouteLocale, DocsContent> = {
             file: "Archivo",
             terminal: "Terminal",
         },
-        figure: { enlarge: "Ampliar", close: "Cerrar", enlarged: "Imagen ampliada" },
+        figure: { enlarge: "Ampliar", whole: "Ver la pantalla completa", close: "Cerrar", enlarged: "Imagen ampliada" },
         glossary: {
             filter: "Buscar en el glosario",
             example: "Busca una palabra, como “traspaso”",

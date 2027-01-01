@@ -4,7 +4,7 @@ slug: administradores-da-igreja/cultos-e-escala-geral
 title: Planejar cultos, séries semanais e gerar a escala geral
 description: Crie cultos avulsos e séries semanais recorrentes, confira as datas afetadas quando uma ocorrência difere, defina ministérios participantes e metas de cobertura, acompanhe as escalas e gere a escala geral.
 release: "0.1.0"
-sourceHash: "e9ba0133fc48"
+sourceHash: "b0d6edf30658"
 ---
 
 ## Objetivo [#goal]
@@ -39,31 +39,23 @@ Use um culto avulso para programações especiais, como o **Culto Jovem de Pôr 
     caption="Calendário de Cultos e planejamento mensal da Igreja Esperança Central mostrando ministérios participantes, metas por função e ações de ciclo de vida."
     annotations={[
         {
-            number: 1,
-            x: 94,
-            y: 11,
+            target: "new-service",
             label: "Novo culto",
             description: "Cria um culto avulso com data, horários locais e os ministérios e funções participantes.",
         },
         {
-            number: 2,
-            x: 95,
-            y: 28,
+            target: "calendar",
             label: "Calendário mensal",
             description: "Mostra quantos cultos estão planejados em cada dia; use as setas para navegar entre meses.",
         },
         {
-            number: 3,
-            x: 49,
-            y: 79,
+            target: "plan",
             label: "Ministérios e funções participantes",
             description:
                 "Exibe cada ministério planejado e suas metas de cobertura — todos aparecem automaticamente em Escalas para os líderes.",
         },
         {
-            number: 4,
-            x: 42,
-            y: 84,
+            target: "service-actions",
             label: "Editar, Cancelar culto e Excluir culto",
             description: "Ajuste uma única ocorrência (criando uma Exceção da série), cancele mantendo histórico ou exclua um culto.",
         },
@@ -107,31 +99,23 @@ A **Escala geral** reúne todas as escalas **publicadas** de um culto em uma ún
     caption="Escala geral do Culto Divino reunindo os quatro ministérios publicados com o painel de download em PDF para o Mural da igreja."
     annotations={[
         {
-            number: 1,
-            x: 24,
-            y: 11,
+            target: "back",
             label: "Voltar às escalas",
             description: "Retorna à visão mensal de Escalas preservando o mês selecionado.",
         },
         {
-            number: 2,
-            x: 93,
-            y: 30,
+            target: "download",
             label: "Mural da igreja — Baixar PDF",
             description: "Gera a folha A4 da escala geral pronta para imprimir, apenas com os nomes (sem status de resposta).",
         },
         {
-            number: 3,
-            x: 38,
-            y: 50,
+            target: "ministries",
             label: "Ministérios publicados lado a lado",
             description:
                 "Exibe Música, Pregação, Som e Mídia e Recepção juntos; clique no cabeçalho de qualquer ministério para abrir a escala dele.",
         },
         {
-            number: 4,
-            x: 68,
-            y: 75,
+            target: "open-slot",
             label: "Indicador de vaga Em aberto",
             description: "Destaca posições ainda descobertas (como Entrada principal após a recusa de Beatriz Lima) antes da impressão.",
         },

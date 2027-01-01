@@ -4,7 +4,7 @@ slug: administradores-de-iglesia/configuracion-y-permisos
 title: Configuración, preferencias y permisos de la iglesia
 description: Configura el nombre, país, zona horaria e idioma predeterminado de la iglesia, entiende los permisos y límites del administrador de la iglesia y diagnostica acciones faltantes por iglesia seleccionada y rol asignado.
 release: "0.1.0"
-sourceHash: "fc40e0053bea"
+sourceHash: "901db7c39af5"
 ---
 
 ## Objetivo [#goal]
@@ -51,32 +51,24 @@ Ten presentes dos límites intencionales:
     caption="Configuración de la iglesia en la Iglesia Esperanza Central con las pestañas General, WhatsApp y Exportación junto a los datos principales y el plazo de confirmación."
     annotations={[
         {
-            number: 1,
-            x: 27,
-            y: 20,
+            target: "tabs",
             label: "Pestañas General, WhatsApp y Exportación",
             description:
                 "Cambia entre preferencias principales de la iglesia, conexión de WhatsApp y exportación para trasladar la iglesia.",
         },
         {
-            number: 2,
-            x: 34,
-            y: 44,
+            target: "details",
             label: "Datos y valores regionales de la iglesia",
             description:
                 "Nombre, País, Zona horaria e Idioma predeterminado rigen horarios de cultos, prefijos telefónicos e idioma base de mensajes.",
         },
         {
-            number: 3,
-            x: 24,
-            y: 73,
+            target: "save",
             label: "Guardar configuración",
             description: "Guarda de inmediato los cambios en el nombre, país, zona horaria o idioma predeterminado de la iglesia.",
         },
         {
-            number: 4,
-            x: 35,
-            y: 89,
+            target: "deadline",
             label: "Plazo de confirmación (y Recordatorios/Privacidad abajo)",
             description:
                 "Desplázate en la pestaña General para configurar plazos, recordatorios, contacto de protección de datos, consentimiento y retención.",

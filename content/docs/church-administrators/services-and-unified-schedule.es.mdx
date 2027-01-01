@@ -4,7 +4,7 @@ slug: administradores-de-iglesia/cultos-y-turno-general
 title: Planificar cultos, series semanales y generar el turno general
 description: Crea cultos puntuales y series semanales recurrentes, verifica las fechas afectadas cuando una fecha difiere, asigna ministerios participantes y metas de cobertura, sigue los turnos y genera el turno general.
 release: "0.1.0"
-sourceHash: "e9ba0133fc48"
+sourceHash: "b0d6edf30658"
 ---
 
 ## Objetivo [#goal]
@@ -39,31 +39,23 @@ Usa un culto puntual para programas especiales, como el **Culto Joven de Puesta 
     caption="Calendario de Cultos y planificación mensual de la Iglesia Esperanza Central con ministerios participantes, metas por función y acciones de ciclo de vida."
     annotations={[
         {
-            number: 1,
-            x: 94,
-            y: 11,
+            target: "new-service",
             label: "Nuevo culto",
             description: "Crea un culto puntual con fecha, horario local y ministerios y funciones participantes.",
         },
         {
-            number: 2,
-            x: 95,
-            y: 28,
+            target: "calendar",
             label: "Calendario mensual",
             description: "Muestra cuántos cultos hay planificados en cada fecha; usa las flechas para cambiar de mes.",
         },
         {
-            number: 3,
-            x: 49,
-            y: 79,
+            target: "plan",
             label: "Ministerios y funciones participantes",
             description:
                 "Muestra cada ministerio planificado y sus metas de cobertura; todos aparecen automáticamente en Turnos para sus líderes.",
         },
         {
-            number: 4,
-            x: 42,
-            y: 84,
+            target: "service-actions",
             label: "Editar, Cancelar culto y Eliminar culto",
             description:
                 "Ajusta una fecha individual (creando una Excepción de la serie), cancela conservando historial o elimina un culto.",
@@ -108,31 +100,23 @@ El **Turno general** reúne todos los turnos **publicados** de un mismo culto en
     caption="Turno general del Culto Divino reuniendo los cuatro ministerios publicados junto al panel de descarga en PDF para el Tablero de avisos."
     annotations={[
         {
-            number: 1,
-            x: 24,
-            y: 11,
+            target: "back",
             label: "Volver a los turnos",
             description: "Regresa a la vista mensual de Turnos conservando el mes seleccionado.",
         },
         {
-            number: 2,
-            x: 93,
-            y: 30,
+            target: "download",
             label: "Tablero de avisos — Descargar PDF",
             description: "Genera la hoja A4 del turno general lista para imprimir, solo con nombres (sin estados de confirmación).",
         },
         {
-            number: 3,
-            x: 38,
-            y: 50,
+            target: "ministries",
             label: "Ministerios publicados lado a lado",
             description:
                 "Muestra Música, Predicación, Sonido y Medios y Recepción juntos; haz clic en el título de un ministerio para ver su turno.",
         },
         {
-            number: 4,
-            x: 68,
-            y: 75,
+            target: "open-slot",
             label: "Indicador de puesto Vacante",
             description: "Destaca lugares aún sin cubrir (como Entrada principal tras el rechazo de Beatriz Lima) antes de imprimir.",
         },

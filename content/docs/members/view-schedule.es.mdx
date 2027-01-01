@@ -4,7 +4,7 @@ slug: miembros/consultar-escala
 title: Consultar tu turno y responder a las asignaciones
 description: Encuentra tu asignación publicada para el sábado en Inicio o Turnos, confirma o rechaza en Advenia o desde un enlace de respuesta, verifica tu respuesta guardada y resuelve asignaciones faltantes.
 release: "0.1.0"
-sourceHash: "3827d4cd383f"
+sourceHash: "d5a705c26333"
 ---
 
 ## Objetivo [#goal]
@@ -36,31 +36,23 @@ Cualquier miembro activo puede ver turnos publicados en su iglesia, abrir el **T
     caption="Cómo consultar tus asignaciones del sábado y responder directamente desde el Inicio de la iglesia."
     annotations={[
         {
-            number: 1,
-            x: 13,
-            y: 10,
+            target: "church",
             label: "Nombre de la iglesia",
             description:
                 "La iglesia en la que estás. Quien sirve en más de una iglesia de la misma instalación también ve el selector de iglesia en la barra superior.",
         },
         {
-            number: 2,
-            x: 42,
-            y: 27,
+            target: "status",
             label: "Etiqueta de respuesta registrada",
             description: "Muestra Confirmada, Espera respuesta o Rechazada junto al nombre del culto.",
         },
         {
-            number: 3,
-            x: 86,
-            y: 43,
+            target: "response",
             label: "Botones Confirmar y Rechazar",
             description: "Registran tu respuesta directamente desde Inicio sin abrir otra pantalla.",
         },
         {
-            number: 4,
-            x: 43,
-            y: 51,
+            target: "conflict",
             label: "Aviso personal de conflicto",
             description:
                 "Te advierte (por ejemplo, No estás disponible en ese horario) si una asignación coincide con tu indisponibilidad.",
