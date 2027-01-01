@@ -60,6 +60,12 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Check the production build of the site
+        run: npm run verify:site
+
       - name: Verify preview builds exclude external search indexing
         env:
           VERCEL_ENV: preview

@@ -1,0 +1,79 @@
+name: Deployed site check
+
+on:
+  # Vercel reports each deployment as a "Vercel" commit status. Runs use the workflow on the default branch.
+  status:
+
+permissions:
+  contents: read
+
+jobs:
+  site-check:
+    name: Check the deployed site
+    if: github.event.context == 'Vercel' && github.event.state == 'success' && github.event.sender.login == 'vercel[bot]'
+    runs-on: ubuntu-latest
+    # Limit this environment to trusted revisions that can access the automation secret.
+    environment:
+      name: launch-verification
+      deployment: false
+    steps:
+      - name: Find the address of a trusted deployment
+        env:
+          SHA: ${{ github.event.sha }}
+          # Empty for a commit from a fork, which never runs with the automation secret.
+          BRANCH: ${{ github.event.branches[0].name }}
+          IS_MAIN: ${{ contains(github.event.branches.*.name, 'main') }}
+          HOST_SUFFIX: ${{ vars.VERCEL_DEPLOYMENT_SUFFIX }}
+          TARGET_URL: ${{ github.event.target_url }}
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$TARGET_URL" =~ ^https://vercel\.com/[a-z0-9-]+/advenia-docs/[A-Za-z0-9]+$ ]]
+          # Production is checked at its public address, previews at the protected address of their branch.
+          if [[ "$IS_MAIN" == true ]]; then
+            echo "DEPLOYMENT_URL=https://advenia.7source.org" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          [[ -n "$BRANCH" && "$HOST_SUFFIX" =~ ^[a-z0-9-]+$ ]]
+          slug=$(tr '[:upper:]' '[:lower:]' <<< "$BRANCH" | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')
+          host="advenia-docs-git-$slug-$HOST_SUFFIX"
+          if (( ${#host} > 63 )); then
+            echo "::error::Vercel shortens the preview address of this branch. Use a shorter branch name."
+            exit 1
+          fi
+          echo "DEPLOYMENT_URL=https://$host.vercel.app" >> "$GITHUB_ENV"
+      - name: Confirm that a preview is not public
+        if: ${{ !contains(github.event.branches.*.name, 'main') }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$DEPLOYMENT_URL/en")
+          echo "Anonymous request: HTTP $code"
+          [[ "$code" != 200 ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check the deployed site
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: npm run verify:site -- --base-url "$DEPLOYMENT_URL"
+
+  report:
+    name: Report the result on the deployed commit
+    needs: site-check
+    if: always() && needs.site-check.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.sha }}
+          STATE: ${{ needs.site-check.result == 'success' && 'success' || 'failure' }}
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="Deployed site check" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
