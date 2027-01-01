@@ -83,6 +83,8 @@ serves the local production build. Chromium with simulated screens does not repl
   `/api/search` in English, Brazilian Portuguese, and Latin American Spanish.
 - When a production or scheduled smoke test fails, the workflow fails (notifying repository maintainers via GitHub
   Actions notifications) and automatically opens an alert issue linking the failed run and this runbook.
+  The next check that passes closes it: production checks close production alerts, and a check of any preview closes
+  preview alerts.
 
 ## Whole-Site Recovery Runbook (Vercel Instant Rollback)
 

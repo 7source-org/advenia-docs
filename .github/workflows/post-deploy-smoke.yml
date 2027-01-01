@@ -59,7 +59,8 @@ jobs:
               echo "url=https://advenia.7source.org" >> "$GITHUB_OUTPUT"
               echo "is_preview=false" >> "$GITHUB_OUTPUT"
             else
-              slug=$(tr '[:upper:]' '[:lower:]' <<< "$BRANCH" | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')
+              # Vercel drops the dots of a branch name and turns the other symbols into hyphens.
+              slug=$(tr '[:upper:]' '[:lower:]' <<< "$BRANCH" | sed -E 's/\.//g; s/[^a-z0-9]+/-/g; s/^-+|-+$//g')
               host="advenia-docs-git-$slug-$HOST_SUFFIX"
               if [ "${#host}" -gt 63 ]; then
                 echo "::error::Vercel shortens the preview address of this branch. Use a shorter branch name."
@@ -130,6 +131,35 @@ jobs:
                 title: alertTitle,
                 body: details,
               });
+            }
+
+      - name: Close the alert once the check passes again
+        if: steps.smoke.outcome == 'success'
+        uses: actions/github-script@v7
+        env:
+          TARGET_URL: ${{ steps.target.outputs.url }}
+          IS_PREVIEW: ${{ steps.target.outputs.is_preview }}
+        with:
+          script: |
+            const { TARGET_URL: targetUrl, IS_PREVIEW } = process.env;
+            const isPreview = IS_PREVIEW === "true";
+            // A manual run against another address says nothing about production.
+            if (!isPreview && targetUrl !== "https://advenia.7source.org") return;
+            const alertTitle = `[Alert] ${isPreview ? "Preview" : "Production"} smoke test failed`;
+            const openIssues = await github.paginate(github.rest.issues.listForRepo, {
+              ...context.repo,
+              state: "open",
+              creator: "github-actions[bot]",
+              per_page: 100,
+            });
+            for (const { number } of openIssues.filter((issue) => issue.title === alertTitle && !issue.pull_request)) {
+              const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: number,
+                body: `The check passed again for **${targetUrl}**: ${runUrl}`,
+              });
+              await github.rest.issues.update({ ...context.repo, issue_number: number, state: "closed", state_reason: "completed" });
             }
 
       - name: Fail job if smoke test failed
