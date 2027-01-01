@@ -260,4 +260,19 @@ describe("Docs-only Orama search across English, Brazilian Portuguese, and Latin
             ).toBe(true);
         }
     });
+
+    it("answers everyday words with the guide for that task first", async () => {
+        const cases: Array<["en" | "pt" | "es", string, string]> = [
+            ["pt", "viajar", "/pt/docs/membros/indisponibilidade"],
+            ["en", "travel", "/en/docs/members/unavailability"],
+            ["es", "viajar", "/es/docs/miembros/indisponibilidad"],
+            ["pt", "trocar escala", "/pt/docs/membros/troca-de-escala"],
+            ["pt", "instalar", "/pt/docs/instalacao"],
+            ["en", "forgot my password", "/en/docs/troubleshooting/account-access-and-invitations"],
+        ];
+        for (const [locale, query, url] of cases) {
+            const [first] = await workspaceSearchApi.search(query, { locale });
+            expect(first?.url, `"${query}" in ${locale}`).toBe(url);
+        }
+    });
 });

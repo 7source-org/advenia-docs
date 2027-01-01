@@ -10,8 +10,10 @@ import { Questions } from "@/components/home/questions";
 import { Situations } from "@/components/home/situations";
 import { Steps } from "@/components/home/steps";
 import { MotionProvider } from "@/components/motion/use-scene";
+import { SectionTarget } from "@/components/site/section-target";
 import { SiteFooter } from "@/components/site/site-footer";
 import { HOME_CONTENT } from "@/lib/home/content";
+import { getAnchorAliasesForPage } from "@/lib/i18n/redirects";
 import { requireRouteLocale } from "@/lib/i18n/locale-param";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getPageAlternates } from "@/lib/source";
@@ -31,6 +33,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
     return (
         <MotionProvider className="site">
+            <SectionTarget aliases={getAnchorAliasesForPage("home")} />
             <main>
                 <Hero locale={locale} content={content} />
                 <Situations content={content.situations} />

@@ -2,10 +2,20 @@
 
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, type ReactNode } from "react";
+import { createContext, useCallback, useContext, type ReactNode } from "react";
 import { isRouteLocale, type RouteLocale } from "@/lib/i18n/config";
 import { buildLocalePreferenceCookie, resolveLocaleSwitchUrl, type PageRouteMap } from "@/lib/i18n/routing";
 import { i18nUI } from "@/lib/i18n/translations";
+
+const RouteMapContext = createContext<PageRouteMap>({});
+
+/** Address of the open page in each language. The links also work without JavaScript. */
+export function usePageInEachLanguage(): Record<RouteLocale, string> {
+    const routeMap = useContext(RouteMapContext);
+    const pathname = usePathname() || "/";
+    const inLanguage = (targetLocale: RouteLocale) => resolveLocaleSwitchUrl({ routeMap, pathname, targetLocale });
+    return { en: inLanguage("en"), pt: inLanguage("pt"), es: inLanguage("es") };
+}
 
 interface SiteProviderProps {
     locale: RouteLocale;
@@ -52,7 +62,7 @@ export function SiteProvider({ locale, routeMap, children }: SiteProviderProps) 
                 ...i18nConfig,
                 onLocaleChange: handleLocaleChange,
             }}>
-            {children}
+            <RouteMapContext value={routeMap}>{children}</RouteMapContext>
         </RootProvider>
     );
 }

@@ -25,7 +25,13 @@
             "depoimentos": "getting-started",
             "testimonios": "getting-started",
             "como-comecar": "getting-started",
-            "como-empezar": "getting-started"
+            "como-empezar": "getting-started",
+            "challenges": "situations",
+            "roles": "features",
+            "demo": "steps",
+            "purpose": "questions",
+            "open-source": "cost",
+            "faq": "questions"
         },
         "members-view-schedule": {
             "minha-escala-do-sabado": "sabbath-assignment",
@@ -33,6 +39,11 @@
             "my-sabbath-schedule": "sabbath-assignment",
             "confirmar-participacao": "confirm-response",
             "confirmar-asistencia": "confirm-response"
+        },
+        "docs-home": {
+            "navigation": "start",
+            "starting-paths": "start",
+            "all-categories": "look-up"
         }
     }
 }

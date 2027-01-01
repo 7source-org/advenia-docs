@@ -5,6 +5,7 @@ import type { RouteLocale } from "@/lib/i18n/config";
 import contract from "./advenia-openapi.json";
 import manifest from "./openapi-manifest.json";
 import { createAdveniaCodeUsageRegistry } from "./code-samples";
+import { toOperationId } from "./operation-id";
 import { localizeOpenApiDocument, sliceOpenApiDocument } from "./document";
 import type { OpenApiDocumentLike, OpenApiManifest, OpenApiOperationLike, HttpMethod } from "./reconcile";
 
@@ -71,12 +72,7 @@ export function operationMarkdown(tag: string | undefined, locale: RouteLocale) 
         const doc = localizeOpenApiDocument(sliced, locale);
         const op = (webhook ? doc.webhooks! : doc.paths)[key][method]!;
         const title = webhook ? key : method.toUpperCase() + " " + key;
-        const id =
-            (webhook ? "webhook-" : method + "-") +
-            key
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/^-|-$/g, "");
+        const id = toOperationId(webhook ? "webhook" : method, key);
         const detail = { paths: doc.paths, webhooks: doc.webhooks, components: doc.components };
         const body = [
             webhook ? "" : READ_ONLY_BANNER_COPY[locale].note,

@@ -110,6 +110,23 @@ describe("reconcileOpenApiContract", () => {
         expect(result.manifest.excludedRoutes).toHaveLength(4);
     });
 
+    it("replaces an example with the current product version", () => {
+        const rawDocument = makeMinimalRawDocument();
+        rawDocument.components = {
+            ...rawDocument.components,
+            schemas: { Instance: { type: "object", properties: { version: { type: "string", example: "0.1.0" } } } },
+        };
+        const { document } = reconcileOpenApiContract({
+            rawDocument,
+            discoveredRoutes: SAMPLE_ROUTES,
+            webhookEvents: {},
+            releaseLabel: "0.1.0",
+            sourceRevision: "7f1fcc96cbf10f93fcabc3629d52612dba3a84b2",
+            extractedAt: "2026-12-17",
+        });
+        expect(document.components?.schemas?.Instance).toMatchObject({ properties: { version: { example: "1.2.3" } } });
+    });
+
     it("throws when a released route handler is missing from the OpenAPI document and not explicitly excluded", () => {
         expect(() =>
             reconcileOpenApiContract({

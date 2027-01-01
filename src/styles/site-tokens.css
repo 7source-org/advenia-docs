@@ -54,6 +54,9 @@
     --embrace-1: #3264dc;
     --embrace-2: #3f6fe2;
     --embrace-3: #4a78e8;
+    --corner-1: #b7ccfa;
+    --corner-2: #6f95f5;
+    --inline-code: #2457d61a;
 
     /* The street in the cost section. */
     --sky: #dce6fb;
@@ -110,6 +113,9 @@
     --embrace-1: #2249a8;
     --embrace-2: #264fb0;
     --embrace-3: #2a55b9;
+    --corner-1: #263f78;
+    --corner-2: #2c4c98;
+    --inline-code: #93b3ff24;
     --sky: #16264d;
     --ground: #3c66c9;
     --street-roof: #5b82e6;

@@ -1,11 +1,20 @@
-import { createRelativeLink } from "fumadocs-ui/mdx";
-import { DocsBody, DocsDescription, DocsPage, DocsTitle, EditOnGitHub } from "fumadocs-ui/layouts/docs/page";
+import { ChevronRight, Clock, Pencil } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AnchorAliasResolver } from "@/components/anchor-alias-resolver";
+import { isValidElement, type ReactNode } from "react";
+import { ContentsAside, ContentsMenu } from "@/components/docs/contents-list";
+import { GlossaryFilter } from "@/components/docs/glossary-filter";
+import { SECTION_ICONS } from "@/components/docs/section-icons";
+import { SectionTarget } from "@/components/site/section-target";
+import { EmbraceCorner } from "@/components/site/embrace";
+import { DOCS_CONTENT } from "@/lib/docs/content";
+import { toContents, toReadingMinutes } from "@/lib/docs/contents";
+import { getDocsSections, type DocsPageLink } from "@/lib/docs/sections";
 import { buildGitHubCorrectionUrl } from "@/lib/editorial/correction-link";
-import type { RouteLocale } from "@/lib/i18n/config";
+import { fill } from "@/lib/home/fill";
 import { requireRouteLocale } from "@/lib/i18n/locale-param";
+import { listOperations } from "@/lib/openapi/operations";
 import { getAnchorAliasesForPage } from "@/lib/i18n/redirects";
 import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo/metadata";
 import { getPageAlternates, getPublicDocPages, isPublicDocPage, source } from "@/lib/source";
@@ -15,50 +24,104 @@ interface DocsRouteProps {
     params: Promise<{ lang: string; slug?: string[] }>;
 }
 
-const CORRECTION_HINT: Record<RouteLocale, string> = {
-    en: "Spot an error or a clearer way to phrase a passage?",
-    pt: "Encontrou um erro ou uma forma mais clara de redigir um trecho?",
-    es: "¿Encontraste un error o una forma más clara de redactar un pasaje?",
-};
-
 export default async function Page(props: DocsRouteProps) {
-    const lang = await requireRouteLocale(props.params);
+    const locale = await requireRouteLocale(props.params);
     const { slug } = await props.params;
+    const page = source.getPage(slug, locale);
+    if (!page || !isPublicDocPage(page)) notFound();
 
-    const page = source.getPage(slug, lang);
-    if (!page || !isPublicDocPage(page)) {
-        notFound();
+    const { body: Guide, toc, structuredData } = await page.data.load();
+    const guide = <Guide components={getMDXComponents(locale)} />;
+    const sectionTarget = <SectionTarget aliases={getAnchorAliasesForPage(page.data.pageId, page.data.anchorAliases)} />;
+    if (page.data.pageId === "docs-home") {
+        return (
+            <>
+                {sectionTarget}
+                {guide}
+            </>
+        );
     }
 
-    const loaded = await page.data.load();
-    const MDX = loaded.body;
-    const aliases = getAnchorAliasesForPage(page.data.pageId, page.data.anchorAliases);
-    const canonicalPageUrl = `${resolveSiteUrl()}${page.url}`;
-    const correctionHref = buildGitHubCorrectionUrl({
+    const content = DOCS_CONTENT[locale];
+    const section = getDocsSections(locale).find(({ pages }) => pages.some(({ url }) => url === page.url));
+    if (!section) throw new Error(`The guide ${page.url} is not in the sidebar.`);
+
+    const SectionIcon = SECTION_ICONS[section.id];
+    const position = section.pages.findIndex(({ url }) => url === page.url);
+    const isGlossary = section.id === "glossary";
+    const operations = listOperations(page.data.pageId, locale);
+    const contents = toContents(
+        toc.map(({ url, depth, title }) => ({ url, depth, title: toPlainText(title) })),
+        { withParts: !isGlossary },
+    );
+    contents.find(({ id }) => id === "operations")?.items.push(...operations);
+    const minutes = toReadingMinutes(structuredData.contents.map((passage) => passage.content));
+    const correctionUrl = buildGitHubCorrectionUrl({
         pageId: page.data.pageId,
-        pageUrl: canonicalPageUrl,
-        locale: lang,
+        pageUrl: `${resolveSiteUrl()}${page.url}`,
+        locale,
         pageTitle: page.data.title,
     });
 
     return (
-        <DocsPage toc={loaded.toc} breadcrumb={{ enabled: true }} footer={{ enabled: true }} tableOfContent={{ enabled: true }}>
-            <AnchorAliasResolver aliases={aliases} />
-            <DocsTitle>{page.data.title}</DocsTitle>
-            <DocsDescription>{page.data.description}</DocsDescription>
-            <DocsBody>
-                <MDX
-                    components={getMDXComponents({
-                        a: createRelativeLink(source, page),
-                    })}
-                />
-            </DocsBody>
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-                <span>{CORRECTION_HINT[lang]}</span>
-                <EditOnGitHub href={correctionHref} data-correction-link="true" target="_blank" rel="noopener noreferrer" />
+        <>
+            {sectionTarget}
+            <header className="guide-header">
+                <EmbraceCorner />
+                <p className="guide-header__place">
+                    <Link href={`/${locale}/docs`}>{content.documentation}</Link>
+                    <ChevronRight className="icon" aria-hidden />
+                    <Link href={section.pages[0]!.url}>
+                        <SectionIcon className="icon" aria-hidden />
+                        {section.title}
+                    </Link>
+                </p>
+                <h1>{page.data.title}</h1>
+                <p className="guide-header__lead">{page.data.description}</p>
+                <p className="guide-header__time">
+                    <Clock className="icon" aria-hidden />
+                    {fill(content.guide.readingTime, { minutes })}
+                </p>
+            </header>
+            <div className="guide-page" data-wide={operations.length > 0 || undefined}>
+                <article className="guide">
+                    {contents.length > 1 && <ContentsMenu title={content.guide.contents} contents={contents} />}
+                    {isGlossary && <GlossaryFilter content={content.glossary} />}
+                    {guide}
+                    <p className="guide__correction">
+                        <Pencil className="icon" aria-hidden />
+                        <span>
+                            {content.guide.correctionQuestion}{" "}
+                            <a href={correctionUrl} data-correction-link="true" target="_blank" rel="noopener noreferrer">
+                                {content.guide.correctionAction}
+                            </a>
+                        </span>
+                    </p>
+                    <nav className="guide__others" aria-label={content.guide.otherGuides}>
+                        <NeighborLink page={section.pages[position - 1]} label={content.guide.previous} rel="prev" />
+                        <NeighborLink page={section.pages[position + 1]} label={content.guide.next} rel="next" />
+                    </nav>
+                </article>
+                {contents.length > 1 && operations.length === 0 && <ContentsAside title={content.guide.contents} contents={contents} />}
             </div>
-        </DocsPage>
+        </>
     );
+}
+
+function NeighborLink({ page, label, rel }: { page?: DocsPageLink; label: string; rel: "prev" | "next" }) {
+    if (!page) return null;
+    return (
+        <Link href={page.url} rel={rel}>
+            <small>{label}</small>
+            <b>{page.title}</b>
+        </Link>
+    );
+}
+
+function toPlainText(node: ReactNode): string {
+    if (Array.isArray(node)) return node.map(toPlainText).join("");
+    if (isValidElement<{ children?: ReactNode }>(node)) return toPlainText(node.props.children);
+    return typeof node === "string" || typeof node === "number" ? String(node) : "";
 }
 
 export function generateStaticParams() {

@@ -482,6 +482,14 @@ function buildWebhookPathItem(eventType: string, description: string): OpenApiPa
     };
 }
 
+/** The site describes Advenia without a version, so an example of the version field must not look like the current one. */
+function hideProductVersion(document: OpenApiDocumentLike, releaseLabel: string) {
+    for (const schema of Object.values(document.components?.schemas ?? {})) {
+        const version = (schema as { properties?: { version?: { example?: unknown } } }).properties?.version;
+        if (version?.example === releaseLabel) version.example = "1.2.3";
+    }
+}
+
 export function reconcileOpenApiContract(input: ReconcileOpenApiInput): ReconcileOpenApiResult {
     const rawSha256 = computeOpenApiChecksum(input.rawDocument);
     const upgraded = upgradeSchemaNodeTo31(input.rawDocument) as OpenApiDocumentLike;
@@ -634,6 +642,8 @@ export function reconcileOpenApiContract(input: ReconcileOpenApiInput): Reconcil
         method: "post",
         summary: webhooks[name]?.post?.summary ?? name,
     }));
+
+    hideProductVersion(document, input.releaseLabel);
 
     const reconciledSha256 = computeOpenApiChecksum(document);
     const manifest: OpenApiManifest = {

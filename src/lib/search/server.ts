@@ -6,6 +6,7 @@ import { createI18nSearchAPI, type AdvancedIndex } from "fumadocs-core/search/se
 import type * as PageTree from "fumadocs-core/page-tree";
 import { loader, type MetaData, type PageData, type StaticSource } from "fumadocs-core/source";
 import { isInternalDocPath, isPublicDocPage, parseCustomSlugs } from "@/lib/docs/filtering";
+import { getTaskLabels, rankResults } from "./ranking";
 import { i18n, type RouteLocale } from "@/lib/i18n/config";
 
 export interface SearchIndexEntry extends AdvancedIndex {
@@ -59,6 +60,7 @@ interface SearchableSource {
         url: string;
         locale?: string;
         data: {
+            pageId?: string;
             title: string;
             description?: string;
             draft?: boolean;
@@ -68,8 +70,16 @@ interface SearchableSource {
     getPageTree: (locale?: string) => PageTree.Root;
 }
 
+const ALL_MATCHES = 2000;
+const SHOWN_MATCHES = 60;
+
 export function createDocsSearchFromSource(sourceInstance: SearchableSource) {
-    return createI18nSearchAPI("advanced", {
+    const publicPages = sourceInstance.getPages().filter((page) => isPublicDocPage(page));
+    const localeOf = (page: { locale?: string }) => (page.locale ?? i18n.defaultLanguage) as RouteLocale;
+    const tasksByUrl = new Map(publicPages.map((page) => [page.url, getTaskLabels(page.data.pageId ?? "", localeOf(page))]));
+    const referenceUrls = new Set(publicPages.filter((page) => page.data.pageId?.startsWith("reference-")).map((page) => page.url));
+
+    const engine = createI18nSearchAPI("advanced", {
         i18n,
         search: DOCS_SEARCH_OPTIONS,
         async indexes() {
@@ -84,11 +94,9 @@ export function createDocsSearchFromSource(sourceInstance: SearchableSource) {
                 return map.get(url);
             };
 
-            const publicPages = sourceInstance.getPages().filter((page) => isPublicDocPage(page));
-
             return Promise.all(
                 publicPages.map(async (page) => {
-                    const locale = (page.locale ?? i18n.defaultLanguage) as RouteLocale;
+                    const locale = localeOf(page);
                     const structuredData =
                         typeof page.data.structuredData === "function" ? await page.data.structuredData() : page.data.structuredData;
 
@@ -99,15 +107,37 @@ export function createDocsSearchFromSource(sourceInstance: SearchableSource) {
                         description: page.data.description,
                         url: page.url,
                         breadcrumbs: getBreadcrumbs(locale, page.url),
-                        structuredData,
+                        structuredData: {
+                            headings: structuredData.headings,
+                            contents: [
+                                ...(tasksByUrl.get(page.url) ?? []).map((content) => ({ heading: undefined, content })),
+                                ...structuredData.contents,
+                            ],
+                        },
                     };
                 }),
             );
         },
     });
+
+    // The engine cuts its list before the ranking, so ask for every match and cut afterwards.
+    const search: typeof engine.search = async (query, options) => {
+        const matches = await engine.search(query, { ...options, limit: ALL_MATCHES });
+        return rankResults(query, matches, tasksByUrl, (url) => referenceUrls.has(url)).slice(0, options?.limit ?? SHOWN_MATCHES);
+    };
+
+    return {
+        search,
+        async GET(request: Request) {
+            const { searchParams } = new URL(request.url);
+            const query = searchParams.get("query")?.trim().slice(0, 200);
+            return Response.json(query ? await search(query, { locale: searchParams.get("locale") ?? undefined }) : []);
+        },
+    };
 }
 
 interface DirectoryDocPageData extends PageData {
+    pageId?: string;
     title: string;
     description?: string;
     slug?: string;
@@ -138,6 +168,7 @@ function walkContentFiles(dir: string, baseDir: string): DirectorySource["files"
                 type: "page",
                 path: relPath,
                 data: {
+                    pageId: typeof data.pageId === "string" ? data.pageId : undefined,
                     title: typeof data.title === "string" ? data.title : relPath,
                     description: typeof data.description === "string" ? data.description : undefined,
                     slug: typeof data.slug === "string" ? data.slug : undefined,

@@ -281,12 +281,16 @@
     }
 }
 
-[data-motion="paused"] :is(*, *::before, *::after) {
+[data-motion="paused"] *,
+[data-motion="paused"] *::before,
+[data-motion="paused"] *::after {
     animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .site :is(*, *::before, *::after) {
+    .site *,
+    .site *::before,
+    .site *::after {
         transition: none !important;
     }
 }

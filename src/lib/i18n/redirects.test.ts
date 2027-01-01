@@ -41,5 +41,6 @@ describe("version-controlled permanent redirects and anchor aliases", () => {
         expect(resolveAnchorAlias("testimonials", homeAliases)).toBe("getting-started");
         expect(resolveAnchorAlias("depoimentos", homeAliases)).toBe("getting-started");
         expect(resolveAnchorAlias("testimonios", homeAliases)).toBe("getting-started");
+        expect(resolveAnchorAlias("faq", homeAliases)).toBe("questions");
     });
 });

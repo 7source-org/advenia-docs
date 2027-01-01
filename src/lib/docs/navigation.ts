@@ -17,11 +17,9 @@ export type DocsSectionId = (typeof DOCS_SECTION_IDS)[number];
 
 export interface DocsStartingPathCard {
     id: "assess-adoption" | "join-church" | "install-advenia";
-    eyebrow: string;
     title: string;
     description: string;
     href: string;
-    actionLabel: string;
 }
 
 export interface DocsCategoryCard {
@@ -35,88 +33,70 @@ const STARTING_PATHS_BY_LOCALE: Record<RouteLocale, DocsStartingPathCard[]> = {
     en: [
         {
             id: "assess-adoption",
-            eyebrow: "Evaluating Advenia",
             title: "Assess adoption for your Church",
             description:
                 "Explore how Advenia works, understand software and hosting costs, present it to Church leadership, and assess feasibility with an Instance administrator.",
             href: "/en/docs/getting-started/product-tour",
-            actionLabel: "Start the product tour",
         },
         {
             id: "join-church",
-            eyebrow: "Already using Advenia",
             title: "Join an existing Church",
             description:
                 "Open your Church's Invitation link, confirm you are entering the right Church, sign in or choose a password, and learn your way around the desktop screen.",
             href: "/en/docs/getting-started/join-a-church",
-            actionLabel: "Follow the Invitation guide",
         },
         {
             id: "install-advenia",
-            eyebrow: "Technical setup",
             title: "Install and operate Advenia",
             description:
                 "Review server prerequisites, PostgreSQL, file storage, HTTPS domain routing, email delivery, and verification steps to run a self-hosted Instance.",
             href: "/en/docs/installation",
-            actionLabel: "Go to Installation",
         },
     ],
     pt: [
         {
             id: "assess-adoption",
-            eyebrow: "Avaliando o Advenia",
             title: "Avaliar a adoção na sua igreja",
             description:
                 "Veja como o Advenia funciona na prática, entenda os custos de software e hospedagem, apresente à liderança e avalie a viabilidade com um administrador da instalação.",
             href: "/pt/docs/primeiros-passos/tour-do-produto",
-            actionLabel: "Começar pelo tour do produto",
         },
         {
             id: "join-church",
-            eyebrow: "Igreja já usa o Advenia",
             title: "Entrar em uma igreja existente",
             description:
                 "Abra o link de convite da sua igreja, confirme se está acessando a igreja certa, crie sua senha ou use um acesso existente e conheça a tela no computador.",
             href: "/pt/docs/primeiros-passos/entrar-em-uma-igreja",
-            actionLabel: "Seguir o guia de convite",
         },
         {
             id: "install-advenia",
-            eyebrow: "Instalação técnica",
             title: "Instalar e operar o Advenia",
             description:
                 "Confira os pré-requisitos de servidor, PostgreSQL, armazenamento de arquivos, domínio com HTTPS, envio de e-mail e verificação para colocar uma instalação no ar.",
             href: "/pt/docs/instalacao",
-            actionLabel: "Ir para Instalação",
         },
     ],
     es: [
         {
             id: "assess-adoption",
-            eyebrow: "Evaluando Advenia",
             title: "Evaluar la adopción en tu iglesia",
             description:
                 "Conoce cómo funciona Advenia en la práctica, distingue costos de software y hospedaje, preséntalo al liderazgo y evalúa la viabilidad con un administrador de instalación.",
             href: "/es/docs/primeros-pasos/recorrido-del-producto",
-            actionLabel: "Comenzar el recorrido",
         },
         {
             id: "join-church",
-            eyebrow: "Tu iglesia ya usa Advenia",
             title: "Unirse a una iglesia existente",
             description:
                 "Abre el enlace de invitación de tu iglesia, verifica que estás ingresando a la iglesia correcta, crea tu contraseña o usa tu acceso actual y recorre la pantalla de escritorio.",
             href: "/es/docs/primeros-pasos/unirse-a-una-iglesia",
-            actionLabel: "Seguir la guía de invitación",
         },
         {
             id: "install-advenia",
-            eyebrow: "Instalación técnica",
             title: "Instalar y operar Advenia",
             description:
                 "Revisa requisitos de servidor, PostgreSQL, almacenamiento de archivos, dominio con HTTPS, correo y verificación para desplegar una instalación propia.",
             href: "/es/docs/instalacion",
-            actionLabel: "Ir a Instalación",
         },
     ],
 };

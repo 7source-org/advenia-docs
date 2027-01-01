@@ -34,7 +34,7 @@ export function SiteHeader({ locale }: { locale: RouteLocale }) {
             </nav>
             <StarLink locale={locale} />
             <div className="site-header__controls">
-                <LanguageMenu locale={locale} label={content.language} hrefs={{ en: "/en", pt: "/pt", es: "/es" }} />
+                <LanguageMenu locale={locale} label={content.language} />
                 <ThemeButton labels={{ light: content.lightTheme, dark: content.darkTheme }} />
             </div>
         </div>

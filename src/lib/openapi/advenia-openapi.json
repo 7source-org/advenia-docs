@@ -115,7 +115,7 @@
                     "version": {
                         "type": "string",
                         "description": "Advenia version the Instance runs (semver)",
-                        "example": "0.1.0"
+                        "example": "1.2.3"
                     },
                     "apiVersions": {
                         "type": "array",
