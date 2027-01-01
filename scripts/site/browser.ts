@@ -69,8 +69,12 @@ const JOURNEYS: Record<string, { options?: BrowserContextOptions; run: Journey }
     "pauses everything that moves": {
         run: async (page) => {
             await page.goto("/en");
+            // The server sends the page paused, so a click before the scripts take over would be lost.
+            await page.locator('[data-motion="playing"]').waitFor();
             await page.locator(".pause-button").first().click();
             await page.locator('[data-motion="paused"]').waitFor();
+            // Short color transitions may still be ending. Anything that runs for longer was not paused.
+            await page.waitForTimeout(1000);
             const running = await page.evaluate(
                 () => document.getAnimations().filter((animation) => animation.playState === "running").length,
             );
