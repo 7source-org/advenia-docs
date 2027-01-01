@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@import "fumadocs-openapi/css/preset.css";
+@import "../styles/acolhida-tokens.css";
+
+@theme inline {
+    --font-sans: var(--font-body);
+}

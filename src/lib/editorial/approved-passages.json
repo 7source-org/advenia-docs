@@ -1,0 +1,19 @@
+{
+    "schemaVersion": 1,
+    "scope": "passage-level-overrides",
+    "overrides": [
+        {
+            "id": "es-join-church-invitation-intro",
+            "scope": "passage",
+            "pageId": "getting-started-join-church",
+            "locale": "es",
+            "passageId": "invitation-link-intro",
+            "sourceMeaningId": "join-by-invitation-link:v1",
+            "approvedSourceExcerpt": "Open the Invitation link from your Church's email to confirm you are joining the right Church before setting your password.",
+            "approvedText": "Abre el enlace de invitación que recibiste por correo de tu iglesia para confirmar que estás ingresando a la iglesia correcta antes de crear tu contraseña.",
+            "approvedBy": "7source-editorial",
+            "approvedAt": "2026-12-16",
+            "issueRef": "docs-baseline-es-01"
+        }
+    ]
+}

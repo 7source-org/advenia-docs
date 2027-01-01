@@ -1,0 +1,38 @@
+{
+    "redirects": [
+        {
+            "source": "/pt/docs/membros/minha-escala",
+            "destination": "/pt/docs/membros/consultar-escala",
+            "permanent": true,
+            "reason": "Renamed Portuguese Member schedule guide slug while preserving shared links"
+        },
+        {
+            "source": "/en/docs/members/my-schedule",
+            "destination": "/en/docs/members/view-schedule",
+            "permanent": true,
+            "reason": "Renamed English Member schedule guide slug while preserving shared links"
+        },
+        {
+            "source": "/es/docs/miembros/mi-escala",
+            "destination": "/es/docs/miembros/consultar-escala",
+            "permanent": true,
+            "reason": "Renamed Spanish Member schedule guide slug while preserving shared links"
+        }
+    ],
+    "anchorAliases": {
+        "home": {
+            "testimonials": "getting-started",
+            "depoimentos": "getting-started",
+            "testimonios": "getting-started",
+            "como-comecar": "getting-started",
+            "como-empezar": "getting-started"
+        },
+        "members-view-schedule": {
+            "minha-escala-do-sabado": "sabbath-assignment",
+            "mi-escala-del-sabado": "sabbath-assignment",
+            "my-sabbath-schedule": "sabbath-assignment",
+            "confirmar-participacao": "confirm-response",
+            "confirmar-asistencia": "confirm-response"
+        }
+    }
+}

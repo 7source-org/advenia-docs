@@ -1,0 +1,128 @@
+{
+    "schemaVersion": 1,
+    "scope": "language-wide-glossary",
+    "terms": [
+        {
+            "id": "instance",
+            "canonical": "Instance",
+            "approved": {
+                "en": ["Instance"],
+                "pt-BR": ["Instalação", "instalação"],
+                "es-419": ["Instalación", "instalación"]
+            },
+            "avoid": {
+                "en": ["multi-tenant server", "deployment site"],
+                "pt-BR": ["servidor multi-tenant"],
+                "es-419": ["servidor multi-tenant"]
+            }
+        },
+        {
+            "id": "church",
+            "canonical": "Church",
+            "approved": {
+                "en": ["Church"],
+                "pt-BR": ["Igreja", "igreja"],
+                "es-419": ["Iglesia", "iglesia"]
+            },
+            "avoid": {
+                "en": ["tenant"],
+                "pt-BR": ["tenant", "inquilino"],
+                "es-419": ["tenant", "inquilino"]
+            }
+        },
+        {
+            "id": "instance-administrator",
+            "canonical": "Instance administrator",
+            "approved": {
+                "en": ["Instance administrator"],
+                "pt-BR": ["administrador da instalação", "Administrador da instalação"],
+                "es-419": [
+                    "administrador de la instalación",
+                    "Administrador de la instalación",
+                    "administrador de instalación",
+                    "Administradores de instalación"
+                ]
+            },
+            "avoid": {
+                "en": ["super admin", "Multi-Church Admin"],
+                "pt-BR": ["super admin", "superadministrador"],
+                "es-419": ["super admin", "superadministrador"]
+            }
+        },
+        {
+            "id": "church-administrator",
+            "canonical": "Church administrator",
+            "approved": {
+                "en": ["Church administrator"],
+                "pt-BR": ["administrador da igreja", "Administrador da igreja"],
+                "es-419": [
+                    "administrador de la iglesia",
+                    "Administrador de la iglesia",
+                    "administrador de iglesia",
+                    "Administradores de iglesia"
+                ]
+            },
+            "avoid": {
+                "en": ["Church owner"],
+                "pt-BR": ["dono da igreja"],
+                "es-419": ["dueño de la iglesia"]
+            }
+        },
+        {
+            "id": "ministry-leader",
+            "canonical": "Ministry leader",
+            "approved": {
+                "en": ["Ministry leader"],
+                "pt-BR": ["líder de ministério", "Líder de ministério"],
+                "es-419": ["líder de ministerio", "Líder de ministerio"]
+            },
+            "avoid": {
+                "en": ["Ministry Admin"],
+                "pt-BR": ["admin do ministério"],
+                "es-419": ["admin del ministerio"]
+            }
+        },
+        {
+            "id": "schedule",
+            "canonical": "Schedule",
+            "approved": {
+                "en": ["Schedule"],
+                "pt-BR": ["escala", "Escala"],
+                "es-419": ["turno", "escala", "programación", "Turnos"]
+            },
+            "avoid": {
+                "en": ["rota"],
+                "pt-BR": ["planilha de turno"],
+                "es-419": ["planilla de turno"]
+            }
+        },
+        {
+            "id": "invitation",
+            "canonical": "Invitation",
+            "approved": {
+                "en": ["Invitation"],
+                "pt-BR": ["convite", "Convite"],
+                "es-419": ["invitación", "Invitación"]
+            },
+            "avoid": {
+                "en": ["self-registration"],
+                "pt-BR": ["autocadastro público"],
+                "es-419": ["autorregistro público"]
+            }
+        },
+        {
+            "id": "consent",
+            "canonical": "Consent",
+            "approved": {
+                "en": ["Consent"],
+                "pt-BR": ["consentimento", "Consentimento"],
+                "es-419": ["consentimiento", "Consentimiento"]
+            },
+            "avoid": {
+                "en": ["terms of use opt-in"],
+                "pt-BR": ["aceite de termos de uso"],
+                "es-419": ["aceptación de términos de uso"]
+            }
+        }
+    ]
+}

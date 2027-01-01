@@ -1,0 +1,68 @@
+{
+    "designSystem": "Acolhida",
+    "assets": [
+        {
+            "role": "horizontal-logo-light",
+            "localPath": "public/brand/advenia-horizontal-royal.svg",
+            "sourceRepo": "advenia-brand",
+            "sourcePath": "brand-kit/svg/advenia-horizontal-royal.svg",
+            "sourceRevision": "acolhida-v1",
+            "sha256": "36670497752e692f0e799b8605ff61181949537580589d320fd3e1a2be8dc007"
+        },
+        {
+            "role": "horizontal-logo-dark",
+            "localPath": "public/brand/advenia-horizontal-branco.svg",
+            "sourceRepo": "advenia-brand",
+            "sourcePath": "brand-kit/svg/advenia-horizontal-branco.svg",
+            "sourceRevision": "acolhida-v1",
+            "sha256": "b02f0bd965a47963aa44e15624c37e6315139af016895942202437e63928d8c6"
+        },
+        {
+            "role": "symbol-light",
+            "localPath": "public/brand/advenia-simbolo-royal.svg",
+            "sourceRepo": "advenia-brand",
+            "sourcePath": "brand-kit/svg/advenia-simbolo-royal.svg",
+            "sourceRevision": "acolhida-v1",
+            "sha256": "d1eecbc2c6cf0728cb72e99e3b334ef9f569a7a711c6b5cbb184ceee0de60898"
+        },
+        {
+            "role": "symbol-dark",
+            "localPath": "public/brand/advenia-simbolo-branco.svg",
+            "sourceRepo": "advenia-brand",
+            "sourcePath": "brand-kit/svg/advenia-simbolo-branco.svg",
+            "sourceRevision": "acolhida-v1",
+            "sha256": "7fb1a87fb75583055aef536a51883ed3faa69846edc2544171e2724fdb49ccde"
+        },
+        {
+            "role": "site-icon",
+            "localPath": "src/app/icon.svg",
+            "sourceRepo": "advenia",
+            "sourcePath": "src/app/icon.svg",
+            "sourceRevision": "7f1fcc96cbf10f93fcabc3629d52612dba3a84b2",
+            "sha256": "8fa2f05e75c3b83d13ec9e9194bee6ebfc3e4038eb5f6e9200b9336ea5154ebd"
+        },
+        {
+            "role": "font-outfit-variable",
+            "localPath": "src/fonts/Outfit-Variable.ttf",
+            "sourceRepo": "advenia",
+            "sourcePath": "src/fonts/Outfit-Variable.ttf",
+            "sourceRevision": "7f1fcc96cbf10f93fcabc3629d52612dba3a84b2",
+            "sha256": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade"
+        },
+        {
+            "role": "font-outfit-license",
+            "localPath": "src/fonts/Outfit-OFL.txt",
+            "sourceRepo": "advenia",
+            "sourcePath": "src/fonts/Outfit-OFL.txt",
+            "sourceRevision": "7f1fcc96cbf10f93fcabc3629d52612dba3a84b2",
+            "sha256": "c676351bf8576b9aba743cd5eaa8c0e7ee0d51f805d720447b4df4ddb6a2e416"
+        },
+        {
+            "role": "tokens-css",
+            "localPath": "src/styles/acolhida-tokens.css",
+            "sourceRepo": "advenia-brand",
+            "sourcePath": "design-system/css/tokens.css",
+            "sourceRevision": "acolhida-v1"
+        }
+    ]
+}

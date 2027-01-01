@@ -1,0 +1,1906 @@
+{
+    "schemaVersion": 1,
+    "releaseLabel": "0.1.0",
+    "sourceRevision": "7f1fcc96cbf10f93fcabc3629d52612dba3a84b2",
+    "extractedAt": "2026-12-30",
+    "rawSha256": "f12d9e639f3eca0a8e10c4c587e850d0813bd6704f55f598e702dc3adde31dd1",
+    "reconciledSha256": "1471e5eecc3bc72fdf33b89f9b7cd8eb5e0f9dae1cb2b14051f41aeeec18604e",
+    "operationCount": 280,
+    "webhookCount": 37,
+    "tagCount": 21,
+    "excludedRoutes": [
+        {
+            "method": "GET",
+            "path": "/api/auth/{all}",
+            "filePath": "src/app/api/auth/[...all]/route.ts",
+            "reason": "Internal Better Auth browser authentication callback/session endpoints."
+        },
+        {
+            "method": "POST",
+            "path": "/api/auth/{all}",
+            "filePath": "src/app/api/auth/[...all]/route.ts",
+            "reason": "Internal Better Auth browser sign-in/sign-out/recovery endpoints."
+        },
+        {
+            "method": "GET",
+            "path": "/api/docs",
+            "filePath": "src/app/api/docs/route.ts",
+            "reason": "Serves the raw OpenAPI JSON when API_DOCS_ENABLED=true (disabled by default in production); not a product data endpoint."
+        },
+        {
+            "method": "OPTIONS",
+            "path": "/api/v1/uploads",
+            "filePath": "src/app/api/v1/uploads/route.ts",
+            "reason": "Browser CORS preflight handler for direct streaming uploads."
+        }
+    ],
+    "operations": [
+        {
+            "method": "get",
+            "path": "/api/health",
+            "tag": "Health",
+            "summary": "Liveness — the process is responding"
+        },
+        {
+            "method": "get",
+            "path": "/api/health/ready",
+            "tag": "Health",
+            "summary": "Readiness — database and storage responding"
+        },
+        {
+            "method": "get",
+            "path": "/api/metrics",
+            "tag": "Health",
+            "summary": "Prometheus metrics scrape endpoint"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/audit-logs",
+            "tag": "Audit",
+            "summary": "Instance-level audit log (newest first)"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/auth/change-password",
+            "tag": "Authentication",
+            "summary": "Change the current login's password"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/auth/request-password-reset",
+            "tag": "Authentication",
+            "summary": "Request a password reset by email"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/auth/second-factor",
+            "tag": "Authentication",
+            "summary": "Complete a password sign-in with TOTP or a single-use backup code"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/auth/sign-in",
+            "tag": "Authentication",
+            "summary": "Sign in with e-mail and password"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/auth/sign-up",
+            "tag": "Authentication",
+            "summary": "Register with e-mail and password"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/church-imports",
+            "tag": "Churches",
+            "summary": "List the Church imports"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/church-imports",
+            "tag": "Churches",
+            "summary": "Import a Church"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/church-imports/{importId}",
+            "tag": "Churches",
+            "summary": "Read a Church import"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches",
+            "tag": "Churches",
+            "summary": "List Churches"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches",
+            "tag": "Churches",
+            "summary": "Create a Church"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}",
+            "tag": "Churches",
+            "summary": "Get a Church"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}",
+            "tag": "Churches",
+            "summary": "Update a Church"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}",
+            "tag": "Churches",
+            "summary": "Delete a Church for good"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant",
+            "tag": "Churches",
+            "summary": "Read Church assistant settings"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/assistant",
+            "tag": "Churches",
+            "summary": "Update Church assistant settings"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/groups",
+            "tag": "Churches",
+            "summary": "List the Church's registered WhatsApp groups"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/assistant/groups",
+            "tag": "Churches",
+            "summary": "Register a WhatsApp group for the Church's assistant"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/groups/{groupId}",
+            "tag": "Churches",
+            "summary": "Read a registered WhatsApp group"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/assistant/groups/{groupId}",
+            "tag": "Churches",
+            "summary": "Enable, disable or restrict a registered WhatsApp group"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/categories",
+            "tag": "Churches",
+            "summary": "List knowledge categories"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/categories",
+            "tag": "Churches",
+            "summary": "Create an entry in knowledge categories"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/categories/{itemId}",
+            "tag": "Churches",
+            "summary": "Read an entry in knowledge categories"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/categories/{itemId}",
+            "tag": "Churches",
+            "summary": "Edit an entry in knowledge categories"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/categories/{itemId}",
+            "tag": "Churches",
+            "summary": "Remove an entry from knowledge categories"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/delegates",
+            "tag": "Churches",
+            "summary": "List the Persons knowledge categories are delegated to"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/delegates",
+            "tag": "Churches",
+            "summary": "Delegate a knowledge category to a Person"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/delegates/{itemId}",
+            "tag": "Churches",
+            "summary": "Change how a delegate publishes"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/delegates/{itemId}",
+            "tag": "Churches",
+            "summary": "Withdraw a delegation"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/editor",
+            "tag": "Churches",
+            "summary": "Read how you may edit the Church's knowledge"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/history",
+            "tag": "Churches",
+            "summary": "Read the change history of the Church's knowledge"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/preview",
+            "tag": "Churches",
+            "summary": "Test a question with live sources or include drafts"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/sources",
+            "tag": "Churches",
+            "summary": "List knowledge sources"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/sources",
+            "tag": "Churches",
+            "summary": "Create an entry in knowledge sources"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/sources/{itemId}",
+            "tag": "Churches",
+            "summary": "Read an entry in knowledge sources"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/sources/{itemId}",
+            "tag": "Churches",
+            "summary": "Edit an entry in knowledge sources"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/sources/{itemId}",
+            "tag": "Churches",
+            "summary": "Remove an entry from knowledge sources"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/sources/{itemId}/approve",
+            "tag": "Churches",
+            "summary": "Approve a delegated editor's change to a knowledge source"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/sources/{itemId}/refresh",
+            "tag": "Churches",
+            "summary": "Read a web page source again now"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/knowledge/usage",
+            "tag": "Churches",
+            "summary": "Read the Church's knowledge against its quotas"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/provider-groups",
+            "tag": "Churches",
+            "summary": "List the WhatsApp groups the Church's connected number takes part in"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/assistant/usage",
+            "tag": "Churches",
+            "summary": "One Church's assistant usage"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/audit-logs",
+            "tag": "Audit",
+            "summary": "A Church's audit log (newest first)"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/consent-requests",
+            "tag": "Privacy",
+            "summary": "Send Consent requests to all pending people"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/consent-requests/preview",
+            "tag": "Privacy",
+            "summary": "Count who a bulk Consent request would message"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/consent-requests/resend",
+            "tag": "Privacy",
+            "summary": "Resend the pending Consent requests whose link no longer works"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/delivery-log",
+            "tag": "Notifications",
+            "summary": "A Church's Delivery log (newest first)"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/delivery-log/{deliveryId}/resend",
+            "tag": "Notifications",
+            "summary": "Resend a Delivery log entry"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/exports",
+            "tag": "Churches",
+            "summary": "List a Church's exports"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/exports",
+            "tag": "Churches",
+            "summary": "Request a Church export"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/exports/{exportId}",
+            "tag": "Churches",
+            "summary": "Read a Church export"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/exports/{exportId}/file",
+            "tag": "Churches",
+            "summary": "Download a Church export"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/exports/contents",
+            "tag": "Churches",
+            "summary": "What a Church export holds"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/home",
+            "tag": "Home",
+            "summary": "Get the unified Church Home"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/invitations/send-unsent",
+            "tag": "People",
+            "summary": "Invite everyone who had a login before the import"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/invitations/unsent",
+            "tag": "People",
+            "summary": "How many people who had a login before the import are still to be invited"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/ministries",
+            "tag": "Ministries",
+            "summary": "List the Church's Ministries (alphabetical)"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/ministries",
+            "tag": "Ministries",
+            "summary": "Create a Ministry in the Church"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}",
+            "tag": "Ministries",
+            "summary": "Get a Ministry of the Church"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}",
+            "tag": "Ministries",
+            "summary": "Update a Ministry of the Church"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}",
+            "tag": "Ministries",
+            "summary": "Delete a Ministry of the Church"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/leader-candidates",
+            "tag": "Ministries",
+            "summary": "List who may be named leader of a Ministry"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/leader-candidates/search",
+            "tag": "Ministries",
+            "summary": "Search who may be named leader of a Ministry"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/leaders",
+            "tag": "Ministries",
+            "summary": "List a Ministry's leaders (by name)"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/leaders",
+            "tag": "Ministries",
+            "summary": "Name a leader of a Ministry"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/leaders/{personId}",
+            "tag": "Ministries",
+            "summary": "Remove a leader of a Ministry"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/people",
+            "tag": "Ministries",
+            "summary": "List who serves in a Ministry"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/people",
+            "tag": "Ministries",
+            "summary": "Add a Person to who serves in a Ministry"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/people-candidates",
+            "tag": "Ministries",
+            "summary": "List who may be added to a Ministry"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/people-candidates/search",
+            "tag": "Ministries",
+            "summary": "Search who may be added to a Ministry"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/people/{personId}",
+            "tag": "Ministries",
+            "summary": "Update a serving Person's Positions in a Ministry"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/people/{personId}",
+            "tag": "Ministries",
+            "summary": "Remove a Person from who serves in a Ministry, or leave it"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/people/search",
+            "tag": "Ministries",
+            "summary": "Search who serves in a Ministry"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/positions",
+            "tag": "Ministries",
+            "summary": "List available Positions for a Ministry"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/positions",
+            "tag": "Ministries",
+            "summary": "Create an explicit Position"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/positions/{positionId}",
+            "tag": "Ministries",
+            "summary": "Read a Position by its identity"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/positions/{positionId}",
+            "tag": "Ministries",
+            "summary": "Update an active explicit Position"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/ministries/{ministryId}/positions/{positionId}/archive",
+            "tag": "Ministries",
+            "summary": "Archive an explicit Position"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/ministry-catalog",
+            "tag": "Ministries",
+            "summary": "Read the catalogue of default Ministries"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/ministry-catalog",
+            "tag": "Ministries",
+            "summary": "Add default Ministries to the Church"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/persons",
+            "tag": "People",
+            "summary": "List the Church's people"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/persons",
+            "tag": "People",
+            "summary": "Register a Person in the Church"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/persons/{personId}",
+            "tag": "People",
+            "summary": "Get a Person of the Church"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/persons/{personId}",
+            "tag": "People",
+            "summary": "Edit a Person of the Church"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/persons/{personId}",
+            "tag": "People",
+            "summary": "Remove a Person's data from the Church"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/persons/{personId}/consent-link",
+            "tag": "Privacy",
+            "summary": "Copy a Consent link"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/persons/{personId}/consent-request",
+            "tag": "Privacy",
+            "summary": "Send or resend a Consent request"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/persons/{personId}/export",
+            "tag": "Privacy",
+            "summary": "Export everything the Church holds about a Person"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/persons/{personId}/invitation",
+            "tag": "People",
+            "summary": "Invite a Person to a login, or invite them again"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/persons/{personId}/invitation",
+            "tag": "People",
+            "summary": "Cancel a Person's Invitation"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/persons/{personId}/photo",
+            "tag": "People",
+            "summary": "A Person's photo"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/persons/{personId}/unavailabilities",
+            "tag": "Unavailability",
+            "summary": "List the times a person can't serve in the Church"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/persons/{personId}/unavailabilities",
+            "tag": "Unavailability",
+            "summary": "Record a time a person can't serve, for the Church"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/persons/{personId}/unavailabilities/{unavailabilityId}",
+            "tag": "Unavailability",
+            "summary": "Read a time a person can't serve"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/persons/{personId}/unavailabilities/{unavailabilityId}",
+            "tag": "Unavailability",
+            "summary": "Change a time the Church recorded"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/persons/{personId}/unavailabilities/{unavailabilityId}",
+            "tag": "Unavailability",
+            "summary": "Delete a time the Church recorded"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/persons/{personId}/whatsapp-authorization",
+            "tag": "Privacy",
+            "summary": "Read a Person's Meta WhatsApp authorization"
+        },
+        {
+            "method": "put",
+            "path": "/api/v1/churches/{id}/persons/{personId}/whatsapp-authorization",
+            "tag": "Privacy",
+            "summary": "Record a WhatsApp authorization obtained earlier"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/persons/counts",
+            "tag": "People",
+            "summary": "How many people each filter shows"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/persons/counts/search",
+            "tag": "People",
+            "summary": "How many people each filter shows for a search"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/persons/search",
+            "tag": "People",
+            "summary": "Search the Church's people"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/privacy-notice",
+            "tag": "Privacy",
+            "summary": "A Church's current Privacy notice"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/privacy-notice/draft",
+            "tag": "Privacy",
+            "summary": "The Privacy notice's draft"
+        },
+        {
+            "method": "put",
+            "path": "/api/v1/churches/{id}/privacy-notice/draft",
+            "tag": "Privacy",
+            "summary": "Save the Privacy notice's draft"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/privacy-notice/draft/pull-ready-text",
+            "tag": "Privacy",
+            "summary": "Pull the latest ready text into the notice draft"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/privacy-notice/publish",
+            "tag": "Privacy",
+            "summary": "Publish the Privacy notice"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/privacy-notice/versions",
+            "tag": "Privacy",
+            "summary": "The Privacy notice's published versions (newest first)"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/privacy-notice/versions/{number}",
+            "tag": "Privacy",
+            "summary": "One published version of the Privacy notice"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/reports/frequency",
+            "tag": "Reports",
+            "summary": "Frequency per Ministry"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/reports/ministries",
+            "tag": "Reports",
+            "summary": "The Ministries a caller may report on"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/reports/participation",
+            "tag": "Reports",
+            "summary": "Participation per Person"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/reports/schedules",
+            "tag": "Reports",
+            "summary": "Schedules per period"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/reports/swaps",
+            "tag": "Reports",
+            "summary": "Swap history"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/retention-preview",
+            "tag": "Privacy",
+            "summary": "Preview removal before shortening inactive Link retention"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/schedules",
+            "tag": "Schedules",
+            "summary": "List the Church's monthly Schedules"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}",
+            "tag": "Schedules",
+            "summary": "Read a Service's Unified Schedule"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}",
+            "tag": "Schedules",
+            "summary": "Read a Ministry's Schedule for a dated Service"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}",
+            "tag": "Schedules",
+            "summary": "Set or clear an explicit staffing target"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}",
+            "tag": "Schedules",
+            "summary": "Discard a Draft or remove a published Schedule"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/assignments",
+            "tag": "Schedules",
+            "summary": "Add a Person to a Schedule Position"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/assignments/{assignmentId}",
+            "tag": "Schedules",
+            "summary": "Move an Assignment to a different Position"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/assignments/{assignmentId}",
+            "tag": "Schedules",
+            "summary": "Remove an Assignment"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/assignments/{assignmentId}/resend",
+            "tag": "Schedules",
+            "summary": "Resend an Assignment's Notification to its Person"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/assignments/{assignmentId}/respond",
+            "tag": "Schedules",
+            "summary": "Confirm or decline the caller's own published Assignment"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/auto-fill",
+            "tag": "Schedules",
+            "summary": "Apply a previewed automatic Draft staffing proposal to a single Schedule"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/auto-fill-preview",
+            "tag": "Schedules",
+            "summary": "Preview an automatic Draft staffing proposal for a single Schedule"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/candidates",
+            "tag": "Schedules",
+            "summary": "List active people to assign to a Position"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/candidates/search",
+            "tag": "Schedules",
+            "summary": "Search active people to assign to a Position"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/publish",
+            "tag": "Schedules",
+            "summary": "Publish an eligible Draft Schedule"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/schedules/auto-fill",
+            "tag": "Schedules",
+            "summary": "Apply a previewed automatic Draft staffing proposal for a month"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/schedules/auto-fill-preview",
+            "tag": "Schedules",
+            "summary": "Preview an automatic Draft staffing proposal for a month"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/schedules/monthly",
+            "tag": "Schedules",
+            "summary": "Read a Ministry's Monthly Schedule"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/schedules/my-assignments",
+            "tag": "Schedules",
+            "summary": "List the signed-in Person's upcoming published Assignments in this Church"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/schedules/publish-month",
+            "tag": "Schedules",
+            "summary": "Publish the accepted ready Drafts for a Ministry's month"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/schedules/publish-preview",
+            "tag": "Schedules",
+            "summary": "Preview ready and blocked Drafts for one Ministry's month"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/schedules/unified",
+            "tag": "Schedules",
+            "summary": "Print the Unified Schedules of a month"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/service-series",
+            "tag": "Services",
+            "summary": "List weekly Service series"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/service-series",
+            "tag": "Services",
+            "summary": "Create a weekly Service series"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/service-series/{seriesId}",
+            "tag": "Services",
+            "summary": "Read a weekly Service series"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/service-series/{seriesId}",
+            "tag": "Services",
+            "summary": "Edit a weekly Service series from an effective date"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/service-series/{seriesId}/pause",
+            "tag": "Services",
+            "summary": "Pause a weekly Service series from a chosen date"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/service-series/{seriesId}/resume",
+            "tag": "Services",
+            "summary": "Resume a paused weekly Service series from a chosen date"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/services",
+            "tag": "Services",
+            "summary": "Read a month of the Church's Services"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/services",
+            "tag": "Services",
+            "summary": "Create a one-off Service"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/services/{serviceId}",
+            "tag": "Services",
+            "summary": "Read a dated Service"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/services/{serviceId}",
+            "tag": "Services",
+            "summary": "Edit a future Service"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/services/{serviceId}",
+            "tag": "Services",
+            "summary": "Delete a future Service"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/services/{serviceId}/cancel",
+            "tag": "Services",
+            "summary": "Cancel a future Service"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/services/{serviceId}/reopen",
+            "tag": "Services",
+            "summary": "Reopen a cancelled future Service"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/services/{serviceId}/time",
+            "tag": "Services",
+            "summary": "Resolve a pending Service time"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/swaps",
+            "tag": "Swaps",
+            "summary": "List Swap and Handover requests"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/swaps",
+            "tag": "Swaps",
+            "summary": "Propose a Swap or Handover"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/swaps/{swapId}",
+            "tag": "Swaps",
+            "summary": "Read a Swap or Handover request"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/swaps/{swapId}/accept",
+            "tag": "Swaps",
+            "summary": "Accept a Pending Swap or Handover"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/swaps/{swapId}/refuse",
+            "tag": "Swaps",
+            "summary": "Refuse a Pending Swap or Handover"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/swaps/{swapId}/withdraw",
+            "tag": "Swaps",
+            "summary": "Withdraw a Pending Swap or Handover"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/swaps/options",
+            "tag": "Swaps",
+            "summary": "List eligible Swap targets and Handover recipients for an Assignment"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/webhooks",
+            "tag": "Webhooks",
+            "summary": "List the Church's webhook endpoints"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/webhooks",
+            "tag": "Webhooks",
+            "summary": "Register a webhook endpoint for the Church"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/webhooks/{webhookId}",
+            "tag": "Webhooks",
+            "summary": "Get a webhook endpoint of the Church"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/webhooks/{webhookId}",
+            "tag": "Webhooks",
+            "summary": "Change a webhook endpoint (URL, events, pause/resume)"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/churches/{id}/webhooks/{webhookId}",
+            "tag": "Webhooks",
+            "summary": "Delete a webhook endpoint (it receives nothing more; its deliveries are kept)"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/webhooks/{webhookId}/deliveries",
+            "tag": "Webhooks",
+            "summary": "Delivery history of an endpoint (newest first)"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/webhooks/{webhookId}/deliveries/{deliveryId}/redeliver",
+            "tag": "Webhooks",
+            "summary": "Send a delivery again"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/webhooks/{webhookId}/test",
+            "tag": "Webhooks",
+            "summary": "Send a `webhook.test` event to the endpoint"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/churches/{id}/whatsapp-settings",
+            "tag": "Churches",
+            "summary": "Read Church WhatsApp settings and the current EvolutionAPI pairing QR"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/churches/{id}/whatsapp-settings",
+            "tag": "Churches",
+            "summary": "Select a WhatsApp provider or turn WhatsApp off"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/churches/{id}/whatsapp-settings/pairing",
+            "tag": "Churches",
+            "summary": "Start or resume EvolutionAPI pairing for the Church"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/consent-management/{token}",
+            "tag": "Privacy",
+            "summary": "Read consent proof and both Privacy notices"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/consent-management/{token}/data",
+            "tag": "Privacy",
+            "summary": "Download the Church's data about the Person"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/consent-management/{token}/remove",
+            "tag": "Privacy",
+            "summary": "Remove the Person's data from this Church"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/consent-management/{token}/revoke",
+            "tag": "Privacy",
+            "summary": "Revoke consent and deactivate the Link"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/consent-management/{token}/whatsapp-authorization",
+            "tag": "Privacy",
+            "summary": "Read the Link's Meta WhatsApp authorization"
+        },
+        {
+            "method": "put",
+            "path": "/api/v1/consent-management/{token}/whatsapp-authorization",
+            "tag": "Privacy",
+            "summary": "Authorize or withdraw Meta WhatsApp for the Link and number"
+        },
+        {
+            "method": "put",
+            "path": "/api/v1/consent-management/{token}/whatsapp-destinations",
+            "tag": "Privacy",
+            "summary": "Choose where a minor's WhatsApp Notifications go"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/consent/{token}",
+            "tag": "Privacy",
+            "summary": "Read a Consent request by its signed token"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/consent/{token}/give",
+            "tag": "Privacy",
+            "summary": "Give consent with the link's token"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/consent/{token}/refuse",
+            "tag": "Privacy",
+            "summary": "Refuse consent and deactivate the Link"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/consent/{token}/whatsapp-authorization",
+            "tag": "Privacy",
+            "summary": "Read the Meta WhatsApp authorization from a Consent request"
+        },
+        {
+            "method": "put",
+            "path": "/api/v1/consent/{token}/whatsapp-authorization",
+            "tag": "Privacy",
+            "summary": "Authorize or withdraw Meta WhatsApp from a Consent request"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/instance",
+            "tag": "Instance",
+            "summary": "Which Instance this is"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/instance/ai",
+            "tag": "Instance",
+            "summary": "Read AI settings as an Instance administrator"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/instance/ai",
+            "tag": "Instance",
+            "summary": "Update AI settings as an Instance administrator"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/instance/ai/guides",
+            "tag": "Instance",
+            "summary": "Read the official documentation cache as an Instance administrator"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/instance/ai/guides/refresh",
+            "tag": "Instance",
+            "summary": "Refresh the official documentation cache as an Instance administrator"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/instance/ai/knowledge-index",
+            "tag": "Instance",
+            "summary": "Read the Church knowledge index as an Instance administrator"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/instance/ai/usage",
+            "tag": "Instance",
+            "summary": "Assistant usage across the Instance"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/instance/whatsapp-providers/evolution",
+            "tag": "Instance",
+            "summary": "Read EvolutionAPI settings as an Instance administrator"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/instance/whatsapp-providers/evolution",
+            "tag": "Instance",
+            "summary": "Update EvolutionAPI settings as an Instance administrator"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/instance/whatsapp-providers/meta",
+            "tag": "Instance",
+            "summary": "Read the Meta Cloud API sender settings as an Instance administrator"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/instance/whatsapp-providers/meta",
+            "tag": "Instance",
+            "summary": "Update the Meta Cloud API sender settings as an Instance administrator"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/instance/whatsapp-providers/meta/templates",
+            "tag": "Instance",
+            "summary": "List the shipped Meta template variants with their approval state"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/instance/whatsapp-providers/meta/templates/{name}/{locale}/submission",
+            "tag": "Instance",
+            "summary": "Submit a Meta template variant for review"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/invitations/{token}",
+            "tag": "Invitations",
+            "summary": "Read an Invitation by its link's token"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/invitations/{token}/accept",
+            "tag": "Invitations",
+            "summary": "Accept an Invitation, creating the login or merging into an existing one"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/invitations/{token}/decline",
+            "tag": "Invitations",
+            "summary": "Decline an Invitation"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me",
+            "tag": "Users",
+            "summary": "Current user (owner of the session or API key)"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/me",
+            "tag": "Users",
+            "summary": "Change your own name, phone and birth date"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/me",
+            "tag": "Users",
+            "summary": "Delete the current user's account (right to erasure)"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/assignment-history",
+            "tag": "Reports",
+            "summary": "My Assignment history"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/assignments/decline",
+            "tag": "Schedules",
+            "summary": "Decline several of your own Assignments"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/assistant",
+            "tag": "Privacy",
+            "summary": "List your Links and those matching your verified Guardian email"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/assistant/{id}",
+            "tag": "Privacy",
+            "summary": "Read acceptance for your Link or a minor you represent"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/me/assistant/{id}",
+            "tag": "Privacy",
+            "summary": "Give or revoke acceptance (revoking erases conversations, summaries and preferences), opt out, set or clear preferences, or clear memory"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/assistant/{id}/confirmations",
+            "tag": "Assistant",
+            "summary": "List your confirmations on this Link: pending and invalidated ones (`open`, each checked again first) or all"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/assistant/{id}/confirmations/{confirmationId}",
+            "tag": "Assistant",
+            "summary": "Read a confirmation, checked again: a changed target or stricter policy shows it invalidated and its refreshed replacement"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/assistant/{id}/confirmations/{confirmationId}/approve",
+            "tag": "Assistant",
+            "summary": "Approve a `conversation` confirmation. Checked again first (deadline under the Church's current expiry, policy, your permissions, its target); approving twice or from two channels at once runs it once and answers the same outcome"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/assistant/{id}/confirmations/{confirmationId}/approve-authenticated",
+            "tag": "Assistant",
+            "summary": "Approve in Advenia's secure form, with a signed-in session: any confirmation, an `authenticated` one only here, with the secrets it asks for (`secrets`: an export's password, a typed name). Church export also requires acknowledged: true after reading the disclosure. Never asked in the conversation"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/assistant/{id}/confirmations/{confirmationId}/reject",
+            "tag": "Assistant",
+            "summary": "Reject a pending or invalidated confirmation: it never runs"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/assistant/{id}/conversations",
+            "tag": "Assistant",
+            "summary": "List your conversations on this Link, pinned first, searchable by title"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/assistant/{id}/conversations",
+            "tag": "Assistant",
+            "summary": "Start a conversation (untitled ones take the first request as title)"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/assistant/{id}/conversations/{conversationId}",
+            "tag": "Assistant",
+            "summary": "Read a conversation"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/me/assistant/{id}/conversations/{conversationId}",
+            "tag": "Assistant",
+            "summary": "Rename, pin or unpin a conversation"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/me/assistant/{id}/conversations/{conversationId}",
+            "tag": "Assistant",
+            "summary": "Delete a conversation and its messages for good"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/assistant/{id}/conversations/{conversationId}/messages",
+            "tag": "Assistant",
+            "summary": "List a conversation's messages, newest first"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/assistant/{id}/conversations/{conversationId}/messages",
+            "tag": "Assistant",
+            "summary": "Send a request, with optional page context, and stream the reply"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/me/assistant/{id}/conversations/{conversationId}/messages/{messageId}",
+            "tag": "Assistant",
+            "summary": "Rate a finished reply as helpful (1) or not (-1); null clears it"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/assistant/{id}/conversations/{conversationId}/messages/{messageId}/retry",
+            "tag": "Assistant",
+            "summary": "Answer again the request of the latest interrupted or stopped reply, as a new reply"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/assistant/{id}/conversations/{conversationId}/messages/{messageId}/stop",
+            "tag": "Assistant",
+            "summary": "Stop a reply in progress, keeping its text so far"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/assistant/{id}/tasks",
+            "tag": "Assistant",
+            "summary": "List your background tasks, including tasks kept after deleting a conversation"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/assistant/{id}/tasks/{taskId}",
+            "tag": "Assistant",
+            "summary": "Inspect your task, its completed steps and conflicts"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/assistant/{id}/tasks/{taskId}",
+            "tag": "Assistant",
+            "summary": "Pause, resume (including another bounded batch), correct for review, cancel or separately undo untouched Drafts"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/assistant/{id}/transcriptions",
+            "tag": "Assistant",
+            "summary": "Transcribe a voice note for you to review and edit before sending it"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/avatar",
+            "tag": "Users",
+            "summary": "Upload the profile picture of the current user"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/me/avatar",
+            "tag": "Users",
+            "summary": "Remove the profile picture of the current user"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/church-contexts",
+            "tag": "Churches",
+            "summary": "The caller's active Church contexts"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/churches",
+            "tag": "Privacy",
+            "summary": "List all your Churches, active or inactive"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/churches/{churchId}",
+            "tag": "Privacy",
+            "summary": "Read what your Church holds about you"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/churches/{churchId}/consent/give",
+            "tag": "Privacy",
+            "summary": "Give consent in your Church"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/churches/{churchId}/consent/refuse",
+            "tag": "Privacy",
+            "summary": "Refuse consent and deactivate your Link"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/churches/{churchId}/consent/revoke",
+            "tag": "Privacy",
+            "summary": "Revoke your consent"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/churches/{churchId}/leave",
+            "tag": "Privacy",
+            "summary": "Leave your Church and remove its data about you"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/churches/{churchId}/whatsapp-authorization",
+            "tag": "Privacy",
+            "summary": "Read your Meta WhatsApp authorization in a Church"
+        },
+        {
+            "method": "put",
+            "path": "/api/v1/me/churches/{churchId}/whatsapp-authorization",
+            "tag": "Privacy",
+            "summary": "Authorize or withdraw Meta WhatsApp for your Link and number"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/email",
+            "tag": "Users",
+            "summary": "Change your own e-mail"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/export",
+            "tag": "Users",
+            "summary": "Export all data about the current user (data portability)"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/knowledge-churches",
+            "tag": "Churches",
+            "summary": "List the Churches where knowledge categories are delegated to you"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/notifications",
+            "tag": "Notifications",
+            "summary": "List your Notifications"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/notifications/{id}/read",
+            "tag": "Notifications",
+            "summary": "Mark one of your Notifications as read"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/notifications/read-all",
+            "tag": "Notifications",
+            "summary": "Mark all your Notifications as read"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/notifications/unread-count",
+            "tag": "Notifications",
+            "summary": "Count your unread Notifications"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/preferences",
+            "tag": "Users",
+            "summary": "Preferences of the current user (display, reminders and notification channels)"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/me/preferences",
+            "tag": "Users",
+            "summary": "Change preferences"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/reminders",
+            "tag": "Notifications",
+            "summary": "Read your upcoming Reminders"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/sessions",
+            "tag": "Users",
+            "summary": "Where the current user is signed in"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/me/sessions",
+            "tag": "Users",
+            "summary": "Sign out every other session"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/me/sessions/{id}",
+            "tag": "Users",
+            "summary": "Sign out one session"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/me/sessions/current",
+            "tag": "Users",
+            "summary": "Sign out the current session"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/unavailabilities",
+            "tag": "Unavailability",
+            "summary": "List the times you can't serve"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/me/unavailabilities",
+            "tag": "Unavailability",
+            "summary": "Declare a time you can't serve"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/me/unavailabilities/{id}",
+            "tag": "Unavailability",
+            "summary": "Read one of the times you can't serve"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/me/unavailabilities/{id}",
+            "tag": "Unavailability",
+            "summary": "Change one of the times you can't serve"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/me/unavailabilities/{id}",
+            "tag": "Unavailability",
+            "summary": "Delete one of the times you can't serve"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/response-links/{token}",
+            "tag": "Notifications",
+            "summary": "Read an Assignment by its Response link"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/response-links/{token}/confirm",
+            "tag": "Notifications",
+            "summary": "Confirm an Assignment with its Response link"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/response-links/{token}/decline",
+            "tag": "Notifications",
+            "summary": "Decline an Assignment with its Response link"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/stop-reminders/{token}",
+            "tag": "Notifications",
+            "summary": "Read whose reminders a \"stop reminders\" link turns off"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/stop-reminders/{token}/stop",
+            "tag": "Notifications",
+            "summary": "Open the stop reminders page from a reminder's `List-Unsubscribe` address"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/stop-reminders/{token}/stop",
+            "tag": "Notifications",
+            "summary": "Stop a Person's reminders with a \"stop reminders\" link"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/uploads",
+            "tag": "Uploads",
+            "summary": "Upload a file"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/uploads/{id}",
+            "tag": "Uploads",
+            "summary": "Get an upload"
+        },
+        {
+            "method": "delete",
+            "path": "/api/v1/uploads/{id}",
+            "tag": "Uploads",
+            "summary": "Delete an upload and its file"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/uploads/{id}/download",
+            "tag": "Uploads",
+            "summary": "Download the file"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/users",
+            "tag": "Users",
+            "summary": "List the Instance's logins"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/users",
+            "tag": "Users",
+            "summary": "Invite a login to the Instance"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/users/{id}",
+            "tag": "Users",
+            "summary": "Get a user"
+        },
+        {
+            "method": "patch",
+            "path": "/api/v1/users/{id}",
+            "tag": "Users",
+            "summary": "Name or remove an Instance administrator, or deactivate/reactivate an account"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/users/{id}/avatar",
+            "tag": "Users",
+            "summary": "Profile picture of a user"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/users/search",
+            "tag": "Users",
+            "summary": "Search the Instance's logins"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/webhooks/evolution",
+            "tag": "Notifications",
+            "summary": "Receive private assistant messages and reconcile EvolutionAPI deliveries"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/webhooks/meta",
+            "tag": "Instance",
+            "summary": "Answer Meta's webhook subscription handshake"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/webhooks/meta",
+            "tag": "Instance",
+            "summary": "Receive private assistant messages, delivery statuses and Meta template events"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/webhooks/resend",
+            "tag": "Notifications",
+            "summary": "Reconcile a Resend e-mail delivery"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/welcome-phrases",
+            "tag": "Welcome phrases",
+            "summary": "The Welcome phrases of the moment"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/whatsapp-actions/{token}",
+            "tag": "Notifications",
+            "summary": "Read what a WhatsApp template button opens"
+        },
+        {
+            "method": "get",
+            "path": "/api/v1/whatsapp-opt-out/{token}",
+            "tag": "Notifications",
+            "summary": "Read what a WhatsApp opt-out link applies to"
+        },
+        {
+            "method": "post",
+            "path": "/api/v1/whatsapp-opt-out/{token}/confirm",
+            "tag": "Notifications",
+            "summary": "Turn off WhatsApp for the Person authorized by the token"
+        }
+    ],
+    "webhooks": [
+        {
+            "name": "church.updated",
+            "method": "post",
+            "summary": "Outgoing event `church.updated`"
+        },
+        {
+            "name": "church.deactivated",
+            "method": "post",
+            "summary": "Outgoing event `church.deactivated`"
+        },
+        {
+            "name": "church.reactivated",
+            "method": "post",
+            "summary": "Outgoing event `church.reactivated`"
+        },
+        {
+            "name": "church.administrator_added",
+            "method": "post",
+            "summary": "Outgoing event `church.administrator_added`"
+        },
+        {
+            "name": "church.administrator_removed",
+            "method": "post",
+            "summary": "Outgoing event `church.administrator_removed`"
+        },
+        {
+            "name": "person.created",
+            "method": "post",
+            "summary": "Outgoing event `person.created`"
+        },
+        {
+            "name": "person.updated",
+            "method": "post",
+            "summary": "Outgoing event `person.updated`"
+        },
+        {
+            "name": "person.deactivated",
+            "method": "post",
+            "summary": "Outgoing event `person.deactivated`"
+        },
+        {
+            "name": "person.reactivated",
+            "method": "post",
+            "summary": "Outgoing event `person.reactivated`"
+        },
+        {
+            "name": "person.removed",
+            "method": "post",
+            "summary": "Outgoing event `person.removed`"
+        },
+        {
+            "name": "position.created",
+            "method": "post",
+            "summary": "Outgoing event `position.created`"
+        },
+        {
+            "name": "position.updated",
+            "method": "post",
+            "summary": "Outgoing event `position.updated`"
+        },
+        {
+            "name": "position.archived",
+            "method": "post",
+            "summary": "Outgoing event `position.archived`"
+        },
+        {
+            "name": "service-series.created",
+            "method": "post",
+            "summary": "Outgoing event `service-series.created`"
+        },
+        {
+            "name": "service-series.updated",
+            "method": "post",
+            "summary": "Outgoing event `service-series.updated`"
+        },
+        {
+            "name": "service-series.paused",
+            "method": "post",
+            "summary": "Outgoing event `service-series.paused`"
+        },
+        {
+            "name": "service-series.resumed",
+            "method": "post",
+            "summary": "Outgoing event `service-series.resumed`"
+        },
+        {
+            "name": "service.created",
+            "method": "post",
+            "summary": "Outgoing event `service.created`"
+        },
+        {
+            "name": "service.updated",
+            "method": "post",
+            "summary": "Outgoing event `service.updated`"
+        },
+        {
+            "name": "service.cancelled",
+            "method": "post",
+            "summary": "Outgoing event `service.cancelled`"
+        },
+        {
+            "name": "service.reopened",
+            "method": "post",
+            "summary": "Outgoing event `service.reopened`"
+        },
+        {
+            "name": "service.deleted",
+            "method": "post",
+            "summary": "Outgoing event `service.deleted`"
+        },
+        {
+            "name": "service.time_resolved",
+            "method": "post",
+            "summary": "Outgoing event `service.time_resolved`"
+        },
+        {
+            "name": "schedule.published",
+            "method": "post",
+            "summary": "Outgoing event `schedule.published`"
+        },
+        {
+            "name": "schedule.rescheduled",
+            "method": "post",
+            "summary": "Outgoing event `schedule.rescheduled`"
+        },
+        {
+            "name": "schedule.removed",
+            "method": "post",
+            "summary": "Outgoing event `schedule.removed`"
+        },
+        {
+            "name": "assignment.added",
+            "method": "post",
+            "summary": "Outgoing event `assignment.added`"
+        },
+        {
+            "name": "assignment.moved",
+            "method": "post",
+            "summary": "Outgoing event `assignment.moved`"
+        },
+        {
+            "name": "assignment.removed",
+            "method": "post",
+            "summary": "Outgoing event `assignment.removed`"
+        },
+        {
+            "name": "ministry.created",
+            "method": "post",
+            "summary": "Outgoing event `ministry.created`"
+        },
+        {
+            "name": "ministry.updated",
+            "method": "post",
+            "summary": "Outgoing event `ministry.updated`"
+        },
+        {
+            "name": "ministry.deleted",
+            "method": "post",
+            "summary": "Outgoing event `ministry.deleted`"
+        },
+        {
+            "name": "ministry.leader_added",
+            "method": "post",
+            "summary": "Outgoing event `ministry.leader_added`"
+        },
+        {
+            "name": "ministry.leader_removed",
+            "method": "post",
+            "summary": "Outgoing event `ministry.leader_removed`"
+        },
+        {
+            "name": "ministry.person_added",
+            "method": "post",
+            "summary": "Outgoing event `ministry.person_added`"
+        },
+        {
+            "name": "ministry.person_removed",
+            "method": "post",
+            "summary": "Outgoing event `ministry.person_removed`"
+        },
+        {
+            "name": "webhook.test",
+            "method": "post",
+            "summary": "Test webhook event (`webhook.test`)"
+        }
+    ]
+}

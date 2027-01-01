@@ -1,0 +1,445 @@
+{
+    "schemaVersion": 1,
+    "church": {
+        "slug": "esperanca-central",
+        "assistantName": "Daniel",
+        "name": "Esperança Central",
+        "localizedNames": {
+            "en": "Hope Central Church",
+            "pt-BR": "Igreja Esperança Central",
+            "es-419": "Iglesia Esperanza Central"
+        },
+        "country": "BR",
+        "timeZone": "America/Sao_Paulo",
+        "defaultLanguage": "pt-BR",
+        "instanceDomain": "advenia.example.org"
+    },
+    "people": [
+        {
+            "id": "daniel-costa",
+            "name": "Daniel Costa",
+            "email": "daniel.costa@example.org",
+            "roles": ["instanceAdministrator"],
+            "hasLogin": true,
+            "guest": false,
+            "consentState": "given",
+            "ministries": []
+        },
+        {
+            "id": "helena-rocha",
+            "name": "Helena Rocha",
+            "email": "helena.rocha@example.org",
+            "roles": ["churchAdministrator", "ministryLeader"],
+            "churchOffice": {
+                "en": "Head Elder",
+                "pt-BR": "Anciã",
+                "es-419": "Anciana"
+            },
+            "hasLogin": true,
+            "guest": false,
+            "consentState": "given",
+            "ministries": ["music", "preaching"]
+        },
+        {
+            "id": "rafael-mendes",
+            "name": "Rafael Mendes",
+            "email": "rafael.mendes@example.org",
+            "roles": ["ministryLeader"],
+            "hasLogin": true,
+            "guest": false,
+            "consentState": "given",
+            "ministries": ["sound"]
+        },
+        {
+            "id": "camila-silva",
+            "name": "Camila Silva",
+            "email": "camila.silva@example.org",
+            "roles": ["ministryLeader", "member"],
+            "hasLogin": true,
+            "guest": false,
+            "consentState": "given",
+            "ministries": ["welcome", "music"]
+        },
+        {
+            "id": "lucas-ferreira",
+            "name": "Lucas Ferreira",
+            "email": "lucas.ferreira@example.org",
+            "roles": ["member"],
+            "hasLogin": true,
+            "guest": false,
+            "consentState": "given",
+            "ministries": ["sound"]
+        },
+        {
+            "id": "sofia-almeida",
+            "name": "Sofia Almeida",
+            "email": "sofia.almeida@example.org",
+            "roles": ["member"],
+            "hasLogin": true,
+            "guest": false,
+            "consentState": "given",
+            "ministries": ["sound", "welcome"]
+        },
+        {
+            "id": "tiago-nunes",
+            "name": "Tiago Nunes",
+            "email": "tiago.nunes@example.org",
+            "roles": ["member"],
+            "hasLogin": true,
+            "guest": false,
+            "consentState": "given",
+            "ministries": ["sound"]
+        },
+        {
+            "id": "beatriz-lima",
+            "name": "Beatriz Lima",
+            "email": "beatriz.lima@example.org",
+            "roles": ["member"],
+            "hasLogin": true,
+            "guest": false,
+            "consentState": "given",
+            "ministries": ["music", "welcome"]
+        },
+        {
+            "id": "mateus-souza",
+            "name": "Mateus Souza",
+            "email": "mateus.souza@example.org",
+            "roles": ["member"],
+            "hasLogin": false,
+            "guest": false,
+            "minorGuardian": {
+                "name": "Carla Souza",
+                "email": "carla.souza@example.org"
+            },
+            "consentState": "pending",
+            "ministries": ["welcome"]
+        },
+        {
+            "id": "marcos-oliveira",
+            "name": "Pr. Marcos Oliveira",
+            "email": "marcos.oliveira@example.org",
+            "roles": ["member"],
+            "hasLogin": false,
+            "guest": true,
+            "consentState": "given",
+            "ministries": ["preaching"]
+        }
+    ],
+    "ministries": [
+        {
+            "id": "sound",
+            "catalogKey": "sound",
+            "name": "Som e Mídia",
+            "localizedNames": {
+                "en": "Sound & Media",
+                "pt-BR": "Som e Mídia",
+                "es-419": "Sonido y Medios"
+            },
+            "leaderIds": ["rafael-mendes"],
+            "positions": [
+                {
+                    "id": "sound-audio",
+                    "name": "Mesa de som",
+                    "localizedNames": {
+                        "en": "Audio desk",
+                        "pt-BR": "Mesa de som",
+                        "es-419": "Consola de sonido"
+                    },
+                    "defaultCoverage": 1,
+                    "implicit": false
+                },
+                {
+                    "id": "sound-projection",
+                    "name": "Projeção",
+                    "localizedNames": {
+                        "en": "Projection",
+                        "pt-BR": "Projeção",
+                        "es-419": "Proyección"
+                    },
+                    "defaultCoverage": 1,
+                    "implicit": false
+                }
+            ]
+        },
+        {
+            "id": "welcome",
+            "catalogKey": "welcome",
+            "name": "Recepção",
+            "localizedNames": {
+                "en": "Welcome",
+                "pt-BR": "Recepção",
+                "es-419": "Recepción"
+            },
+            "leaderIds": ["camila-silva"],
+            "positions": [
+                {
+                    "id": "welcome-door",
+                    "name": "Entrada principal",
+                    "localizedNames": {
+                        "en": "Main entrance",
+                        "pt-BR": "Entrada principal",
+                        "es-419": "Entrada principal"
+                    },
+                    "defaultCoverage": 2,
+                    "implicit": false
+                },
+                {
+                    "id": "welcome-ushers",
+                    "name": "Acolhida no templo",
+                    "localizedNames": {
+                        "en": "Sanctuary ushers",
+                        "pt-BR": "Acolhida no templo",
+                        "es-419": "Ujieres del templo"
+                    },
+                    "defaultCoverage": 1,
+                    "implicit": false
+                }
+            ]
+        },
+        {
+            "id": "music",
+            "catalogKey": "music",
+            "name": "Música",
+            "localizedNames": {
+                "en": "Music",
+                "pt-BR": "Música",
+                "es-419": "Música"
+            },
+            "leaderIds": ["helena-rocha"],
+            "positions": [
+                {
+                    "id": "music-piano",
+                    "name": "Piano",
+                    "localizedNames": {
+                        "en": "Piano",
+                        "pt-BR": "Piano",
+                        "es-419": "Piano"
+                    },
+                    "defaultCoverage": 1,
+                    "implicit": false
+                },
+                {
+                    "id": "music-vocals",
+                    "name": "Louvor",
+                    "localizedNames": {
+                        "en": "Praise team",
+                        "pt-BR": "Louvor",
+                        "es-419": "Alabanza"
+                    },
+                    "defaultCoverage": 2,
+                    "implicit": false
+                }
+            ]
+        },
+        {
+            "id": "preaching",
+            "catalogKey": "preaching",
+            "name": "Pregação",
+            "localizedNames": {
+                "en": "Preaching",
+                "pt-BR": "Pregação",
+                "es-419": "Predicación"
+            },
+            "leaderIds": ["helena-rocha"],
+            "positions": [
+                {
+                    "id": "preaching-general",
+                    "name": "Geral",
+                    "localizedNames": {
+                        "en": "General",
+                        "pt-BR": "Geral",
+                        "es-419": "General"
+                    },
+                    "defaultCoverage": 1,
+                    "implicit": true
+                }
+            ]
+        }
+    ],
+    "services": [
+        {
+            "id": "sabbath-worship-first",
+            "name": "Culto Divino",
+            "localizedNames": {
+                "en": "Sabbath Divine Worship",
+                "pt-BR": "Culto Divino",
+                "es-419": "Culto Divino"
+            },
+            "kind": "series-occurrence",
+            "seriesName": "Culto Divino",
+            "weekday": "saturday",
+            "offsetWeeksFromNextSabbath": 0,
+            "startTime": "10:45",
+            "endTime": "12:15",
+            "ministryIds": ["sound", "welcome", "music", "preaching"]
+        },
+        {
+            "id": "sabbath-worship-next",
+            "name": "Culto Divino",
+            "localizedNames": {
+                "en": "Sabbath Divine Worship (Next Sabbath)",
+                "pt-BR": "Culto Divino (Próximo sábado)",
+                "es-419": "Culto Divino (Próximo sábado)"
+            },
+            "kind": "series-occurrence",
+            "seriesName": "Culto Divino",
+            "weekday": "saturday",
+            "offsetWeeksFromNextSabbath": 1,
+            "startTime": "10:45",
+            "endTime": "12:15",
+            "ministryIds": ["sound", "welcome", "music"]
+        },
+        {
+            "id": "vespers-special",
+            "name": "Culto Jovem de Pôr do Sol",
+            "localizedNames": {
+                "en": "Youth Vespers",
+                "pt-BR": "Culto Jovem de Pôr do Sol",
+                "es-419": "Culto Joven de Puesta de Sol"
+            },
+            "kind": "one-time",
+            "weekday": "friday",
+            "offsetWeeksFromNextSabbath": 1,
+            "startTime": "19:30",
+            "endTime": "21:00",
+            "ministryIds": ["sound", "music"]
+        }
+    ],
+    "schedules": [
+        {
+            "id": "sched-sound-first",
+            "serviceId": "sabbath-worship-first",
+            "ministryId": "sound",
+            "status": "published",
+            "assignments": [
+                { "personId": "lucas-ferreira", "positionId": "sound-projection", "response": "confirmed" },
+                { "personId": "sofia-almeida", "positionId": "sound-audio", "response": "confirmed" }
+            ]
+        },
+        {
+            "id": "sched-welcome-first",
+            "serviceId": "sabbath-worship-first",
+            "ministryId": "welcome",
+            "status": "published",
+            "assignments": [
+                { "personId": "camila-silva", "positionId": "welcome-door", "response": "confirmed" },
+                { "personId": "beatriz-lima", "positionId": "welcome-door", "response": "declined" },
+                { "personId": "mateus-souza", "positionId": "welcome-ushers", "response": "pending" }
+            ]
+        },
+        {
+            "id": "sched-music-first",
+            "serviceId": "sabbath-worship-first",
+            "ministryId": "music",
+            "status": "published",
+            "assignments": [
+                { "personId": "beatriz-lima", "positionId": "music-piano", "response": "confirmed" },
+                { "personId": "camila-silva", "positionId": "music-vocals", "response": "confirmed" }
+            ]
+        },
+        {
+            "id": "sched-preaching-first",
+            "serviceId": "sabbath-worship-first",
+            "ministryId": "preaching",
+            "status": "published",
+            "assignments": [{ "personId": "marcos-oliveira", "positionId": "preaching-general", "response": "confirmed" }]
+        },
+        {
+            "id": "sched-sound-next",
+            "serviceId": "sabbath-worship-next",
+            "ministryId": "sound",
+            "status": "published",
+            "assignments": [
+                { "personId": "sofia-almeida", "positionId": "sound-projection", "response": "pending" },
+                { "personId": "lucas-ferreira", "positionId": "sound-audio", "response": "pending" }
+            ]
+        },
+        {
+            "id": "sched-sound-vespers",
+            "serviceId": "vespers-special",
+            "ministryId": "sound",
+            "status": "draft",
+            "assignments": [
+                { "personId": "tiago-nunes", "positionId": "sound-projection", "response": "pending" },
+                { "personId": "rafael-mendes", "positionId": "sound-audio", "response": "pending" }
+            ]
+        }
+    ],
+    "unavailabilities": [
+        {
+            "id": "unavail-lucas-vacation",
+            "personId": "lucas-ferreira",
+            "kind": "date-range",
+            "coversServiceId": "sabbath-worship-next",
+            "reason": {
+                "en": "Family trip out of town",
+                "pt-BR": "Viagem em família",
+                "es-419": "Viaje familiar"
+            }
+        },
+        {
+            "id": "unavail-beatriz-wednesday",
+            "personId": "beatriz-lima",
+            "kind": "recurring-weekday",
+            "weekday": "wednesday",
+            "reason": {
+                "en": "Wednesday evening classes",
+                "pt-BR": "Aulas às quartas à noite",
+                "es-419": "Clases los miércoles por la noche"
+            }
+        }
+    ],
+    "conflicts": [
+        {
+            "id": "conflict-overlap-camila",
+            "kind": "overlapping-assignment",
+            "personId": "camila-silva",
+            "serviceId": "sabbath-worship-first",
+            "scheduleIds": ["sched-welcome-first", "sched-music-first"],
+            "description": "Camila Silva is assigned to both Welcome and Music during the same Sabbath Divine Worship Service."
+        },
+        {
+            "id": "conflict-unavailability-lucas",
+            "kind": "unavailability",
+            "personId": "lucas-ferreira",
+            "serviceId": "sabbath-worship-next",
+            "scheduleIds": ["sched-sound-next"],
+            "unavailabilityId": "unavail-lucas-vacation",
+            "description": "Lucas Ferreira is assigned to Sound & Media during his declared family-trip Unavailability."
+        }
+    ],
+    "swaps": [
+        {
+            "id": "swap-lucas-sofia",
+            "ministryId": "sound",
+            "requesterId": "lucas-ferreira",
+            "requesterScheduleId": "sched-sound-first",
+            "requesterPositionId": "sound-projection",
+            "partnerId": "sofia-almeida",
+            "partnerScheduleId": "sched-sound-next",
+            "partnerPositionId": "sound-projection",
+            "status": "pending",
+            "reason": {
+                "en": "Trading Sabbath projection dates so I can attend my nephew's baptism.",
+                "pt-BR": "Trocando as datas de projeção para acompanhar o batismo do meu sobrinho.",
+                "es-419": "Cambiando las fechas de proyección para asistir al bautismo de mi sobrino."
+            }
+        }
+    ],
+    "handovers": [
+        {
+            "id": "handover-lucas-tiago",
+            "ministryId": "sound",
+            "scheduleId": "sched-sound-next",
+            "positionId": "sound-audio",
+            "fromPersonId": "lucas-ferreira",
+            "recipientId": "tiago-nunes",
+            "status": "pending",
+            "reason": {
+                "en": "Traveling with family on this Sabbath; can you cover the audio desk?",
+                "pt-BR": "Vou viajar com a família neste sábado; você pode assumir a mesa de som?",
+                "es-419": "Viajaré con mi familia este sábado; ¿puedes cubrir la consola de sonido?"
+            }
+        }
+    ]
+}

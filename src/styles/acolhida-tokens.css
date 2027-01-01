@@ -1,0 +1,197 @@
+/*
+ * Advenia Acolhida semantic tokens.
+ * Source: Advenia Acolhida design tokens
+ *
+ * Kept locally in this repository so builds succeed without external checkouts.
+ * Light values apply under :root; dark values apply under .dark (set by next-themes)
+ * and [data-theme="dark"] for parity with the design system.
+ */
+
+:root,
+[data-theme="light"] {
+    --surface-base: #f3f6fd;
+    --surface-subtle: #e9effb;
+    --surface-raised: #ffffff;
+    --surface-inverse: #14254d;
+    --ink: #14254d;
+    --ink-muted: #56637e;
+    --ink-inverse: #ffffff;
+    --primary: #2457d6;
+    --primary-hover: #1c47b5;
+    --on-primary: #ffffff;
+    --primary-soft: #dce6fb;
+    --primary-ink: #1a3f9e;
+    --link: #2457d6;
+    --border: #e1e7f3;
+    --border-strong: #7f8aa4;
+    --focus: #2457d6;
+    --success: #1b7a4b;
+    --success-soft: #e2f4ea;
+    --warning: #8a5300;
+    --warning-soft: #fcefd8;
+    --danger: #b42323;
+    --danger-soft: #fce6e6;
+    --nav-bg: #ffffff;
+    --nav-ink: #14254d;
+    --nav-ink-muted: #56637e;
+    --nav-active-bg: #dce6fb;
+    --nav-active-ink: #1a3f9e;
+    --nav-hover-bg: #f3f6fd;
+    --nav-border: #e1e7f3;
+    --nav-logo: #2457d6;
+    --brand-royal: #2457d6;
+    --brand-escuro: #14254d;
+    --brand-nevoa: #dce6fb;
+    --overlay: rgba(20, 37, 77, 0.45);
+    --shadow-card: 0 1px 2px rgba(20, 37, 77, 0.05), 0 10px 28px rgba(20, 37, 77, 0.07);
+    --shadow-pop: 0 12px 36px rgba(20, 37, 77, 0.16);
+    color-scheme: light;
+}
+
+.dark,
+[data-theme="dark"] {
+    --surface-base: #0e1a36;
+    --surface-subtle: #132247;
+    --surface-raised: #172952;
+    --surface-inverse: #dce6fb;
+    --ink: #eef3ff;
+    --ink-muted: #aab7d4;
+    --ink-inverse: #14254d;
+    --primary: #6f95f5;
+    --primary-hover: #8aaaf8;
+    --on-primary: #0e1a36;
+    --primary-soft: #22397a;
+    --primary-ink: #d3dfff;
+    --link: #93b3ff;
+    --border: #24386a;
+    --border-strong: #7183ae;
+    --focus: #93b3ff;
+    --success: #6fd9a3;
+    --success-soft: #123424;
+    --warning: #f4be6a;
+    --warning-soft: #3a2b12;
+    --danger: #ff9494;
+    --danger-soft: #3f1a1e;
+    --nav-bg: #0b1530;
+    --nav-ink: #e3eafa;
+    --nav-ink-muted: #9aa8c9;
+    --nav-active-bg: #22397a;
+    --nav-active-ink: #ffffff;
+    --nav-hover-bg: #132247;
+    --nav-border: #1c2d5a;
+    --nav-logo: #ffffff;
+    --brand-royal: #2457d6;
+    --brand-escuro: #14254d;
+    --brand-nevoa: #dce6fb;
+    --overlay: rgba(3, 8, 20, 0.7);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.25);
+    --shadow-pop: 0 12px 36px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+}
+
+:root {
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --radius-sm: 8px;
+    --radius-control: 14px;
+    --radius-card: 22px;
+    --radius-xl: 28px;
+    --radius-full: 999px;
+    --radius-badge: 999px;
+    --radius-avatar: 999px;
+    --radius-nav: 14px;
+    --control-sm: 40px;
+    --control-md: 48px;
+    --control-lg: 56px;
+    --btn-font: 1rem;
+    --input-font: 1rem;
+    --label-font: 0.9375rem;
+    --help-font: 0.875rem;
+    --card-title: 1.1875rem;
+    --table-font: 0.9375rem;
+    --table-pad-y: 14px;
+    --card-pad: 24px;
+    --list-pad-y: 14px;
+    --sidebar-w: 264px;
+    --nav-item-h: 46px;
+    --motion-fast: 150ms;
+    --motion-base: 220ms;
+    --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+    --z-sticky: 20;
+    --z-drawer: 40;
+    --z-modal: 50;
+    --z-popover: 60;
+    --z-toast: 70;
+    --bp-sm: 640px;
+    --bp-md: 768px;
+    --bp-lg: 1024px;
+    --bp-xl: 1280px;
+    --font-heading: var(--font-outfit), "Outfit", system-ui, sans-serif;
+    --font-body: var(--font-outfit), "Outfit", system-ui, sans-serif;
+}
+
+.t-display {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.t-title {
+    font-family: var(--font-heading);
+    font-size: 1.875rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.t-heading {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.t-body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.t-body-strong {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.t-small {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.43;
+    font-weight: 400;
+}
+
+.t-label {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.33;
+    font-weight: 600;
+}
+
+.t-caption {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
