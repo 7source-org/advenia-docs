@@ -172,7 +172,7 @@ const CATEGORIES_BY_LOCALE: Record<RouteLocale, DocsCategoryCard[]> = {
         {
             id: "reference",
             title: "Reference",
-            description: "Read-only, release-matched API operations, parameters, data types, errors, and outgoing webhook payloads.",
+            description: "Read-only API operations, parameters, data types, errors, and outgoing webhook payloads.",
             href: "/en/docs/reference",
         },
         {
@@ -241,7 +241,7 @@ const CATEGORIES_BY_LOCALE: Record<RouteLocale, DocsCategoryCard[]> = {
         {
             id: "reference",
             title: "Referência",
-            description: "Operações da API somente leitura por versão, parâmetros, tipos, erros e payloads de webhooks enviados.",
+            description: "Operações da API somente leitura, parâmetros, tipos, erros e payloads de webhooks enviados.",
             href: "/pt/docs/referencia",
         },
         {
@@ -311,8 +311,7 @@ const CATEGORIES_BY_LOCALE: Record<RouteLocale, DocsCategoryCard[]> = {
         {
             id: "reference",
             title: "Referencia",
-            description:
-                "Operaciones de API de solo lectura por versión, parámetros, tipos de datos, errores y payloads de webhooks salientes.",
+            description: "Operaciones de API de solo lectura, parámetros, tipos de datos, errores y payloads de webhooks salientes.",
             href: "/es/docs/referencia",
         },
         {

@@ -32,6 +32,7 @@
         "generate:reference": "tsx scripts/generate-reference-pages.ts",
         "verify:openapi": "tsx scripts/verify-openapi.ts",
         "verify:api-examples": "tsx scripts/verify-api-examples.ts",
+        "refresh:source-hashes": "tsx scripts/refresh-source-hashes.ts",
         "verify:editorial": "tsx scripts/verify-editorial.ts",
         "smoke-test": "tsx scripts/smoke-test.ts",
         "check": "npm run lint && npm run lint:md && npm run typecheck && npm run format:check && npm run verify:editorial && npm run verify:openapi && npm run verify:docs -- --initialize && npm test",

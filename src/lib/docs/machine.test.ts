@@ -5,7 +5,7 @@ it("lets an assistant find the Portuguese installation steps from the index", ()
     const files = generateDocs();
     const index = files.get("pt/llms.txt")!;
     expect(index).toContain("pt-BR");
-    expect(index).toContain("0.1.0");
+    expect(index).not.toContain("0.1.0");
     const href = index.match(/\[Instalação\]\((https?:\/\/[^)]+)\)/)![1];
     const guide = files.get(new URL(href).pathname.slice(1))!;
     expect(guide).toContain("docker compose up -d --wait");

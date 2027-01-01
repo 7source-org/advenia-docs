@@ -38,6 +38,9 @@ const securityHeaders = [
 const config = {
     reactStrictMode: true,
     poweredByHeader: false,
+    // AGENTS.md is written by hand; `next dev` must not edit it.
+    agentRules: false,
+    experimental: { agentUpgrade: false },
     async redirects() {
         return redirectRegistry.redirects.map((entry) => ({
             source: entry.source,

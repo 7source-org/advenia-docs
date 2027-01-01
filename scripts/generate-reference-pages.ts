@@ -135,19 +135,19 @@ function buildIndexBody(locale: RouteLocale): string {
     const prefix = `/${locale}/docs`;
     const introByLocale: Record<RouteLocale, string[]> = {
         en: [
-            `This section documents Advenia's complete read-only API contract extracted locally from revision \`${MANIFEST.sourceRevision.slice(0, 7)}\` (checksum \`${MANIFEST.reconciledSha256.slice(0, 12)}\`)—covering **${MANIFEST.operationCount} operations** across **${MANIFEST.tagCount} resource groups** plus **${MANIFEST.webhookCount} signed outgoing webhook events**.`,
+            `This section documents Advenia's complete read-only API contract, covering **${MANIFEST.operationCount} operations** across **${MANIFEST.tagCount} resource groups** plus **${MANIFEST.webhookCount} signed outgoing webhook events**.`,
             "",
             "- Copyable **cURL**, **JavaScript**, **TypeScript**, and **Python** examples designed for your own environment.",
             "- Strictly read-only: this site never asks for your credentials and never executes live API requests from your browser.",
         ],
         pt: [
-            `Esta seção documenta o contrato completo e somente leitura da API do Advenia extraído localmente da revisão \`${MANIFEST.sourceRevision.slice(0, 7)}\` (checksum \`${MANIFEST.reconciledSha256.slice(0, 12)}\`) — cobrindo **${MANIFEST.operationCount} operações** em **${MANIFEST.tagCount} grupos de recursos** e **${MANIFEST.webhookCount} eventos assinados de webhooks enviados**.`,
+            `Esta seção documenta o contrato completo e somente leitura da API do Advenia, com **${MANIFEST.operationCount} operações** em **${MANIFEST.tagCount} grupos de recursos** e **${MANIFEST.webhookCount} eventos assinados de webhooks enviados**.`,
             "",
             "- Exemplos copiáveis em **cURL**, **JavaScript**, **TypeScript** e **Python** preparados para o seu próprio ambiente.",
             "- Estritamente somente leitura: este site nunca pede suas credenciais e nunca executa requisições reais pelo navegador.",
         ],
         es: [
-            `Esta sección documenta el contrato completo y de solo lectura de la API de Advenia extraído localmente de la revisión \`${MANIFEST.sourceRevision.slice(0, 7)}\` (checksum \`${MANIFEST.reconciledSha256.slice(0, 12)}\`): cubre **${MANIFEST.operationCount} operaciones** en **${MANIFEST.tagCount} grupos de recursos** más **${MANIFEST.webhookCount} eventos firmados de webhooks salientes**.`,
+            `Esta sección documenta el contrato completo y de solo lectura de la API de Advenia, con **${MANIFEST.operationCount} operaciones** en **${MANIFEST.tagCount} grupos de recursos** más **${MANIFEST.webhookCount} eventos firmados de webhooks salientes**.`,
             "",
             "- Ejemplos copiables en **cURL**, **JavaScript**, **TypeScript** y **Python** listos para tu propio entorno.",
             "- Estrictamente de solo lectura: este sitio nunca solicita tus credenciales ni ejecuta solicitudes reales desde el navegador.",
@@ -209,20 +209,19 @@ function main() {
         en: {
             slug: "reference",
             title: "Reference",
-            description:
-                "Read-only, release-matched API operations, parameters, data types, responses, errors, and outgoing webhook payloads for Advenia.",
+            description: "Read-only API operations, parameters, data types, responses, errors, and outgoing webhook payloads for Advenia.",
         },
         pt: {
             slug: "referencia",
             title: "Referência",
             description:
-                "Operações da API somente leitura por versão verificada, parâmetros, tipos de dados, respostas, erros e payloads de webhooks enviados pelo Advenia.",
+                "Operações da API somente leitura, parâmetros, tipos de dados, respostas, erros e payloads de webhooks enviados pelo Advenia.",
         },
         es: {
             slug: "referencia",
             title: "Referencia",
             description:
-                "Operaciones de la API de solo lectura por versión verificada, parámetros, tipos de datos, respuestas, errores y payloads de webhooks salientes de Advenia.",
+                "Operaciones de la API de solo lectura, parámetros, tipos de datos, respuestas, errores y payloads de webhooks salientes de Advenia.",
         },
     };
 

@@ -4,7 +4,7 @@ slug: administradores-da-instalacao/arquitetura-dimensionamento-e-custos
 title: Arquitetura, dimensionamento, hospedagem e responsabilidades
 description: Avalie a arquitetura auto-hospedada do Advenia, o dimensionamento de servidor, as opções de hospedagem, os custos operacionais recorrentes e as responsabilidades do administrador da instalação antes de implantar.
 release: "0.1.0"
-sourceHash: "eb7429efe16f"
+sourceHash: "049eb4ebe4e2"
 ---
 
 ## Objetivo [#goal]
@@ -25,7 +25,7 @@ Nenhuma conta no Advenia é necessária para o planejamento. Após a implantaç�
 
 O Advenia é um **monólito API-first** projetado para ser simples de auto-hospedar em um único servidor e escalar com clareza para banco gerenciado, armazenamento privado de objetos e múltiplas réplicas quando necessário:
 
-| Componente                | Tecnologia na versão `0.1.0`                                                        | Papel e observações operacionais                                                                                                                                                 |
+| Componente                | Tecnologia                                                                          | Papel e observações operacionais                                                                                                                                                 |
 | ------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Aplicação web e API       | Next.js 16 (`output: standalone`), React 19, Node.js 24                             | Serve interface, Server Actions, Better Auth (`/api/auth/*`), API REST versionada (`/api/v1/*`), verificações de integridade e métricas Prometheus em uma única imagem stateless |
 | Banco de dados e filas    | PostgreSQL 18 (Prisma 7) + `pg-boss` + `rate-limiter-flexible`                      | Fonte única de verdade para todas as igrejas, sessões, auditoria, limites de taxa atômicos e filas duráveis — sem Redis nem broker externo                                       |

@@ -4,7 +4,7 @@ slug: administradores-de-instalacion/arquitectura-dimensionamiento-y-costos
 title: Arquitectura, dimensionamiento, hospedaje y responsabilidades
 description: Evalúa la arquitectura autohospedada de Advenia, el dimensionamiento de servidores, las opciones de hospedaje, los costos operativos recurrentes y las responsabilidades del administrador de la instalación antes de desplegar.
 release: "0.1.0"
-sourceHash: "eb7429efe16f"
+sourceHash: "049eb4ebe4e2"
 ---
 
 ## Objetivo [#goal]
@@ -25,7 +25,7 @@ No se requiere cuenta de Advenia para la planificación. Tras el despliegue, el 
 
 Advenia es un **monolito API-first** diseñado para autohospedarse de forma sencilla en un solo servidor y escalar limpiamente a bases de datos administradas, almacenamiento privado de objetos y múltiples réplicas cuando se necesite:
 
-| Componente                 | Tecnología en `0.1.0`                                                               | Rol y notas operativas                                                                                                                                                |
+| Componente                 | Tecnología                                                                          | Rol y notas operativas                                                                                                                                                |
 | -------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Aplicación web y API       | Next.js 16 (`output: standalone`), React 19, Node.js 24                             | Sirve interfaz, Server Actions, Better Auth (`/api/auth/*`), API REST versionada (`/api/v1/*`), sondas de salud y métricas Prometheus desde una sola imagen stateless |
 | Base de datos y colas      | PostgreSQL 18 (Prisma 7) + `pg-boss` + `rate-limiter-flexible`                      | Fuente única de verdad para todas las iglesias, sesiones, auditoría, límites de tasa atómicos y colas durables — sin Redis ni bróker externo                          |

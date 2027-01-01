@@ -118,6 +118,11 @@ export function findAvoidedGlossaryTerms(text: string, locale: RouteLocale, glos
     return matches;
 }
 
+/** The guides describe Advenia, not one release. `release` stays in the frontmatter for the checks only. */
+export function findProductVersionMentions(text: string): string[] {
+    return text.match(/\badvenia(?:`?:| v?)\d[\w.-]*|`v?\d+\.\d+\.\d+`/gi) ?? [];
+}
+
 function checkAvoidedGlossaryTerms(doc: EditorialPageDocument, glossary: EditorialGlossary): string[] {
     const prose = stripCodeBlocks(doc.body);
     return findAvoidedGlossaryTerms(prose, doc.locale, glossary).map(
@@ -147,6 +152,10 @@ export function validateEditorialParity(input: EditorialParityInput): EditorialP
             errors.push(`Page "${page.pageId}" (${page.locale}) is missing a verified Advenia release label.`);
         } else if (page.release !== input.expectedRelease) {
             errors.push(`Page "${page.pageId}" (${page.locale}) declares release "${page.release}", expected "${input.expectedRelease}".`);
+        }
+
+        for (const mention of findProductVersionMentions(`${page.title}\n${page.description}\n${page.body}`)) {
+            errors.push(`Page "${page.pageId}" (${page.locale}) names a product version: "${mention}".`);
         }
 
         const tagged = extractTaggedPassages(page.body);

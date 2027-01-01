@@ -4,7 +4,7 @@ slug: instalacion
 title: Instalación
 description: Despliega una instalación autohospedada de Advenia con tres recetas probadas, configura HTTPS, correo y WhatsApp opcional, verifica las sondas de salud e invita al primer administrador de la iglesia.
 release: "0.1.0"
-sourceHash: "f00c0b61d9f3"
+sourceHash: "d6df88557099"
 ---
 
 ## Objetivo [#goal]
@@ -15,7 +15,7 @@ Desplegar una **instalación** autohospedada verificada de Advenia mediante una 
 
 Antes de desplegar una instalación autohospedada, confirma que cuentas con:
 
-- **Advenia 0.1.0:** Los servidores usan las imágenes de contenedor publicadas en Docker Hub como [`7source/advenia`](https://hub.docker.com/r/7source/advenia), para Intel/AMD (`linux/amd64`) y ARM (`linux/arm64`). Solo el desarrollo local necesita el código fuente, en la etiqueta `v0.1.0`.
+- **Advenia:** Los servidores usan las imágenes de contenedor publicadas en Docker Hub como [`7source/advenia`](https://hub.docker.com/r/7source/advenia), para Intel/AMD (`linux/amd64`) y ARM (`linux/arm64`). Solo el desarrollo local necesita el código fuente.
 - **Herramientas de ejecución:**
     - **Desarrollo local:** Node.js `>=24` (con npm `>=11`) y Docker Engine con Docker Compose v2.
     - **Servidor de producción:** Un servidor Linux (mínimo 2 vCPU / 2–4 GB de RAM para una iglesia pequeña) con Docker Engine y Docker Compose v2, o un host de contenedores conectado a PostgreSQL 18 administrado y un bucket privado compatible con S3.
@@ -83,11 +83,11 @@ Usa esta receta para ejecutar Advenia, PostgreSQL 18, almacenamiento S3 privado 
 
 ### 2. Descarga las imágenes de migración y ejecución [#build-docker-images]
 
-Cada versión tiene dos imágenes con el mismo número: la de la aplicación y la que aplica las migraciones de la base de datos.
+Advenia tiene dos imágenes: la de la aplicación y la que aplica las migraciones de la base de datos.
 
 ```bash
-docker pull 7source/advenia:0.1.0
-docker pull 7source/advenia:0.1.0-migrate
+docker pull 7source/advenia:latest
+docker pull 7source/advenia:latest-migrate
 ```
 
 Todos los ajustes se leen cuando el contenedor arranca, incluidos los `NEXT_PUBLIC_*`. Por eso la misma imagen sirve para cualquier dominio y nombre, sin compilar nada.
@@ -189,7 +189,7 @@ services:
               target: /etc/seaweedfs/s3.json
 
     migrate:
-        image: 7source/advenia:0.1.0-migrate
+        image: 7source/advenia:latest-migrate
         profiles: ["ops"]
         env_file: .env.production
         depends_on:
@@ -197,7 +197,7 @@ services:
                 condition: service_healthy
 
     app:
-        image: 7source/advenia:0.1.0
+        image: 7source/advenia:latest
         restart: unless-stopped
         stop_grace_period: 35s
         env_file: .env.production
@@ -338,7 +338,7 @@ Usa esta receta cuando despliegues contenedores de Advenia contra un PostgreSQL 
 
     ```bash
     # 1. Job de migración previo al despliegue (o initContainer/Job en Kubernetes)
-    docker run --rm --env-file .env.production 7source/advenia:0.1.0-migrate
+    docker run --rm --env-file .env.production 7source/advenia:latest-migrate
 
     # 2. Réplica(s) web — desactiva el worker interno al ejecutar varias réplicas web
     docker run -d --name advenia-web --restart unless-stopped \
@@ -346,14 +346,14 @@ Usa esta receta cuando despliegues contenedores de Advenia contra un PostgreSQL 
       --env-file .env.production \
       -e JOBS_WORKER_ENABLED=false \
       -p 127.0.0.1:3000:3000 \
-      7source/advenia:0.1.0
+      7source/advenia:latest
 
     # 3. Worker dedicado en segundo plano (misma imagen con worker activado)
     docker run -d --name advenia-worker --restart unless-stopped \
       --stop-timeout 35 \
       --env-file .env.production \
       -e JOBS_WORKER_ENABLED=true \
-      7source/advenia:0.1.0
+      7source/advenia:latest
     ```
 
     Si ejecutas un solo contenedor contra PostgreSQL y S3 administrados, omite el paso 3 y deja `JOBS_WORKER_ENABLED=true` en ese contenedor.

@@ -24,7 +24,7 @@ No Advenia account is required for planning. Once deployed, the **Instance admin
 
 Advenia is an **API-first monolith** designed to stay simple to self-host on a single server while scaling cleanly to managed databases, private object storage, and multiple container replicas when needed:
 
-| Component              | Technology in `0.1.0`                                                               | Role and operational notes                                                                                                                                          |
+| Component              | Technology                                                                          | Role and operational notes                                                                                                                                          |
 | ---------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Web & API application  | Next.js 16 (`output: standalone`), React 19, Node.js 24                             | Serves UI, Server Actions, Better Auth (`/api/auth/*`), versioned REST API (`/api/v1/*`), health probes, and Prometheus metrics from one stateless image            |
 | Database & job queue   | PostgreSQL 18 (Prisma 7) + `pg-boss` + `rate-limiter-flexible`                      | Single source of truth for all Churches, sessions, audit logs, atomic rate limits, and durable background job queues—no Redis or external broker needed             |

@@ -4,7 +4,7 @@ slug: desarrolladores-e-integraciones/autenticacion-permisos-y-errores
 title: Autenticación, permisos, paginación, errores y buenas prácticas
 description: Comprende cómo interactúan los alcances de clave de API y los roles por iglesia, cómo funcionan filtros y paginación, cómo distinguir errores de acceso de listas vacías y prácticas de versionado.
 release: "0.1.0"
-sourceHash: "bbcf006e6e4b"
+sourceHash: "6767b6c00350"
 ---
 
 ## Autenticación y alcances de la clave de API [#authentication]
@@ -194,7 +194,7 @@ def classify_services_call(base_url: str, church_id: str, month: str, api_key: s
 
 - Todos los endpoints de la aplicación están versionados explícitamente bajo `/api/v1`.
 - Los campos adicionales en respuestas JSON no rompen compatibilidad: ignora propiedades desconocidas al analizar respuestas para que las actualizaciones de Advenia funcionen sin interrupciones.
-- Cada guía y página de [Referencia](/es/docs/referencia) muestra la versión verificada de Advenia y la revisión/checksum del contrato OpenAPI para alinear tu cliente con la versión de tu instalación.
+- Cada guía y página de [Referencia](/es/docs/referencia) sigue el contrato OpenAPI de Advenia.
 
 ## Buenas prácticas de integración [#best-practices]
 

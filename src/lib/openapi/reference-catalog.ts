@@ -597,7 +597,7 @@ export const REFERENCE_GROUPS: readonly ReferenceGroupDefinition[] = [
                 title: "Outgoing webhook payloads",
                 description:
                     "Complete catalog of all 37 signed Standard Webhooks events sent by Advenia, including headers, JSON envelopes, and data schemas.",
-                intro: "Every outgoing event delivered by Advenia to a Church's subscribed webhook endpoints—reconciled directly against `WEBHOOK_EVENTS` and `webhook.test` in the verified release. All deliveries use Standard Webhooks signing headers (`webhook-id`, `webhook-timestamp`, `webhook-signature`).",
+                intro: "Every outgoing event delivered by Advenia to a Church's subscribed webhook endpoints—reconciled directly against `WEBHOOK_EVENTS` and `webhook.test`. All deliveries use Standard Webhooks signing headers (`webhook-id`, `webhook-timestamp`, `webhook-signature`).",
                 authNote:
                     "Verify `webhook-signature` (`v1,<base64 HMAC-SHA256>`) against the raw request body using your endpoint's `whsec_...` secret before trusting any payload, and respond `2xx` within 10 seconds.",
             },
@@ -606,7 +606,7 @@ export const REFERENCE_GROUPS: readonly ReferenceGroupDefinition[] = [
                 title: "Payloads de webhooks enviados",
                 description:
                     "Catálogo completo de todos os 37 eventos assinados no padrão Standard Webhooks enviados pelo Advenia, com cabeçalhos, envelopes JSON e esquemas de dados.",
-                intro: "Todos os eventos de saída entregues pelo Advenia aos endpoints de webhook da igreja — reconciliados diretamente com `WEBHOOK_EVENTS` e `webhook.test` na versão verificada. Todas as entregas usam cabeçalhos Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature`).",
+                intro: "Todos os eventos de saída entregues pelo Advenia aos endpoints de webhook da igreja — reconciliados diretamente com `WEBHOOK_EVENTS` e `webhook.test`. Todas as entregas usam cabeçalhos Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature`).",
                 authNote:
                     "Verifique `webhook-signature` (`v1,<base64 HMAC-SHA256>`) sobre o corpo bruto da requisição usando o segredo `whsec_...` do endpoint antes de confiar no payload e responda `2xx` em até 10 segundos.",
             },
@@ -615,7 +615,7 @@ export const REFERENCE_GROUPS: readonly ReferenceGroupDefinition[] = [
                 title: "Payloads de webhooks salientes",
                 description:
                     "Catálogo completo de los 37 eventos firmados bajo Standard Webhooks enviados por Advenia, con encabezados, sobres JSON y esquemas de datos.",
-                intro: "Todos los eventos salientes entregados por Advenia a los endpoints webhook suscritos de una iglesia, reconciliados directamente contra `WEBHOOK_EVENTS` y `webhook.test` en la versión verificada. Todas las entregas usan encabezados Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature`).",
+                intro: "Todos los eventos salientes entregados por Advenia a los endpoints webhook suscritos de una iglesia, reconciliados directamente contra `WEBHOOK_EVENTS` y `webhook.test`. Todas las entregas usan encabezados Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature`).",
                 authNote:
                     "Verifica `webhook-signature` (`v1,<base64 HMAC-SHA256>`) sobre el cuerpo sin procesar usando el secreto `whsec_...` del endpoint antes de confiar en el payload y responde `2xx` en hasta 10 segundos.",
             },

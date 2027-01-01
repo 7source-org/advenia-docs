@@ -8,6 +8,7 @@ import {
     extractScreenshotIds,
     validateEditorialParity,
     type EditorialPageDocument,
+    findProductVersionMentions,
 } from "./parity";
 
 function sha256(content: string): string {
@@ -91,6 +92,13 @@ Bienvenido a la Iglesia Esperanza Central.
         },
     ];
 }
+
+describe("product versions in guides", () => {
+    it("finds versions of Advenia and leaves other numbers alone", () => {
+        expect(findProductVersionMentions("Advenia 0.1.0 and `7source/advenia:0.1.0-migrate`, tag `v0.1.0`")).toHaveLength(3);
+        expect(findProductVersionMentions("PostgreSQL 18, Node.js `24`, `7source/advenia:latest`, `advenia:<new-version>`")).toEqual([]);
+    });
+});
 
 describe("editorial parity, release label, and screenshot freshness checks", () => {
     const release = "0.1.0-pre (baseline ff821e0)";

@@ -4,7 +4,7 @@ slug: administradores-da-instalacao/atualizacoes-e-backups
 title: Atualizações, migrações, backups e recuperação de desastres
 description: Atualize o Advenia com segurança usando migrações de banco de dados, faça backup conjunto de PostgreSQL e S3 privado, ensaie restaurações isoladas e diagnostique falhas de migração ou recuperação incompleta.
 release: "0.1.0"
-sourceHash: "02021f3f5f04"
+sourceHash: "ed54f1a9256c"
 ---
 
 ## Objetivo [#goal]
@@ -138,7 +138,7 @@ Nunca descubra um backup corrompido durante um incidente. Ensaie uma restauraç�
       -e STORAGE_S3_BUCKET="advenia-restore-test" \
       -e JOBS_WORKER_ENABLED=false \
       -p 127.0.0.1:3099:3000 \
-      7source/advenia:0.1.0
+      7source/advenia:latest
 
     curl -fsS http://127.0.0.1:3099/api/health/ready
     # Esperado: {"status":"ok","checks":{"database":"ok","storage":"ok"}}

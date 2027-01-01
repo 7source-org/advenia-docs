@@ -137,7 +137,7 @@ Never discover a corrupt backup during an outage. Rehearse a full restore into a
       -e STORAGE_S3_BUCKET="advenia-restore-test" \
       -e JOBS_WORKER_ENABLED=false \
       -p 127.0.0.1:3099:3000 \
-      7source/advenia:0.1.0
+      7source/advenia:latest
 
     curl -fsS http://127.0.0.1:3099/api/health/ready
     # Expected: {"status":"ok","checks":{"database":"ok","storage":"ok"}}

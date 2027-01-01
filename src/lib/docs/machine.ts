@@ -34,7 +34,7 @@ export function generateDocs() {
     const origin = resolveSiteUrl();
     const pages = loadWorkspaceEditorialDocuments("content/docs").filter((p) => !p.draft);
     for (const locale of ROUTE_LOCALES) {
-        const header = `# Advenia · ${toLanguageTag(locale)} · ${release}\n`;
+        const header = `# Advenia · ${toLanguageTag(locale)}\n`;
         const index = [header],
             full = [header];
         const localized = pages
@@ -72,7 +72,7 @@ export function generateDocs() {
                     const path = `${locale}/markdown/${item.id}.md`;
                     if (!/^[a-z0-9_-]+$/.test(item.id)) throw new Error(path);
                     if (files.has(path)) throw new Error("Duplicate " + path);
-                    const markdown = `# ${item.title}\n\n${item.description}\n\n<${url}> · ${toLanguageTag(locale)} · ${release}\n\n${item.body}\n`;
+                    const markdown = `# ${item.title}\n\n${item.description}\n\n<${url}> · ${toLanguageTag(locale)}\n\n${item.body}\n`;
                     files.set(path, markdown);
                     index.push(`- [${item.title}](${origin}/${path}) — ${item.description}`);
                     full.push(markdown);

@@ -14,7 +14,7 @@ Deploy a verified self-hosted Advenia **Instance** using one of three tested rec
 
 Before deploying a self-hosted Instance, confirm you have:
 
-- **Advenia 0.1.0:** Servers use the container images published on Docker Hub as [`7source/advenia`](https://hub.docker.com/r/7source/advenia), for Intel/AMD (`linux/amd64`) and ARM (`linux/arm64`). Only local development needs the source, at the `v0.1.0` tag.
+- **Advenia:** Servers use the container images published on Docker Hub as [`7source/advenia`](https://hub.docker.com/r/7source/advenia), for Intel/AMD (`linux/amd64`) and ARM (`linux/arm64`). Only local development needs the source.
 - **Runtime toolchain:**
     - **Local development:** Node.js `>=24` (with npm `>=11`) and Docker Engine with Docker Compose v2.
     - **Production server:** A Linux server (2 vCPU / 2–4 GB RAM minimum for a small Church) with Docker Engine and Docker Compose v2, or a container host connected to managed PostgreSQL 18 and a private S3-compatible bucket.
@@ -82,11 +82,11 @@ Use this recipe to run Advenia, PostgreSQL 18, private SeaweedFS S3 storage, and
 
 ### 2. Get the migration and runtime images [#build-docker-images]
 
-Each release has two images of the same version: the application and the one that applies its database migrations.
+Advenia has two images: the application and the one that applies its database migrations.
 
 ```bash
-docker pull 7source/advenia:0.1.0
-docker pull 7source/advenia:0.1.0-migrate
+docker pull 7source/advenia:latest
+docker pull 7source/advenia:latest-migrate
 ```
 
 Every setting is read when the container starts, `NEXT_PUBLIC_*` included, so the same image serves any domain and name. There is nothing to build.
@@ -188,7 +188,7 @@ services:
               target: /etc/seaweedfs/s3.json
 
     migrate:
-        image: 7source/advenia:0.1.0-migrate
+        image: 7source/advenia:latest-migrate
         profiles: ["ops"]
         env_file: .env.production
         depends_on:
@@ -196,7 +196,7 @@ services:
                 condition: service_healthy
 
     app:
-        image: 7source/advenia:0.1.0
+        image: 7source/advenia:latest
         restart: unless-stopped
         stop_grace_period: 35s
         env_file: .env.production
@@ -337,7 +337,7 @@ Use this recipe when running Advenia containers against a managed PostgreSQL dat
 
     ```bash
     # 1. Pre-deploy migration job (or Kubernetes initContainer/Job)
-    docker run --rm --env-file .env.production 7source/advenia:0.1.0-migrate
+    docker run --rm --env-file .env.production 7source/advenia:latest-migrate
 
     # 2. Web replica(s) — disable in-process worker when running multiple web replicas
     docker run -d --name advenia-web --restart unless-stopped \
@@ -345,14 +345,14 @@ Use this recipe when running Advenia containers against a managed PostgreSQL dat
       --env-file .env.production \
       -e JOBS_WORKER_ENABLED=false \
       -p 127.0.0.1:3000:3000 \
-      7source/advenia:0.1.0
+      7source/advenia:latest
 
     # 3. Dedicated background worker (same image, worker enabled)
     docker run -d --name advenia-worker --restart unless-stopped \
       --stop-timeout 35 \
       --env-file .env.production \
       -e JOBS_WORKER_ENABLED=true \
-      7source/advenia:0.1.0
+      7source/advenia:latest
     ```
 
     If you run only a single container against managed PostgreSQL and S3, skip step 3 and keep `JOBS_WORKER_ENABLED=true` on the single container.
