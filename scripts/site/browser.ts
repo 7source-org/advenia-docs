@@ -214,6 +214,10 @@ async function scan(page: Page, paths: string[]) {
     for (const path of paths) {
         await page.setViewportSize(PHONE);
         await page.goto(path, { waitUntil: "networkidle" });
+        // The switches of the API reference get their names from the scripts. The scan reports those that never do.
+        await page
+            .waitForFunction(() => !document.querySelector('[role="switch"]:not([aria-labelledby], [aria-label])'), null, { timeout: 5000 })
+            .catch(() => undefined);
         const pause = page.locator(".pause-button").first();
         if (await pause.count()) await pause.click();
         await page.evaluate(() => {
