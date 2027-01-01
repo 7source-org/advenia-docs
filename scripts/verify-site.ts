@@ -1,4 +1,5 @@
 import { parseArgs } from "node:util";
+import { waitForSite } from "../src/lib/verification/http-checks";
 import { deploymentHeaders } from "./deployment-context";
 import { verifyInBrowser } from "./site/browser";
 import { verifyPages } from "./site/pages";
@@ -13,6 +14,7 @@ async function main() {
     const baseUrl = local?.baseUrl ?? new URL(values["base-url"]!).origin;
     try {
         const site = { baseUrl, headers: deploymentHeaders(baseUrl) };
+        await waitForSite(site);
         const results = await Promise.allSettled([verifyPages(site), verifyInBrowser(baseUrl)]);
         for (const result of results) {
             if (result.status === "fulfilled") console.log(result.value);
