@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Next.js and Fumadocs
+.next/
+.source/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+artifacts/
+
+# Agent worktrees and local settings
+.claude/worktrees/
+.claude/settings.local.json
+
+# Generated machine-readable Docs
+public/??/markdown/
+public/??/llms*.txt
+
+# Optional local directory or planning link
+/.scratch

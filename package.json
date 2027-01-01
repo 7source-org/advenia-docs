@@ -1,0 +1,110 @@
+{
+    "name": "advenia-docs",
+    "version": "0.1.0",
+    "private": true,
+    "license": "Apache-2.0",
+    "engines": {
+        "node": ">=24"
+    },
+    "devEngines": {
+        "packageManager": {
+            "name": "npm",
+            "version": ">=11",
+            "onFail": "error"
+        }
+    },
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit",
+        "lint:md": "markdownlint-cli2 \"**/*.md\"",
+        "lint:md:fix": "markdownlint-cli2 --fix \"**/*.md\"",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "test:watch": "vitest --project unit",
+        "prepare": "husky",
+        "test": "vitest run --project unit --coverage --passWithNoTests",
+        "test:unit": "vitest run --project unit --passWithNoTests",
+        "capture:screenshots": "tsx scripts/capture-screenshots.ts",
+        "extract:openapi": "tsx scripts/extract-openapi.ts",
+        "generate:reference": "tsx scripts/generate-reference-pages.ts",
+        "verify:openapi": "tsx scripts/verify-openapi.ts",
+        "verify:api-examples": "tsx scripts/verify-api-examples.ts",
+        "verify:editorial": "tsx scripts/verify-editorial.ts",
+        "smoke-test": "tsx scripts/smoke-test.ts",
+        "check": "npm run lint && npm run lint:md && npm run typecheck && npm run format:check && npm run verify:editorial && npm run verify:openapi && npm run verify:docs -- --initialize && npm test",
+        "check:fix": "npm run format && npm run lint:md:fix && npm run lint && npm run typecheck && npm run test:unit",
+        "generate:docs": "tsx scripts/machine-docs.ts --write",
+        "verify:docs": "tsx scripts/machine-docs.ts",
+        "prebuild": "npm run generate:docs",
+        "predev": "npm run generate:docs"
+    },
+    "lint-staged": {
+        "*.{ts,tsx,js,jsx,mjs,mts,cjs,cts}": [
+            "eslint --fix --no-warn-ignored",
+            "prettier --write"
+        ],
+        "*.{json,jsonc,css,yml,yaml,mdx}": [
+            "prettier --write"
+        ],
+        "*.md": [
+            "prettier --write",
+            "markdownlint-cli2 --fix"
+        ]
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "@eslint/compat": "^2.1.1",
+        "@eslint/js": "^10.0.1",
+        "@fumadocs/json-schema": "^0.3.11",
+        "@next/eslint-plugin-next": "^16.5.2",
+        "@tailwindcss/postcss": "^4.3.5",
+        "@types/mdx": "^2.0.14",
+        "@types/node": "24.1.0",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@typescript-eslint/eslint-plugin": "^8.72.1",
+        "@typescript-eslint/parser": "^8.72.1",
+        "@vitest/coverage-v8": "^5.1.0",
+        "@vitest/eslint-plugin": "^1.6.28",
+        "axe-core": "^4.14.1",
+        "eslint": "^10.14.0",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-jsx-a11y": "^6.10.2",
+        "eslint-plugin-react": "^7.37.5",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "globals": "^17.14.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.6.0",
+        "markdownlint-cli2": "^0.24.0",
+        "playwright": "^1.66.0",
+        "postcss": "^8.5.35",
+        "prettier": "^3.9.10",
+        "tailwindcss": "^4.3.5",
+        "tsx": "^4.23.16",
+        "typescript": "6.0.3",
+        "vitest": "^5.1.0"
+    },
+    "overrides": {
+        "eslint-plugin-react": {
+            "eslint": "$eslint"
+        },
+        "eslint-plugin-jsx-a11y": {
+            "eslint": "$eslint"
+        },
+        "katex": "^0.19.1"
+    },
+    "dependencies": {
+        "fumadocs-core": "^17.0.1",
+        "fumadocs-mdx": "^16.1.4",
+        "fumadocs-openapi": "^13.0.0",
+        "fumadocs-ui": "^17.0.1",
+        "next": "^16.5.2",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "zod": "^4.6.7"
+    }
+}

@@ -1,0 +1,30 @@
+{
+    "config": {
+        "default": true,
+        // long lines are unavoidable in tables — don't fail on them
+        "MD013": false,
+        // only flag duplicate headings among siblings (the same subheading under different sections is expected)
+        "MD024": { "siblings_only": true },
+        // nested lists indented with 4 spaces (the project's .editorconfig), not 2
+        "MD007": { "indent": 4 },
+        // inline HTML is allowed (badges, <details>, etc.)
+        "MD033": false,
+        // the first line isn't always an H1: AGENTS.md starts with the block next dev writes, and partial templates
+        "MD041": false,
+        // spaces after list markers are Prettier's: it aligns the items of lists with 10 or more ("1.  " / "10. ")
+        "MD030": false,
+    },
+    "ignores": [
+        "node_modules/**",
+        ".next/**",
+        ".source/**",
+        "coverage/**",
+        "public/??/markdown/**",
+        "playwright-report/**",
+        "test-results/**",
+        ".claude/worktrees/**",
+        // Skills installed from mattpocock/skills by `npx skills`, kept byte-identical with upstream (.agents/skills/README.md)
+        ".agents/skills/*/**",
+        ".claude/skills/**",
+    ],
+}

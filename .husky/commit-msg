@@ -1,0 +1,6 @@
+if git rev-parse --verify --quiet MERGE_HEAD >/dev/null; then
+    echo "Merge commits are disabled. Abort the merge and rebase your topic branch." >&2
+    exit 1
+fi
+
+npx --no-install commitlint --edit "$1"

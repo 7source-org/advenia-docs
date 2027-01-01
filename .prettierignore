@@ -1,0 +1,27 @@
+# Generated files
+node_modules/
+.next/
+.source/
+out/
+coverage/
+playwright-report/
+test-results/
+next-env.d.ts
+package-lock.json
+
+# Next.js rewrites the generated block in AGENTS.md
+AGENTS.md
+
+# Skills and the lockfile are maintained by the skills CLI
+.agents/skills/*/
+.claude/skills/
+skills-lock.json
+
+# Local agent checkouts
+.claude/worktrees/
+
+# Generated machine-readable Docs
+public/??/markdown/
+public/??/llms*.txt
+
+.scratch

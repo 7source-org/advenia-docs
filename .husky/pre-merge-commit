@@ -1,0 +1,2 @@
+echo "Merge commits are disabled. Rebase your topic branch and fast-forward main." >&2
+exit 1
