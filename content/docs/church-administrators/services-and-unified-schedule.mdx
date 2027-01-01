@@ -1,0 +1,167 @@
+---
+pageId: church-administrators-services-and-unified-schedule
+slug: church-administrators/services-and-unified-schedule
+title: Planning Services, weekly series, and the Unified Schedule
+description: Create one-time Services and recurring weekly Service series, check affected dates when one occurrence differs, assign participating Ministries and coverage targets, monitor Ministry Schedules, and generate the Unified Schedule.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Plan your Church's calendar on **Services**—creating both one-time **Services** (such as **Youth Vespers**) and recurring **Weekly Service series** (such as **Sabbath Divine Worship**), adjusting single occurrences without breaking the rest of the series, selecting participating **Ministries and Positions**, following every Ministry's **Schedules**, and generating the **Unified Schedule** and printable notice-board PDFs.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in as a **Church administrator** (such as **Helena Rocha** at **Hope Central Church**).
+- Your Church's **Time zone** is verified in **Church settings**, and your **Ministries** are already created.
+
+## Permissions [#permissions]
+
+Only **Church administrators** can create, edit, cancel, reopen, or delete **Services** and **Weekly Service series**, assign participating Ministries, and generate month-wide notice-board sheets (**Every Ministry** or **Every Service of the month**). **Ministry leaders** view **Services** read-only so they know which gatherings need Schedules.
+
+## Step-by-step instructions [#steps]
+
+### 1. Create a one-time Service [#one-time-service]
+
+Use a one-time Service for special programs such as **Youth Vespers** (`Friday, 19:30–21:00`):
+
+1. Select **Services** in the left sidebar, then select **New Service** in the top-right corner.
+2. Enter **Name** (for example, **Youth Vespers**), **Date**, **Start time** (`19:30`), and **End time** (`21:00`). Tick **Ends the next day** only for overnight gatherings. Local hours automatically use your Church's time zone (`America/Sao_Paulo`).
+3. Under **Ministries and Positions**, select **Add Ministry** for each team serving (for example, **Sound & Media** and **Music**).
+    - Advenia fills in each Position's **Default** coverage target (for example, `Audio desk (1)`, `Projection (1)`, `Piano (1)`, `Praise team (2)`). Adjust a Position's **Coverage target** if this special Service needs more or fewer people (`Custom target`), or click **Reset** to return to the default.
+4. Select **Create Service**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-services"
+    locale="en"
+    alt="Services page for Helena Rocha at Hope Central Church showing the New Service button, January 2027 calendar with service counts, Services this month list with Sabbath Divine Worship, participating Ministries and Positions badges, and Edit, Cancel Service, and Delete Service buttons."
+    caption="Services calendar and monthly plan for Hope Central Church showing participating Ministries, per-Position coverage targets, and lifecycle actions."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 11,
+            label: "New Service",
+            description: "Creates a one-time Service with date, local hours, and participating Ministries and Positions.",
+        },
+        {
+            number: 2,
+            x: 95,
+            y: 28,
+            label: "Monthly calendar",
+            description: "Shows how many Services are planned on each date; use the arrows to browse other months.",
+        },
+        {
+            number: 3,
+            x: 49,
+            y: 79,
+            label: "Participating Ministries and Positions",
+            description:
+                "Displays every planned Ministry and its Position coverage targets—each appears automatically on leaders' Schedules.",
+        },
+        {
+            number: 4,
+            x: 42,
+            y: 84,
+            label: "Edit, Cancel Service, and Delete Service",
+            description: "Adjust one occurrence (creating a Series exception), cancel while preserving history, or delete a Service.",
+        },
+    ]}
+/>
+
+### 2. Create and maintain a recurring Weekly Service series [#weekly-series]
+
+Use a **Weekly Service series** for regular weekly gatherings such as **Sabbath Divine Worship** (`Saturday, 10:45–12:15`):
+
+1. Scroll to **Weekly Service series** on **Services** and select **New weekly series**.
+2. Choose **Start from** (suggestions such as **Sabbath worship**, **Wednesday worship**, **Sunday worship**, or **Custom pattern**), set **Name**, **Weekday**, **Start time**, **End time**, and **Effective start date**.
+3. Under **Ministries and Positions**, add the Ministries expected every week (for example, **Sound & Media**, **Welcome**, **Music**, and **Preaching**) and verify each **Series target**.
+4. Select **Create series**. Advenia generates weekly occurrences automatically as you browse future months.
+5. **Checking affected dates when one occurrence differs:**
+    - **Change only one date (for example, a special Sabbath starting at `10:00` or adding an extra Ministry):** Find that specific date under **Services this month** and select **Edit**. Notice the message _Changes apply to this occurrence._ Save your changes—that single date becomes a **Series exception**, leaving every other Saturday untouched. Remember that an occurrence keeps its original Monday-to-Sunday week within the series even if you move its date.
+    - **Change every future occurrence from a chosen date forward:** Click **Edit** on the series under **Weekly Service series**, choose the **Effective date**, adjust hours or Ministries, and save. Notice _Changes apply from the effective date while keeping individual exceptions._ Check **Services this month** across the transition date to verify that earlier dates and any **Series exception** stayed intact while later dates updated cleanly.
+    - **Temporarily stop a weekly series (for example, during camp meeting):** Select **Pause** on the series, set the **Pause date** (and an optional **Restart date**). Future occurrences that follow only the series are hidden, while individually edited or cancelled Services stay visible. Select **Resume** whenever you want to restart earlier.
+
+### 3. Follow Ministry Schedules across the Church [#follow-schedules]
+
+Once Services are planned, each participating Ministry automatically appears on **Schedules** for its **Ministry leaders**:
+
+1. Check **Home → Ministry attention** (both **Ministries you lead** and **Other church ministries**) to spot **No schedule**, private **Drafts**, **Vacant** slots, **Declined** Assignments, **Overdue** responses, or **Conflicts** over the next 4 weeks.
+2. Open **Schedules** in the left sidebar to see every Service of the month and the status badge (`No schedule`, `Draft`, or `Published`) for every participating Ministry.
+3. Because you are a **Church administrator**, you can open any Ministry's Draft or published Schedule to help cover for an absent leader—or coordinate directly with the appointed Ministry leader (such as **Rafael Mendes** or **Camila Silva**) so they publish on time.
+
+### 4. Open and print the Unified Schedule [#unified-schedule]
+
+The **Unified Schedule** gathers every **Published** Schedule of one Service into a single view across all Ministries (it has no Draft/Published state of its own):
+
+1. Open **Schedules** in the left sidebar and click the **Service name** (for example, **Sabbath Divine Worship**).
+2. Review every published Ministry card side by side (**Music**, **Preaching**, **Sound & Media**, **Welcome**), checking for any **Open** vacancies or a **These Ministries have not published** banner at the bottom.
+3. In the **Notice board** panel at the top, select **Download PDF** to download the single-Service A4 notice-board sheet (names only—never personal confirmation statuses, so it is safe to pin on the church wall).
+4. To print the whole month at once, return to **Schedules**, select **Notice board** in the top-right corner, choose **Every Ministry** (one sheet per Ministry) or **Every Service of the month** (one Unified Schedule per Service), review any unpublished warning, and select **Download PDF**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-unified-schedule"
+    locale="en"
+    alt="Unified Schedule page for Sabbath Divine Worship at Hope Central Church showing Back to Schedules, Notice board Download PDF panel, and published cards for Music, Preaching, Sound & Media, and Welcome including Open slots."
+    caption="Unified Schedule for Sabbath Divine Worship bringing all four published Ministries together with the one-click Notice board Download PDF panel."
+    annotations={[
+        {
+            number: 1,
+            x: 24,
+            y: 11,
+            label: "Back to Schedules",
+            description: "Returns to the monthly Schedules overview preserving the selected month.",
+        },
+        {
+            number: 2,
+            x: 93,
+            y: 30,
+            label: "Notice board Download PDF",
+            description: "Generates an A4 printable Unified Schedule sheet with names only (never individual response statuses).",
+        },
+        {
+            number: 3,
+            x: 38,
+            y: 50,
+            label: "Published Ministries side by side",
+            description:
+                "Shows Music, Preaching, Sound & Media, and Welcome together; click any Ministry card header to inspect its Schedule.",
+        },
+        {
+            number: 4,
+            x: 68,
+            y: 75,
+            label: "Open vacancy indicator",
+            description: "Highlights unfilled positions (such as Main entrance after Beatriz Lima declined) before printing.",
+        },
+    ]}
+/>
+
+## Observable success [#observable-success]
+
+- Creating a Service displays **Service created** (or **Service series created**), increments the day's counter on the calendar, and lists the participating Ministries and Position targets under **Services this month**.
+- Editing one occurrence marks it **Series exception** without changing neighboring weeks.
+- Opening the Service name from **Schedules** displays the **Unified Schedule** with every published Ministry card, and **Download PDF** downloads a clean A4 notice-board PDF.
+
+## Common problems and recovery [#common-problems]
+
+- **A Service shows "Time pending" (and leaders cannot publish its Schedules):** Daylight-saving rules in your Church's time zone caused the start or end time to be skipped or repeated (`The start time is skipped` or `occurs twice`). Select **Resolve time** on that Service, pick a valid local time or offered UTC offset, and select **Save time**.
+- **A Service shows "Plan needs review" (and a Ministry leader is blocked from publishing):** A Position used in the Service plan was archived or replaced. Open **Edit** on the Service, review the flagged Positions (`review`), update the plan, and save—then let the Ministry leader move or remove any affected Draft Assignments and publish.
+- **Removing a Ministry from a Service shows "Discard affected Drafts?":** If the Ministry only has a private **Draft**, Advenia asks to confirm **Discard Drafts**. If the Ministry already has a **Published** Schedule on that Service, open the Schedule and select **Remove Schedule** first before removing the Ministry from the Service plan.
+- **I cancelled a Service by mistake and want it back:** Click **Reopen Service** on the cancelled Service. Note that its previously published Schedules come back as **private Drafts**, so leaders (or you) must review and **Publish Schedule** again.
+- **A Ministry is missing from the Unified Schedule or PDF:** Check the **These Ministries have not published** list—only **Published** Schedules appear on the Unified Schedule and notice-board sheets. Ask that Ministry's leader to publish their Draft.
+
+## Next steps [#next-steps]
+
+- Configure response deadlines, reminders, and delivery tracking in [Response deadlines, reminders, and email/WhatsApp delivery](/en/docs/church-administrators/deadlines-reminders-and-delivery).
+- Check Consent and privacy rules before printing notice-board sheets in [Consent, privacy, reports, and Church export for transfers](/en/docs/church-administrators/privacy-reports-and-export).
+
+## Frequently asked questions [#faq]
+
+### What happens to confirmed responses if I edit a Service's time or date? [#faq-edit-service-hours]
+
+If you only rename the Service, existing confirmation responses stay intact. If you change its **date or hours**, published Schedules stay published with the same people, and anyone who was **Pending** or **Confirmed** is notified and asked to respond again for the new time.
+
+### What is the difference between Cancel Service and Delete Service? [#faq-cancel-vs-delete]
+
+**Cancel Service** keeps the Service on the calendar marked **Cancelled** so people know it was cancelled and responses close cleanly (and you can **Reopen Service** later). **Delete Service** removes it completely from the calendar—and for a series occurrence, ensures it will not reappear when reopening the calendar.

@@ -1,0 +1,71 @@
+---
+pageId: reference-churches
+slug: referencia/igrejas-exportacoes-e-importacoes
+title: Igrejas, exportações e importações
+description: Liste contextos de igreja ativos, gerencie igrejas, configure WhatsApp por igreja e execute exportações e importações `.advenia`.
+release: "0.1.0"
+sourceHash: "2788728d50a9"
+---
+
+## Visão geral [#overview]
+
+Descubra as igrejas acessíveis pela sua chave via `GET /api/v1/me/church-contexts`, gerencie configurações e seleção de WhatsApp da igreja, e transfira igrejas com pacotes `.advenia` criptografados.
+
+## Autenticação e permissões [#authentication]
+
+Criar, desativar, excluir ou importar igrejas exige permissão de administrador da instalação (`churches:manage`). Configurações e exportações seguem permissões de administrador da igreja.
+
+## Operações [#operations]
+
+- `GET /api/v1/church-imports`
+- `POST /api/v1/church-imports`
+- `GET /api/v1/church-imports/{importId}`
+- `GET /api/v1/churches`
+- `POST /api/v1/churches`
+- `GET /api/v1/churches/{id}`
+- `PATCH /api/v1/churches/{id}`
+- `DELETE /api/v1/churches/{id}`
+- `GET /api/v1/churches/{id}/assistant`
+- `PATCH /api/v1/churches/{id}/assistant`
+- `GET /api/v1/churches/{id}/assistant/groups`
+- `POST /api/v1/churches/{id}/assistant/groups`
+- `GET /api/v1/churches/{id}/assistant/groups/{groupId}`
+- `PATCH /api/v1/churches/{id}/assistant/groups/{groupId}`
+- `GET /api/v1/churches/{id}/assistant/knowledge/categories`
+- `POST /api/v1/churches/{id}/assistant/knowledge/categories`
+- `GET /api/v1/churches/{id}/assistant/knowledge/categories/{itemId}`
+- `PATCH /api/v1/churches/{id}/assistant/knowledge/categories/{itemId}`
+- `DELETE /api/v1/churches/{id}/assistant/knowledge/categories/{itemId}`
+- `GET /api/v1/churches/{id}/assistant/knowledge/delegates`
+- `POST /api/v1/churches/{id}/assistant/knowledge/delegates`
+- `PATCH /api/v1/churches/{id}/assistant/knowledge/delegates/{itemId}`
+- `DELETE /api/v1/churches/{id}/assistant/knowledge/delegates/{itemId}`
+- `GET /api/v1/churches/{id}/assistant/knowledge/editor`
+- `GET /api/v1/churches/{id}/assistant/knowledge/history`
+- `POST /api/v1/churches/{id}/assistant/knowledge/preview`
+- `GET /api/v1/churches/{id}/assistant/knowledge/sources`
+- `POST /api/v1/churches/{id}/assistant/knowledge/sources`
+- `GET /api/v1/churches/{id}/assistant/knowledge/sources/{itemId}`
+- `PATCH /api/v1/churches/{id}/assistant/knowledge/sources/{itemId}`
+- `DELETE /api/v1/churches/{id}/assistant/knowledge/sources/{itemId}`
+- `POST /api/v1/churches/{id}/assistant/knowledge/sources/{itemId}/approve`
+- `POST /api/v1/churches/{id}/assistant/knowledge/sources/{itemId}/refresh`
+- `GET /api/v1/churches/{id}/assistant/knowledge/usage`
+- `GET /api/v1/churches/{id}/assistant/provider-groups`
+- `GET /api/v1/churches/{id}/assistant/usage`
+- `GET /api/v1/churches/{id}/exports`
+- `POST /api/v1/churches/{id}/exports`
+- `GET /api/v1/churches/{id}/exports/{exportId}`
+- `GET /api/v1/churches/{id}/exports/{exportId}/file`
+- `GET /api/v1/churches/{id}/exports/contents`
+- `GET /api/v1/churches/{id}/whatsapp-settings`
+- `PATCH /api/v1/churches/{id}/whatsapp-settings`
+- `POST /api/v1/churches/{id}/whatsapp-settings/pairing`
+- `GET /api/v1/me/church-contexts`
+- `GET /api/v1/me/knowledge-churches`
+
+<ApiReferenceGroup tag="Churches" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

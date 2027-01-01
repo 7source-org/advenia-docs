@@ -1,0 +1,100 @@
+---
+pageId: getting-started-join-church
+slug: primeiros-passos/entrar-em-uma-igreja
+title: Entrar em uma igreja existente por convite
+description: Abra o e-mail de convite da sua igreja, confirme se está entrando na igreja correta, escolha sua senha ou vincule seu acesso e resolva convites ausentes ou expirados.
+release: "0.1.0"
+sourceHash: "9b5ac67ec586"
+---
+
+## Objetivo [#goal]
+
+Aceitar um **convite** enviado pela sua igreja local (como a **Igreja Esperança Central** em `advenia.example.org`), chegar autenticado na tela inicial da igreja correta e saber como se recuperar se o convite não chegou, expirou ou aponta para a igreja errada.
+
+## Pré-requisitos [#prerequisites]
+
+- A sua igreja já utiliza uma **instalação** do Advenia e um **administrador da igreja** (por exemplo, Helena Rocha) cadastrou você e enviou um **convite** para o seu e-mail.
+- Você tem acesso a essa caixa de e-mail em um navegador no computador.
+
+## Permissões [#permissions]
+
+Você não precisa ter um login prévio no Advenia para receber um convite. Somente um administrador da igreja pode emitir ou reenviar um convite para o seu endereço de e-mail.
+
+## Passo a passo [#steps]
+
+{/* passage:id=invitation-link-intro;meaning=join-by-invitation-link:v1 */}
+Abra o link de convite no e-mail enviado pela sua igreja para confirmar que está entrando na igreja correta antes de definir sua senha.
+{/* /passage */}
+
+1. **Confira o remetente, o endereço web e o nome da igreja.** Abra o e-mail de convite da sua igreja e clique no link recebido. Verifique se o endereço do navegador corresponde ao domínio da instalação da sua igreja (por exemplo, `advenia.example.org`) e se o título exibe exatamente o nome da sua igreja — como **Entre na Igreja Esperança Central pelo Advenia** — junto com quem enviou o convite e a data de expiração.
+2. **Consulte o aviso de privacidade.** Clique em **Ler o aviso de privacidade da igreja** se quiser conferir como a igreja trata dados de contato e escalas. Conforme exibido na página, ao aceitar o convite você registra seu **consentimento** para o uso dos seus dados segundo esse aviso de privacidade.
+3. **Conclua o aceite conforme o seu e-mail já possua ou não um acesso nessa instalação:**
+    - **Se você é novo nessa instalação do Advenia:** Preencha **Escolha uma senha** e **Confirme a senha** e clique em **Aceitar e entrar**.
+    - **Se o seu e-mail já tem um acesso nessa instalação** (por exemplo, você já serve em outra igreja na mesma instalação): Clique em **Entrar para aceitar**, entre com seu e-mail e senha já existentes, confira o resumo indicando que seu nome, foto e contatos são mantidos e clique em **Aceitar**.
+    - **Se outra conta estiver conectada no navegador:** Clique em **Sair** quando solicitado, entre com o e-mail convidado e clique em **Aceitar**.
+4. **Confirme que você chegou à tela inicial da igreja correta.** O Advenia faz o login automaticamente e abre o endereço da sua igreja (como `/esperanca-central`).
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="pt"
+    alt="Início da Igreja Esperança Central mostrando o nome da igreja no topo da barra lateral, a saudação para Lucas Ferreira e as próximas escalações."
+    caption="Resultado observável após aceitar um convite para a Igreja Esperança Central."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Nome da igreja",
+            description:
+                "A igreja em que você está. Quem serve em mais de uma igreja na mesma instalação também vê o seletor de igreja na barra superior.",
+        },
+        {
+            number: 2,
+            x: 34,
+            y: 12,
+            label: "Saudação pessoal",
+            description: "Confirma que você entrou com o seu próprio login.",
+        },
+        {
+            number: 3,
+            x: 9,
+            y: 95,
+            label: "Menu do usuário",
+            description: "Exibe seu nome e e-mail no canto inferior esquerdo para acessar configurações ou sair da conta.",
+        },
+    ]}
+/>
+
+## Sinais observáveis de sucesso [#observable-success]
+
+Você confirma que a entrada deu certo quando:
+
+- O endereço no navegador termina com o endereço da sua igreja (por exemplo, `advenia.example.org/esperanca-central`).
+- O topo da barra lateral mostra o nome correto da sua igreja (como **Igreja Esperança Central**).
+- Seu próprio nome aparece na saudação **Olá, ...** e no menu do usuário no canto inferior esquerdo.
+- Eventuais escalações já publicadas para você aparecem em **Suas próximas escalações**.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **Você nunca recebeu o e-mail de convite:**
+    1. Verifique as pastas de spam, lixo eletrônico ou promoções procurando mensagens do endereço da instalação da sua igreja.
+    2. Confirme com o **administrador da igreja** (como Helena Rocha) se o seu e-mail foi digitado corretamente e se o convite realmente foi enviado (pessoas recém-cadastradas ou importadas só recebem link quando o convite é enviado).
+    3. Peça ao administrador da igreja para reenviar o convite. Se nenhum e-mail da instalação chegar, o administrador da igreja acionará o **administrador da instalação** para verificar o envio de e-mails.
+- **A tela exibe "Este convite expirou" ou "Este link de convite não é válido":** Links de convite expiram após a data informada e só podem ser usados uma vez — além disso, enviar um novo convite cancela links anteriores. Peça um novo convite ao administrador da igreja e abra sempre o e-mail mais recente.
+- **A tela mostra o nome da igreja errada:** **Não** aceite. Clique em **Recusar** (e confirme na caixa de diálogo) ou feche a aba — nada é vinculado a você quando recusa. Confirme o endereço exato da sua igreja com o administrador da igreja e peça o convite pela igreja correta.
+- **A tela diz "Você entrou como..." com o e-mail de outra pessoa:** Um familiar ou outra conta está conectada nesse computador. Clique em **Sair** e depois entre com o seu e-mail convidado para aceitar.
+
+## Próximos passos [#next-steps]
+
+- Conheça cada área da tela em [Orientação da interface no computador](/pt/docs/primeiros-passos/interface-no-computador).
+- Já quer responder à escala do próximo sábado? Acesse [Consultar sua escala](/pt/docs/membros/consultar-escala).
+
+## Perguntas frequentes [#faq]
+
+### Posso entrar na minha igreja sem convite? [#faq-no-invitation]
+
+Não. O Advenia não permite cadastro aberto sem autorização em uma igreja. Um administrador da igreja registra você e envia um convite para garantir que somente pessoas autorizadas entrem naquela igreja.
+
+### E se eu quiser apenas recusar o convite? [#faq-decline]
+
+Clique em **Recusar** na página do convite e confirme. O link deixa de funcionar imediatamente, nada é vinculado ao seu login e a igreja pode convidar você novamente no futuro se for necessário.

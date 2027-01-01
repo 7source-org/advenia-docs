@@ -1,0 +1,121 @@
+---
+pageId: ministry-leaders-positions-coverage
+slug: lideres-de-ministerio/funciones-y-cobertura-de-cultos
+title: Configurar funciones y cobertura de cultos
+description: Configura funciones explícitas frente a la función implícita General, define la Cobertura predeterminada, consulta el calendario de Cultos y ajusta Metas personalizadas por turno.
+release: "0.1.0"
+sourceHash: "b73a316a569f"
+---
+
+## Objetivo [#goal]
+
+Definir con precisión las **funciones** que necesita tu ministerio (como **Consola de sonido** y **Proyección** en **Sonido y Medios**, o **Entrada principal** y **Ujieres del templo** en **Recepción** en **Iglesia Esperanza Central**), fijar cuántos voluntarios suele requerir cada función y comprender cómo interactúan el plan de cultos y las **Metas personalizadas** por turno.
+
+## Requisitos previos [#prerequisites]
+
+- Iniciaste sesión como **líder de ministerio** en el ministerio que vas a configurar.
+- Para revisar la cobertura de próximos cultos, un **administrador de la iglesia** (como **Helena Rocha**) ya planificó al menos un culto futuro (como **Culto Divino** o **Culto Joven de Puesta de Sol**) incluyendo tu ministerio.
+
+## Permisos [#permissions]
+
+Como **líder de ministerio**, puedes crear, editar y archivar **Funciones** y establecer la **Cobertura predeterminada** en los ministerios que lideras. También puedes consultar el calendario de **Cultos** en solo lectura y definir una **Meta personalizada** dentro de un **turno en borrador** para un culto puntual. Solo un **administrador de la iglesia** crea o edita cultos, agrega o quita ministerios de un plan de culto o resuelve avisos de **El plan requiere revisión**.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Elegir entre funciones explícitas y la función implícita "General" [#explicit-vs-general]
+
+- **Función implícita "General":** Cuando un ministerio no tiene **ninguna función explícita activa** (por ejemplo, **Predicación** en Iglesia Esperanza Central), Advenia ofrece automáticamente una función implícita **General** con cobertura predeterminada 1 para asignar de inmediato sin configuración adicional.
+- **Funciones explícitas:** Apenas creas tu primera función explícita (por ejemplo, **Consola de sonido** y **Proyección** en **Sonido y Medios**), los nuevos planes de culto y turnos de ese ministerio pasan a usar tus funciones explícitas en lugar de **General**.
+
+### 2. Crear, editar o archivar una función [#manage-positions]
+
+1. Abre **Ministerios** en la barra lateral izquierda y selecciona tu ministerio (por ejemplo, **Sonido y Medios**).
+2. Desplázate hasta la tabla **Funciones** y selecciona **Nueva función**.
+3. Ingresa el **Nombre** de la función (por ejemplo, **Consola de sonido** o **Entrada principal**).
+4. Define la **Cobertura predeterminada** con el número habitual de personas necesarias (por ejemplo, `1` para **Consola de sonido** y **Proyección**, o `2` para **Entrada principal** en Recepción).
+5. Selecciona **Crear función**.
+6. Para modificarla luego, elige **Editar función**, cambia **Nombre** o **Cobertura predeterminada** y selecciona **Guardar cambios**.
+7. Para retirar una función que ya no usas, elige **Archivar función** y confirma **¿Archivar [Nombre]?**. Archivarla la quita de los nuevos planes y libera su nombre para volver a usarlo, sin borrar turnos ni historiales pasados.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-ministry"
+    locale="es"
+    alt="Página del ministerio Sonido y Medios mostrando la sección Funciones con Nueva función, Consola de sonido (Cobertura predeterminada 1), Proyección (Cobertura predeterminada 1) y acciones Editar función y Archivar función."
+    caption="Tabla Funciones en Sonido y Medios con Cobertura predeterminada definida para Consola de sonido y Proyección."
+    annotations={[
+        {
+            number: 1,
+            x: 62,
+            y: 76,
+            label: "Nueva función",
+            description: "Crea una función explícita con su propia Cobertura predeterminada.",
+        },
+        {
+            number: 2,
+            x: 33,
+            y: 86,
+            label: "Columna Cobertura predeterminada",
+            description: "Define cuántas personas suelen necesitarse cada vez que este ministerio participa en un culto.",
+        },
+        {
+            number: 3,
+            x: 51,
+            y: 86,
+            label: "Editar y Archivar función",
+            description: "Ajusta el nombre o la cantidad habitual, o retira la función de futuros planes.",
+        },
+    ]}
+/>
+
+### 3. Revisar cultos planificados y ajustar la meta de cobertura de un culto específico [#service-coverage]
+
+1. Selecciona **Cultos** en la barra lateral izquierda para ver el calendario mensual y la lista **Cultos del mes** (como la serie semanal **Culto Divino** y el culto único **Culto Joven de Puesta de Sol**). Confirma en qué fechas participa tu ministerio.
+2. Para ajustar cuántas personas necesita tu ministerio en **un culto especial** sin cambiar la **Cobertura predeterminada**, abre **Turnos** en la barra lateral izquierda y haz clic en tu ministerio bajo ese culto (por ejemplo, **Sonido y Medios** en **Culto Joven de Puesta de Sol**).
+3. Dentro del **Borrador**, busca la tarjeta de la función (por ejemplo, **Consola de sonido**), escribe el número deseado en **Meta personalizada** y selecciona **Guardar meta**.
+    - Advenia actualiza de inmediato **Meta de cobertura** y recalcula **Vacantes** (o **Por encima de la meta** si hay más personas asignadas que la meta).
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedule-draft"
+    locale="es"
+    alt="Borrador de turno de Sonido y Medios en Culto Joven de Puesta de Sol mostrando tarjetas Consola de sonido y Proyección con Meta de cobertura: 1, Vacantes: 0, campo Meta personalizada y botón Guardar meta."
+    caption="Editor de borrador con Meta de cobertura por función, conteo de Vacantes y controles de Meta personalizada."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 16,
+            label: "Etiqueta Borrador",
+            description: "Confirma que estás editando un turno en borrador privado antes de publicarlo.",
+        },
+        {
+            number: 2,
+            x: 25,
+            y: 36,
+            label: "Meta de cobertura y Vacantes",
+            description: "Compara cuántas personas se necesitan con cuántas ya están asignadas.",
+        },
+        {
+            number: 3,
+            x: 35,
+            y: 46,
+            label: "Meta personalizada y Guardar meta",
+            description: "Ajusta el cupo solo para este culto sin modificar la Cobertura predeterminada de otros cultos.",
+        },
+    ]}
+/>
+
+## Resultado verificable [#observable-success]
+
+- Al crear una función aparece **Función creada** y se suma con su **Cobertura predeterminada** a la tabla **Funciones**.
+- Al guardar una **Meta personalizada** en el borrador aparece **Se guardó la meta de cobertura.** y el sistema recalcula al instante **Vacantes** o **Por encima de la meta** en esa tarjeta.
+
+## Problemas comunes y recuperación [#common-problems]
+
+- **Tu ministerio no aparece bajo un culto futuro en Turnos:** Solo un **administrador de la iglesia** (Helena Rocha) puede agregar o quitar ministerios en un culto o serie semanal. Revisa el calendario de **Cultos** y pide al administrador de la iglesia que incluya tu ministerio en ese plan.
+- **Un turno advierte "Un administrador de la iglesia debe revisar la planificación de este culto" (o "Funciones por revisar"):** Creaste la primera función explícita (reemplazando a **General**) o archivaste una función que ya estaba en un culto planificado. Pide al **administrador de la iglesia** (Helena Rocha) que actualice el plan en **Cultos**, y mueve o quita las **Asignaciones por resolver** en funciones retiradas antes de publicar.
+- **Cambiaste la Cobertura predeterminada de una función, pero un culto existente sigue mostrando la meta anterior:** Puede existir una meta personalizada en la serie semanal, en el plan del culto o en el borrador. Ingresa el número que necesitas en **Meta personalizada** dentro del borrador o pide al **administrador de la iglesia** que pulse **Restablecer** en el culto o la serie.
+
+## Próximos pasos [#next-steps]
+
+- Usa tus funciones y metas de cobertura para armar un turno en [Crear turnos en borrador, resolver conflictos y publicar](/es/docs/lideres-de-ministerio/borradores-conflictos-y-publicacion).
+- Revisa qué funciones desempeña cada voluntario en [Responsabilidades del líder de ministerio y participantes](/es/docs/lideres-de-ministerio/responsabilidades-y-participantes).

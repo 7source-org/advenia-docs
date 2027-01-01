@@ -1,0 +1,12 @@
+{
+    "title": "Instance administrators",
+    "pages": [
+        "index",
+        "architecture-sizing-and-costs",
+        "installation",
+        "upgrades-and-backups",
+        "monitoring-security-and-maintenance",
+        "multi-church-and-transfers",
+        "assistant"
+    ]
+}

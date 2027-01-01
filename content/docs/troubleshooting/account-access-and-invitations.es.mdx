@@ -1,0 +1,85 @@
+---
+pageId: troubleshooting-account-access-invitations
+slug: solucion-de-problemas/acceso-contrasena-e-invitaciones
+title: No puedo iniciar sesión, olvidé la contraseña o falta la invitación
+description: Recuperación orientada por síntoma para contraseñas olvidadas, enlaces de restablecimiento vencidos, invitaciones faltantes o vencidas e ingreso a la iglesia equivocada.
+release: "0.1.0"
+sourceHash: "915c09afe396"
+---
+
+## Síntoma 1: Olvidé mi contraseña o el enlace de restablecimiento venció [#forgotten-password]
+
+### Causas probables [#forgotten-password-causes]
+
+- La contraseña ingresada no coincide con el acceso creado para tu correo electrónico.
+- Abriste un enlace de restablecimiento anterior después de que venció o tras solicitar uno más nuevo.
+- Todavía no aceptaste una **invitación** de la iglesia, por lo que no existe un acceso creado para ese correo en esta instalación (Advenia no tiene registro público abierto: el acceso solo se crea mediante invitación).
+
+### Recuperación paso a paso [#forgotten-password-recovery]
+
+1. Abre la dirección de Advenia de tu iglesia (por ejemplo, `advenia.example.org`) y selecciona **Olvidé mi contraseña** en la pantalla de inicio de sesión.
+2. Ingresa el **Correo electrónico** exacto vinculado a tu acceso y haz clic en **Enviar enlace**.
+3. En **Revisa tu correo**, busca el mensaje en tu bandeja de entrada y en la carpeta de spam o correo no deseado. Advenia siempre muestra _Si existe una cuenta para [correo], el enlace va en camino_ para proteger la privacidad. Selecciona **Enviar de nuevo** si no llega nada.
+4. Abre el enlace más reciente, escribe una **Nueva contraseña** y **Confirma la contraseña**, y selecciona **Guardar contraseña**.
+5. Si aparece **Este enlace no es válido o ya venció**, selecciona **Pedir un nuevo enlace** y usa el correo más reciente de inmediato.
+
+### Cómo confirmar que funcionó [#forgotten-password-confirm]
+
+Advenia muestra **Contraseña guardada. Inicia sesión con tu nueva contraseña.** y al iniciar sesión se abre **Inicio** de tu iglesia con tu nombre en la esquina inferior izquierda.
+
+### A quién contactar si el problema persiste [#forgotten-password-contact]
+
+- Si el correo no llega después de 10 minutos (incluso revisando spam), pide a tu **administrador de la iglesia** (por ejemplo, **Helena Rocha**) que verifique en **Personas** si tu ficha muestra **Tiene acceso** y qué correo está registrado.
+- Si el acceso existe con el correo correcto y ningún correo de restablecimiento está llegando, tu administrador de la iglesia debe escalarlo al **administrador de la instalación** (**Daniel Costa**) para revisar el envío de correo de la instalación.
+
+---
+
+## Síntoma 2: Nunca recibí el correo de invitación o el enlace indica que es inválido/vencido [#missing-invitation]
+
+### Causas probables [#missing-invitation-causes]
+
+- La iglesia registró tu nombre sin marcar **Invitar a Advenia** (recuerda: las personas sin acceso igual pueden ser programadas y responder mediante enlaces de respuesta).
+- Hubo un error de escritura en tu correo en **Personas**, o un administrador editó tu correo mientras la invitación estaba pendiente (lo cual cancela automáticamente el enlace anterior).
+- El correo quedó en spam/promociones, venció (los enlaces duran 7 días), fue cancelado o reemplazado por un **Reenviar invitación** posterior.
+- La iglesia fue importada recientemente desde otra instalación y tu invitación sigue en **Aún no enviada**.
+
+### Recuperación paso a paso [#missing-invitation-recovery]
+
+1. Busca en tu bandeja de entrada y en spam el nombre de tu iglesia (por ejemplo, **Iglesia Esperanza Central**) o **Advenia**.
+2. Asegúrate de abrir el correo de invitación **más reciente** si se envió más de uno.
+3. Pide a tu **administrador de la iglesia** (**Helena Rocha**) que abra **Personas**, filtre por **Invitación de login**, entre en la pestaña **Acceso** de tu ficha, verifique tu correo y seleccione **Invitar a Advenia**, **Enviar invitación** o **Reenviar invitación**.
+4. Abre el nuevo enlace en tu computadora, verifica el nombre de la iglesia y el aviso de privacidad, y completa el inicio de sesión o la creación de contraseña (consulta [Unirse a una iglesia existente por invitación](/es/docs/primeros-pasos/unirse-a-una-iglesia)).
+
+### Cómo confirmar que funcionó [#missing-invitation-confirm]
+
+Al aceptar la invitación se abre la pantalla **Inicio** de tu iglesia y tu etiqueta en **Personas** cambia de **Invitación pendiente** a **Tiene acceso**.
+
+### A quién contactar si el problema persiste [#missing-invitation-contact]
+
+- Contacta primero a tu **administrador de la iglesia** (**Helena Rocha**) para verificar tu correo y reenviar la invitación.
+- Si **Reenviar invitación** funciona en pantalla pero no llega ningún correo (o le ocurre a otras personas invitadas), el administrador de la iglesia debe contactar al **administrador de la instalación** (**Daniel Costa**) para revisar SMTP/Resend en la instalación.
+
+---
+
+## Síntoma 3: Inicié sesión y veo la iglesia equivocada — o ninguna iglesia [#wrong-church]
+
+### Causas probables [#wrong-church-causes]
+
+- Participas en más de una iglesia dentro de la misma instalación y abriste la otra la última vez.
+- Abriste un marcador que apunta a una dirección web (slug) antigua después de que un administrador de la instalación la cambió (las direcciones antiguas no se redirigen).
+- Tu **vínculo** en esa iglesia fue desactivado, o la iglesia entera fue desactivada temporalmente en la instalación.
+
+### Recuperación paso a paso [#wrong-church-recovery]
+
+1. Haz clic en el **selector de iglesia** de la barra superior, que aparece cuando tienes más de una iglesia (o entra en **Tu cuenta → Configuración → Iglesias**) y comprueba si tu iglesia (como **Iglesia Esperanza Central**) aparece en **Tus iglesias**.
+2. Si perteneces a varias iglesias, selecciona la iglesia correcta en el selector.
+3. Si la iglesia no aparece, confirma la dirección exacta con tu **administrador de la iglesia** (por ejemplo, `advenia.example.org/esperanza-central`).
+
+### Cómo confirmar que funcionó [#wrong-church-confirm]
+
+La parte superior de la barra lateral izquierda muestra el nombre exacto de tu iglesia (**Iglesia Esperanza Central**) e **Inicio** presenta sus próximos cultos y asignaciones.
+
+### A quién contactar si el problema persiste [#wrong-church-contact]
+
+- Pide a tu **administrador de la iglesia** (**Helena Rocha**) que revise **Personas** (incluido el filtro **Inactivos**) para confirmar que tu **vínculo** esté activo y unido a tu correo de acceso.
+- Si nadie de tu iglesia logra acceder a la dirección, contacta al **administrador de la instalación** (**Daniel Costa**) para verificar el slug actual y el estado activo de la iglesia.

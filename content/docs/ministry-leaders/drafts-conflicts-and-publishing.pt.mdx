@@ -1,0 +1,160 @@
+---
+pageId: ministry-leaders-drafts-conflicts-publishing
+slug: lideres-de-ministerio/rascunhos-conflitos-e-publicacao
+title: Criar escalas em rascunho, resolver conflitos e publicar
+description: Monte uma escala em rascunho privado manualmente ou com Gerar escala, resolva escalações sobrepostas, indisponibilidades e cobertura incompleta, elimine bloqueios e publique uma escala ou o mês inteiro.
+release: "0.1.0"
+sourceHash: "73bc7357879b"
+---
+
+## Objetivo [#goal]
+
+Montar uma **escala** viável em modo **Rascunho** privado (manualmente ou usando **Gerar escala**), identificar e resolver **conflitos** (sobreposições e indisponibilidades) e **vagas** em aberto, confirmar que não há bloqueios e publicar com clareza para a equipe responder.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está autenticado como **líder de ministério** (como **Rafael Mendes** em **Som e Mídia** ou **Camila Silva** em **Recepção** na **Igreja Esperança Central**).
+- Seu ministério possui participantes ativos e está incluído em pelo menos um culto futuro planejado (como **Culto Jovem de Pôr do Sol** ou **Culto Divino**).
+
+## Permissões [#permissions]
+
+**Líderes de ministério** podem criar, editar, usar **Gerar escala**, descartar e publicar escalas dos ministérios que lideram (administradores da igreja podem fazer isso em qualquer ministério). Enquanto a escala estiver em **Rascunho**, ela permanece totalmente privada para os líderes do ministério e administradores da igreja — membros não a veem e não recebem notificações até a publicação.
+
+## Passo a passo [#steps]
+
+### 1. Abrir ou iniciar um rascunho de escala [#open-draft]
+
+1. Clique em **Escalas** no menu lateral esquerdo e use as setas `<` / `>` para ir ao mês desejado (por exemplo, **Janeiro de 2027**).
+2. Se desejar, filtre pelo seu **Ministério** no canto superior direito e clique em **Filtrar**.
+3. Observe a situação ao lado do seu ministério em cada culto planejado:
+    - **Sem escala** — Ainda não existe rascunho; clicar no nome do ministério abre um novo **Rascunho**.
+    - **Rascunho** — Já existe um rascunho privado em edição (como **Culto Jovem de Pôr do Sol · Som e Mídia**).
+    - **Publicada** — Já visível para a igreja (com eventuais alertas de conflito, como **1 conflito**, destacados em vermelho).
+4. Clique no nome do ministério abaixo do culto para abrir o editor da escala.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="pt"
+    alt="Escalas de janeiro de Rafael Mendes com ministérios publicados, o rascunho do Culto Jovem de Pôr do Sol e um conflito."
+    caption="Cada ministério mostra sua situação: Publicada, Rascunho ou com conflito."
+    annotations={[
+        {
+            number: 1,
+            x: 87,
+            y: 11,
+            label: "Mural da igreja, Gerar escalas e Publicar mês",
+            description: "Baixe escalas mensais, visualize sugestões automáticas do mês ou publique todos os rascunhos prontos de uma vez.",
+        },
+        {
+            number: 2,
+            x: 91,
+            y: 19,
+            label: "Filtro de Ministério",
+            description: "Foca a lista do mês em um ministério específico antes de revisar ou publicar.",
+        },
+        {
+            number: 3,
+            x: 23.3,
+            y: 20,
+            label: "Próximo mês",
+            description: "Avança para o mês seguinte. Mês atual traz você de volta.",
+        },
+    ]}
+/>
+
+### 2. Escalar participantes manualmente ou usar Gerar escala [#assign-and-autofill]
+
+- **Escalando manualmente:**
+    1. Dentro do cartão de uma função (como **Mesa de som** ou **Projeção**), clique em **Adicionar pessoa**.
+    2. Confira a lista sugerida — o Advenia ordena automaticamente para que **quem está disponível apareça primeiro, depois quem já serve neste ministério**, exibindo selos claros de **Disponível**, **Indisponível** ou **Escalado em outro lugar**.
+    3. Use **Buscar por nome** caso precise localizar outra pessoa ativa da igreja e clique em **Adicionar**.
+    4. Para mudar a função de alguém dentro do rascunho, escolha o destino em **Mover para** e clique em **Mover**, ou clique em **Remover** para retirá-la do rascunho.
+- **Usando Gerar escala (uma escala ou o mês inteiro):**
+    1. Clique em **Gerar escala** dentro de um rascunho (ou **Gerar escalas** no topo direito de **Escalas** para o mês todo).
+    2. Revise **Escalações sugeridas**, eventuais avisos de **Mesmo dia**, **Vagas em aberto** (com o motivo exato, como _Todas as pessoas qualificadas estão indisponíveis_ ou _já escaladas em outro culto_) e itens **Ignorados** (já publicados, iniciados, cancelados ou em revisão).
+    3. Clique em **Gerar outra sugestão** se quiser outra distribuição, ou em **Aplicar aos rascunhos**.
+    4. Escalações manuais já salvas e escalas já publicadas permanecem intactas ao aplicar a sugestão.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedule-draft"
+    locale="pt"
+    alt="Editor de rascunho de Som e Mídia no Culto Jovem de Pôr do Sol mostrando Mesa de som (Rafael Mendes) e Projeção (Tiago Nunes), Meta de cobertura e Vagas, seletor Mover para, Remover e botões Adicionar pessoa."
+    caption="Editando o rascunho privado de Som e Mídia para o Culto Jovem de Pôr do Sol antes da publicação."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 16,
+            label: "Selo Rascunho",
+            description: "Indica que a escala é privada para líderes e administradores da igreja até ser publicada.",
+        },
+        {
+            number: 2,
+            x: 25,
+            y: 36,
+            label: "Meta de cobertura e Vagas",
+            description: "Mostra se cada função já atingiu sua Meta de cobertura ou ainda possui Vagas abertas.",
+        },
+        {
+            number: 3,
+            x: 24,
+            y: 60,
+            label: "Adicionar pessoa",
+            description: "Abre a busca com pessoas disponíveis primeiro e exibe selos de conflito antes de escalar.",
+        },
+        {
+            number: 4,
+            x: 88,
+            y: 55,
+            label: "Mover para e Remover",
+            description: "Transfere um voluntário para outra função do mesmo ministério ou remove-o do rascunho.",
+        },
+    ]}
+/>
+
+### 3. Revisar e resolver conflitos e cobertura incompleta [#resolve-conflicts]
+
+Antes de publicar, confira três pontos dentro do rascunho:
+
+1. **Conflito de escalação sobreposta:** Exemplo — **Camila Silva** está escalada ao mesmo tempo em **Recepção** (**Entrada principal**) e **Música** (**Louvor**) durante o mesmo **Culto Divino** (`10:45–12:15`). O Advenia sinaliza **Também está escalado em [Ministério], [Culto]** e lista o item em **Conflitos para revisar**. Alinhe com o outro líder (Helena Rocha) e substitua Camila em um dos ministérios, ou mantenha apenas se ela realmente puder cobrir ambos.
+2. **Conflito de indisponibilidade:** Exemplo — **Lucas Ferreira** está escalado em **Som e Mídia** no **Culto Divino (Próximo sábado)** durante sua indisponibilidade de viagem em família. O Advenia mostra **Indisponível: [período]** (e **Indisponível nesse horário**). Substitua Lucas por um colega disponível (como **Tiago Nunes**) para não escalá-lo durante a viagem.
+3. **Cobertura incompleta (Vagas):** Confira **Vagas: [N]** em cada função. Adicione outro voluntário qualificado até chegar a **Vagas: 0**, ajuste **Meta personalizada** se este culto realmente precisar de menos pessoas, ou publique com vagas em aberto apenas se pretender preenchê-las depois (vagas abertas aparecem como **Em aberto** na Escala geral e no PDF do mural).
+
+Lembre-se: **conflitos avisam sem impedir a publicação.** Se ainda houver conflitos, o Advenia pede uma confirmação explícita informando quantas escalações têm conflito antes de publicar.
+
+### 4. Publicar uma escala ou publicar o mês inteiro [#publish-schedules]
+
+- **Publicar um rascunho:** Role até o final do rascunho, confirme que não há bloqueios em **Este rascunho ainda não pode ser publicado**, clique em **Publicar escala** e confirme **Publicar esta escala?**.
+- **Publicar o mês inteiro de uma vez:** Em **Escalas**, clique em **Publicar mês** no canto superior direito. A ação vale só para o mês exibido. Compare **Prontos para publicar** e **Rascunhos bloqueados** (cada bloqueio explica o motivo exato) e clique em **Publicar [N] escalas**.
+- **Descartar um rascunho desnecessário:** Dentro do rascunho, clique em **Descartar rascunho** e confirme **Descartar este rascunho?** para remover escalações e metas personalizadas desse rascunho.
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- Ao publicar, aparece **Escala publicada.** (ou **[N] escalas publicadas.**), o selo muda de **Rascunho** para **Publicada** e cada escalação ativa passa a **Pendente** de confirmação.
+- Os membros escalados passam a ver a escala imediatamente em **Suas próximas escalações** no **Início**, em **Escalas** e na **Escala geral** do culto, e o Advenia coloca as notificações de escalação na fila de envio.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **O botão "Publicar escala" está desabilitado em "Este rascunho ainda não pode ser publicado":** Confira o motivo listado:
+    - _Adicione ao menos uma pessoa antes de publicar:_ Escale pelo menos um voluntário antes de publicar.
+    - _Um administrador da igreja precisa resolver os horários do culto antes:_ Há revisão de fuso ou horário de verão pendente — peça a **Helena Rocha** (administradora da igreja) para confirmar o horário em **Cultos**.
+    - _Um administrador da igreja precisa revisar as funções deste ministério no planejamento do culto:_ Peça ao **administrador da igreja** para atualizar o planejamento após mudança de funções.
+    - _Mova ou remova as escalações das funções removidas antes de publicar:_ Use **Mover** ou **Remover** em cada item sob **Escalações a resolver**.
+    - _Cultos cancelados não podem ser publicados_ ou _O culto já começou:_ Cultos cancelados ou já iniciados não podem ser publicados.
+- **Gerar escala deixou "Vagas em aberto":** Leia o motivo ao lado de cada função (_Nenhuma pessoa qualificada neste ministério_, _Todas as pessoas qualificadas estão indisponíveis_ ou _já escaladas em outro culto_). Revise o alcance de funções dos participantes na página do ministério ou escale manualmente.
+- **Publicar mês mostra "Os rascunhos selecionados mudaram desde que você abriu esta pré-visualização":** Outro líder ou administrador alterou um rascunho enquanto a janela estava aberta. Revise a lista atualizada antes de confirmar a publicação.
+
+## Próximos passos [#next-steps]
+
+- Acompanhe confirmações, substitua quem recusar e revise escalas publicadas em [Acompanhar respostas, substituições e revisar escalas publicadas](/pt/docs/lideres-de-ministerio/acompanhar-respostas-e-revisoes).
+- Imprima a escala mensal ou a folha do mural em [Escala mensal e folhas para o mural da igreja](/pt/docs/lideres-de-ministerio/escala-mensal-e-mural).
+
+## Perguntas frequentes [#faq]
+
+### Os membros conseguem ver meu rascunho enquanto ainda estou montando a escala? [#faq-draft-privacy]
+
+Não. Escalas em rascunho são estritamente privadas para os líderes do ministério e administradores da igreja. Os membros não veem nada e não recebem notificações até você clicar em **Publicar escala** ou **Publicar mês**.
+
+### Posso publicar uma escala que ainda tenha conflito ou vaga em aberto? [#faq-publish-warnings]
+
+Sim. Conflitos e vagas em aberto funcionam como alertas, não como bloqueios rígidos — o Advenia destaca tudo com clareza para você resolver primeiro ou confirmar de forma consciente quando precisar publicar com uma vaga aberta ou sobreposição conhecida.

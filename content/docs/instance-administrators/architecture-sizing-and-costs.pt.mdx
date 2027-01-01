@@ -1,0 +1,114 @@
+---
+pageId: instance-administrators-architecture-sizing
+slug: administradores-da-instalacao/arquitetura-dimensionamento-e-custos
+title: Arquitetura, dimensionamento, hospedagem e responsabilidades
+description: Avalie a arquitetura auto-hospedada do Advenia, o dimensionamento de servidor, as opções de hospedagem, os custos operacionais recorrentes e as responsabilidades do administrador da instalação antes de implantar.
+release: "0.1.0"
+sourceHash: "eb7429efe16f"
+---
+
+## Objetivo [#goal]
+
+Avaliar a arquitetura, os requisitos de infraestrutura, o dimensionamento, os modelos de hospedagem, os custos operacionais e as responsabilidades contínuas de uma **instalação** auto-hospedada do Advenia para apresentar uma recomendação realista à liderança da igreja antes de provisionar servidores.
+
+## Pré-requisitos [#prerequisites]
+
+- Experiência em administração de Linux, Docker, PostgreSQL, DNS/TLS e rotinas de backup.
+- A liderança da igreja já revisou [Custos de software e hospedagem](/pt/docs/primeiros-passos/custos-e-hospedagem) e [Avaliar a viabilidade com um administrador da instalação](/pt/docs/primeiros-passos/avaliar-viabilidade-com-ti).
+- Estimativa inicial de quantas igrejas e pessoas ativas a instalação atenderá.
+
+## Permissões [#permissions]
+
+Nenhuma conta no Advenia é necessária para o planejamento. Após a implantação, o **administrador da instalação** gerencia igrejas, usuários da instalação, provedores de WhatsApp e auditoria da instalação, enquanto cada **administrador da igreja** gerencia pessoas, ministérios, cultos, escalas, consentimento e exportações da própria igreja.
+
+## Arquitetura do sistema [#system-architecture]
+
+O Advenia é um **monólito API-first** projetado para ser simples de auto-hospedar em um único servidor e escalar com clareza para banco gerenciado, armazenamento privado de objetos e múltiplas réplicas quando necessário:
+
+| Componente                | Tecnologia na versão `0.1.0`                                                        | Papel e observações operacionais                                                                                                                                                 |
+| ------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aplicação web e API       | Next.js 16 (`output: standalone`), React 19, Node.js 24                             | Serve interface, Server Actions, Better Auth (`/api/auth/*`), API REST versionada (`/api/v1/*`), verificações de integridade e métricas Prometheus em uma única imagem stateless |
+| Banco de dados e filas    | PostgreSQL 18 (Prisma 7) + `pg-boss` + `rate-limiter-flexible`                      | Fonte única de verdade para todas as igrejas, sessões, auditoria, limites de taxa atômicos e filas duráveis — sem Redis nem broker externo                                       |
+| Armazenamento de arquivos | Bucket privado compatível com S3 (`@aws-sdk/client-s3`)                             | Armazena fotos de perfil, uploads temporários e arquivos `.advenia` de exportação/importação; o bucket deve permanecer **privado** pois todo tráfego passa pela aplicação        |
+| Envio de e-mail           | SMTP (`nodemailer`) ou API HTTP do Resend + webhook                                 | Obrigatório para convites, recuperação de senha, pedidos de consentimento e notificações por e-mail; suporta confirmação de entrega via `/api/v1/webhooks/resend`                |
+| WhatsApp (opcional)       | EvolutionAPI auto-hospedada ou Meta Cloud API                                       | Configurado no nível da instalação em `/churches/whatsapp-settings` e habilitado por igreja; implantações somente por e-mail não exigem infraestrutura de WhatsApp               |
+| Proxy reverso e TLS       | Caddy, Nginx, Traefik ou load balancer em nuvem                                     | Encerra HTTPS, encaminha `X-Forwarded-For` / `X-Forwarded-Proto` e permite uploads em streaming durante importações de igrejas                                                   |
+| Observabilidade           | Logs JSON `pino`, `/api/health`, `/api/health/ready`, `/api/metrics`, OTLP opcional | Logs omitem dados pessoais por design; `/api/metrics` expõe métricas Prometheus (protegido por `METRICS_TOKEN`); rastreamento OpenTelemetry opcional via OTLP HTTP               |
+
+### Worker embutido vs. réplicas separadas [#worker-architecture]
+
+O Advenia executa o worker do `pg-boss` dentro do próprio processo da aplicação por padrão (`JOBS_WORKER_ENABLED=true`). Esse worker processa e-mails, notificações (respeitando a janela de silêncio `NOTIFICATION_QUIET_WINDOW_SECONDS=600`), lembretes, webhooks assinados, retenção de privacidade, limpeza diária e tarefas de exportação/importação de igrejas.
+
+- **Implantação em servidor único:** Mantenha `JOBS_WORKER_ENABLED=true` no único contêiner da aplicação.
+- **Múltiplas réplicas ou Kubernetes:** Execute as réplicas web com `JOBS_WORKER_ENABLED=false` e rode um deployment dedicado de worker usando exatamente a mesma imagem com `JOBS_WORKER_ENABLED=true`.
+
+## Requisitos de infraestrutura e dimensionamento [#sizing]
+
+Como o PostgreSQL concentra tanto os dados da aplicação quanto as filas do `pg-boss`, I/O de disco previsível e memória adequada para o banco importam mais do que muitos núcleos de CPU. O tráfego ocorre em picos — principalmente quando líderes de ministério publicam escalas, quando saem lembretes antes do sábado e nas confirmações de sábado de manhã.
+
+| Perfil de implantação             | Igrejas / Pessoas ativas | Contêiner da aplicação      | PostgreSQL                                 | Armazenamento S3 privado | `DATABASE_POOL_MAX` | Observações                                                                                  |
+| --------------------------------- | ------------------------ | --------------------------- | ------------------------------------------ | ------------------------ | ------------------- | -------------------------------------------------------------------------------------------- |
+| **Pequeno** (igreja local)        | 1 igreja · até 300       | 1 vCPU · 1 GB RAM           | 1 vCPU · 1 GB RAM · 20 GB SSD              | 5–10 GB                  | `10`                | Roda com folga em um único VPS Linux de 2 vCPU / 2–4 GB RAM com Docker Compose               |
+| **Médio** (igreja grande / grupo) | 1–5 igrejas · 300–1.500  | 2 vCPU · 2 GB RAM           | 2 vCPU · 2–4 GB RAM · 50 GB SSD            | 20–50 GB                 | `10–15`             | VPS único de 4 vCPU / 8 GB RAM, ou app em VPS + PostgreSQL gerenciado e S3 gerenciado        |
+| **Distrital** (várias igrejas)    | 5–25+ igrejas · 1.500+   | 2× (2 vCPU · 2 GB) + worker | Gerenciado 2–4 vCPU · 4–8 GB · 100+ GB SSD | 50–200 GB                | `10` por réplica    | Mantenha `réplicas × DATABASE_POOL_MAX` abaixo do `max_connections` do PostgreSQL (ex.: 100) |
+
+### Limites de armazenamento e upload a planejar [#storage-sizing]
+
+- **Uploads regulares:** Controlados por `STORAGE_MAX_FILE_SIZE_MB` (padrão `25` MB). Os arquivos são enviados em streaming direto ao S3, sem inflar a memória da aplicação.
+- **Importações de transferência de igreja:** Controladas por `CHURCH_IMPORT_MAX_FILE_SIZE_MB` (padrão `1024` MB, limite máximo `2047` MB). O limite de corpo do proxy reverso deve ficar sempre acima de `STORAGE_MAX_FILE_SIZE_MB` e temporariamente acima de `CHURCH_IMPORT_MAX_FILE_SIZE_MB` durante uma importação.
+- **Capacidade de backup:** Reserve espaço fora do servidor equivalente a pelo menos 3–5× o tamanho do dump do PostgreSQL mais a replicação ou snapshots do bucket S3, com política de expiração definida.
+
+## Comparando opções de hospedagem [#hosting-options]
+
+| Topologia de hospedagem                               | Melhor para                                                    | Esforço operacional | Principais compromissos                                                                                                                                                   |
+| ----------------------------------------------------- | -------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. VPS Linux único com Docker Compose**             | Igreja local ou grupo pequeno com orçamento enxuto             | Moderado            | Menor custo mensal; um servidor executa Advenia, PostgreSQL 18, SeaweedFS/MinIO e Caddy/Nginx. Você assume patches do SO, backups do banco e monitoramento de disco.      |
+| **2. Contêiner da app + PostgreSQL e S3 gerenciados** | Igrejas ou distritos que querem backup e failover mais simples | Baixo–Moderado      | Snapshots automáticos, recuperação point-in-time no PostgreSQL e S3 durável (AWS S3, Cloudflare R2, Backblaze B2, DigitalOcean Spaces) reduzem muito o risco operacional. |
+| **3. Plataforma de contêineres / Kubernetes**         | Equipes de TI institucionais operando múltiplos distritos      | Mais alto           | Atualizações sem indisponibilidade (`migrate` como initContainer/Job, `/api/health/ready`, dreno `SIGTERM`, réplicas web/worker separadas), maior custo fixo.             |
+
+## Estimativas de custos operacionais [#operating-costs]
+
+O software Advenia é licenciado sob **Apache License 2.0**, com **zero taxa de licença, por pessoa, por ministério ou por igreja**. Os custos recorrentes vêm exclusivamente de infraestrutura e serviços externos de envio (faixas ilustrativas em dólar — confirme os valores atuais com seus provedores locais):
+
+| Item de custo                      | VPS único pequeno      | Banco + S3 gerenciados | Distrital (várias igrejas) | Observações                                                                                        |
+| ---------------------------------- | ---------------------- | ---------------------- | -------------------------- | -------------------------------------------------------------------------------------------------- |
+| Computação (VPS Linux/contêineres) | US$ 6–15 / mês         | US$ 6–15 / mês         | US$ 25–60 / mês            | Um VPS de 2 vCPU / 2–4 GB RAM atende bem uma igreja pequena                                        |
+| PostgreSQL                         | Incluso no VPS         | US$ 15–25 / mês        | US$ 30–80 / mês            | PostgreSQL gerenciado inclui backups automáticos e TLS                                             |
+| Armazenamento S3 privado           | Incluso no VPS         | US$ 0–5 / mês          | US$ 2–15 / mês             | Volume baixo para fotos de perfil e exportações temporárias                                        |
+| Backups fora do servidor           | US$ 1–5 / mês          | Incluso / US$ 1–5      | US$ 5–20 / mês             | Essencial em VPS único (`pg_dump` criptografado + sincronização S3 em destino separado)            |
+| Domínio e TLS                      | ~US$ 1–2 / mês         | ~US$ 1–2 / mês         | ~US$ 1–2 / mês             | Certificados TLS automáticos via Let's Encrypt (Caddy/Certbot) são gratuitos                       |
+| E-mail transacional (SMTP/Resend)  | US$ 0–10 / mês         | US$ 0–10 / mês         | US$ 10–30 / mês            | Igrejas pequenas costumam caber em planos gratuitos ou iniciais; configure SPF, DKIM e DMARC       |
+| WhatsApp (opcional)                | US$ 0 ou taxa provedor | US$ 0 ou taxa provedor | Taxa do provedor           | A Meta Cloud API cobra conversas de Utilidade por país; a EvolutionAPI exige pequeno contêiner/VPS |
+| **Total mensal estimado**          | **~US$ 8–32 / mês**    | **~US$ 22–57 / mês**   | **~US$ 72–207 / mês**      | Igrejas compartilhando a mesma instalação dividem o custo de infraestrutura proporcionalmente      |
+
+## Responsabilidades do administrador da instalação [#responsibilities]
+
+Antes de recomendar a adoção à liderança da igreja, confirme que você (e idealmente um operador reserva) pode assumir cinco responsabilidades contínuas:
+
+1. **Infraestrutura, TLS e disponibilidade:** Provisionar e atualizar o servidor Linux ou serviços gerenciados, manter DNS e certificados HTTPS ativos e monitorar `/api/health/ready`, uso de disco e reinicializações de contêineres.
+2. **Backups, expiração e testes de restauração:** Executar backups automáticos fora do servidor **tanto** do PostgreSQL quanto do bucket S3 privado, ensaiar restaurações isoladas periodicamente e aplicar uma política de expiração de backups (quando uma igreja remove uma pessoa, o Advenia apaga os dados no banco e no bucket ativos, **não** nos backups antigos — informe o prazo de retenção dos backups aos administradores das igrejas para que conste no aviso de privacidade).
+3. **Atualizações e migrações:** Ler notas de versão, fazer backup antes de atualizar, rodar a imagem `migrate` (`prisma migrate deploy`) antes de subir os novos contêineres e validar `/api/health/ready` em seguida.
+4. **Saúde do envio de e-mail e WhatsApp opcional:** Manter autenticação do domínio (SPF/DKIM/DMARC), credenciais SMTP/Resend, webhooks e a configuração opcional do provedor de WhatsApp funcionando.
+5. **Respeitar os limites de privacidade das igrejas:** O Advenia separa intencionalmente a operação da instalação da governança local da igreja:
+    - Os logs da aplicação **não registram dados pessoais** (mantenha logs do proxy reverso igualmente livres de dados pessoais).
+    - Administradores da instalação **não podem** gerar nem baixar uma exportação de igreja (somente um administrador da igreja autenticado pode) e **nunca** veem nomes de pessoas **Aguardando consentimento** em relatórios.
+    - Guarde credenciais de infraestrutura e chaves de recuperação em um cofre sob custódia da igreja para evitar bloqueio se um voluntário se afastar.
+
+## Sucesso observável [#observable-success]
+
+Você está pronto para iniciar a instalação quando tiver apresentado à liderança da igreja:
+
+- A topologia de hospedagem escolhida (VPS único com Docker, PostgreSQL + S3 gerenciados ou plataforma de contêineres) dimensionada para o volume previsto.
+- Uma estimativa escrita de custos mensais/anuais cobrindo computação, banco, armazenamento, backups fora do servidor, domínio, e-mail e WhatsApp opcional.
+- A definição do administrador da instalação titular, de um contato de contingência e do e-mail do primeiro **administrador da igreja**.
+
+## Problemas comuns e recuperação [#common-problems]
+
+- **Dimensionar pela média e não pelos picos de sábado:** A publicação de escalas e os lembretes geram rajadas curtas de jobs de e-mail/WhatsApp e acessos simultâneos. Reserve ao menos 1 GB de RAM para o PostgreSQL (2–4 GB em instalações médias) e mantenha `réplicas × DATABASE_POOL_MAX < max_connections`.
+- **Esquecer que o bucket S3 guarda arquivos persistentes:** Restaurar apenas o PostgreSQL sem o bucket S3 deixa fotos de perfil quebradas. Sempre emparelhe backups do banco e do S3.
+- **Confundir exportação de igreja com backup da instalação:** Por arquitetura, o arquivo `.advenia` existe somente para transferir uma igreja para outra instalação — ele exclui logins, sessões, histórico de envios e segredos de provedores. Faça backup direto do PostgreSQL e do S3 na camada de infraestrutura.
+
+## Próximos passos [#next-steps]
+
+- Siga uma das três receitas testadas em [Instalação](/pt/docs/instalacao) para implantar o Advenia, validar a saúde e convidar o primeiro administrador da igreja.
+- Revise a operação contínua em [Atualizações, migrações, backups e recuperação de desastres](/pt/docs/administradores-da-instalacao/atualizacoes-e-backups) e [Monitoramento, segurança, controle de acesso e manutenção](/pt/docs/administradores-da-instalacao/monitoramento-seguranca-e-manutencao).

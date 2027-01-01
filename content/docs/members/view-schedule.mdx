@@ -1,0 +1,121 @@
+---
+pageId: members-view-schedule
+slug: members/view-schedule
+title: View your schedule and respond to Assignments
+description: Find Saturday's published Assignment on Church Home or Schedules, confirm or decline in Advenia or from a Response link, verify your recorded answer, and recover when an Assignment is missing.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Find your upcoming Saturday Assignment at your Church (such as **Lucas Ferreira** checking **Sabbath Divine Worship** in **Sound & Media** at **Hope Central Church**), confirm or decline so your Ministry leader knows whether you can serve, verify that your answer was recorded, and diagnose why an expected Assignment might not appear.
+
+## Prerequisites [#prerequisites]
+
+- You are linked to your Church with an active account (or you received a private **Response link** in an Assignment email or WhatsApp message).
+- Your Ministry leader (such as **Rafael Mendes** for Sound & Media) has **published** the Schedule for that Service. Private Drafts do not appear to Members.
+
+## Permissions [#permissions]
+
+Any active Member can view published Schedules in their Church, open a Service's **Unified Schedule**, and confirm or decline their own upcoming published Assignments until the Service ends (unless the Service is cancelled or its hours are under time-zone review). Members cannot edit Schedules or view unpublished Drafts.
+
+## Find Saturday's Assignment [#sabbath-assignment]
+
+1. Sign in to Advenia and check that the top of the sidebar shows your Church (for example, **Hope Central Church**).
+2. On **Home**, look under **Your upcoming Assignments**. Each card shows the Service name, date, local hours, Ministry, Position (such as **Sound & Media · Projection** or **Sound & Media · Audio desk**), current response badge (**Needs response** or **Confirmed**), and any personal Conflict warning (such as **You are unavailable then** or **You are also serving in ...**).
+3. To browse the whole month or see who else is serving with you, select **Schedules** in the left sidebar (or **View Schedules** on Home).
+    - Use the month arrows (`<` / `>`) to move to the right month, and use the **Ministry** filter if you want to focus on one Ministry.
+    - Select a **Ministry name** under a Service to inspect that Ministry's published Schedule.
+    - Select the **Service name** (for example, **Sabbath Divine Worship**) to open the **Unified Schedule** showing every Ministry published for that Service side by side (without showing how individual people responded).
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="en"
+    alt="Hope Central Church Home for Lucas Ferreira showing Your upcoming Assignments, Confirmed and Needs response badges, Confirm and Decline buttons, personal unavailability warning, and Next Service below."
+    caption="Finding Saturday's Assignments and responding directly from Church Home."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Church name",
+            description:
+                "The Church you are in. With more than one Church on the same Instance, the Church switcher appears in the top bar.",
+        },
+        {
+            number: 2,
+            x: 42,
+            y: 27,
+            label: "Recorded status badge",
+            description: "Displays Confirmed, Needs response, or Declined right next to the Service name.",
+        },
+        {
+            number: 3,
+            x: 86,
+            y: 43,
+            label: "Confirm and Decline buttons",
+            description: "Record your response directly from Home without opening another screen.",
+        },
+        {
+            number: 4,
+            x: 43,
+            y: 51,
+            label: "Personal Conflict notice",
+            description: "Warns you (for example, You are unavailable then) if an Assignment overlaps your declared Unavailability.",
+        },
+    ]}
+/>
+
+## Confirm or decline your response [#confirm-response]
+
+### Option A: Respond inside Advenia [#respond-in-app]
+
+1. On **Home** under **Your upcoming Assignments** (or inside the published Schedule under **Schedules**), locate the Assignment marked **Needs response**.
+2. If you can serve, select **Confirm**. Advenia displays **Assignment confirmed.** and changes the badge next to the Service to **Confirmed**.
+3. If you cannot serve, select **Decline**, read the confirmation dialog (**Decline this Assignment?**), and select **Decline** again.
+    - Declining frees your Position immediately and notifies your Ministry's leaders so they can arrange coverage.
+    - If you already confirmed earlier and your plans change, you can still select **Decline** (or arrange a replacement first via [Swap or hand over an Assignment](/en/docs/members/swap-schedule)).
+
+### Option B: Respond from an email or WhatsApp Response link (no sign-in required) [#respond-via-link]
+
+1. Open your Assignment email and select its **Response link**, or open the button in your WhatsApp notification and select **Respond for [Ministry and Position]**.
+2. Check **When**, **Service**, **Ministry and Position**, and **Your answer**.
+    - If Advenia shows **This Schedule changed after your e-mail was sent. Check the details below before answering.**, review the updated date, hours, or Position carefully before answering.
+    - If the confirmation deadline has passed, Advenia notes that the deadline passed and lets you answer until the Service ends.
+3. Select **Confirm** (Advenia replies **Thank you! Your Assignment is confirmed**) or **Decline** and confirm in the dialog (Advenia replies **You declined this Assignment**).
+    - If the Schedule changes while the page is open, nothing is sent. Advenia shows what changed. Check it and answer again.
+
+## Observable success [#observable-success]
+
+You know your response is saved when:
+
+- **In Advenia:** The toast **Assignment confirmed.** (or **Assignment declined.**) appears, the badge on the Assignment card changes to **Confirmed** (and the top-right pending counter, such as **1 Assignment to confirm**, decreases by one), or the declined Assignment leaves your active upcoming list.
+- **Via Response link:** The page updates **Your answer:** to **Confirmed** or **Declined** with a confirmation message. If you later sign in, **Home** and **Schedules** reflect the exact same status.
+
+## Missing Assignment recovery [#common-problems]
+
+If you expected to serve on Saturday but do not see an Assignment on **Home** or **Schedules**, check these causes in order:
+
+1. **Wrong Church selected:** Look at the Church name at the top of the sidebar. If you serve in more than one Church on the same Instance, use the **Church switcher** in the top bar to change to the right Church (such as **Hope Central Church**).
+2. **Wrong month or date:** Open **Schedules** and check the month heading (use `<` / `>` to reach the right month) and confirm the exact Saturday date of the Service.
+3. **Ministry filter is narrowing the list:** On **Schedules**, check the **Ministry** dropdown in the top right and switch it back to **All ministries**, then select **Filter**.
+4. **Schedule is still a private Draft (not published yet):** Ministry leaders build Schedules in private **Draft** mode (for example, Rafael Mendes's Draft for **Youth Vespers**). Members only see Schedules once the leader publishes them. Contact your **Ministry leader** to confirm whether the Schedule has been published yet.
+5. **Service was cancelled, you already declined, or your Link is inactive:** Check **User menu → My history** to see if the Assignment is listed as **Declined** or **Cancelled**. If your Link became inactive (for example, after revoking Consent), contact your **Church administrator** (Helena Rocha).
+
+- **Response buttons are unavailable with "This Service's hours are under review":** A time-zone or daylight-saving rule affected the Service's local hour. Responses are paused until a **Church administrator** resolves the Service time.
+- **Response link says "This link is not valid" or "This Assignment no longer applies":** Check your inbox for a newer Assignment email, or sign in to Advenia to confirm whether the Assignment was removed, replaced, or the Service was cancelled.
+
+## Next steps [#next-steps]
+
+- Going out of town? Tell your leaders ahead of time in [Recording vacation and Unavailability](/en/docs/members/unavailability).
+- Need a teammate to trade dates or take over your shift? Go to [Swap or hand over an Assignment](/en/docs/members/swap-schedule).
+
+## Frequently asked questions [#faq]
+
+### What if I declined by mistake and can serve after all? [#faq-declined-by-mistake]
+
+Declining releases your Position immediately so leaders can fill the vacancy. You cannot re-confirm a declined Assignment yourself—contact your **Ministry leader** (such as Rafael Mendes) and ask them to assign you to that Position again.
+
+### Can other Members see whether I confirmed or declined? [#faq-response-privacy]
+
+On the **Unified Schedule** for a Service and on printed **notice-board sheets**, everyone sees who is assigned and any open vacancies, never individual response statuses. On **Church Home** under **Next Service**, simple confirmed or pending icons appear beside active names, while declined Assignments leave the active roster and full response follow-up is restricted to your Ministry's leaders and Church administrators.

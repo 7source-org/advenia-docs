@@ -1,0 +1,89 @@
+---
+pageId: troubleshooting-missing-notifications-messages
+slug: solucion-de-problemas/mensajes-y-notificaciones-faltantes
+title: No llegan los mensajes por correo o WhatsApp
+description: Recuperación orientada por síntoma para correos de asignación, recordatorios o notificaciones por WhatsApp faltantes, separando preferencias personales de fallos del proveedor en la instalación.
+release: "0.1.0"
+sourceHash: "92b9c86d6439"
+---
+
+## Síntoma 1: No recibí notificaciones por correo ni recordatorios de mi turno [#missing-email]
+
+### Causas probables [#missing-email-causes]
+
+- El turno sigue en **Borrador** privado y aún no fue publicado.
+- Desactivaste **Notificaciones por correo electrónico** o **Recordatorios** en tu **Configuración** personal, o hiciste clic antes en un **enlace para detener recordatorios** (que detiene recordatorios manteniendo avisos esenciales de asignación).
+- Hay un error de escritura en tu correo en **Personas** (o en la **Configuración** de tu acceso), o el mensaje cayó en spam/promociones.
+- El servicio de correo de la **instalación** (SMTP o Resend) devolvió un fallo de entrega.
+
+### Recuperación paso a paso [#missing-email-recovery]
+
+1. Revisa tu carpeta de spam/correo no deseado y busca el nombre de tu iglesia (como **Iglesia Esperanza Central**).
+2. Si tienes acceso, abre **Tu cuenta → Configuración** (consulta [Perfil, preferencias y notificaciones](/es/docs/miembros/perfil-preferencias-y-notificaciones)) y confirma que:
+    - Tu **Correo electrónico** esté bien escrito.
+    - **Notificaciones por correo electrónico** y **Recordatorios** estén activados.
+3. Pide a tu **líder de ministerio** (**Rafael Mendes** o **Camila Silva**) o al **administrador de la iglesia** (**Helena Rocha**) que revise dos puntos:
+    - En **Turnos**, confirmar que el estado del turno sea **Publicado** (y no **Borrador**).
+    - En **Registro de envíos**, verificar si existe una fila de **Correo** para tu nombre y leer su estado (**Enviado**, **Aceptado por Resend**, **Entregado al servidor de correo** o **Falló** con el motivo exacto).
+4. Si el correo tenía un error (para personas sin acceso, Helena lo corrige en **Personas → Editar**), haz clic en **Reenviar** junto a la asignación en el turno publicado o en el **Registro de envíos**.
+
+### Cómo confirmar que funcionó [#missing-email-confirm]
+
+El **Registro de envíos** registra una nueva fila de **Correo** con estado **Enviado**, **Aceptado por Resend** o **Entregado al servidor de correo**, y el correo llega a tu bandeja con los enlaces activos de **Confirmar** / **Rechazar**.
+
+### A quién contactar si el problema persiste [#missing-email-contact]
+
+- Contacta primero a tu **administrador de la iglesia** (**Helena Rocha**) para revisar el **Registro de envíos** y tu ficha de contacto.
+- Si el **Registro de envíos** muestra _Resend no está disponible temporalmente_ o _Resend rechazó el envío_ (o fallan los correos en toda la iglesia), tu administrador de la iglesia debe contactar al **administrador de la instalación** (**Daniel Costa**) para restablecer el correo.
+
+---
+
+## Síntoma 2: No estoy recibiendo mensajes de WhatsApp de mis asignaciones [#missing-whatsapp]
+
+### Causas probables [#missing-whatsapp-causes]
+
+- Tu iglesia tiene WhatsApp **Desactivado**, o la **instalación** no habilitó ningún proveedor de WhatsApp.
+- Tu ficha no tiene **Teléfono (WhatsApp)**, desactivaste **Notificaciones por WhatsApp** en tu **Configuración** personal o hiciste clic en **Desactivar mensajes por WhatsApp** en un mensaje anterior.
+- Tu iglesia usa **Meta Cloud API** y tu número (o el del **responsable** de un menor) aún no tiene **Autorización de WhatsApp** activa para esta iglesia.
+- Con **EvolutionAPI**, el teléfono de la iglesia se desconectó (**WhatsApp desconectado** en Inicio).
+- Con **Meta Cloud API**, Meta pausó/rechazó una plantilla, la clasificó como Marketing o rechazó las credenciales de la instalación (**No disponible**).
+
+### Recuperación paso a paso [#missing-whatsapp-recovery]
+
+1. Si tienes acceso, abre **Tu cuenta → Configuración** y verifica tu número de teléfono (con código de país) y que **Notificaciones por WhatsApp** esté activado.
+2. Si tu iglesia usa **Meta Cloud API**, confirma que tú (o, para un menor como **Mateus Souza**, su responsable **Carla Souza**) otorgaron **Autorización de WhatsApp** para ese número exacto.
+3. Como **administrador de la iglesia** (**Helena Rocha**):
+    - Abre **Configuración de la iglesia → WhatsApp** y confirma que muestre **Conectado** (si **EvolutionAPI** se desconectó, selecciona **Reconectar WhatsApp** y escanea el código QR en **Dispositivos vinculados** en el teléfono de la iglesia).
+    - Abre **Registro de envíos**, filtra por **Falló** y lee el motivo exacto junto a la fila **WhatsApp**.
+
+### Cómo confirmar que funcionó [#missing-whatsapp-confirm]
+
+**Configuración de la iglesia → WhatsApp** muestra **Conectado**, la ficha muestra el teléfono autorizado (con Meta Cloud API) y la siguiente publicación o **Reenviar** registra una fila **WhatsApp** como **Enviado** o **Aceptado por el proveedor** en el **Registro de envíos**.
+
+### A quién contactar si el problema persiste [#missing-whatsapp-contact]
+
+- Contacta a tu **administrador de la iglesia** (**Helena Rocha**) para revisar tu teléfono, la **Autorización de WhatsApp** y si el teléfono de la iglesia requiere reconectar el QR.
+- Si el **Registro de envíos** informa _El proveedor de WhatsApp no estaba disponible_, _EvolutionAPI no pudo configurar las actualizaciones de entrega_ o cualquier error de _plantilla de Meta_ (`no está aprobada`, `pausada`, `Marketing`, `nueva dirección`), o si **Configuración de la iglesia → WhatsApp** muestra **No disponible**, el administrador de la iglesia debe escalarlo al **administrador de la instalación** (**Daniel Costa**).
+
+---
+
+## Síntoma 3: El responsable de un menor no recibe copia de las notificaciones [#missing-guardian-copy]
+
+### Causas probables [#missing-guardian-copy-causes]
+
+- La persona no está marcada como **Menor de edad** con un **Responsable** en **Personas**, o falta o está mal escrito el correo/teléfono del responsable.
+- Con Meta Cloud API, el número del responsable no tiene **Autorización de WhatsApp**.
+
+### Recuperación paso a paso [#missing-guardian-copy-recovery]
+
+1. Como **administrador de la iglesia** (**Helena Rocha**), abre **Personas → [Nombre del menor]** (por ejemplo, **Mateus Souza**) y selecciona **Editar**.
+2. Confirma que **Menor de edad** esté marcado y revisa **Nombre del responsable** (**Carla Souza**), **Correo del responsable** y **Teléfono del responsable**. Guarda cualquier corrección.
+3. Revisa en **Registro de envíos** las filas dirigidas a **Responsable de [Nombre del menor]**.
+
+### Cómo confirmar que funcionó [#missing-guardian-copy-confirm]
+
+El **Registro de envíos** muestra filas dirigidas a **Responsable de Mateus Souza** con estado **Enviado** (o **Entregado al servidor de correo**) cada vez que Mateus recibe una asignación, recordatorio o solicitud de consentimiento.
+
+### A quién contactar si el problema persiste [#missing-guardian-copy-contact]
+
+- Pide a tu **administrador de la iglesia** (**Helena Rocha**) que verifique los datos del responsable en **Personas** y consulte el **Registro de envíos**; los fallos del proveedor se escalan al **administrador de la instalación** (**Daniel Costa**).

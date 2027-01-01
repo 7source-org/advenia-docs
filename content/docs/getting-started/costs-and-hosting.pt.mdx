@@ -1,0 +1,63 @@
+---
+pageId: getting-started-costs
+slug: primeiros-passos/custos-e-hospedagem
+title: Custos de software e hospedagem
+description: Entenda o que é gratuito no Advenia e quais custos de servidor, domínio, e-mail ou WhatsApp uma igreja ou organização deve prever.
+release: "0.1.0"
+sourceHash: "77311cc6f2f0"
+---
+
+## Objetivo [#goal]
+
+Diferenciar o software livre e gratuito Advenia dos custos de infraestrutura e serviços externos envolvidos em manter uma **instalação** auto-hospedada, para que a igreja possa planejar o orçamento com transparência antes de decidir pela adoção.
+
+## Pré-requisitos [#prerequisites]
+
+- Ter lido o [Tour do produto](/pt/docs/primeiros-passos/tour-do-produto) para saber o que o Advenia organiza.
+- Ter uma noção de quantas igrejas compartilharão a instalação planejada (uma única igreja local ou várias igrejas de um distrito).
+
+## Permissões [#permissions]
+
+Nenhuma conta é necessária. Este guia foi escrito para pastores, anciãos, tesoureiros, comissões de igreja e futuros administradores da instalação.
+
+## Como separar software gratuito de custos operacionais [#steps]
+
+1. **Confirme o que não tem custo (o software Advenia).** O Advenia é um software livre e de código aberto criado pela 7Source sob a Licença Apache 2.0 (com avisos separados para marca e citações bíblicas). Não existem **taxas de licença**, **cobrança por pessoa**, **cobrança por ministério** nem **cobrança por igreja**.
+2. **Identifique os itens necessários de hospedagem.** Como o Advenia é auto-hospedado, a igreja ou organização responsável executa sua própria **instalação** em infraestrutura sob seu controle. Considere:
+    - **Servidor de aplicação:** uma máquina virtual Linux ou ambiente de contêineres capaz de executar Node.js / Docker.
+    - **Banco de dados PostgreSQL:** no próprio servidor ou em um serviço gerenciado de banco de dados.
+    - **Armazenamento privado de arquivos (compatível com S3):** para fotos e arquivos enviados na igreja.
+    - **Domínio e certificado HTTPS:** o endereço escolhido pela igreja (por exemplo, `advenia.example.org`), com certificado TLS automático.
+3. **Verifique os serviços externos de mensagens.**
+    - **Envio de e-mail (necessário para convites, recuperação de senha e notificações por e-mail):** um servidor SMTP ou provedor de e-mail transacional (como Resend). Muitas igrejas pequenas se encaixam em planos iniciais ou de baixo custo conforme o volume de envios.
+    - **Envio por WhatsApp (opcional):** caso a igreja ative notificações pelo WhatsApp, avalie as regras e eventuais cobranças do provedor configurado (por exemplo, tarifas de conversas na Meta Cloud API ou o custo de hospedagem do provedor escolhido).
+4. **Combine as responsabilidades de proteção de dados e manutenção.** Quem opera a instalação (a própria igreja local, um voluntário de TI ou uma organização distrital) assume a responsabilidade pelas atualizações do servidor, backups do banco de dados, avisos de privacidade, registros de consentimento e renovação do domínio e do serviço de e-mail.
+
+## Sinais observáveis de sucesso [#observable-success]
+
+Você sai desta etapa com um resumo claro de orçamento pronto para a liderança da igreja contendo:
+
+- **Custo do software:** zero (código aberto, sem assinatura por membro ou por ministério).
+- **Custo recorrente de infraestrutura:** estimativa mensal ou anual de servidor, banco de dados, armazenamento, domínio, e-mail e WhatsApp opcional.
+- **Responsabilidade pela operação:** quem arca com a hospedagem e quem cuida de backups e atualizações.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **Achar que "software gratuito" significa despesa mensal zero:** O software não custa nada, mas manter endereço web, servidor e envio de e-mail no ar normalmente tem um custo recorrente moderado — a menos que um voluntário ou instituição parceira ceda infraestrutura existente. Avalie as alternativas em [Avaliar viabilidade com um administrador da instalação](/pt/docs/primeiros-passos/avaliar-viabilidade-com-ti).
+- **Dúvida sobre dividir custos entre várias igrejas:** Uma única instalação pode atender várias igrejas com dados isolados. Um distrito ou grupo de igrejas vizinhas pode ratear uma única hospedagem mantendo administradores, ministérios e aviso de privacidade independentes para cada igreja.
+- **Orçar WhatsApp antes de testar com e-mail:** O WhatsApp é opcional. Comece com e-mail para simplificar a implantação e controlar despesas, e ative o WhatsApp somente quando a igreja estiver pronta para configurá-lo e mantê-lo.
+
+## Próximos passos [#next-steps]
+
+- Prepare a conversa com a liderança em [Apresentar o Advenia à liderança da igreja](/pt/docs/primeiros-passos/apresentar-a-lideranca).
+- Peça ao especialista de TI para conferir os requisitos técnicos em [Instalação](/pt/docs/instalacao).
+
+## Perguntas frequentes [#faq]
+
+### A 7Source cobra alguma taxa se a igreja crescer ou adicionar mais ministérios? [#faq-growth]
+
+Não. Você pode cadastrar quantas pessoas, ministérios, cultos, escalas ou igrejas os recursos do seu próprio servidor comportarem, sem qualquer taxa por usuário ou por ministério.
+
+### Quem é o dono dos dados da nossa igreja? [#faq-data-ownership]
+
+A própria igreja e a organização responsável pela hospedagem mantêm controle total sobre o banco de dados e os arquivos da instalação. O Advenia também oferece uma **exportação da igreja** protegida por senha caso ela precise migrar para outra instalação no futuro.

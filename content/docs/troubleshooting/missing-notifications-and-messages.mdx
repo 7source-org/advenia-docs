@@ -1,0 +1,88 @@
+---
+pageId: troubleshooting-missing-notifications-messages
+slug: troubleshooting/missing-notifications-and-messages
+title: Email or WhatsApp messages are not arriving
+description: Symptom-first recovery for missing Assignment emails, reminders, or WhatsApp notifications, distinguishing personal notification settings from Instance-level provider failures.
+release: "0.1.0"
+---
+
+## Symptom 1: I did not receive an email notification or reminder for my Schedule [#missing-email]
+
+### Likely causes [#missing-email-causes]
+
+- The Schedule is still a private **Draft** and has not been published yet.
+- You turned off **E-mail notifications** or **Reminders** in personal **Settings**, or clicked a **Stop reminders link** earlier (which turns off reminders while keeping essential Assignment notices).
+- Your email address on **People** (or in your Login **Settings**) has a typo, or the message landed in spam/promotions.
+- Your **Instance's** email service (SMTP or Resend) returned a delivery failure.
+
+### Step-by-step recovery [#missing-email-recovery]
+
+1. Check your spam/junk folder and search for your Church name (such as **Hope Central Church**).
+2. If you have a Login, open **Your account → Settings** (see [Profile, preferences, and notifications](/en/docs/members/profile-preferences-notifications)) and confirm:
+    - Your **Email** address is spelled accurately.
+    - **E-mail notifications** and **Reminders** are turned on.
+3. Ask your **Ministry leader** (**Rafael Mendes** or **Camila Silva**) or **Church administrator** (**Helena Rocha**) to check two places:
+    - On **Schedules**, verify the Schedule status is **Published** (not **Draft**).
+    - On **Delivery log**, check whether an **E-mail** row exists for your name and read its status (**Sent**, **Accepted by Resend**, **Delivered to mail server**, or **Failed** with the exact reason).
+4. If your email address had a typo (for people without a Login, Helena fixes it on **People → Edit**), click **Resend** next to the Assignment on the published Schedule or in **Delivery log**.
+
+### How to confirm success [#missing-email-confirm]
+
+**Delivery log** records a fresh **E-mail** row showing **Sent**, **Accepted by Resend**, or **Delivered to mail server**, and the email arrives in your inbox with working **Confirm** / **Decline** links.
+
+### Who to contact if it persists [#missing-email-contact]
+
+- Contact your **Church administrator** (**Helena Rocha**) first to inspect **Delivery log** and verify your contact record.
+- If **Delivery log** shows _Resend is temporarily unavailable_ or _Resend could not accept the e-mail_ (or emails fail across the Church), your Church administrator must contact the **Instance administrator** (**Daniel Costa**) to restore email delivery.
+
+---
+
+## Symptom 2: I am not receiving WhatsApp messages for my Assignments [#missing-whatsapp]
+
+### Likely causes [#missing-whatsapp-causes]
+
+- Your Church has WhatsApp set to **Off**, or the **Instance** has not enabled a WhatsApp provider.
+- You have no **Phone (WhatsApp)** number on your record, turned off **WhatsApp notifications** in personal **Settings**, or clicked **Turn off WhatsApp messages** in an earlier WhatsApp notice.
+- Your Church uses **Meta Cloud API** and your phone number (or a minor's **Guardian**) does not yet have an active **WhatsApp authorization** for this Church.
+- Under **EvolutionAPI**, the church phone disconnected (**WhatsApp disconnected** on Church Home).
+- Under **Meta Cloud API**, Meta paused/rejected a template, classified it as Marketing, or refused the Instance credentials (**Unavailable**).
+
+### Step-by-step recovery [#missing-whatsapp-recovery]
+
+1. If you have a Login, open **Your account → Settings** and verify your phone number (including country code) and that **WhatsApp notifications** is turned on.
+2. If your Church uses **Meta Cloud API**, confirm you (or, for a minor like **Mateus Souza**, Guardian **Carla Souza**) granted **WhatsApp authorization** for that exact phone number.
+3. As a **Church administrator** (**Helena Rocha**):
+    - Open **Church settings → WhatsApp** and confirm status is **Connected** (if **EvolutionAPI** disconnected, click **Reconnect WhatsApp** and scan the QR code from **Linked devices** on the church phone).
+    - Open **Delivery log**, filter by **Failed**, and read the exact reason next to the **WhatsApp** row.
+
+### How to confirm success [#missing-whatsapp-confirm]
+
+**Church settings → WhatsApp** shows **Connected**, the person's record shows an authorized phone number (when using Meta Cloud API), and the next published Schedule or **Resend** records a **WhatsApp** row as **Sent** or **Accepted by provider** in **Delivery log**.
+
+### Who to contact if it persists [#missing-whatsapp-contact]
+
+- Contact your **Church administrator** (**Helena Rocha**) to check your phone number, **WhatsApp authorization**, and whether the church phone needs QR reconnection.
+- If **Delivery log** reports _The WhatsApp provider was unavailable_, _EvolutionAPI could not register delivery updates_, or any _Meta template_ error (`not approved`, `paused`, `Marketing`, `new address`), or **Church settings → WhatsApp** shows **Unavailable**, your Church administrator should escalate to the **Instance administrator** (**Daniel Costa**).
+
+---
+
+## Symptom 3: A minor's Guardian is not receiving notification copies [#missing-guardian-copy]
+
+### Likely causes [#missing-guardian-copy-causes]
+
+- The person was not marked **Minor** with a **Guardian** on **People**, or the Guardian's email/phone is missing or misspelled.
+- Under Meta Cloud API, the Guardian's phone number has no **WhatsApp authorization**.
+
+### Step-by-step recovery [#missing-guardian-copy-recovery]
+
+1. As **Church administrator** (**Helena Rocha**), open **People → [Minor's name]** (for example, **Mateus Souza**) and select **Edit**.
+2. Confirm **Minor** is ticked and verify **Guardian's name** (**Carla Souza**), **Guardian's e-mail**, and **Guardian's phone**. Save any fix.
+3. Check **Delivery log** for rows addressed to **Guardian of [Minor's name]**.
+
+### How to confirm success [#missing-guardian-copy-confirm]
+
+**Delivery log** displays rows addressed to **Guardian of Mateus Souza** with status **Sent** (or **Delivered to mail server**) whenever Mateus receives an Assignment, Reminder, or Consent request.
+
+### Who to contact if it persists [#missing-guardian-copy-contact]
+
+- Ask your **Church administrator** (**Helena Rocha**) to check the Guardian details on **People** and inspect **Delivery log**; escalate provider errors to the **Instance administrator** (**Daniel Costa**).

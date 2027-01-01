@@ -1,0 +1,62 @@
+---
+pageId: reference-outgoing-webhooks
+slug: reference/outgoing-webhooks
+title: Outgoing webhook payloads
+description: Complete catalog of all 37 signed Standard Webhooks events sent by Advenia, including headers, JSON envelopes, and data schemas.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Every outgoing event delivered by Advenia to a Church's subscribed webhook endpoints—reconciled directly against `WEBHOOK_EVENTS` and `webhook.test` in the verified release. All deliveries use Standard Webhooks signing headers (`webhook-id`, `webhook-timestamp`, `webhook-signature`).
+
+## Authentication and permissions [#authentication]
+
+Verify `webhook-signature` (`v1,<base64 HMAC-SHA256>`) against the raw request body using your endpoint's `whsec_...` secret before trusting any payload, and respond `2xx` within 10 seconds.
+
+## Outgoing webhook events [#webhooks]
+
+- `POST` `church.updated`
+- `POST` `church.deactivated`
+- `POST` `church.reactivated`
+- `POST` `church.administrator_added`
+- `POST` `church.administrator_removed`
+- `POST` `person.created`
+- `POST` `person.updated`
+- `POST` `person.deactivated`
+- `POST` `person.reactivated`
+- `POST` `person.removed`
+- `POST` `position.created`
+- `POST` `position.updated`
+- `POST` `position.archived`
+- `POST` `service-series.created`
+- `POST` `service-series.updated`
+- `POST` `service-series.paused`
+- `POST` `service-series.resumed`
+- `POST` `service.created`
+- `POST` `service.updated`
+- `POST` `service.cancelled`
+- `POST` `service.reopened`
+- `POST` `service.deleted`
+- `POST` `service.time_resolved`
+- `POST` `schedule.published`
+- `POST` `schedule.rescheduled`
+- `POST` `schedule.removed`
+- `POST` `assignment.added`
+- `POST` `assignment.moved`
+- `POST` `assignment.removed`
+- `POST` `ministry.created`
+- `POST` `ministry.updated`
+- `POST` `ministry.deleted`
+- `POST` `ministry.leader_added`
+- `POST` `ministry.leader_removed`
+- `POST` `ministry.person_added`
+- `POST` `ministry.person_removed`
+- `POST` `webhook.test`
+
+<ApiReferenceWebhooks locale="en" />
+
+## Related guides [#related]
+
+- [Church webhooks and signature verification](/en/docs/developers-and-integrations/church-webhooks)
+- [Developers and integrations](/en/docs/developers-and-integrations)

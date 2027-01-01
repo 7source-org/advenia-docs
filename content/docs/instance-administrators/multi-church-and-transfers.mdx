@@ -1,0 +1,117 @@
+---
+pageId: instance-administrators-multi-church-transfers
+slug: instance-administrators/multi-church-and-transfers
+title: Multiple Churches and Church transfers
+description: Operate multiple Churches on a single Advenia Instance and coordinate full Church transfers across export, import, destination verification, activation, interrupted-transfer recovery, and safe source deactivation.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Operate multiple Churches safely on one Advenia **Instance** and coordinate end-to-end **Church transfers** between Instances—including destination verification, administrator reactivation, handling interrupted or refused transfers, and confirming integrity before deactivating the source Church.
+
+## Prerequisites [#prerequisites]
+
+- You hold the **Instance administrator** role on the destination Instance (and coordinate with the **Church administrator** and source **Instance administrator** during a transfer).
+- Both Instances run compatible Advenia releases—the destination Instance must run the **same or newer** export format version than the source Instance (otherwise import is refused with `CHURCH_IMPORT_FORMAT_TOO_NEW`).
+- Reverse proxy and `CHURCH_IMPORT_MAX_FILE_SIZE_MB` (default `1024`, maximum `2047`) on the destination Instance accommodate the `.advenia` file size.
+
+## Permissions [#permissions]
+
+- **Church export (source Instance):** Exclusively a signed-in **Church administrator** on `/{slug}/settings?tab=export` (blocked for API keys and blocked for Instance administrators).
+- **Church creation, import, activation, deactivation, and deletion:** Exclusively a signed-in **Instance administrator** on `/churches` (import is also blocked for API keys).
+
+## Running multiple Churches on one Instance [#multiple-churches]
+
+One Advenia Instance can serve a single local Church or an entire district of Churches while keeping each Church's records, Ministries, Services, Schedules, Privacy notice, and audit log logically isolated:
+
+1. **Church-scoped URLs and shared logins:** Every Church lives under its own unique slug (`https://advenia.example.org/{slug}`, 3–63 lowercase letters, digits, and single hyphens; reserved app paths are blocked). A person with one login account can belong to multiple Churches on the same Instance, holding an independent **Link**, independent **Consent**, and independent roles in each Church.
+2. **Adding additional Churches:** Open **Churches** (`/churches`), select **Create Church** → **From scratch**, configure its name, slug, country, time zone, default language, default Ministries, and its **First Church administrator**.
+3. **Monitoring Churches on `/churches`:** Use the search bar (by name or slug) and inspect **Status** (`Active`, `Inactive`, or `Deactivated · imported`), **Active persons**, and **Administrators** for every Church.
+4. **Deactivating, reactivating, and deleting a Church:**
+    - **Deactivate (`Actions → Deactivate`):** Hides the Church from its people and stops all outbound notifications and reminders immediately while keeping every record intact. Fully reversible via **Reactivate**.
+    - **Delete (`Actions → Delete → Delete for good`):** Irreversible—requires typing the exact Church name to confirm. Frees the slug and logically deletes the Church (`deletedAt` set, keeping structural Church, Ministry, Service, Schedule, and audit rows in PostgreSQL), while physically erasing everyone's Links in that Church, loginless Person records, and their photos. User logins and Links in other Churches remain intact.
+5. **WhatsApp across multiple Churches:** On `/churches/whatsapp-settings`, **Meta Cloud API** acts as a shared sender for every Church that chooses it, while **EvolutionAPI** creates one isolated session (`advenia-<churchId>`) per Church that pairs its own phone.
+
+## Coordinating a full Church transfer between Instances [#church-transfer]
+
+A Church transfer moves one Church's operational history and records from a **source Instance** to a **destination Instance** using an encrypted `.advenia` file. Follow all six stages strictly in order:
+
+### Stage 1: Export on the source Instance (Church administrator) [#stage-export]
+
+1. The Church administrator (for example, **Helena Rocha**) opens **Church settings → Export** on the source Instance, reviews what is and is not exported, chooses a strong **Export password** (never stored by Advenia and unrecoverable), and generates the `.advenia` export.
+2. The source Church **keeps operating normally** during export—nothing is paused or removed.
+3. The Church administrator downloads the `.advenia` file before its 7-day expiry and delivers the **file** and the **password** to you (the destination Instance administrator) through **two separate secure channels**.
+
+### Stage 2: Prepare the destination Instance [#stage-prepare]
+
+Before uploading the `.advenia` file on the destination Instance:
+
+1. Verify the file size is within `CHURCH_IMPORT_MAX_FILE_SIZE_MB` (default `1024` MB, cap `2047` MB).
+2. Confirm your reverse proxy allows that body size (for example, temporarily raise Nginx `client_max_body_size 1100m;` with `proxy_request_buffering off;` and `3600s` timeouts).
+3. Confirm at least one container on the destination Instance has `JOBS_WORKER_ENABLED=true` and `GET /api/health/ready` returns `200 {"status":"ok","checks":{"database":"ok","storage":"ok"}}`.
+
+### Stage 3: Import on the destination Instance (Instance administrator) [#stage-import]
+
+1. Sign in to the destination Instance as an **Instance administrator** and open **Churches** (`/churches`).
+2. Select **Create Church** → **Import from another Instance**.
+3. Upload the `.advenia` file and enter the **Export password** (rate-limited to **5 attempts per hour** to prevent brute-forcing).
+4. Select **Import Church**. Advenia checks the file signature, format version, password, and slug immediately:
+    - If the source Church's slug is already taken or reserved on the destination Instance (`CHURCH_IMPORT_SLUG_TAKEN`), Advenia keeps the uploaded file attached and prompts for a **New address** slug—enter an available slug and submit again.
+5. Once accepted, the background worker runs the import **all-or-nothing** through three states under **Imports** on `/churches`: **Waiting to start** (`queued`) → **Checking the file** (`checking`) → **Writing the Church** (`importing`). You can leave the page; Advenia emails you on completion or failure, clears the sealed decryption key, and erases the temporary `.advenia` upload automatically.
+
+### Stage 4: Verify the imported Church while deactivated [#stage-verify-destination]
+
+By design, every imported Church arrives as **Deactivated · imported** (`active: false`):
+
+- **Nobody is notified** and **no reminders or emails go out**.
+- Only the **Instance administrator** can see the Church in `/churches`.
+- Verify before activating:
+    1. Confirm the Church appears in `/churches` with status **Deactivated · imported**, the expected slug (`/{slug}`), and the expected **Active persons** count.
+    2. Confirm `/audit-log` recorded the `church.imported` event with matching `sourceChurchId`, `formatVersion`, and entity `counts`.
+    3. Open the Church's screens as the Instance administrator to spot-check **Ministries**, **Services**, **Schedules**, **Privacy notice**, and **Church settings** (time zone, country, default language, retention period, Data protection contact).
+
+### Stage 5: Activate, invite administrators, and complete Church-level checks [#stage-activate]
+
+1. On `/churches`, open **Actions** for the imported Church and select **Activate and invite administrators**.
+2. On this first activation, Advenia sets the Church **Active** and automatically sends an Invitation email to every person who was a **Church administrator** on the source Instance and has an email address.
+3. Coordinate with the Church administrator (for example, **Helena Rocha**) to sign in on the destination Instance and confirm:
+    - Ministries, Positions, upcoming Services, Schedules, Consent records, and published Privacy notice versions match the source Church.
+    - Re-configure items that intentionally **never leave the source Instance**:
+        - Send Login Invitations to members who had accounts via **People → Invite everyone who had a login**.
+        - Re-enable WhatsApp (**Church settings → WhatsApp**), outgoing webhooks (**Webhooks**), and any integration **API keys**.
+        - Remind members that self-declared personal Unavailabilities and previous login passwords/2FA are not carried over.
+
+### Stage 6: Deactivate the source Church (only after written confirmation) [#stage-deactivate-source]
+
+**Never deactivate or delete the source Church until the destination Church administrator confirms destination integrity and live access.**
+
+1. Once confirmed, the source **Instance administrator** opens `/churches` on the **source Instance**, selects **Actions → Deactivate**, and confirms. Deactivating hides the old Church immediately and halts all reminders/notifications so two copies are never used at once, while keeping all source data intact as a fallback.
+2. Delete the source Church permanently (**Actions → Delete → Delete for good**) only after your agreed transition window has passed with no discrepancies.
+3. Securely delete all downloaded copies of the `.advenia` file from operator workstations and transfer channels, and restore your reverse proxy's normal `client_max_body_size` if you raised it temporarily.
+
+## Handling an interrupted or failed transfer [#interrupted-transfer]
+
+Because Church imports are **all-or-nothing** and leave the source Church untouched, an interrupted transfer never corrupts either Instance. Diagnose and recover by failure stage:
+
+| Interruption or failure scenario                                                          | What happened on destination and source                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Recovery procedure                                                                                                                                                                                                   |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Upload interrupted or proxy returns `413` / `504`**                                     | File never reached the import worker; source Church is untouched and live.                                                                                                                                                                                                                                                                                                                                                                                                                            | Raise reverse-proxy `client_max_body_size` and timeouts (`3600s`, `proxy_request_buffering off`), then re-upload the `.advenia` file.                                                                                |
+| **Refused immediately (`CHURCH_IMPORT_WRONG_PASSWORD` or `CHURCH_IMPORT_SLUG_TAKEN`)**    | Upload remains attached for retry; zero Church records written; source Church is untouched.                                                                                                                                                                                                                                                                                                                                                                                                           | Re-enter the correct password (mind the 5/hour limit) or pick a free destination slug and submit again.                                                                                                              |
+| **Refused (`CHURCH_IMPORT_FORMAT_TOO_NEW`)**                                              | Source Instance is newer than destination; zero records written.                                                                                                                                                                                                                                                                                                                                                                                                                                      | Upgrade the destination Instance first (see [Upgrades and backups](/en/docs/instance-administrators/upgrades-and-backups)), then re-upload and import.                                                               |
+| **Refused (`CHURCH_IMPORT_NOT_AN_EXPORT` or `CHURCH_IMPORT_CORRUPTED`)**                  | File was truncated in transit or is not a valid `.advenia` archive; zero records written.                                                                                                                                                                                                                                                                                                                                                                                                             | Compare SHA-256 checksum with the Church administrator's download, re-transfer the file, or generate a fresh export on the source Instance.                                                                          |
+| **Worker crashes, database drops, or container restarts mid-import**                      | `pg-boss` retries the job: within about a minute after a clean restart, or up to an hour after a crash, during which `/churches` still shows **Writing the Church**. No second upload is needed; the write transaction rolls back completely if interrupted, and orphan photos are discarded/cleaned up. If all retries fail or stall past the abandonment window, maintenance marks the import `failed`, clears the sealed key, erases the `.advenia` file, and emails you (`church-import-failed`). | Inspect destination `pino` logs for `"church import failed"` (`failure` and `cause`), fix the underlying DB/storage outage, confirm `/churches` shows no partial Church, and start a fresh import.                   |
+| **Destination integrity mismatch discovered _after_ import (before or after activation)** | Source Church is **still untouched** as long as you held Stage 6.                                                                                                                                                                                                                                                                                                                                                                                                                                     | **Do not deactivate the source Church.** Deactivate and delete (`Delete for good`) the defective copy on the destination Instance, resolve the root cause, generate a clean export if needed, and repeat Stages 3–5. |
+
+## Observable success [#observable-success]
+
+A Church transfer is complete when:
+
+- The imported Church shows **Active** on the destination Instance's `/churches` list with matching **Active persons** and **Administrators** and an audit entry for `church.imported`.
+- The Church administrator has signed in on the destination Instance, verified Ministries, Services, Schedules, and Privacy notice, re-invited members who had logins, and reconfigured WhatsApp/webhooks if used.
+- Only **after** that confirmation, the source Church is **Inactive** on the source Instance and all copies of the `.advenia` file are erased.
+
+## Next steps [#next-steps]
+
+- Review the Church administrator's side of the export wizard in [Consent, privacy, reports, and Church export for transfers](/en/docs/church-administrators/privacy-reports-and-export#church-export).
+- Keep automated off-server backups and isolated restore rehearsals active on the destination Instance via [Upgrades, migrations, backups, and disaster recovery](/en/docs/instance-administrators/upgrades-and-backups).

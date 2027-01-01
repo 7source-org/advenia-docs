@@ -1,0 +1,30 @@
+---
+pageId: reference-authentication
+slug: referencia/autenticacion
+title: Inicio de sesión y sesiones
+description: Inicia sesión, crea una cuenta, completa el segundo factor, solicita restablecer la contraseña y cámbiala.
+release: "0.1.0"
+sourceHash: c331baa77c53
+---
+
+## Resumen [#overview]
+
+Endpoints que una aplicación usa para autenticar a una persona con su propia cuenta. La respuesta trae cookies de sesión. Una integración que funciona sin una persona debe usar una clave de API personal.
+
+## Autenticación y permisos [#authentication]
+
+Estos endpoints no aceptan clave de API (`SESSION_REQUIRED`). Guarda todos los `Set-Cookie` recibidos y envía `expo-origin: advenia://` solo desde la aplicación nativa. Consulta o cierra la sesión en **Usuarios y perfil actual**.
+
+## Operaciones [#operations]
+
+- `POST /api/v1/auth/change-password`
+- `POST /api/v1/auth/request-password-reset`
+- `POST /api/v1/auth/second-factor`
+- `POST /api/v1/auth/sign-in`
+- `POST /api/v1/auth/sign-up`
+
+<ApiReferenceGroup tag="Authentication" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

@@ -1,0 +1,43 @@
+---
+pageId: reference-notifications
+slug: referencia/notificaciones-y-registro-de-envios
+title: Notificaciones y registro de envíos
+description: Lee notificaciones internas, consulta el historial de envíos de correo y WhatsApp de la iglesia, enlaces de respuesta y webhooks de proveedores.
+release: "0.1.0"
+sourceHash: "72e680b09615"
+---
+
+## Resumen [#overview]
+
+Cubre notificaciones personales en la aplicación, registro y reenvíos de la iglesia, enlaces de respuesta, detención de recordatorios, acciones de WhatsApp y webhooks de Resend y EvolutionAPI.
+
+## Autenticación y permisos [#authentication]
+
+Las notificaciones personales requieren autenticación. El registro de envíos requiere permiso de administrador de la iglesia; los enlaces con token y webhooks de proveedores usan sus tokens o firmas.
+
+## Operaciones [#operations]
+
+- `GET /api/v1/churches/{id}/delivery-log`
+- `POST /api/v1/churches/{id}/delivery-log/{deliveryId}/resend`
+- `GET /api/v1/me/notifications`
+- `POST /api/v1/me/notifications/{id}/read`
+- `POST /api/v1/me/notifications/read-all`
+- `GET /api/v1/me/notifications/unread-count`
+- `GET /api/v1/me/reminders`
+- `GET /api/v1/response-links/{token}`
+- `POST /api/v1/response-links/{token}/confirm`
+- `POST /api/v1/response-links/{token}/decline`
+- `GET /api/v1/stop-reminders/{token}`
+- `GET /api/v1/stop-reminders/{token}/stop`
+- `POST /api/v1/stop-reminders/{token}/stop`
+- `POST /api/v1/webhooks/evolution`
+- `POST /api/v1/webhooks/resend`
+- `GET /api/v1/whatsapp-actions/{token}`
+- `GET /api/v1/whatsapp-opt-out/{token}`
+- `POST /api/v1/whatsapp-opt-out/{token}/confirm`
+
+<ApiReferenceGroup tag="Notifications" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

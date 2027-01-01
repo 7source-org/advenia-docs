@@ -1,0 +1,161 @@
+---
+pageId: instance-administrators-monitoring-security
+slug: administradores-da-instalacao/monitoramento-seguranca-e-manutencao
+title: Monitoramento, segurança, controle de acesso e manutenção
+description: Monitore o Advenia com verificações de saúde, métricas Prometheus, logs JSON sem dados pessoais e rastreamento OpenTelemetry; endureça o controle de acesso e execute a manutenção de rotina.
+release: "0.1.0"
+sourceHash: "b8d199e6359d"
+---
+
+## Objetivo [#goal]
+
+Operar uma **instalação** confiável e protegida do Advenia configurando sondas de liveness e readiness, métricas Prometheus, logs estruturados sem dados pessoais, rastreamento OpenTelemetry opcional, controle de acesso da instalação e rotinas de manutenção.
+
+## Pré-requisitos [#prerequisites]
+
+- Uma instalação do Advenia em produção implantada conforme [Instalação](/pt/docs/instalacao).
+- `METRICS_TOKEN` configurado caso o Prometheus ou outro agente de monitoramento leia `/api/metrics`. Em produção, o endpoint responde `401` até que o token seja definido.
+- Uma conta de **administrador da instalação** para revisar `/users` e `/audit-log`.
+
+## Permissões [#permissions]
+
+Apenas **administradores da instalação** podem visualizar ou gerenciar **Usuários** (`/users`), **Auditoria** (`/audit-log`), **Igrejas** (`/churches`) e **Configurar WhatsApp** (`/churches/whatsapp-settings`). Os endpoints de telemetria (`/api/health`, `/api/health/ready`, `/api/metrics`) são operados na camada de rede e monitoramento.
+
+## Verificações de saúde e encerramento gracioso [#health-checks]
+
+O Advenia expõe duas rotas distintas para que orquestradores e load balancers nunca confundam uma oscilação do banco com um processo travado:
+
+| Rota                | Tipo de sonda | Comportamento                                                                                                                                                                                                                                                                           | Uso recomendado                                                                            |
+| ------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `/api/health`       | Liveness      | Retorna sempre `200 {"status":"ok"}` enquanto o servidor Node.js responde; deliberadamente não verifica dependências externas                                                                                                                                                           | Apenas liveness de contêiner (evita reiniciar pods só porque o Postgres oscilou)           |
+| `/api/health/ready` | Readiness     | Executa `SELECT 1` no PostgreSQL e `HeadBucket` no S3; retorna `200 {"status":"ok","checks":{"database":"ok","storage":"ok"}}` quando saudável, `503 {"status":"error","checks":{...}}` se alguma dependência falhar, ou `503 {"status":"shutting-down"}` ao receber `SIGTERM`/`SIGINT` | Health check do load balancer, readiness no Kubernetes e alerta externo de disponibilidade |
+
+Como a imagem Docker de produção define `NEXT_MANUAL_SIG_HANDLE=true`, o Advenia drena graciosamente ao receber `SIGTERM`: readiness passa a `503`, requisições em andamento recebem `SHUTDOWN_DRAIN_SECONDS` (padrão `5` s), jobs ativos do `pg-boss` recebem `SHUTDOWN_JOBS_TIMEOUT_SECONDS` (padrão `20` s) e só então as conexões são fechadas.
+
+## Métricas Prometheus e alertas [#metrics]
+
+`GET /api/metrics` expõe métricas em formato texto do Prometheus via `@prometheus-io/client`:
+
+- **Autenticação:** Defina `METRICS_TOKEN` em produção. Requisições sem `Authorization: Bearer <METRICS_TOKEN>` recebem `401 Unauthorized`, assim como todas as requisições enquanto o token não estiver definido.
+- **Séries incluídas:**
+    - Métricas padrão de processo Node.js, CPU, atraso de event loop, coleta de lixo e heap (`process_*`, `nodejs_*`).
+    - Histograma `http_request_duration_seconds` com rótulos `method`, `route` e `status` e buckets `[0.01, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]`.
+
+**Exemplo de configuração de coleta no Prometheus:**
+
+```yaml
+scrape_configs:
+    - job_name: advenia
+      scheme: https
+      metrics_path: /api/metrics
+      authorization:
+          type: Bearer
+          credentials_file: /etc/prometheus/secrets/advenia_metrics_token
+      static_configs:
+          - targets: ["advenia.example.org"]
+```
+
+**Alertas recomendados:**
+
+1. `/api/health/ready` retorna status diferente de 200 por mais de 1 minuto (alerte imediatamente em falhas de `database` ou `storage`).
+2. Proporção de respostas 5xx em `http_request_duration_seconds_count{status=~"5.."}` acima de 1% em 5 minutos.
+3. Latência p95 (`histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))`) acima de 1,5 s.
+4. Uso de disco do PostgreSQL > 80%, conexões ativas > 80% de `max_connections` ou falha em rotina de backup.
+
+## Logs estruturados, auditoria e rastreamento OpenTelemetry [#logs-and-tracing]
+
+- **Logs da aplicação (`pino`):** Emitidos em JSON estruturado para `stdout`, com `requestId` em requisições HTTP e `job` / `jobId` / `durationMs` em jobs do `pg-boss`. Controle o nível com `LOG_LEVEL` (`info` em produção; temporariamente `debug` durante diagnóstico).
+- **Garantia de privacidade:** Os logs da aplicação **não contêm dados pessoais** (sem nomes, e-mails, telefones, datas de nascimento ou observações). Configure seu proxy reverso e pipeline de logs para manter essa barreira — não registre corpos de requisição nem parâmetros sensíveis.
+- **Rastreamento OpenTelemetry (opcional):** Defina `OTEL_EXPORTER_OTLP_ENDPOINT` (por exemplo, `http://otel-collector:4318`) e opcionalmente `OTEL_SERVICE_NAME` / `OTEL_EXPORTER_OTLP_HEADERS` para enviar traces via OTLP HTTP ao Grafana Tempo, Jaeger ou outro coletor.
+- **Auditoria da instalação (`/audit-log`):** Registra eventos administrativos fora de uma igreja específica (acessos, alterações de contas, concessão/remoção do perfil de administrador da instalação, criação de igrejas, troca de endereço, importações e desativações). Ativada por padrão (`AUDIT_LOG_ENABLED=true`) e retida por `AUDIT_LOG_RETENTION_DAYS` (padrão `365` dias; `0` mantém indefinidamente).
+
+## Endurecimento de segurança e controle de acesso [#access-control]
+
+### Controles de segurança de infraestrutura e execução [#security-controls]
+
+Confirme estes padrões de segurança em produção:
+
+- **Gestão de segredos:** Gere `BETTER_AUTH_SECRET` com `openssl rand -base64 32` e armazene em um cofre de segredos ou arquivo `0600`. Nunca embuta segredos em imagens Docker.
+- **Acesso somente por convite:** Defina `AUTH_SIGN_UP_ENABLED=false` (e `AUTH_REQUIRE_EMAIL_VERIFICATION=true`) após criar o primeiro administrador da instalação, garantindo que novas contas sejam criadas apenas via convites (em `/users` ou na tela **Pessoas** de uma igreja).
+- **Provedores OAuth opcionais:** Google (`AUTH_GOOGLE_*`), Microsoft (`AUTH_MICROSOFT_*`, `AUTH_MICROSOFT_TENANT_ID`) e GitHub (`AUTH_GITHUB_*`) ativam automaticamente ao preencher client ID e secret, usando o callback `<BETTER_AUTH_URL>/api/auth/callback/<google|microsoft|github>`. Com `AUTH_SIGN_UP_ENABLED=false`, somente contas já existentes podem entrar via OAuth. Se abrir o cadastro, mantenha `AUTH_REQUIRE_EMAIL_VERIFICATION=true`: em produção, o Advenia não inicia com cadastro aberto e OAuth (ou `AUTH_ADMIN_EMAILS`) sem essa opção.
+- **CSP e cabeçalhos em tempo de execução:** O Advenia aplica uma política CSP restritiva em runtime (`default-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`, `upgrade-insecure-requests` em HTTPS).
+- **Limitação de taxa (rate limiting):** Mantenha `RATE_LIMIT_ENABLED=true`. Os limites ficam armazenados de forma atômica no PostgreSQL (`rateLimiterFlexible`), valendo igualmente entre múltiplas réplicas (padrão `100` requisições/minuto por chave/usuário/IP, `30` convites/hora por remetente e `5` tentativas/hora de importação de igreja).
+- **Proteção contra SSRF e inventário de API:** Mantenha `WEBHOOKS_ALLOW_LOCAL_URLS=false`, `EVOLUTION_ALLOW_LOCAL_URLS=false` (salvo se a EvolutionAPI rodar em rede privada confiável), `META_ALLOW_LOCAL_URLS=false` e `API_DOCS_ENABLED=false` em produção (desativa `/api-docs` e `/api/docs`).
+- **Bucket S3 privado:** Bloqueie políticas públicas de leitura/listagem; toda transferência é autorizada e transmitida pelo Advenia.
+
+### Gerenciando usuários e perfis da instalação (`/users`) [#manage-users]
+
+Abra **Usuários** (`/users`) como administrador da instalação para inspecionar todos os acessos cadastrados na instalação:
+
+1. **Convidar um novo operador ou usuário:** Clique em **Convidar usuário**, informe nome e e-mail e clique em **Enviar convite** (a pessoa recebe um link por e-mail para escolher sua senha).
+2. **Conceder ou remover acesso de administrador da instalação:** Abra o menu **Ações** na linha do usuário e selecione **Tornar administrador da instalação** (por exemplo, para nomear um operador reserva) ou **Remover administrador da instalação**. Mantenha sempre ao menos dois operadores de confiança — ou credenciais de emergência em um cofre controlado pela igreja.
+3. **Desativar ou reativar uma conta:** Selecione **Desativar** para encerrar sessões imediatamente e bloquear login e chaves de API sem apagar o histórico; use **Reativar** para restaurar o acesso posteriormente.
+
+<AnnotatedScreenshot
+    screenId="instance-admin-users"
+    locale="pt"
+    alt="Tela Usuários da instalação mostrando o botão Convidar usuário e a tabela de contas com colunas Nome, E-mail, Perfil, Situação, Cadastro e Ações."
+    caption="Tela Usuários (/users), onde administradores da instalação convidam operadores, nomeiam ou removem administradores da instalação e desativam contas comprometidas."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 11,
+            label: "Convidar usuário",
+            description: "Envia um convite de nível de instalação por e-mail quando AUTH_SIGN_UP_ENABLED=false.",
+        },
+        {
+            number: 2,
+            x: 62,
+            y: 31,
+            label: "Colunas Perfil e Situação",
+            description: "Diferencia administradores da instalação de usuários comuns e mostra contas Ativas vs. Inativas.",
+        },
+        {
+            number: 3,
+            x: 94,
+            y: 26,
+            label: "Ações da conta",
+            description:
+                "Torne ou remova administrador da instalação, ou desative uma conta para revogar sessões e chaves de API imediatamente.",
+        },
+    ]}
+/>
+
+## Manutenção de rotina e tarefas automáticas [#routine-maintenance]
+
+O Advenia executa rotinas automáticas no worker `pg-boss` (todos os agendamentos cron rodam em **UTC**):
+
+| Fila de jobs              | Agendamento (UTC)                | O que mantém                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `notifications.dispatch`  | A cada minuto                    | Dispara notificações cuja janela de silêncio (`NOTIFICATION_QUIET_WINDOW_SECONDS=600`) já se encerrou                                                                                                                                                                                                                                                   |
+| `notifications.reminders` | A cada minuto                    | Envia lembretes de cultos vencidos (recupera execuções perdidas por até 30 minutos)                                                                                                                                                                                                                                                                     |
+| `swaps.expire`            | A cada 5 minutos (`*/5 * * * *`) | Expira pedidos abertos de troca e repasse quando o culto já passou                                                                                                                                                                                                                                                                                      |
+| `privacy.retention`       | Diário às `04:00` (`0 4 * * *`)  | Aplica o **Prazo de retenção** configurado por cada igreja aos vínculos inativos e apaga dados pessoais expirados                                                                                                                                                                                                                                       |
+| `maintenance.cleanup`     | Diário às `03:15` (`15 3 * * *`) | Limpa de forma independente chaves de idempotência expiradas, entregas antigas de webhooks (`WEBHOOK_DELIVERY_RETENTION_DAYS=30`), submissões/eventos do Resend, logs de auditoria antigos (`AUDIT_LOG_RETENTION_DAYS`), uploads órfãos, fotos órfãs, notificações/links de resposta/indisponibilidades expirados e exportações/importações abandonadas |
+
+### Checklist operacional de manutenção [#maintenance-checklist]
+
+- **Semanal:** Confirme que os backups externos do PostgreSQL e do S3 foram concluídos e verifique uso de disco e reinícios de contêineres.
+- **Mensal:** Aplique atualizações de segurança do Linux e Docker, revise `/audit-log` e `/users` quanto a privilégios desnecessários de administrador da instalação e monitore crescimento e autovacuum do PostgreSQL.
+- **Trimestral:** Ensaie uma [restauração isolada](/pt/docs/administradores-da-instalacao/atualizacoes-e-backups#isolated-restore) e confirme renovação automática de TLS, entregabilidade de e-mail (SPF/DKIM/DMARC) e status dos modelos de WhatsApp Meta (se usados).
+
+## Sucesso observável [#observable-success]
+
+Sua linha de base de monitoramento e segurança está verificada quando:
+
+- `/api/health/ready` é monitorado continuamente com alerta ativo para respostas 503.
+- `/api/metrics` rejeita acessos sem token com `401` e responde normalmente com `METRICS_TOKEN`.
+- `AUTH_SIGN_UP_ENABLED=false`, `RATE_LIMIT_ENABLED=true`, `API_DOCS_ENABLED=false` e todos os `*_ALLOW_LOCAL_URLS=false` estão ativos em produção.
+- Os logs `pino` registram entradas diárias de `maintenance cleanup` sem falhas não tratadas.
+
+## Problemas comuns e recuperação [#common-problems]
+
+- **Notificações agendadas ou limpeza diária pararam de rodar:** Verifique se pelo menos um contêiner roda com `JOBS_WORKER_ENABLED=true` e inspecione os logs por `"job worker started"` e erros do `pg-boss`.
+- **Usuários recebem erro 429 Too Many Requests atrás do proxy reverso:** Confirme que o proxy reverso envia corretamente `X-Forwarded-For` ou `X-Real-IP`, evitando que todos os usuários sejam agrupados sob `127.0.0.1` ou `"unknown"`. Depois, defina `TRUSTED_PROXY_HOPS` com o número de proxies que acrescentam um endereço a `X-Forwarded-For` (padrão `1`). Com `0`, esse cabeçalho é ignorado e só `X-Real-IP` é usado.
+- **WhatsApp Meta aparece como "Indisponível" em todas as igrejas:** Abra `/churches/whatsapp-settings` → **Meta Cloud API** para verificar se há aviso de incidente (a Meta recusou as credenciais ou a conta comercial) e salve credenciais válidas para restabelecer o serviço.
+
+## Próximos passos [#next-steps]
+
+- Aprenda a hospedar várias igrejas e coordenar transferências com segurança em [Múltiplas igrejas e transferências entre instalações](/pt/docs/administradores-da-instalacao/multiplas-igrejas-e-transferencias).
+- Revise backups e ensaios de restauração isolada em [Atualizações, migrações, backups e recuperação de desastres](/pt/docs/administradores-da-instalacao/atualizacoes-e-backups).

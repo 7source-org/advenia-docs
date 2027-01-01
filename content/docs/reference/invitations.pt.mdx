@@ -1,0 +1,28 @@
+---
+pageId: reference-invitations
+slug: referencia/convites
+title: Convites
+description: Consulte, aceite ou recuse um link de convite de igreja usando o token.
+release: "0.1.0"
+sourceHash: "8c33b31620fb"
+---
+
+## Visão geral [#overview]
+
+Endpoints baseados em token que sustentam o fluxo de aceite e recusa de convites para participar de uma igreja.
+
+## Autenticação e permissões [#authentication]
+
+Os endpoints de convite identificam a pessoa convidada pelo token de uso único informado no caminho da URL.
+
+## Operações [#operations]
+
+- `GET /api/v1/invitations/{token}`
+- `POST /api/v1/invitations/{token}/accept`
+- `POST /api/v1/invitations/{token}/decline`
+
+<ApiReferenceGroup tag="Invitations" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

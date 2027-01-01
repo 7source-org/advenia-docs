@@ -1,0 +1,168 @@
+---
+pageId: church-administrators-services-and-unified-schedule
+slug: administradores-da-igreja/cultos-e-escala-geral
+title: Planejar cultos, séries semanais e gerar a escala geral
+description: Crie cultos avulsos e séries semanais recorrentes, confira as datas afetadas quando uma ocorrência difere, defina ministérios participantes e metas de cobertura, acompanhe as escalas e gere a escala geral.
+release: "0.1.0"
+sourceHash: "e9ba0133fc48"
+---
+
+## Objetivo [#goal]
+
+Planejar o calendário da sua igreja em **Cultos** — criando **cultos avulsos** (como o **Culto Jovem de Pôr do Sol**) e **séries semanais** recorrentes (como o **Culto Divino**), ajustando ocorrências isoladas sem alterar o restante da série, definindo **Ministérios e funções**, acompanhando as **escalas** de cada ministério e gerando a **escala geral** e as folhas do mural em PDF.
+
+## Pré-requisitos [#prerequisites]
+
+- Você entrou como **administrador da igreja** (como **Helena Rocha** na **Igreja Esperança Central**).
+- O **Fuso horário** da igreja está conferido em **Configurações da igreja** e os **Ministérios** já foram criados.
+
+## Permissões [#permissions]
+
+Apenas **administradores da igreja** podem criar, editar, cancelar, reabrir ou excluir **Cultos** e **Séries semanais**, definir os ministérios participantes e gerar as folhas do mural do mês inteiro (**Todos os ministérios** ou **Todos os cultos do mês**). **Líderes de ministério** visualizam **Cultos** apenas para leitura, para saber quais encontros precisam de escala.
+
+## Passo a passo [#steps]
+
+### 1. Crie um culto avulso [#one-time-service]
+
+Use um culto avulso para programações especiais, como o **Culto Jovem de Pôr do Sol** (`sexta-feira, 19:30–21:00`):
+
+1. Selecione **Cultos** na barra lateral esquerda e clique em **Novo culto** no canto superior direito.
+2. Preencha **Nome** (por exemplo, **Culto Jovem de Pôr do Sol**), **Data**, **Horário de início** (`19:30`) e **Horário de término** (`21:00`). Marque **Termina no dia seguinte** apenas para vigílias que atravessam a meia-noite. Os horários locais usam automaticamente o fuso da igreja (`America/Sao_Paulo`).
+3. Em **Ministérios e funções**, clique em **Adicionar ministério** para cada equipe participante (por exemplo, **Som e Mídia** e **Música**).
+    - O Advenia preenche a meta **Padrão** de cada função (por exemplo, `Mesa de som (1)`, `Projeção (1)`, `Piano (1)`, `Louvor (2)`). Ajuste a **Meta de cobertura** se esse culto especial precisar de mais ou menos pessoas (`Meta personalizada`), ou clique em **Restaurar** para voltar ao padrão.
+4. Selecione **Criar culto**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-services"
+    locale="pt"
+    alt="Página Cultos de Helena Rocha na Igreja Esperança Central mostrando o botão Novo culto, calendário de janeiro de 2027 com contagem de cultos, lista Cultos do mês com Culto Divino, ministérios e funções planejados e botões Editar, Cancelar culto e Excluir culto."
+    caption="Calendário de Cultos e planejamento mensal da Igreja Esperança Central mostrando ministérios participantes, metas por função e ações de ciclo de vida."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 11,
+            label: "Novo culto",
+            description: "Cria um culto avulso com data, horários locais e os ministérios e funções participantes.",
+        },
+        {
+            number: 2,
+            x: 95,
+            y: 28,
+            label: "Calendário mensal",
+            description: "Mostra quantos cultos estão planejados em cada dia; use as setas para navegar entre meses.",
+        },
+        {
+            number: 3,
+            x: 49,
+            y: 79,
+            label: "Ministérios e funções participantes",
+            description:
+                "Exibe cada ministério planejado e suas metas de cobertura — todos aparecem automaticamente em Escalas para os líderes.",
+        },
+        {
+            number: 4,
+            x: 42,
+            y: 84,
+            label: "Editar, Cancelar culto e Excluir culto",
+            description: "Ajuste uma única ocorrência (criando uma Exceção da série), cancele mantendo histórico ou exclua um culto.",
+        },
+    ]}
+/>
+
+### 2. Crie e mantenha uma série semanal de cultos [#weekly-series]
+
+Use uma **série semanal** para cultos recorrentes, como o **Culto Divino** (`sábado, 10:45–12:15`):
+
+1. Role até **Séries semanais** em **Cultos** e selecione **Nova série semanal**.
+2. Em **Começar com**, escolha um modelo sugerido (**Culto de sábado**, **Culto de quarta-feira**, **Culto de domingo**) ou **Série personalizada**, defina **Nome**, **Dia da semana**, **Horário de início**, **Horário de término** e **Data de início da série**.
+3. Em **Ministérios e funções**, adicione os ministérios esperados toda semana (por exemplo, **Som e Mídia**, **Recepção**, **Música** e **Pregação**) e confira cada **Meta da série**.
+4. Clique em **Criar série**. O Advenia gera automaticamente as datas semanais conforme você navega pelos próximos meses.
+5. **Confira as datas afetadas quando uma ocorrência for diferente:**
+    - **Alterar apenas uma data (por exemplo, um sábado especial às `10:00` ou com um ministério extra):** Localize aquela data em **Cultos do mês** e clique em **Editar**. Observe o aviso _As alterações valem só para esta ocorrência._ Salve — apenas essa data passa a ser marcada como **Exceção da série**, sem mexer nos outros sábados. Mesmo que você mova a data dentro da semana, ela mantém sua semana original (segunda a domingo) na série.
+    - **Alterar todas as ocorrências futuras a partir de uma data:** Clique em **Editar** na série em **Séries semanais**, escolha a **Data de vigência**, ajuste horários ou ministérios e salve. Observe _As alterações valem a partir da data de vigência, mantendo as exceções individuais._ Confira **Cultos do mês** antes e depois da data de vigência para confirmar que datas anteriores e qualquer **Exceção da série** permaneceram preservadas.
+    - **Pausar temporariamente uma série (por exemplo, durante um retiro ou campal):** Clique em **Pausar** na série, informe a **Data de pausa** (e, se quiser, a **Data de retomada**). Ocorrências futuras que seguem apenas a série ficam ocultas, enquanto cultos editados individualmente ou cancelados continuam visíveis. Clique em **Retomar** quando desejar voltar antes.
+
+### 3. Acompanhe as escalas dos ministérios em toda a igreja [#follow-schedules]
+
+Depois de planejar os cultos, cada ministério participante aparece automaticamente em **Escalas** para seus **líderes de ministério**:
+
+1. Verifique **Início → Pendências dos ministérios** (tanto **Ministérios que você lidera** quanto **Outros ministérios da igreja**) para localizar **Sem escala**, **Rascunhos**, **Vagas**, **Recusou**, **Prazo vencido** ou **Conflito** nas próximas 4 semanas.
+2. Abra **Escalas** na barra lateral esquerda para ver cada culto do mês e o selo de situação (`Sem escala`, `Rascunho` ou `Publicada`) de cada ministério participante.
+3. Como **administrador da igreja**, você pode abrir o rascunho ou a escala publicada de qualquer ministério para ajudar quando um líder estiver ausente — ou combinar diretamente com o líder (como **Rafael Mendes** ou **Camila Silva**) para publicar no prazo.
+
+### 4. Abra e imprima a escala geral [#unified-schedule]
+
+A **Escala geral** reúne todas as escalas **publicadas** de um culto em uma única tela com todos os ministérios (ela não tem status próprio de rascunho ou publicada):
+
+1. Abra **Escalas** na barra lateral esquerda e clique no **nome do culto** (por exemplo, **Culto Divino**).
+2. Revise todos os cartões de ministérios publicados lado a lado (**Música**, **Pregação**, **Som e Mídia**, **Recepção**), verificando se existe alguma vaga **Em aberto** ou o aviso **Estes ministérios ainda não publicaram** ao final da página.
+3. No painel **Mural da igreja** no topo, clique em **Baixar PDF** para gerar a folha A4 do culto (apenas nomes — nunca exibe quem confirmou ou recusou, preservando a privacidade no mural físico).
+4. Para imprimir o mês inteiro de uma só vez, volte a **Escalas**, clique em **Mural da igreja** no canto superior direito, escolha **Todos os ministérios** (uma folha mensal por ministério) ou **Todos os cultos do mês** (uma escala geral por culto), confira eventuais avisos de escalas ainda não publicadas e selecione **Baixar PDF**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-unified-schedule"
+    locale="pt"
+    alt="Página Escala geral do Culto Divino na Igreja Esperança Central mostrando Voltar às escalas, painel Mural da igreja com Baixar PDF e cartões publicados de Música, Pregação, Som e Mídia e Recepção incluindo vagas Em aberto."
+    caption="Escala geral do Culto Divino reunindo os quatro ministérios publicados com o painel de download em PDF para o Mural da igreja."
+    annotations={[
+        {
+            number: 1,
+            x: 24,
+            y: 11,
+            label: "Voltar às escalas",
+            description: "Retorna à visão mensal de Escalas preservando o mês selecionado.",
+        },
+        {
+            number: 2,
+            x: 93,
+            y: 30,
+            label: "Mural da igreja — Baixar PDF",
+            description: "Gera a folha A4 da escala geral pronta para imprimir, apenas com os nomes (sem status de resposta).",
+        },
+        {
+            number: 3,
+            x: 38,
+            y: 50,
+            label: "Ministérios publicados lado a lado",
+            description:
+                "Exibe Música, Pregação, Som e Mídia e Recepção juntos; clique no cabeçalho de qualquer ministério para abrir a escala dele.",
+        },
+        {
+            number: 4,
+            x: 68,
+            y: 75,
+            label: "Indicador de vaga Em aberto",
+            description: "Destaca posições ainda descobertas (como Entrada principal após a recusa de Beatriz Lima) antes da impressão.",
+        },
+    ]}
+/>
+
+## Como confirmar que deu certo [#observable-success]
+
+- Ao criar, aparece **Culto criado** (ou **Série de cultos criada**), o contador do dia aparece no calendário e os ministérios e metas aparecem em **Cultos do mês**.
+- Ao editar uma única data de uma série, ela ganha o selo **Exceção da série** sem alterar as semanas vizinhas.
+- Ao clicar no nome do culto em **Escalas**, abre-se a **Escala geral** com todos os ministérios publicados e **Baixar PDF** entrega a folha A4 do mural.
+
+## Problemas comuns e como resolver [#common-problems]
+
+- **Um culto mostra "Horário pendente" (e líderes não conseguem publicar as escalas):** Regras de horário de verão no fuso da igreja fizeram o horário de início ou término ser pulado ou ocorrer duas vezes. Clique em **Resolver horário** nesse culto, escolha um horário local válido ou um dos deslocamentos UTC oferecidos e clique em **Salvar horário**.
+- **Um culto mostra "Plano precisa de revisão" (e o líder fica impedido de publicar):** Uma função usada no planejamento do culto foi arquivada ou substituída. Clique em **Editar** no culto, revise as funções marcadas (`revisar`), atualize o planejamento e salve — depois o líder poderá mover ou remover eventuais escalações pendentes no rascunho e publicar.
+- **Ao remover um ministério de um culto aparece "Descartar os rascunhos afetados?":** Se o ministério tiver apenas um **rascunho** privado, o Advenia pede confirmação em **Descartar rascunhos**. Se já houver uma escala **publicada** daquele ministério nesse culto, abra a escala e clique em **Remover escala** primeiro antes de remover o ministério do culto.
+- **Cancelei um culto por engano e quero restaurá-lo:** Clique em **Reabrir culto** no culto cancelado. Atenção: escalas que já estavam publicadas voltam como **rascunhos privados**, então você ou os líderes precisam revisar e clicar em **Publicar escala** novamente.
+- **Um ministério não aparece na Escala geral nem no PDF:** Confira a lista **Estes ministérios ainda não publicaram** — apenas escalas **publicadas** entram na escala geral e na folha do mural. Peça ao líder daquele ministério que publique o rascunho.
+
+## Próximos passos [#next-steps]
+
+- Configure prazos de confirmação, lembretes e acompanhamento de envios em [Prazos de confirmação, lembretes e envios por e-mail e WhatsApp](/pt/docs/administradores-da-igreja/prazos-lembretes-e-envios).
+- Verifique regras de consentimento e privacidade antes de imprimir o mural em [Consentimento, privacidade, relatórios e exportação da igreja](/pt/docs/administradores-da-igreja/privacidade-relatorios-e-exportacao).
+
+## Perguntas frequentes [#faq]
+
+### O que acontece com as confirmações se eu mudar o horário ou a data de um culto? [#faq-edit-service-hours]
+
+Se você alterar apenas o nome do culto, as respostas já dadas permanecem intactas. Se alterar a **data ou o horário**, as escalas continuam publicadas com as mesmas pessoas, mas quem estava **Pendente** ou **Confirmada** recebe uma notificação pedindo nova resposta para o novo horário.
+
+### Qual é a diferença entre Cancelar culto e Excluir culto? [#faq-cancel-vs-delete]
+
+**Cancelar culto** mantém o culto no calendário como **Cancelado** para que todos saibam do cancelamento e as respostas sejam encerradas (e você pode **Reabrir culto** depois). **Excluir culto** remove o culto completamente do calendário — e, em séries semanais, garante que aquela data não seja recriada automaticamente ao reabrir o calendário.

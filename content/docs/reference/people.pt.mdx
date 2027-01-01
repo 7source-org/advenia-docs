@@ -1,0 +1,38 @@
+---
+pageId: reference-people
+slug: referencia/pessoas
+title: Pessoas
+description: Cadastre, liste, busque, atualize, exporte, convide e remova pessoas em uma igreja.
+release: "0.1.0"
+sourceHash: a51eb5da8e71
+---
+
+## Visão geral [#overview]
+
+Gerencie o diretório de pessoas da igreja, convites, fotos, contagens de status e exportações individuais de dados.
+
+## Autenticação e permissões [#authentication]
+
+Visibilidade e operações de escrita dependem das permissões de administrador da igreja ou líder de ministério na igreja alvo.
+
+## Operações [#operations]
+
+- `POST /api/v1/churches/{id}/invitations/send-unsent`
+- `GET /api/v1/churches/{id}/invitations/unsent`
+- `GET /api/v1/churches/{id}/persons`
+- `POST /api/v1/churches/{id}/persons`
+- `GET /api/v1/churches/{id}/persons/{personId}`
+- `PATCH /api/v1/churches/{id}/persons/{personId}`
+- `DELETE /api/v1/churches/{id}/persons/{personId}`
+- `POST /api/v1/churches/{id}/persons/{personId}/invitation`
+- `DELETE /api/v1/churches/{id}/persons/{personId}/invitation`
+- `GET /api/v1/churches/{id}/persons/{personId}/photo`
+- `GET /api/v1/churches/{id}/persons/counts`
+- `POST /api/v1/churches/{id}/persons/counts/search`
+- `POST /api/v1/churches/{id}/persons/search`
+
+<ApiReferenceGroup tag="People" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

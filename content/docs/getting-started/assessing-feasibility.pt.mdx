@@ -1,0 +1,66 @@
+---
+pageId: getting-started-feasibility
+slug: primeiros-passos/avaliar-viabilidade-com-ti
+title: Avaliar viabilidade com um administrador da instalação
+description: Alinhe com um futuro administrador da instalação hospedagem, custos operacionais, backups e responsabilidades — inclusive o que fazer quando ainda falta apoio técnico.
+release: "0.1.0"
+sourceHash: "fcdc3582ce88"
+---
+
+## Objetivo [#goal]
+
+Conduzir uma avaliação conjunta entre a liderança da igreja (como Helena Rocha na Igreja Esperança Central) e um futuro **administrador da instalação** (como Daniel Costa) para decidir com segurança se é hora de instalar — ou identificar claramente o que ainda falta providenciar.
+
+## Pré-requisitos [#prerequisites]
+
+- A liderança da igreja já leu o [Tour do produto](/pt/docs/primeiros-passos/tour-do-produto) e [Custos de software e hospedagem](/pt/docs/primeiros-passos/custos-e-hospedagem).
+- Vocês identificaram ao menos uma pessoa com experiência em TI disposta a avaliar a operação de uma instalação auto-hospedada (ou desejam saber o que organizar antes de buscar esse apoio).
+
+## Permissões [#permissions]
+
+Nenhuma conta no Advenia é necessária. Este guia coordena dois papéis antes da instalação: a liderança da igreja local e o futuro **administrador da instalação**.
+
+## Passos para a avaliação conjunta [#steps]
+
+1. **Compartilhe os requisitos com o especialista de TI.** Envie o link deste guia ou da seção `#getting-started` da página inicial do Advenia para que o contato técnico avalie no mesmo idioma o que a auto-hospedagem envolve.
+2. **Defina quem vai operar a instalação.** Combine quem assume a responsabilidade contínua por:
+    - Preparar e atualizar o servidor, o banco PostgreSQL, o armazenamento privado compatível com S3 e o domínio com HTTPS (por exemplo, `advenia.example.org`).
+    - Configurar o envio de e-mail (SMTP ou Resend) para que convites, recuperação de senha e notificações cheguem com confiabilidade.
+    - Manter backups automáticos, testar restaurações e aplicar atualizações.
+    - Definir um segundo contato de confiança com acesso de recuperação caso o operador principal fique indisponível.
+3. **Alinhe os custos de hospedagem e mensagens.** Confirme se a igreja local, um grupo de igrejas do distrito ou um mantenedor cobrirá os custos recorrentes de infraestrutura, renovação de domínio, e-mail e WhatsApp opcional.
+4. **Defina quem cuidará da igreja dentro do sistema.** Indique pelo menos um **administrador da igreja** inicial (por exemplo, Helena Rocha), que receberá o primeiro convite após a instalação, publicará o aviso de privacidade, criará os ministérios e convidará os líderes.
+5. **Passe a verificação técnica para o administrador da instalação.** Com orçamento e responsabilidades combinados, o administrador da instalação segue diretamente para o guia de [Instalação](/pt/docs/instalacao) para validar a implantação, criar a igreja e enviar o convite ao primeiro administrador da igreja.
+
+## Sinais observáveis de sucesso [#observable-success]
+
+A igreja está pronta para avançar quando quatro decisões estão claras e combinadas:
+
+- **Administrador da instalação definido:** quem instala, faz backup e mantém a instalação (com contato de contingência).
+- **Infraestrutura e orçamento aprovados:** servidor, PostgreSQL, armazenamento, domínio, provedor de e-mail e eventual plano de WhatsApp.
+- **Primeiro administrador da igreja definido:** quem assume a configuração da igreja assim que a instalação estiver no ar.
+- **Próximo passo confirmado:** o administrador da instalação abre [Instalação](/pt/docs/instalacao) e agenda o teste de implantação.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **Nossa igreja ainda não tem um especialista de TI:** Não contrate servidor sem alguém responsável pela operação. Em vez disso:
+    1. Pergunte a igrejas adventistas vizinhas ou ao distrito pastoral se alguém já mantém uma instalação compartilhada do Advenia — uma única instalação pode atender várias igrejas mantendo os dados de cada uma totalmente isolados.
+    2. Procure um membro, estudante da área ou voluntário de confiança com experiência em Linux/Docker que possa revisar [Instalação](/pt/docs/instalacao) antes de assumir o compromisso.
+    3. Aguarde para anunciar o Advenia aos líderes de ministério até que hospedagem e manutenção contínua tenham um responsável confirmado.
+- **Temos um voluntário técnico, mas ainda não há orçamento de hospedagem:** Verifique se várias igrejas do distrito podem dividir uma instalação modesta, comece apenas com e-mail (deixando o WhatsApp opcional para depois) e valide opções acessíveis com a tesouraria antes de colocar no ar.
+- **Apenas uma pessoa tem as senhas do servidor:** Antes de convidar membros, guarde as credenciais de domínio, hospedagem e backup em um cofre de recuperação controlado pela igreja para não perder acesso caso um voluntário se mude.
+
+## Próximos passos [#next-steps]
+
+- **Administrador da instalação:** Siga diretamente para [Instalação](/pt/docs/instalacao).
+- **Administrador da igreja aguardando a instalação:** Leia [Papéis de usuário](/pt/docs/primeiros-passos/papeis-de-usuario) e [Orientação da interface no computador](/pt/docs/primeiros-passos/interface-no-computador) para preparar o início.
+
+## Perguntas frequentes [#faq]
+
+### O administrador da instalação também pode ser administrador da igreja? [#faq-dual-role]
+
+Sim, em igrejas menores uma mesma pessoa pode acumular os dois papéis, embora separá-los (como fazem Daniel Costa e Helena Rocha na Igreja Esperança Central) mantenha claras as responsabilidades técnicas e a coordenação dos ministérios.
+
+### E se precisarmos mudar nossa igreja para outra instalação no futuro? [#faq-move-instance]
+
+Um administrador da igreja pode gerar uma **exportação da igreja** protegida por senha, e o administrador da instalação de destino pode importar e validar a igreja antes de desativar a origem.

@@ -1,0 +1,27 @@
+---
+pageId: instance-administrators-index
+slug: instance-administrators
+title: Instance administrators
+description: Direct technical guides for IT operators planning, installing, securing, backing up, upgrading, and operating a self-hosted Advenia Instance.
+release: "0.1.0"
+---
+
+## What this section covers [#scope]
+
+This section is written directly for IT specialists—such as **Daniel Costa** operating the Instance for **Hope Central Church**—who evaluate infrastructure and run a self-hosted Advenia **Instance** for one or multiple Churches.
+
+Read the guides in order from planning through day-two operations:
+
+1. [Architecture, sizing, hosting options, and responsibilities](/en/docs/instance-administrators/architecture-sizing-and-costs) — Compare Advenia's stateless Next.js + PostgreSQL + private S3 architecture, server sizing, hosting topologies, recurring costs, and operator responsibilities.
+2. [Installation](/en/docs/installation) — Follow three tested end-to-end recipes (local development, Linux production with Docker, and managed PostgreSQL + S3), configure HTTPS, email, and optional WhatsApp, verify health probes, create the first Church, and invite the first Church administrator.
+3. [Upgrades, migrations, backups, and disaster recovery](/en/docs/instance-administrators/upgrades-and-backups) — Plan safe release upgrades, run `prisma migrate deploy`, back up PostgreSQL and S3 together, rehearse isolated restores, and diagnose failed migrations or incomplete recovery.
+4. [Monitoring, security, access control, and routine maintenance](/en/docs/instance-administrators/monitoring-security-and-maintenance) — Wire `/api/health`, `/api/health/ready`, Prometheus `/api/metrics`, `pino` JSON logs, OpenTelemetry traces, access controls on `/users`, and scheduled `pg-boss` housekeeping jobs.
+5. [Multiple Churches and Church transfers](/en/docs/instance-administrators/multi-church-and-transfers) — Operate multiple Churches on one Instance and coordinate full Church transfers across export, import, destination verification, activation, interrupted-transfer recovery, and safe source deactivation.
+
+## Before you deploy [#before-deploy]
+
+Confirm recurring budget, infrastructure ownership, backup custody, and the email address of the first **Church administrator** together with Church leadership in [Assessing feasibility with an Instance administrator](/en/docs/getting-started/assessing-feasibility).
+
+## Advenia assistant [#assistant]
+
+- [Set up the Advenia assistant](/en/docs/instance-administrators/assistant)

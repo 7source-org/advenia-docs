@@ -1,0 +1,27 @@
+---
+pageId: reference-invitations
+slug: reference/invitations
+title: Invitations
+description: Inspect, accept, or decline a Church Invitation link using its token.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Token-based endpoints that back the Church Invitation acceptance and decline workflow.
+
+## Authentication and permissions [#authentication]
+
+Invitation endpoints identify the recipient through the single-use link token in the URL path.
+
+## Operations [#operations]
+
+- `GET /api/v1/invitations/{token}`
+- `POST /api/v1/invitations/{token}/accept`
+- `POST /api/v1/invitations/{token}/decline`
+
+<ApiReferenceGroup tag="Invitations" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

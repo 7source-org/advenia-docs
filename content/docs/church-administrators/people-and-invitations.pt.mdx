@@ -1,0 +1,143 @@
+---
+pageId: church-administrators-people-and-invitations
+slug: administradores-da-igreja/pessoas-e-convites
+title: Cadastrar pessoas, enviar convites e gerenciar acessos
+description: Cadastre pessoas com ou sem login (incluindo menores com responsáveis e convidados), envie ou gerencie convites, conceda acesso de administrador da igreja e desative ou remova vínculos com segurança.
+release: "0.1.0"
+sourceHash: "49582c3d47a1"
+---
+
+## Objetivo [#goal]
+
+Montar e manter o cadastro de **Pessoas** da sua igreja — registrando adultos, menores de idade com **responsável** e **convidados** visitantes, enviando **convites** para quem precisa de **login**, concedendo ou removendo o papel de **administrador da igreja** e desativando ou removendo com segurança quem deixou de participar.
+
+## Pré-requisitos [#prerequisites]
+
+- Você entrou como **administrador da igreja** (como **Helena Rocha** na **Igreja Esperança Central**).
+- Você tem em mãos o nome completo e pelo menos um contato (telefone ou e-mail) de cada pessoa — ou, no caso de menor de idade, o nome e telefone ou e-mail do **responsável**.
+
+## Permissões [#permissions]
+
+Os **administradores da igreja** podem cadastrar qualquer pessoa na igreja, ver e editar dados mantidos pela igreja (cargo, observações reservadas, marca de convidado, responsável, ministérios), enviar/reenviar/cancelar convites, promover ou remover outros administradores da igreja (a igreja sempre mantém ao menos um), desativar/reativar vínculos e apagar definitivamente os dados de uma pessoa (**Remover dados**).
+
+Observe uma regra importante de titularidade: **assim que a pessoa aceita um convite e passa a ter login, ela é dona do próprio nome, e-mail e foto** em toda a instalação. No cadastro dela aparece _Nome, e-mail e foto são da própria pessoa, que tem acesso ao Advenia._ Você continua administrando o que a igreja guarda no **vínculo** dela (cargo, observações, ministérios, lembretes, responsável e situação).
+
+## Passo a passo [#steps]
+
+### 1. Cadastre uma pessoa (com ou sem login) [#register-person]
+
+Nem toda pessoa que serve precisa de login — quem não tem login pode ser escalado normalmente e confirmar ou recusar escalações pelo **link de resposta** enviado por e-mail ou WhatsApp.
+
+1. Selecione **Pessoas** na barra lateral esquerda e clique em **Cadastrar pessoa** no canto superior direito.
+2. Preencha **Nome completo** e ao menos um contato: **Telefone (WhatsApp)** (começa com o país da igreja; para outro país, digite `+` e o código) ou **E-mail**.
+3. Preencha os campos opcionais conforme o perfil da pessoa:
+    - **Nascimento (opcional):** Útil para organização interna dos ministérios.
+    - **Convidado de outra igreja ou lugar:** Marque para pregadores ou músicos visitantes (por exemplo, **Pr. Marcos Oliveira** em **Pregação**) e informe opcionalmente **De onde vem**.
+    - **Cargo na igreja (opcional):** Registre um cargo informativo, como _Anciã_, _Diaconisa_ ou _Tesoureiro_.
+    - **Menor de idade:** Marque para crianças ou adolescentes (por exemplo, **Mateus Souza** em **Recepção**) e informe **Nome do responsável** e pelo menos **Telefone do responsável** ou **E-mail do responsável** (por exemplo, **Carla Souza**, `carla.souza@example.org`). O responsável detém o consentimento e recebe cópia das notificações.
+    - **Serve em (opcional):** Adicione a pessoa a um ou mais ministérios já no cadastro.
+    - **Observações (opcional):** Anotações administrativas visíveis apenas aos administradores da igreja e à própria pessoa (nunca ao administrador da instalação).
+    - **Convidar para o Advenia:** Marque se já informou um e-mail e quer enviar o convite de login imediatamente ao salvar.
+4. Selecione **Cadastrar**.
+    - Se familiares compartilharem o mesmo WhatsApp, o Advenia pergunta _Já com este telefone: [nomes]. É uma família que divide o WhatsApp?_ — confirme com **Cadastrar mesmo assim** quando for intencional.
+
+<AnnotatedScreenshot
+    screenId="church-admin-people"
+    locale="pt"
+    alt="Lista de Pessoas de Helena Rocha na Igreja Esperança Central exibindo o botão Cadastrar pessoa, campo de busca, filtros (Ativos, Convidados, Convite de login, Sem ministério, Inativos, Consentimento pendente, Remoção agendada), filtro de ministério e os membros da igreja com badges de situação."
+    caption="Cadastro de Pessoas na Igreja Esperança Central mostrando busca, filtros de situação, filtro por ministério e badges de acesso, papel, convidado e consentimento."
+    annotations={[
+        {
+            number: 1,
+            x: 93,
+            y: 11,
+            label: "Cadastrar pessoa",
+            description:
+                "Abre o formulário para cadastrar adultos, menores com responsável ou convidados — com envio opcional de convite imediato.",
+        },
+        {
+            number: 2,
+            x: 42,
+            y: 26,
+            label: "Busca e filtros de situação",
+            description:
+                "Filtre rapidamente por Ativos, Convidados, Convite de login, Sem ministério, Inativos, Consentimento pendente, Remoção agendada ou Ministério.",
+        },
+        {
+            number: 3,
+            x: 84,
+            y: 48,
+            label: "Badges de papel, acesso e consentimento",
+            description: "Mostra de relance quem tem acesso, quem é Administrador da Igreja ou Convidado e a situação do consentimento.",
+        },
+        {
+            number: 4,
+            x: 26,
+            y: 59,
+            label: "Abrir detalhes da pessoa",
+            description:
+                "Clique na linha de qualquer pessoa (como Mateus Souza ou Pr. Marcos Oliveira) para gerenciar Dados, Ministérios, Indisponibilidade, Privacidade e Acesso.",
+        },
+    ]}
+/>
+
+### 2. Envie, reenvie ou cancele um convite [#manage-invitations]
+
+1. Em **Pessoas**, clique no nome da pessoa para abrir o cadastro e selecione a aba **Acesso**.
+2. Se a pessoa ainda não tem acesso, selecione **Convidar para o Advenia**.
+    - Para conceder permissão administrativa assim que ela aceitar, marque **Como administrador da Igreja, aplicado quando ela aceitar**.
+    - O Advenia envia um e-mail com o nome da igreja e o seu; nada muda até a pessoa aceitar, e ela pode recusar.
+3. Acompanhe os convites pelo filtro **Convite de login** em **Pessoas** (`Pendente`, `Ainda não enviado`, `Expirado` ou `Recusado`):
+    - **Reenviar convite:** Envia um novo link por e-mail (o link anterior deixa de funcionar imediatamente).
+    - **Cancelar convite:** Invalida o link enviado; você pode convidar novamente depois.
+    - **Após uma importação de igreja:** Quem tinha acesso na instalação anterior aparece como **Convite não enviado**. Use **Convidar todos os que tinham acesso** em **Pessoas** (disponível uma vez por hora; links válidos por 7 dias) ou **Enviar convite** individualmente.
+
+### 3. Gerencie quem é administrador da igreja [#manage-administrators]
+
+1. Abra o cadastro da pessoa em **Pessoas** e acesse a aba **Acesso**.
+2. Se a pessoa já tiver **login** ativo na sua igreja, selecione **Tornar administrador da Igreja** (ou **Remover administrador da Igreja** para voltar ao acesso comum). Leia a pergunta com o nome da pessoa e confirme.
+3. Lembre-se: toda igreja **precisa manter sempre ao menos um administrador da igreja ativo** — o Advenia impede remover o último administrador.
+
+### 4. Desative, reative ou remova dados definitivamente [#deactivate-or-remove]
+
+Escolha com atenção entre **Desativar** (reversível) e **Remover dados** (permanente):
+
+- **Desativar (recomendado quando alguém se muda ou dá uma pausa):**
+    1. Abra **Pessoas → [Pessoa] → Privacidade** e selecione **Desativar**.
+    2. Confirme em **Desativar [Nome]?**. A pessoa deixa de ser escalada e o papel de administrador da igreja e lideranças de ministérios terminam imediatamente. O cadastro, o histórico e os ministérios em que serve ficam preservados.
+    3. Para reativá-la no futuro, mude o filtro em **Pessoas** para **Inativos**, abra a aba **Privacidade** do cadastro e selecione **Reativar** (concedendo novamente papéis ou lideranças, se necessário).
+- **Remover dados (apagamento definitivo — use quando alguém pedir para ser esquecido):**
+    1. Abra **Pessoas → [Pessoa] → Privacidade** e selecione **Remover dados**.
+    2. Leia o que é apagado (cadastro nesta igreja, ministérios, papel e convite pendente; se a pessoa tiver login, o login e as outras igrejas continuam intactos) e o que permanece (escalas passadas mostram **Pessoa removida** e a auditoria fica sem dados pessoais).
+    3. Digite o nome exato da pessoa e clique em **Remover de vez**. Essa ação não pode ser desfeita.
+
+## Como confirmar que deu certo [#observable-success]
+
+- Ao cadastrar, aparece **Cadastro de [Nome] salvo** (ou **[Nome] foi cadastrado e convidado**) e a pessoa surge na lista **Ativos** de **Pessoas**.
+- Ao enviar um convite, aparece **Convite enviado para [e-mail]** e o selo **Convite pendente** até que a pessoa aceite (quando o selo muda para **Tem acesso**).
+- Ao promover um administrador da igreja, aparece **[Nome] agora é administrador(a) da Igreja** com o selo azul **Administrador da Igreja**.
+
+## Problemas comuns e como resolver [#common-problems]
+
+- **"Outra pessoa alterou isto antes de você salvar":** Outro administrador salvou o mesmo cadastro primeiro. O que você escreveu continua na página. Copie o que precisar, clique em **Carregar a versão atual** e faça a alteração de novo.
+- **Aparece "Descartar as alterações?" ao fechar uma janela:** Há texto não salvo. Clique em **Continuar editando** para voltar e salvar, ou em **Descartar** para abandonar.
+- **"[Nome] (inativo) já usa este e-mail nesta Igreja":** Não cadastre em duplicidade. Clique em **Abrir [Nome]** (ou filtre por **Inativos** em **Pessoas**), abra a aba **Privacidade** e clique em **Reativar**.
+- **Não consigo clicar em "Convidar para o Advenia":** Verifique dois requisitos mostrados na aba **Acesso** — a pessoa precisa ter um **E-mail** cadastrado (`Cadastre um e-mail`) e estar **Ativa** (`Reative esta pessoa para convidá-la`).
+- **Editei o e-mail de alguém com convite pendente e o link parou de funcionar:** Alterar ou apagar o e-mail cancela automaticamente qualquer convite pendente por segurança. Abra a aba **Acesso** e envie um novo convite para o e-mail corrigido.
+- **Não consigo editar o nome ou o e-mail de um membro:** Quando alguém tem **login**, somente a própria pessoa pode alterar nome, e-mail ou foto em **Configurações** pessoais (para que uma igreja não sobrescreva a identidade usada em outra igreja). Peça que ela atualize em [Perfil, preferências e notificações](/pt/docs/membros/perfil-preferencias-e-notificacoes).
+
+## Próximos passos [#next-steps]
+
+- Organize as equipes da igreja e nomeie líderes em [Criar ministérios e nomear líderes de ministério](/pt/docs/administradores-da-igreja/ministerios-e-lideres).
+- Configure o consentimento e o aviso de privacidade antes de imprimir ou gerar relatórios em [Consentimento, privacidade, relatórios e exportação da igreja](/pt/docs/administradores-da-igreja/privacidade-relatorios-e-exportacao).
+- Ajudando alguém que não encontrou o e-mail de convite? Consulte [Não consigo entrar, esqueci a senha ou falta o convite](/pt/docs/solucao-de-problemas/acesso-senha-e-convites).
+
+## Perguntas frequentes [#faq]
+
+### Posso escalar alguém que não quer criar login no Advenia? [#faq-no-login]
+
+Sim. Cadastrar a pessoa com telefone ou e-mail basta para adicioná-la a ministérios e escalas. Ela recebe notificações com um **link de resposta** para confirmar ou recusar sem criar login (como **Pr. Marcos Oliveira** em **Pregação**).
+
+### O que acontece se eu desativar alguém que está escalado para o próximo sábado? [#faq-deactivate-scheduled]
+
+A pessoa deixa de aparecer para novas escalações e perde imediatamente o papel de administrador da igreja e lideranças de ministério. Revise as escalas publicadas futuras dos ministérios dela para que o líder providencie um substituto caso ela não vá mais servir.

@@ -1,0 +1,70 @@
+---
+pageId: members-assistant-whatsapp
+slug: members/assistant-on-whatsapp
+title: Use the assistant on WhatsApp
+description: Ask questions, confirm an Assignment by replying to its Notification, and follow tasks from the phone number registered in your profile.
+release: "0.1.0"
+---
+
+## Before you start [#prerequisites]
+
+You need three things:
+
+- Your Church uses WhatsApp and its assistant is enabled.
+- You accepted the assistant for that Church in **My assistant**. See [Use the assistant on the web and WhatsApp](/en/docs/members/assistant#access).
+- Your own phone number is in your profile, and nobody else in Advenia uses it. If two people share a number, the Church office must correct the records.
+
+## Send the first message [#first-message]
+
+Write privately to the number that sends you the Church's Notifications. If you belong to more than one Church, a numbered list appears. Reply with the number of the Church. Each Church's assistant knows only that Church.
+
+When several Churches share the same number, send `church` at any time to choose another. Every reply continues your most recent conversation in that Church, the same one you see on the web.
+
+You can also send a voice note when the Instance has a voice model.
+
+## Confirm an Assignment by replying [#confirm]
+
+1. Find the Notification that announces your Assignment.
+2. Use WhatsApp's **Reply** on that exact message.
+3. Write **I confirm**.
+
+If the Notification has one pending Assignment, the assistant confirms it and says which one. If it lists several, it asks which one you mean. A plain “yes” or “ok” does not confirm. It starts a normal conversation.
+
+Nothing is confirmed when:
+
+- **The Schedule changed after the message.** You get a link to check what is published now.
+- **The Service already started.**
+- **Your Church asks for another kind of confirmation.** Use the button in the Notification or sign in to Advenia.
+
+Check the result on Church Home, under **Your upcoming Assignments**. To decline, use the button in the Notification.
+
+## Read a long reply [#long-replies]
+
+Long replies come in up to three parts. If there is more, send `continue` within 15 minutes. After that, open the conversation in Advenia.
+
+## Follow tasks and approvals [#tasks]
+
+| Send                                     | What happens                                       |
+| ---------------------------------------- | -------------------------------------------------- |
+| `background` followed by your request    | Starts the request as a task                       |
+| `tasks`                                  | Lists your tasks and their identifiers             |
+| `approvals`                              | Lists what waits for your approval                 |
+| `task ID`                                | Shows one task                                     |
+| `pause ID`, `resume ID`, `cancel ID`     | Controls one task. Completed changes remain        |
+| `correct ID` followed by the new request | Replaces the remaining work of a task              |
+| `undo ID`                                | Discards the Drafts it created that nobody changed |
+| `approve ID` or `reject ID`              | Answers an approval, after you read its summary    |
+| `help`                                   | Repeats these commands                             |
+
+Replace `ID` with the identifier in the list. Some actions are never completed on WhatsApp, such as making someone a Church administrator. The reply says so and gives the address to finish signed in.
+
+## In a group [#groups]
+
+The assistant answers in a group only if the Church registered it. Mention the assistant or reply to one of its messages. Only information that everyone in the Church may see appears in the group. Anything else arrives in your private chat.
+
+## If there is no answer [#problems]
+
+- **It asks you to register your number.** Correct the phone in your profile or ask the Church office.
+- **It says the assistant is unavailable.** Check **My assistant** on the web.
+- **It says it is paused.** Wait until the time shown. See [what it does not answer](/en/docs/members/assistant#limits).
+- **Nothing arrives.** Follow [Assistant unavailable](/en/docs/troubleshooting/assistant#access).

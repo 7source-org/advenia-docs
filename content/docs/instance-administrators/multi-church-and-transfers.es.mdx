@@ -1,0 +1,118 @@
+---
+pageId: instance-administrators-multi-church-transfers
+slug: administradores-de-instalacion/multiples-iglesias-y-transferencias
+title: Múltiples iglesias y transferencias entre instalaciones
+description: Opera varias iglesias en una sola instalación de Advenia y coordina transferencias completas entre instalaciones cubriendo exportación, importación, verificación en destino, activación, recuperación ante transferencias interrumpidas y desactivación segura del origen.
+release: "0.1.0"
+sourceHash: "23ce464eb814"
+---
+
+## Objetivo [#goal]
+
+Operar múltiples iglesias con seguridad en una sola **instalación** de Advenia y coordinar **transferencias de iglesia** completas entre instalaciones — incluyendo verificación en destino, reactivación de administradores, manejo de transferencias interrumpidas o rechazadas y confirmación de integridad antes de desactivar la iglesia de origen.
+
+## Requisitos previos [#prerequisites]
+
+- Tienes el rol de **administrador de la instalación** en la instalación de destino (y coordinas con el **administrador de la iglesia** y el **administrador de la instalación** de origen durante la transferencia).
+- Ambas instalaciones ejecutan versiones compatibles de Advenia — el destino debe tener una versión de formato de exportación **igual o más reciente** que el origen (de lo contrario la importación se rechaza con `CHURCH_IMPORT_FORMAT_TOO_NEW`).
+- El proxy inverso y `CHURCH_IMPORT_MAX_FILE_SIZE_MB` (predeterminado `1024`, máximo `2047`) en el destino admiten el tamaño del archivo `.advenia`.
+
+## Permisos [#permissions]
+
+- **Exportación de la iglesia (instalación de origen):** Exclusiva de un **administrador de la iglesia** con sesión activa en `/{slug}/settings?tab=export` (bloqueada para claves de API y para administradores de la instalación).
+- **Creación, importación, activación, desactivación y eliminación de iglesias:** Exclusivas de un **administrador de la instalación** autenticado en `/churches` (la importación también está bloqueada para claves de API).
+
+## Operando múltiples iglesias en una misma instalación [#multiple-churches]
+
+Una sola instalación de Advenia puede servir desde una iglesia local hasta todo un distrito manteniendo aislados los registros, ministerios, cultos, turnos, aviso de privacidad y auditoría de cada iglesia:
+
+1. **Direcciones por iglesia e inicio de sesión único:** Cada iglesia vive bajo su propio slug (`https://advenia.example.org/{slug}`, de 3 a 63 letras minúsculas, dígitos y guiones simples; las rutas reservadas de la aplicación están bloqueadas). Una persona con una sola cuenta puede participar en varias iglesias de la misma instalación, manteniendo un **vínculo**, **consentimiento** y roles independientes en cada una.
+2. **Agregando iglesias adicionales:** Abre **Iglesias** (`/churches`), elige **Crear iglesia** → **Desde cero**, configura nombre, dirección, país, zona horaria, idioma predeterminado, ministerios predeterminados y su **Primer administrador de la iglesia**.
+3. **Supervisando iglesias en `/churches`:** Usa el buscador (por nombre o dirección) y revisa **Estado** (`Activa`, `Inactiva` o `Desactivada · importada`), **Personas activas** y **Administradores** de cada iglesia.
+4. **Desactivando, reactivando y eliminando una iglesia:**
+    - **Desactivar (`Acciones → Desactivar`):** Oculta la iglesia a su gente y detiene de inmediato todas las notificaciones y recordatorios, conservando intactos todos los datos. Totalmente reversible con **Reactivar**.
+    - **Eliminar (`Acciones → Eliminar → Eliminar para siempre`):** Irreversible — exige escribir el nombre exacto de la iglesia para confirmar. Libera el slug y realiza una eliminación lógica de la iglesia (`deletedAt`, conservando en PostgreSQL las filas estructurales de iglesia, ministerios, cultos, turnos y auditoría), mientras borra físicamente todos los vínculos en esa iglesia, las personas sin cuenta y sus fotos. Las cuentas de acceso y sus vínculos en otras iglesias permanecen intactos.
+5. **WhatsApp con varias iglesias:** En `/churches/whatsapp-settings`, **Meta Cloud API** funciona como remitente compartido para todas las iglesias que la elijan, mientras **EvolutionAPI** crea una sesión aislada (`advenia-<churchId>`) por iglesia para vincular su propio teléfono.
+
+## Coordinando una transferencia completa de iglesia entre instalaciones [#church-transfer]
+
+Una transferencia traslada el historial operativo y los datos de una iglesia desde una **instalación de origen** hacia una **instalación de destino** mediante un archivo `.advenia` cifrado. Sigue estrictamente las seis etapas en orden:
+
+### Etapa 1: Exportación en la instalación de origen (administrador de la iglesia) [#stage-export]
+
+1. El administrador de la iglesia (por ejemplo, **Helena Rocha**) abre **Configuración de la iglesia → Exportación** en la instalación de origen, revisa qué se incluye y qué queda fuera, elige una **Contraseña de la exportación** robusta (nunca guardada por Advenia e irrecuperable) y genera el archivo `.advenia`.
+2. La iglesia de origen **sigue funcionando con normalidad** durante la exportación — nada se detiene ni se borra.
+3. El administrador de la iglesia descarga el archivo `.advenia` antes de su vencimiento de 7 días y te entrega el **archivo** y la **contraseña** (como administrador de la instalación de destino) por **dos canales seguros separados**.
+
+### Etapa 2: Preparación de la instalación de destino [#stage-prepare]
+
+Antes de subir el archivo `.advenia` en la instalación de destino:
+
+1. Comprueba que el tamaño del archivo esté dentro de `CHURCH_IMPORT_MAX_FILE_SIZE_MB` (por defecto `1024` MB, tope `2047` MB).
+2. Confirma que tu proxy inverso permita ese tamaño de carga (por ejemplo, sube temporalmente en Nginx `client_max_body_size 1100m;` con `proxy_request_buffering off;` y timeouts de `3600s`).
+3. Verifica que al menos un contenedor en el destino tenga `JOBS_WORKER_ENABLED=true` y que `GET /api/health/ready` responda `200 {"status":"ok","checks":{"database":"ok","storage":"ok"}}`.
+
+### Etapa 3: Importación en la instalación de destino (administrador de la instalación) [#stage-import]
+
+1. Inicia sesión en la instalación de destino como **administrador de la instalación** y abre **Iglesias** (`/churches`).
+2. Selecciona **Crear iglesia** → **Importar de otra instalación**.
+3. Sube el archivo `.advenia` e ingresa la **Contraseña de la exportación** (limitado a **5 intentos por hora** contra fuerza bruta).
+4. Haz clic en **Importar iglesia**. Advenia valida firma, versión de formato, contraseña y dirección de inmediato:
+    - Si la dirección ya está en uso o reservada en el destino (`CHURCH_IMPORT_SLUG_TAKEN`), Advenia mantiene el archivo cargado y solicita una **Nueva dirección** — ingresa un slug libre y vuelve a enviar.
+5. Una vez aceptada, el worker ejecuta la importación en modo **todo o nada** visible bajo **Importaciones** en `/churches`: **Esperando para comenzar** (`queued`) → **Revisando el archivo** (`checking`) → **Guardando la iglesia** (`importing`). Puedes salir de la página; Advenia te avisará por correo al terminar o fallar, limpiará la clave sellada y borrará automáticamente el archivo `.advenia` temporal.
+
+### Etapa 4: Verificación de la iglesia importada aún desactivada [#stage-verify-destination]
+
+Por diseño, toda iglesia importada llega como **Desactivada · importada** (`active: false`):
+
+- **No se avisa a nadie** y **no salen recordatorios ni correos**.
+- Solo el **administrador de la instalación** ve la iglesia en `/churches`.
+- Verifica antes de activar:
+    1. Confirma que la iglesia aparezca en `/churches` con estado **Desactivada · importada**, la dirección `/{slug}` esperada y el conteo correcto de **Personas activas**.
+    2. Confirma en `/audit-log` el evento `church.imported` con `sourceChurchId`, `formatVersion` y conteos (`counts`) esperados.
+    3. Abre la iglesia como administrador de la instalación para revisar por muestreo **Ministerios**, **Cultos**, **Turnos**, **Aviso de privacidad** y **Configuración de la iglesia** (zona horaria, país, idioma predeterminado, plazo de retención y contacto de protección de datos).
+
+### Etapa 5: Activación, invitación a administradores y validación de la iglesia [#stage-activate]
+
+1. En `/churches`, abre **Acciones** en la iglesia importada y selecciona **Activar e invitar a los administradores**.
+2. En esta primera activación, Advenia cambia la iglesia a **Activa** y envía automáticamente una invitación por correo a cada persona que era **administradora de la iglesia** en el origen y tiene correo registrado.
+3. Coordina con el administrador de la iglesia (por ejemplo, **Helena Rocha**) para que inicie sesión en la instalación de destino y confirme:
+    - Ministerios, funciones, próximos cultos, turnos, registros de consentimiento y versiones publicadas del aviso de privacidad coinciden con el origen.
+    - Reconfiguración de elementos que intencionalmente **nunca salen de la instalación de origen**:
+        - Invitar nuevamente a los miembros que tenían cuenta desde **Personas → Invitar a quienes tenían cuenta**.
+        - Reconfigurar WhatsApp (**Configuración de la iglesia → WhatsApp**), webhooks salientes (**Webhooks**) y cualquier **Clave de API**.
+        - Recordar a los miembros que las indisponibilidades personales autodeclaradas y las contraseñas/2FA previas no se transfieren.
+
+### Etapa 6: Desactivación de la iglesia en origen (solo tras confirmación escrita) [#stage-deactivate-source]
+
+**Nunca desactives ni elimines la iglesia de origen hasta que el administrador de la iglesia confirme la integridad y el acceso en vivo en el destino.**
+
+1. Tras recibir confirmación, el **administrador de la instalación** de origen abre `/churches` en la **instalación de origen**, selecciona **Acciones → Desactivar** y confirma. Desactivar oculta de inmediato la copia anterior y detiene recordatorios/notificaciones para evitar el uso simultáneo de dos copias, manteniendo los datos como respaldo.
+2. Elimina la iglesia antigua de forma definitiva (**Acciones → Eliminar → Eliminar para siempre**) únicamente tras el periodo acordado de transición sin incidencias.
+3. Borra de forma segura todas las copias del archivo `.advenia` en equipos y canales de envío, y devuelve `client_max_body_size` del proxy inverso a su valor habitual si lo ampliaste temporalmente.
+
+## Manejo de una transferencia interrumpida o fallida [#interrupted-transfer]
+
+Dado que la importación es **todo o nada** y deja el origen intacto, una transferencia interrumpida nunca corrompe ninguna de las instalaciones. Diagnostica y recupera según el punto de falla:
+
+| Escenario de interrupción o falla                                                   | Qué ocurrió en destino y origen                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Procedimiento de recuperación                                                                                                                                                                                             |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Carga interrumpida o el proxy devuelve `413` / `504`**                            | El archivo no llegó al worker de importación; la iglesia de origen sigue intacta y activa.                                                                                                                                                                                                                                                                                                                                                                                                                                   | Sube `client_max_body_size` y timeouts (`3600s`, `proxy_request_buffering off`) en el proxy inverso y vuelve a subir el `.advenia`.                                                                                       |
+| **Rechazo inmediato (`CHURCH_IMPORT_WRONG_PASSWORD` o `CHURCH_IMPORT_SLUG_TAKEN`)** | El archivo sigue cargado para reintentar; no se escribió ningún registro; el origen sigue intacto.                                                                                                                                                                                                                                                                                                                                                                                                                           | Vuelve a ingresar la contraseña correcta (respetando el límite de 5/hora) o elige un slug libre y reenvía.                                                                                                                |
+| **Rechazo (`CHURCH_IMPORT_FORMAT_TOO_NEW`)**                                        | La instalación de origen es más nueva que la de destino; no se guardó nada.                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Actualiza primero la instalación de destino (consulta [Actualizaciones y respaldos](/es/docs/administradores-de-instalacion/actualizaciones-y-respaldos)) y repite la carga e importación.                                |
+| **Rechazo (`CHURCH_IMPORT_NOT_AN_EXPORT` o `CHURCH_IMPORT_CORRUPTED`)**             | El archivo se truncó al transferirlo o no es un archivo `.advenia` válido; no se guardó nada.                                                                                                                                                                                                                                                                                                                                                                                                                                | Compara la suma SHA-256 con la descarga del administrador de la iglesia, reenvía el archivo o genera una exportación nueva en origen.                                                                                     |
+| **El worker cae, falla la base o el contenedor se reinicia a mitad de importación** | `pg-boss` reintenta el trabajo: en cerca de un minuto tras un reinicio limpio, o en hasta una hora tras una caída, periodo en el que `/churches` sigue mostrando la escritura en curso. No hace falta volver a subir el archivo; la transacción de escritura se revierte por completo si se interrumpe y las fotos huérfanas se descartan/limpian. Si todos los intentos fallan o vencen, mantenimiento la marca como `failed`, borra la clave sellada, elimina el `.advenia` y te envía un correo (`church-import-failed`). | Revisa en los logs `pino` del destino `"church import failed"` (`failure` y `cause`), corrige la caída de BD/almacenamiento, confirma en `/churches` que no quedó ninguna iglesia parcial e inicia una importación nueva. |
+| **Se detecta una discrepancia _después_ de importar (antes o después de activar)**  | La iglesia de origen **sigue intacta** mientras mantengas en espera la Etapa 6.                                                                                                                                                                                                                                                                                                                                                                                                                                              | **No desactives la iglesia de origen.** Desactiva y elimina (`Eliminar para siempre`) la copia defectuosa en destino, corrige la causa raíz, genera una exportación limpia si hace falta y repite las Etapas 3–5.         |
+
+## Éxito observable [#observable-success]
+
+Una transferencia de iglesia concluye correctamente cuando:
+
+- La iglesia importada figura como **Activa** en `/churches` en la instalación de destino con **Personas activas**, **Administradores** y evento `church.imported` en auditoría consistentes.
+- El administrador de la iglesia inició sesión en el destino, validó ministerios, cultos, turnos y aviso de privacidad, reenvió invitaciones a quienes tenían cuenta y reconfiguró WhatsApp/webhooks si corresponde.
+- Solo **después** de esa confirmación, la iglesia antigua pasa a **Inactiva** en la instalación de origen y se borran todas las copias del archivo `.advenia`.
+
+## Próximos pasos [#next-steps]
+
+- Revisa el lado del administrador de la iglesia en el asistente de exportación en [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion#church-export).
+- Mantén respaldos externos automáticos y ensayos de restauración activos en la instalación de destino mediante [Actualizaciones, migraciones, respaldos y recuperación ante desastres](/es/docs/administradores-de-instalacion/actualizaciones-y-respaldos).

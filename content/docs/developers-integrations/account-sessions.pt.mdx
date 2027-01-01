@@ -1,0 +1,78 @@
+---
+pageId: developers-integrations-account-sessions
+slug: desenvolvedores-e-integracoes/sessoes-de-conta
+title: Entrar com a conta de uma pessoa
+description: Use os endpoints de sessão para criar um aplicativo em que cada pessoa entra com o próprio e-mail, senha e segundo fator.
+release: "0.1.0"
+sourceHash: "40333b23c8d5"
+---
+
+A maioria das integrações deve usar uma [chave de API](/pt/docs/desenvolvedores-e-integracoes/conceitos-e-chaves-de-api). Use uma sessão só quando criar um aplicativo em que **cada pessoa entra como ela mesma**, como um app para membros. Algumas ações, como dar o consentimento, sempre exigem uma sessão.
+
+## Antes de começar [#prerequisites]
+
+- Peça à pessoa o endereço da instalação dela e confira com `GET /api/v1/instance`. Ele não exige credenciais e devolve a versão e as formas de entrar.
+- Mantenha um armazenamento de cookies por instalação. A sessão é um cookie, não um token no corpo da resposta.
+- Nunca envie `x-api-key` a estes endpoints. Eles respondem `403 SESSION_REQUIRED`.
+
+## Entre [#sign-in]
+
+Envie o e-mail e a senha, guarde cada `Set-Cookie` e leia `status`. Envie o endereço da instalação em `Origin`. Sem ele, o Advenia pode responder `403 UNTRUSTED_APP_ORIGIN`.
+
+```bash
+# Guarda a sessão em cookies.txt
+curl -sS -c cookies.txt -b cookies.txt \
+  -X POST "$ADVENIA_URL/api/v1/auth/sign-in" \
+  -H "Origin: $ADVENIA_URL" \
+  -H "Content-Type: application/json" \
+  -d "{\"email\": \"$ADVENIA_EMAIL\", \"password\": \"$ADVENIA_PASSWORD\"}"
+```
+
+| `status`               | O que fazer                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| `authenticated`        | A pessoa entrou. Envie os cookies nas próximas requisições.                                 |
+| `secondFactorRequired` | Peça um código e conclua a entrada em até 10 minutos.                                       |
+| `verificationRequired` | O Advenia enviou um link por e-mail. Peça à pessoa que o abra no navegador e entre de novo. |
+
+## Conclua o segundo fator [#second-factor]
+
+Envie o cookie pendente com um código do aplicativo autenticador (`totp`) ou um código de backup (`backupCode`):
+
+```json
+{ "method": "totp", "code": "123456", "trustDevice": false }
+```
+
+Envie para `/api/v1/auth/second-factor`. Com `trustDevice: true`, guarde o cookie extra: as próximas entradas neste dispositivo dispensam o código por 30 dias. Depois de muitos códigos errados, espere o `Retry-After` (15 minutos) e comece uma nova entrada.
+
+## Use e encerre a sessão [#session]
+
+- **Leitura** — Chame qualquer endpoint com os cookies guardados, como `GET /api/v1/me` ou `GET /api/v1/me/reminders`, que lista os lembretes dos próximos 7 dias.
+- **Trocar a senha** — `POST /api/v1/auth/change-password` encerra todas as sessões, inclusive esta, e devolve novos cookies. Guarde-os antes da próxima requisição.
+- **Redefinir uma senha esquecida** — `POST /api/v1/auth/request-password-reset` sempre responde `204`, mesmo quando a conta não existe. O link abre no navegador.
+- **Sair** — `DELETE /api/v1/me/sessions/current` encerra só esta sessão. `DELETE /api/v1/me/sessions` encerra as outras.
+
+## Quando falha [#errors]
+
+| Resposta                              | O que significa                                                                  |
+| ------------------------------------- | -------------------------------------------------------------------------------- |
+| `401 INVALID_CREDENTIALS`             | O e-mail ou a senha está errado. A resposta não diz qual.                        |
+| `401 INVALID_SECOND_FACTOR_CODE`      | O código está errado ou já foi usado. Peça outro.                                |
+| `401 INVALID_SECOND_FACTOR_CHALLENGE` | O desafio expirou. Comece de novo pela senha.                                    |
+| `401 UNAUTHORIZED`                    | A sessão expirou ou foi encerrada em outro dispositivo. Peça à pessoa que entre. |
+| `403 LOGIN_DISABLED`                  | O administrador da instalação desativou a conta.                                 |
+| `403 SIGN_UP_DISABLED`                | A instalação só aceita novas contas por convite.                                 |
+| `403 UNTRUSTED_APP_ORIGIN`            | Falta o `Origin` ou ele não é o endereço desta instalação.                       |
+| `429 TOO_MANY_REQUESTS`               | Tentativas demais. Espere o `Retry-After`.                                       |
+
+Estas respostas nunca são repetidas, então `Idempotency-Key` não tem efeito. Se perder uma resposta, entre de novo.
+
+## Proteja a pessoa [#security]
+
+- Nunca guarde a senha. Mantenha os cookies no armazenamento seguro do dispositivo e apague-os ao sair.
+- Aceite apenas endereços `https` fora do seu próprio computador.
+- A entrada com Google, Microsoft e GitHub funciona só na web. Ofereça o navegador a quem usa essas opções.
+
+## Próximos passos [#next-steps]
+
+- Veja todos os campos na [referência de autenticação](/pt/docs/referencia/autenticacao).
+- Trate erros e paginação com [Autenticação, permissões, paginação, erros e boas práticas](/pt/docs/desenvolvedores-e-integracoes/autenticacao-permissoes-e-erros).

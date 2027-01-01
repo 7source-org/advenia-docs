@@ -1,0 +1,86 @@
+---
+pageId: troubleshooting-missing-controls-permissions
+slug: solucion-de-problemas/controles-y-permisos-no-disponibles
+title: Faltan menús, botones o contactos esperados
+description: Recuperación orientada por síntoma cuando enlaces de la barra lateral (Personas, Cultos, Configuración de la iglesia), botones de edición, contactos de miembros o Publicar turno no están disponibles.
+release: "0.1.0"
+sourceHash: "8b277d945c95"
+---
+
+## Síntoma 1: Personas, Cultos, Configuración de la iglesia, Registro de envíos o Reportes no aparecen en la barra lateral [#missing-menus]
+
+### Causas probables [#missing-menus-causes]
+
+- **Iglesia equivocada seleccionada:** Perteneces a más de una iglesia en la instalación y tienes abierta una iglesia donde eres miembro regular en lugar de líder de ministerio o administrador de la iglesia.
+- **Rol aún no otorgado:** Tienes un **Cargo en la iglesia** registrado (como _Anciano_ o _Diaconisa_), que es solo informativo y no otorga permisos, o tu administrador de la iglesia todavía no te nombró **líder de ministerio** o **administrador de la iglesia**.
+- **Vínculo desactivado y reactivado:** Desactivar un **vínculo** termina automáticamente los roles de administrador de la iglesia y liderazgos de ministerio; al reactivar, el registro vuelve sin los roles anteriores.
+
+### Recuperación paso a paso [#missing-menus-recovery]
+
+1. Comprueba el nombre de la iglesia en la parte superior de la barra lateral izquierda. Si perteneces a varias iglesias, cambia a la iglesia correcta (por ejemplo, **Iglesia Esperanza Central**).
+2. Compara lo que ves con [Roles de usuario](/es/docs/primeros-pasos/roles-de-usuario):
+    - **Miembro (Lucas Ferreira):** Ve **Inicio**, **Turnos**, **Cambios y traspasos**, **Ministerios** y **Aviso de privacidad**.
+    - **Líder de ministerio (Rafael Mendes):** También ve **Personas**, **Cultos** (solo lectura), **Registro de envíos** y **Reportes**.
+    - **Administrador de la iglesia (Helena Rocha):** También ve **Configuración de la iglesia**, **Auditoría de la iglesia** y **Webhooks de la iglesia**, además de los controles de edición en toda la iglesia.
+3. Pide al administrador correspondiente que te otorgue el rol faltante (o lo vuelva a otorgar tras una reactivación).
+
+### Cómo confirmar que funcionó [#missing-menus-confirm]
+
+Al recargar la página en la iglesia correcta, los enlaces esperados (**Personas**, **Cultos**, **Configuración de la iglesia**, **Registro de envíos** o **Reportes**) aparecen de inmediato y abren sin aviso de solo lectura.
+
+### A quién contactar si el problema persiste [#missing-menus-contact]
+
+- Para acceso de **líder de ministerio**, pide a tu **administrador de la iglesia** (**Helena Rocha**) o a otro líder de ese ministerio que abra **Ministerios → [Ministerio] → Líderes → Nombrar líder**.
+- Para acceso de **administrador de la iglesia**, pide a un **administrador de la iglesia** existente que abra **Personas → [Tu nombre] → Acceso → Hacer administrador de la Iglesia**. Si la iglesia no tiene ningún administrador activo, el **administrador de la instalación** (**Daniel Costa**) debe nombrarse primero administrador de esa iglesia antes de promoverte.
+
+---
+
+## Síntoma 2: Veo un ministerio o la lista de Personas, pero no puedo editar turnos ni ver teléfonos/correos [#read-only-ministry]
+
+### Causas probables [#read-only-ministry-causes]
+
+- **Otro ministerio:** Liderar **Sonido y Medios** (**Rafael Mendes**) permite editar y ver contactos únicamente dentro de **Sonido y Medios**, nunca en **Recepción**, **Música** ni **Predicación**.
+- **Vista de solo lectura del administrador de la instalación:** El **administrador de la instalación** (**Daniel Costa**) ve cada iglesia en modo solo lectura salvo que sea nombrado **administrador de la iglesia**.
+- **Culto ya iniciado o cancelado:** Los turnos publicados de cultos pasados o cancelados pasan a solo lectura para preservar el historial.
+
+### Recuperación paso a paso [#read-only-ministry-recovery]
+
+1. En **Ministerios**, comprueba que la tarjeta muestre **Tú lideras** (o pide a un administrador de la iglesia que revise **Líderes**).
+2. En **Personas**, recuerda la nota para líderes: _Solo ves los contactos de las personas de los ministerios que lideras._ Para contactar a alguien de otro ministerio, coordina con el líder de ese ministerio o un administrador de la iglesia.
+3. En **Turnos**, verifica si la fecha y hora del culto ya pasaron o si figura como **Cancelado**.
+
+### Cómo confirmar que funcionó [#read-only-ministry-confirm]
+
+Dentro de un ministerio que lideras y en un culto futuro activo, los botones **Agregar persona**, **Mover**, **Quitar** y **Publicar turno** están visibles y habilitados.
+
+### A quién contactar si el problema persiste [#read-only-ministry-contact]
+
+- Contacta a tu **administrador de la iglesia** (**Helena Rocha**) si debes ser nombrado líder de ese ministerio o si un culto cancelado debe reabrirse (**Cultos → Reabrir culto**).
+
+---
+
+## Síntoma 3: "Publicar turno" está deshabilitado bajo "Este borrador todavía no se puede publicar" [#publish-blocked]
+
+### Causas probables [#publish-blocked-causes]
+
+Advenia deshabilita **Publicar turno** solo ante bloqueos reales (los conflictos y vacantes son advertencias y no impiden publicar):
+
+- **Sin asignaciones todavía:** _Agrega al menos a una persona antes de publicar._
+- **Horario del culto en revisión:** _Un administrador de la iglesia debe resolver primero los horarios del culto._
+- **Plan de culto requiere revisión:** _Un administrador de la iglesia debe revisar las funciones de este ministerio en la planificación del culto._
+- **Asignaciones en funciones quitadas:** _Mueve o quita las asignaciones de las funciones quitadas antes de publicar._
+- **Culto pasado o cancelado:** _El culto ya comenzó_ o _No se pueden publicar cultos cancelados_.
+
+### Recuperación paso a paso [#publish-blocked-recovery]
+
+1. Lee el motivo exacto listado bajo **Este borrador todavía no se puede publicar**, al final del editor del borrador.
+2. Si indica **Agrega al menos a una persona** o **Mueve o quita las asignaciones de las funciones quitadas**, resuélvelo directamente en el editor.
+3. Si menciona **horarios del culto** o **funciones de este ministerio en la planificación del culto**, avisa a tu **administrador de la iglesia** (**Helena Rocha**) para que seleccione **Resolver horario** o **Editar** en **Cultos**.
+
+### Cómo confirmar que funcionó [#publish-blocked-confirm]
+
+Al recargar el borrador desaparece el recuadro **Este borrador todavía no se puede publicar** y el botón **Publicar turno** queda activo (cambiando la etiqueta a **Publicado** al confirmar).
+
+### A quién contactar si el problema persiste [#publish-blocked-contact]
+
+- Contacta a tu **administrador de la iglesia** (**Helena Rocha**) para resolver revisiones de zona horaria, revisiones del plan de culto o la reapertura de un culto cancelado.

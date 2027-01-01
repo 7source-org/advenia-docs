@@ -1,0 +1,109 @@
+---
+pageId: ministry-leaders-reports-workload
+slug: lideres-de-ministerio/reportes-y-distribucion-de-carga
+title: Reportes de participación y distribución de carga
+description: Usa Reportes para comparar participación por persona, cobertura y tasas de confirmación por ministerio y función, turnos por período e historial de cambios, exportar PDF/CSV/XLSX y diagnosticar nombres ausentes.
+release: "0.1.0"
+sourceHash: "8363cd13f1f0"
+---
+
+## Objetivo [#goal]
+
+Comparar qué tan equilibrado está el servicio dentro de tu ministerio (como **Rafael Mendes** revisando **Sonido y Medios** en **Iglesia Esperanza Central**), identificar funciones con rechazos frecuentes o vacantes recurrentes, exportar archivos limpios en PDF, Excel (`.xlsx`) o CSV y diagnosticar por qué podría faltar un nombre o culto esperado en un reporte.
+
+## Requisitos previos [#prerequisites]
+
+- Iniciaste sesión como **líder de ministerio** de al menos un ministerio.
+- Tu ministerio cuenta con turnos publicados dentro del período seleccionado.
+
+## Permisos [#permissions]
+
+Como **líder de ministerio**, abres **Reportes** para **los ministerios que lideras** (nunca para otros ministerios, salvo que también los lideres o seas administrador de la iglesia). Ves nombres completos — incluso de personas **En espera de consentimiento** (marcadas claramente con una nota) — y los **Motivos** opcionales de cambios en tus ministerios. Solo un **administrador de la iglesia** (Helena Rocha) o el **administrador de la instalación** (solo lectura, sin motivos de cambio ni nombres en espera de consentimiento) genera reportes de todos los ministerios de la iglesia, incluidos ministerios eliminados.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Abrir Reportes y elegir el tipo de reporte adecuado [#choose-report]
+
+1. Selecciona **Reportes** en la barra lateral izquierda.
+2. En el menú izquierdo de reportes, elige uno de los cuatro reportes integrados:
+    - **Participación por persona** — Muestra cuántas asignaciones **Sirvió** cada persona, tiene **Confirmadas (por realizar)**, dejó **Pendientes/Sin respuesta** o **Rechazadas**, con columnas ordenables y **Totales**. Úsalo para equilibrar la carga entre voluntarios.
+    - **Frecuencia por ministerio** — Muestra cómo se cubrió cada ministerio y función: **Cultos**, **Meta**, **Cubiertos**, **Vacantes**, **Sobre la meta**, **Confirmadas**, **Pendientes**, **Rechazadas**, **Tasa de confirmación (%)** y **Tasa de rechazo (%)**. Úsalo para detectar funciones con baja cobertura.
+    - **Turnos por período** — Enumera cada culto con sus ministerios, funciones, metas, lugares cubiertos/vacantes y quién sirve, en formato limpio para revisión o archivo del tablero.
+    - **Historial de cambios** — Muestra cada solicitud de **cambio** o **traspaso** del período, cualquiera sea su resultado (**Pendiente**, **Aceptado**, **Rechazado**, **Retirado** o **Anulado**), incluyendo **Motivo de anulación** y **Motivo** opcional.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-reports"
+    locale="es"
+    alt="Pantalla Reportes para Rafael Mendes mostrando los cuatro tipos a la izquierda (Turnos por período, Participación por persona, Frecuencia por ministerio, Historial de cambios), botones Descargar PDF/XLSX/CSV, atajos de Período y fechas personalizadas, filtro Ministerios, casilla Incluir invitados, tarjetas de resumen y tabla ordenable."
+    caption="Reporte Participación por persona para Sonido y Medios con filtros, exportación, totales y tabla ordenable de carga."
+    annotations={[
+        {
+            number: 1,
+            x: 27,
+            y: 30,
+            label: "Selector de reporte",
+            description: "Cambia entre Turnos por período, Participación por persona, Frecuencia por ministerio e Historial de cambios.",
+        },
+        {
+            number: 2,
+            x: 52,
+            y: 17,
+            label: "Descargar PDF, XLSX y CSV",
+            description: "Exporta el reporte filtrado actual para imprimir, compartir con el liderazgo o analizar en hoja de cálculo.",
+        },
+        {
+            number: 3,
+            x: 66,
+            y: 35,
+            label: "Filtros de Período, Ministerios e Incluir invitados",
+            description:
+                "Elige un atajo o rango personalizado (hasta un año), filtra ministerios, incluye o excluye invitados y selecciona Ver reporte.",
+        },
+        {
+            number: 4,
+            x: 66,
+            y: 67,
+            label: "Tabla ordenable de carga",
+            description:
+                "Haz clic en los encabezados (Persona, Sirvió, Confirmadas, Pendientes/Sin respuesta, Rechazadas) para detectar sobrecarga o poca participación.",
+        },
+    ]}
+/>
+
+### 2. Filtrar por período, ministerio, invitados o resultados [#filter-reports]
+
+1. En **Período**, elige un atajo (**Este mes**, **Próximo mes**, **Este trimestre** o **Este año**) o escribe fechas personalizadas en **Desde** y **Hasta** (hasta un año por reporte).
+2. En **Ministerios**, deja **Todos los ministerios** (todos los que lideras) o elige ministerios concretos.
+3. Marca o desmarca **Incluir invitados** según desees incluir o dejar fuera a invitados puntuales (como el **Pr. Marcos Oliveira** en Predicación).
+4. En **Historial de cambios**, también puedes filtrar por **Tipos** (**Cambios y traspasos**) y **Resultados**.
+5. Selecciona **Ver reporte**. Los filtros solo se aplican después.
+6. Para reordenar una tabla, selecciona el título de una columna o usa **Ordenar por** en pantallas pequeñas.
+
+### 3. Exportar a PDF, Excel (XLSX) o CSV [#export-reports]
+
+1. Después de revisar los datos filtrados en pantalla, selecciona **Descargar PDF**, **Descargar XLSX** o **Descargar CSV** en la parte superior.
+2. Cada archivo descargado refleja exactamente los filtros mostrados en pantalla (período, ministerios y si los invitados fueron incluidos o excluidos).
+
+## Resultado verificable [#observable-success]
+
+- Al seleccionar **Ver reporte** se actualizan las tarjetas de resumen y la tabla ordenable (mostrando, por ejemplo, a **Lucas Ferreira**, **Rafael Mendes**, **Sofia Almeida** y **Tiago Nunes** con sus conteos exactos del período elegido).
+- Seleccionar **Descargar PDF**, **Descargar XLSX** o **Descargar CSV** guarda un archivo completo acorde a los filtros activos.
+
+## Cómo diagnosticar nombres ausentes o conteos inesperados [#common-problems]
+
+Si alguien que esperabas ver falta en un reporte (o sus cifras parecen menores), revisa estas cuatro causas en orden:
+
+1. **El rango de fechas (`Desde` / `Hasta`) excluye el culto:** Revisa el **Período** activo — por ejemplo, **Este mes** deja fuera los cultos del primer sábado del mes siguiente. Cambia a **Próximo mes**, **Este trimestre** o un rango personalizado (hasta un año) y selecciona **Ver reporte**.
+2. **Alcance de ministerio:** Los reportes de un líder incluyen únicamente **los ministerios que lideras**. Si un voluntario sirvió en **Recepción** o **Música**, Rafael Mendes (que lidera solo **Sonido y Medios**) no verá esas asignaciones en sus reportes; pide al **administrador de la iglesia** (Helena Rocha) un reporte general de la iglesia.
+3. **Los borradores sin publicar quedan excluidos:** Los reportes contabilizan únicamente turnos **Publicados**. Si un culto sigue en **Borrador** (como **Culto Joven de Puesta de Sol** en Sonido y Medios), sus asignaciones aparecen solo después de publicarlo.
+4. **Filtro de invitados, personas inactivas o notas de consentimiento:**
+    - Si falta un invitado (como el **Pr. Marcos Oliveira**), marca **Incluir invitados** y selecciona **Ver reporte**.
+    - Las personas **En espera de consentimiento** (como **Mateus Souza**) sí aparecen en tus reportes de líder con la nota **En espera de consentimiento** (a diferencia de las **hojas del tablero**, donde su nombre se deja en blanco por privacidad).
+    - Si los datos de una persona se eliminaron permanentemente de la iglesia, las filas históricas muestran **Persona eliminada**.
+
+- **Mensaje "Demasiados reportes en un minuto: espera un minuto e intenta de nuevo":** Advenia limita descargas rápidas para cuidar el rendimiento del servidor. Espera un minuto e inténtalo nuevamente.
+
+## Próximos pasos [#next-steps]
+
+- Genera hojas A4 listas para el tablero de la iglesia en [Turno mensual y hojas para el tablero de avisos](/es/docs/lideres-de-ministerio/turno-mensual-y-tablero).
+- Equilibra tus próximos borradores usando estos datos en [Crear turnos en borrador, resolver conflictos y publicar](/es/docs/lideres-de-ministerio/borradores-conflictos-y-publicacion).

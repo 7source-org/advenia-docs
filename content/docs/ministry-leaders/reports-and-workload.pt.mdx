@@ -1,0 +1,109 @@
+---
+pageId: ministry-leaders-reports-workload
+slug: lideres-de-ministerio/relatorios-e-distribuicao-de-carga
+title: Relatórios de participação e distribuição de carga
+description: Use Relatórios para comparar participação por pessoa, taxas de cobertura e confirmação por ministério e função, escalas por período e histórico de trocas, exportar PDF/CSV/XLSX e diagnosticar nomes ausentes.
+release: "0.1.0"
+sourceHash: "8363cd13f1f0"
+---
+
+## Objetivo [#goal]
+
+Comparar se a carga de serviço está bem distribuída no seu ministério (como **Rafael Mendes** revisando **Som e Mídia** na **Igreja Esperança Central**), identificar funções com recusas frequentes ou vagas em aberto, exportar arquivos limpos em PDF, Excel (`.xlsx`) ou CSV e diagnosticar por que um nome ou culto esperado pode não aparecer em um relatório.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está autenticado como **líder de ministério** em pelo menos um ministério.
+- Seu ministério possui escalas publicadas no período selecionado.
+
+## Permissões [#permissions]
+
+Como **líder de ministério**, você abre **Relatórios** para **os ministérios que lidera** (nunca para outros ministérios, salvo se também os liderar ou for administrador da igreja). Você vê nomes completos — inclusive de pessoas **Aguardando consentimento** (com observação clara) — e o **Motivo** opcional de trocas nos seus ministérios. Apenas um **administrador da igreja** (Helena Rocha) ou o **administrador da instalação** (somente leitura, sem motivos de troca nem nomes aguardando consentimento) gera relatórios de todos os ministérios da igreja, incluindo ministérios excluídos.
+
+## Passo a passo [#steps]
+
+### 1. Abrir Relatórios e escolher o tipo ideal [#choose-report]
+
+1. Clique em **Relatórios** no menu lateral esquerdo.
+2. No menu lateral dos relatórios, escolha um dos quatro relatórios disponíveis:
+    - **Participação por pessoa** — Mostra quantas escalações cada pessoa **Serviu**, tem **Confirmadas (a realizar)**, deixou **Pendentes/Sem resposta** ou **Recusadas**, com colunas ordenáveis e linha de **Totais**. Use para equilibrar a carga entre voluntários.
+    - **Frequência por ministério** — Mostra como cada ministério e função foi coberto: **Cultos**, **Meta**, **Preenchidas**, **Em aberto**, **Acima da meta**, **Confirmadas**, **Pendentes**, **Recusadas**, **Taxa de confirmação (%)** e **Taxa de recusa (%)**. Use para detectar funções com dificuldade recorrente de cobertura.
+    - **Escalas por período** — Lista cada culto com seus ministérios, funções, metas, vagas preenchidas/em aberto e quem serve, em formato pronto para revisão ou arquivo do mural.
+    - **Histórico de trocas** — Lista todo pedido de **troca** ou **repasse** no período, qualquer que seja o desfecho (**Pendente**, **Aceito**, **Recusado**, **Retirado** ou **Anulado**), incluindo **Motivo da anulação** e **Motivo** opcional.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-reports"
+    locale="pt"
+    alt="Tela Relatórios para Rafael Mendes exibindo os quatro tipos de relatório à esquerda (Escalas por período, Participação por pessoa, Frequência por ministério, Histórico de trocas), botões Baixar PDF/XLSX/CSV, atalhos de Período e datas personalizadas, filtro Ministérios, caixa Incluir convidados, cartões de resumo e tabela ordenável."
+    caption="Relatório Participação por pessoa para Som e Mídia mostrando filtros, exportação, contadores e tabela ordenável de carga."
+    annotations={[
+        {
+            number: 1,
+            x: 27,
+            y: 30,
+            label: "Seletor de relatório",
+            description: "Alterne entre Escalas por período, Participação por pessoa, Frequência por ministério e Histórico de trocas.",
+        },
+        {
+            number: 2,
+            x: 52,
+            y: 17,
+            label: "Baixar PDF, XLSX e CSV",
+            description: "Exporta o relatório filtrado atual para imprimir, compartilhar com a liderança ou analisar em planilha.",
+        },
+        {
+            number: 3,
+            x: 66,
+            y: 35,
+            label: "Filtros de Período, Ministérios e Incluir convidados",
+            description:
+                "Escolha um atalho ou período personalizado (até um ano), filtre ministérios, inclua ou exclua convidados e clique em Ver relatório.",
+        },
+        {
+            number: 4,
+            x: 66,
+            y: 67,
+            label: "Tabela ordenável de participação",
+            description:
+                "Clique nos cabeçalhos (Pessoa, Serviu, Confirmadas, Pendentes/Sem resposta, Recusadas) para identificar sobrecarga ou baixa participação.",
+        },
+    ]}
+/>
+
+### 2. Filtrar por período, ministério, convidados ou desfechos [#filter-reports]
+
+1. Em **Período**, clique em um atalho (**Este mês**, **Próximo mês**, **Este trimestre** ou **Este ano**) ou informe datas personalizadas em **De** e **Até** (até um ano por relatório).
+2. Em **Ministérios**, mantenha **Todos os ministérios** (que abrange todos os ministérios que você lidera) ou escolha ministérios específicos.
+3. Marque ou desmarque **Incluir convidados** conforme deseje incluir ou omitir convidados eventuais (como o **Pr. Marcos Oliveira** em Pregação).
+4. Em **Histórico de trocas**, também é possível filtrar por **Tipos** (**Trocas e repasses**) e **Desfechos**.
+5. Clique em **Ver relatório**. Os filtros só valem depois disso.
+6. Para reordenar uma tabela, clique no título de uma coluna ou use **Ordenar por** em telas pequenas.
+
+### 3. Exportar em PDF, Excel (XLSX) ou CSV [#export-reports]
+
+1. Após revisar os números filtrados na tela, clique em **Baixar PDF**, **Baixar XLSX** ou **Baixar CSV** no topo do relatório.
+2. Cada arquivo baixado reflete exatamente os filtros exibidos na tela (período, ministérios e se convidados foram incluídos ou não).
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- Ao clicar em **Ver relatório**, os cartões de resumo e a tabela ordenável atualizam (mostrando, por exemplo, **Lucas Ferreira**, **Rafael Mendes**, **Sofia Almeida** e **Tiago Nunes** com seus números exatos do período escolhido).
+- Clicar em **Baixar PDF**, **Baixar XLSX** ou **Baixar CSV** baixa o arquivo completo correspondente aos filtros ativos.
+
+## Como diagnosticar nomes ausentes ou contagens inesperadas [#common-problems]
+
+Se alguém que você esperava ver não aparece no relatório (ou os números parecem menores), verifique estas quatro causas em ordem:
+
+1. **O período (`De` / `Até`) deixa o culto de fora:** Confira o atalho de **Período** e as datas selecionadas — por exemplo, **Este mês** exclui cultos do primeiro sábado do mês seguinte. Mude para **Próximo mês**, **Este trimestre** ou um intervalo personalizado (até um ano) e clique em **Ver relatório**.
+2. **Escopo de ministério:** Relatórios de líder de ministério incluem apenas **ministérios que você lidera**. Se um voluntário serviu em **Recepção** ou **Música**, Rafael Mendes (que lidera apenas **Som e Mídia**) não verá essas escalações em seus relatórios; peça ao **administrador da igreja** (Helena Rocha) um relatório geral da igreja.
+3. **Rascunhos não publicados não entram:** Relatórios contabilizam apenas escalas **Publicadas**. Se um culto ainda estiver em **Rascunho** (como **Culto Jovem de Pôr do Sol** em Som e Mídia), suas escalações só aparecem após publicação.
+4. **Filtro de convidados, pessoas inativas ou consentimento:**
+    - Se um convidado (como o **Pr. Marcos Oliveira**) estiver ausente, marque **Incluir convidados** e clique em **Ver relatório**.
+    - Pessoas **Aguardando consentimento** (como **Mateus Souza**) continuam aparecendo nos relatórios de líder de ministério com a observação **Aguardando consentimento** (diferente das **folhas do mural**, onde nomes aguardando consentimento ficam em branco por privacidade).
+    - Se os dados de alguém foram excluídos permanentemente da igreja, linhas históricas exibem **Pessoa removida**.
+
+- **Mensagem "Muitos relatórios em um minuto: espere um minuto e tente de novo":** O Advenia limita downloads rápidos de relatórios para proteger o servidor. Aguarde um minuto e clique novamente.
+
+## Próximos passos [#next-steps]
+
+- Gere folhas A4 prontas para o mural da igreja em [Escala mensal e folhas para o mural da igreja](/pt/docs/lideres-de-ministerio/escala-mensal-e-mural).
+- Reequilibre os próximos rascunhos com base nos números em [Criar escalas em rascunho, resolver conflitos e publicar](/pt/docs/lideres-de-ministerio/rascunhos-conflitos-e-publicacao).

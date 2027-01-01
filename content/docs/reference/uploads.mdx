@@ -1,0 +1,28 @@
+---
+pageId: reference-uploads
+slug: reference/uploads
+title: Uploads
+description: Stream file uploads, read upload metadata, download stored files, and delete uploads.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Direct streaming upload endpoints backed by the Instance's S3-compatible object storage.
+
+## Authentication and permissions [#authentication]
+
+Requires an authenticated caller. `POST /api/v1/uploads` streams the raw request body directly to storage without buffering or `Idempotency-Key` replay.
+
+## Operations [#operations]
+
+- `POST /api/v1/uploads`
+- `GET /api/v1/uploads/{id}`
+- `DELETE /api/v1/uploads/{id}`
+- `GET /api/v1/uploads/{id}/download`
+
+<ApiReferenceGroup tag="Uploads" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

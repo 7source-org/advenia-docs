@@ -1,0 +1,29 @@
+---
+pageId: developers-integrations-index
+slug: desenvolvedores-e-integracoes
+title: Desenvolvedores e integrações
+description: Guias passo a passo sobre conceitos da API do Advenia, chaves de API, autenticação, permissões, paginação, filtros, webhooks assinados e boas práticas de integração.
+release: "0.1.0"
+sourceHash: "8a60fb4bd809"
+---
+
+## O que esta seção cobre [#scope]
+
+Guias escritos em linguagem clara para qualquer pessoa que esteja conectando ferramentas externas à API versionada `/api/v1` do Advenia — seja escrevendo um primeiro script para o site da igreja ou construindo uma integração automatizada.
+
+- [Conceitos básicos, chaves de API e primeiras requisições](/pt/docs/desenvolvedores-e-integracoes/conceitos-e-chaves-de-api) — entenda como a API funciona, crie uma **chave de API** pessoal com escopo adequado, confirme seu perfil com `GET /api/v1/me` e liste os próximos **cultos** de uma igreja.
+- [Autenticação, permissões, paginação, erros e boas práticas](/pt/docs/desenvolvedores-e-integracoes/autenticacao-permissoes-e-erros) — saiba como papéis e escopos interagem, como filtrar e paginar respostas, como diferenciar credenciais inválidas, permissão insuficiente e lista vazia válida de cultos, e como funciona o versionamento da API.
+- [Entrar com a conta de uma pessoa](/pt/docs/desenvolvedores-e-integracoes/sessoes-de-conta) — crie um aplicativo em que cada pessoa entra com e-mail, senha e segundo fator, e encerre ou renove a sessão.
+- [Webhooks da igreja e verificação de assinatura](/pt/docs/desenvolvedores-e-integracoes/webhooks-da-igreja) — registre um endpoint de webhook da igreja, verifique assinaturas Standard Webhooks em cURL, JavaScript, TypeScript e Python, teste entregas e diagnostique falhas de assinatura ou entrega.
+
+## Casos comuns de integração [#use-cases]
+
+- **Publicar os próximos cultos no site da igreja** usando uma chave de API **Somente leitura** pertencente a um líder de ministério ou administrador da igreja.
+- **Manter um diretório externo ou painel de avisos atualizado** assinando um webhook da igreja para `service.created`, `service.updated`, `schedule.published` e `person.removed`.
+- **Gerar resumos personalizados de participação ou carga de trabalho** consultando relatórios paginados e escalas sem exportar planilhas manualmente.
+
+## Seções relacionadas [#related]
+
+- Consulte todos os endpoints, parâmetros, esquemas e payloads de webhooks enviados na [Referência](/pt/docs/referencia).
+- Revise como funcionam papéis e permissões na igreja em [Papéis de usuário](/pt/docs/primeiros-passos/papeis-de-usuario).
+- Vai instalar ou operar a instalação do Advenia? Veja [Administradores da instalação](/pt/docs/administradores-da-instalacao).

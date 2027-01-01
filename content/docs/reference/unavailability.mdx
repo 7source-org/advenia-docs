@@ -1,0 +1,34 @@
+---
+pageId: reference-unavailability
+slug: reference/unavailability
+title: Unavailability
+description: Declare personal Unavailability windows or manage Church-recorded Unavailability for a Person.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Manage personal Unavailability across Churches (`/api/v1/me/unavailabilities/**`) and Church-managed Unavailability records for individual People.
+
+## Authentication and permissions [#authentication]
+
+Personal endpoints act on the authenticated caller. Church-scoped endpoints require Church administrator or appropriate Ministry leadership permissions.
+
+## Operations [#operations]
+
+- `GET /api/v1/churches/{id}/persons/{personId}/unavailabilities`
+- `POST /api/v1/churches/{id}/persons/{personId}/unavailabilities`
+- `GET /api/v1/churches/{id}/persons/{personId}/unavailabilities/{unavailabilityId}`
+- `PATCH /api/v1/churches/{id}/persons/{personId}/unavailabilities/{unavailabilityId}`
+- `DELETE /api/v1/churches/{id}/persons/{personId}/unavailabilities/{unavailabilityId}`
+- `GET /api/v1/me/unavailabilities`
+- `POST /api/v1/me/unavailabilities`
+- `GET /api/v1/me/unavailabilities/{id}`
+- `PATCH /api/v1/me/unavailabilities/{id}`
+- `DELETE /api/v1/me/unavailabilities/{id}`
+
+<ApiReferenceGroup tag="Unavailability" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

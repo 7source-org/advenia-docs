@@ -1,0 +1,124 @@
+---
+pageId: members-profile-preferences-notifications
+slug: membros/perfil-preferencias-e-notificacoes
+title: Dados pessoais, preferências e notificações
+description: Atualize seu perfil, foto, telefone ou e-mail, escolha idioma, fuso horário, lembretes e canais de e-mail ou WhatsApp e resolva mensagens que não chegam.
+release: "0.1.0"
+sourceHash: "3ccf1512c096"
+---
+
+## Objetivo [#goal]
+
+Manter seus dados pessoais atualizados em todas as igrejas onde você serve, definir seu idioma e fuso horário preferidos, escolher como e por onde o Advenia envia lembretes e notificações e saber diagnosticar e-mails ou mensagens de WhatsApp que não chegam.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está autenticado na instalação do Advenia da sua igreja em um navegador no computador.
+- Se quiser trocar de e-mail, você tem acesso **tanto** à caixa de entrada atual quanto à nova caixa de entrada.
+- Para receber notificações por WhatsApp, a igreja precisa ter o WhatsApp ativado e seu telefone precisa estar salvo com código do país.
+
+## Permissões [#permissions]
+
+Você pode editar seu próprio perfil, foto, idioma, fuso horário, preferência de lembretes, canais de notificação e autorizações de WhatsApp a qualquer momento. As alterações de perfil aparecem na hora em todas as igrejas onde você serve, sem depender de aprovação. Somente um **administrador da igreja** (como Helena Rocha) vê todo o **Registro de envios** da igreja, e somente um **administrador da instalação** (Daniel Costa) corrige falhas gerais nos provedores de e-mail ou WhatsApp.
+
+## Passo a passo [#steps]
+
+### 1. Atualizar dados pessoais e foto [#update-profile]
+
+1. Clique no **Menu do usuário** no canto inferior esquerdo e escolha **Configurações**.
+2. No cartão **Perfil**:
+    - Clique em **Escolher foto** para adicionar uma imagem PNG, JPEG ou WebP, enquadre o rosto e clique em **Usar esta foto**. Depois, use **Trocar foto** ou **Remover foto**.
+    - Edite **Nome**, **Telefone (opcional)** (começa com o código do país da última igreja usada; digite `+` para outro país) e **Data de nascimento (opcional)**.
+    - Clique em **Salvar perfil**.
+3. Para mudar seu endereço de e-mail, clique em **Alterar** ao lado de **E-mail**, informe o **Novo e-mail** e clique em **Enviar link**.
+    - O Advenia envia primeiro um link de confirmação para o seu e-mail **atual** e depois um link de verificação para o **novo** endereço. O e-mail só muda após confirmar os dois links.
+
+<AnnotatedScreenshot
+    screenId="member-settings"
+    locale="pt"
+    alt="Página Configurações de Lucas Ferreira mostrando o cartão Perfil com Escolher foto, Nome, Telefone, Data de nascimento, Salvar perfil, E-mail com botão Alterar e a seção Quando não posso servir logo abaixo."
+    caption="Seções de Perfil e Indisponibilidade dentro de Configurações."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 33,
+            label: "Foto do perfil",
+            description: "Envie ou remova uma foto PNG, JPEG ou WebP exibida ao lado do seu nome nos ministérios e escalas.",
+        },
+        {
+            number: 2,
+            x: 24,
+            y: 67,
+            label: "Salvar perfil",
+            description: "Aplica mudanças de nome, telefone e data de nascimento imediatamente em todas as igrejas em que você serve.",
+        },
+        {
+            number: 3,
+            x: 95,
+            y: 76,
+            label: "Alterar e-mail",
+            description: "Inicia a confirmação em duas etapas usando tanto a caixa de entrada atual quanto a nova.",
+        },
+        {
+            number: 4,
+            x: 94,
+            y: 86,
+            label: "Quando não posso servir",
+            description: "Declare datas de viagem ou compromissos semanais logo abaixo do cartão de Perfil.",
+        },
+    ]}
+/>
+
+### 2. Ajustar idioma, fuso horário e lembretes [#display-preferences]
+
+1. Role abaixo de **Quando não posso servir** na página **Configurações** até as abas de **Exibição**.
+2. Na aba **Geral**:
+    - Escolha seu **Idioma** (português do Brasil, inglês ou espanhol latino-americano) ou mantenha **Padrão do sistema**. Você também pode trocar o idioma rapidamente pelo botão de globo no topo direito.
+    - Escolha seu **Fuso horário** (pesquise por cidade ou região, ou confira **Detectado neste dispositivo**). Os horários dos cultos nas escalas e e-mails continuam sempre no fuso local da igreja, enquanto horários das suas telas pessoais seguem sua escolha.
+    - Ligue ou desligue **Receber lembretes**. Desligar interrompe lembretes antes dos cultos e antes dos prazos de confirmação em todas as igrejas, mas as **mensagens essenciais** (escalações novas ou alteradas, cancelamentos, remoções, pedidos de consentimento e mudanças no aviso de privacidade) continuam chegando.
+3. Clique em **Salvar**.
+
+### 3. Gerenciar canais de notificação, sino no app e WhatsApp [#notification-channels]
+
+1. Nas abas de **Exibição** em **Configurações**, selecione a aba **Canais de notificação**.
+2. Escolha se deseja ativar **Notificações por e-mail** e **Notificações pelo WhatsApp** e salve.
+3. Clique no ícone de sino (**Notificações**) no topo direito sempre que quiser ver avisos recentes no app e clique em **Marcar todas como lidas**.
+4. Se a sua igreja envia mensagens de WhatsApp pela **Meta Cloud API**, autorize seu número quando solicitado (ou em **Configurações → Minhas igrejas**). Você pode retirar a autorização a qualquer momento, ou clicar em **Parar mensagens no WhatsApp** dentro de uma notificação para desligar o WhatsApp sem fazer login.
+5. Todo e-mail de lembrete também traz um link **Parar lembretes** para silenciar lembretes com um clique sem precisar entrar no sistema.
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- Ao salvar o perfil, aparece **Perfil salvo**, e seu novo nome ou foto já aparece no **Menu do usuário** no canto inferior esquerdo e nos seus ministérios.
+- Ao salvar exibição, aparece **Preferências salvas**, e ao salvar canais, aparece **Canais de notificação salvos.**.
+- Clicar no sino **Notificações** no topo direito lista suas escalações, trocas e lembretes recentes.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **Você não está recebendo e-mails de escalação ou lembretes:**
+    1. Verifique spam, lixo eletrônico e promoções procurando mensagens do endereço da instalação da sua igreja.
+    2. Abra **Configurações → Exibição → Canais de notificação** e confirme se **Notificações por e-mail** está ligado. Se faltarem apenas lembretes antes do culto, confira **Receber lembretes** na aba **Geral**.
+    3. Confira se o **E-mail** no cartão **Perfil** está escrito corretamente.
+    4. Peça ao seu **líder de ministério** (por exemplo, Rafael Mendes) ou ao **administrador da igreja** (Helena Rocha) para conferir o **Registro de envios**. O líder de ministério pode clicar em **Reenviar** na notificação de escalação assim que o e-mail estiver correto; se houver falha do provedor, o administrador da igreja aciona o **administrador da instalação** (Daniel Costa).
+- **Você não está recebendo mensagens pelo WhatsApp:**
+    1. Confira se o **Telefone** em **Configurações → Perfil** inclui o código do país (por exemplo, `+55...`).
+    2. Confirme se **Notificações pelo WhatsApp** está ativado em **Configurações → Exibição → Canais de notificação**.
+    3. Se a igreja usa Meta Cloud API, abra **Configurações → Minhas igrejas** e confirme se o número aparece como **Autorizado** (no caso de menor de idade, o **responsável** precisa autorizar se as mensagens vão para o número do menor ou do responsável).
+    4. Peça ao **administrador da igreja** para verificar se o WhatsApp da igreja está conectado ou desconectado; se o provedor recusar credenciais, o **administrador da instalação** precisa restabelecer a integração.
+- **A troca de e-mail falha com "Outra pessoa de [Igreja] usa este e-mail":** Duas pessoas na mesma igreja não podem usar o mesmo e-mail. Fale com o **administrador da igreja** (Helena Rocha) para corrigir o cadastro duplicado.
+- **O link de troca de e-mail diz que é inválido ou expirou:** Os links expiram e valem apenas uma vez. Volte a **Configurações → Perfil**, clique em **Alterar** e peça um novo link.
+
+## Próximos passos [#next-steps]
+
+- Entenda como a sua igreja trata seus dados pessoais em [Privacidade, consentimento e seus dados](/pt/docs/membros/privacidade-e-consentimento).
+- Informe datas de viagem ou compromissos semanais em [Registrar férias e indisponibilidade](/pt/docs/membros/indisponibilidade).
+
+## Perguntas frequentes [#faq]
+
+### Se eu desligar "Receber lembretes", vou deixar de saber sobre uma nova escalação ou um culto cancelado? [#faq-essential-messages]
+
+Não. Desligar **Receber lembretes** interrompe apenas lembretes antes dos cultos e antes do prazo de confirmação. O Advenia continua enviando mensagens essenciais sempre que você recebe uma escalação nova ou alterada, é removido de uma escala, um culto é cancelado ou há alteração de consentimento ou aviso de privacidade.
+
+### Quem pode ver meu telefone e meu e-mail? [#faq-contact-visibility]
+
+Todas as pessoas da igreja veem seu nome e sua foto nos ministérios e nas escalas, enquanto seu telefone e seu e-mail ficam restritos aos líderes dos seus ministérios, aos administradores da igreja e (em leitura de supervisão) ao administrador da instalação.

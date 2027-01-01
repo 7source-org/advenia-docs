@@ -1,0 +1,12 @@
+{
+    "title": "Administradores da instalação",
+    "pages": [
+        "index",
+        "architecture-sizing-and-costs",
+        "installation",
+        "upgrades-and-backups",
+        "monitoring-security-and-maintenance",
+        "multi-church-and-transfers",
+        "assistant"
+    ]
+}

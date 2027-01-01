@@ -1,0 +1,124 @@
+---
+pageId: members-profile-preferences-notifications
+slug: miembros/perfil-preferencias-y-notificaciones
+title: Datos personales, preferencias y notificaciones
+description: Actualiza tu perfil, foto, teléfono o correo, elige tu idioma, zona horaria, recordatorios y canales de correo o WhatsApp, y resuelve mensajes que no llegan.
+release: "0.1.0"
+sourceHash: "3ccf1512c096"
+---
+
+## Objetivo [#goal]
+
+Mantener tus datos personales al día en todas las iglesias donde sirves, configurar tu idioma y zona horaria preferidos, controlar cómo y por qué canales Advenia te envía recordatorios y notificaciones, y saber diagnosticar correos o mensajes de WhatsApp que no llegan.
+
+## Requisitos previos [#prerequisites]
+
+- Iniciaste sesión en la instalación de Advenia de tu iglesia desde un navegador de escritorio.
+- Si deseas cambiar tu correo electrónico, tienes acceso **tanto** a tu bandeja actual como a la nueva.
+- Para recibir notificaciones por WhatsApp, tu iglesia debe tener WhatsApp habilitado y tu teléfono debe guardarse con código de país.
+
+## Permisos [#permissions]
+
+Puedes editar tu propio perfil, foto, idioma, zona horaria, preferencia de recordatorios, canales de notificación y autorizaciones de WhatsApp en cualquier momento. Los cambios de perfil se reflejan al instante en todas las iglesias donde sirves, sin esperar aprobación. Solo un **administrador de la iglesia** (como Helena Rocha) ve el **Registro de envíos** completo de la iglesia, y solo un **administrador de la instalación** (Daniel Costa) corrige fallas generales de los proveedores de correo o WhatsApp.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Actualizar datos personales y foto [#update-profile]
+
+1. Abre el **Menú del usuario** en la esquina inferior izquierda y elige **Configuración**.
+2. En la tarjeta **Perfil**:
+    - Selecciona **Elegir foto** para agregar una imagen PNG, JPEG o WebP, encuadra el rostro y selecciona **Usar esta foto**. Después, usa **Cambiar foto** o **Quitar foto**.
+    - Edita tu **Nombre**, **Teléfono (opcional)** (empieza con el código de país de la última iglesia usada; escribe `+` para otro país) y **Fecha de nacimiento (opcional)**.
+    - Selecciona **Guardar perfil**.
+3. Para cambiar tu correo electrónico, selecciona **Cambiar** junto a **Correo electrónico**, escribe el **Nuevo correo** y selecciona **Enviar enlace**.
+    - Advenia envía primero un enlace de confirmación a tu correo **actual** y luego otro a la **nueva** dirección para verificarla. Tu correo cambia solo después de confirmar ambos enlaces.
+
+<AnnotatedScreenshot
+    screenId="member-settings"
+    locale="es"
+    alt="Página Configuración de Lucas Ferreira mostrando la tarjeta Perfil con Elegir foto, Nombre, Teléfono, Fecha de nacimiento, Guardar perfil, Correo electrónico con botón Cambiar y la sección Cuándo no puedo servir debajo."
+    caption="Secciones de Perfil e Indisponibilidad dentro de Configuración."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 33,
+            label: "Foto de perfil",
+            description: "Sube o quita una foto PNG, JPEG o WebP que aparece junto a tu nombre en ministerios y turnos.",
+        },
+        {
+            number: 2,
+            x: 24,
+            y: 67,
+            label: "Guardar perfil",
+            description: "Aplica los cambios de nombre, teléfono y fecha de nacimiento de inmediato en todas las iglesias donde sirves.",
+        },
+        {
+            number: 3,
+            x: 95,
+            y: 76,
+            label: "Cambiar correo",
+            description: "Inicia la confirmación en dos pasos usando tu bandeja actual y la nueva.",
+        },
+        {
+            number: 4,
+            x: 94,
+            y: 86,
+            label: "Cuándo no puedo servir",
+            description: "Declara fechas de viaje o compromisos semanales justo debajo de tu tarjeta de Perfil.",
+        },
+    ]}
+/>
+
+### 2. Configurar idioma, zona horaria y recordatorios [#display-preferences]
+
+1. Desplázate debajo de **Cuándo no puedo servir** en **Configuración** hasta las pestañas de **Visualización**.
+2. En la pestaña **General**:
+    - Elige tu **Idioma** (español latinoamericano, inglés o portugués de Brasil) o deja **Predeterminado del sistema**. También puedes cambiar el idioma rápido desde el botón del globo arriba a la derecha.
+    - Elige tu **Zona horaria** (busca por ciudad o región, o revisa **Detectada en este dispositivo**). Los horarios de los cultos en turnos y correos siguen siempre la zona horaria local de la iglesia, mientras las horas de tus pantallas personales usan tu preferencia.
+    - Activa o desactiva **Recibir recordatorios**. Desactivarlos detiene los recordatorios previos a cada culto y antes de los plazos de confirmación en todas las iglesias, mientras los **mensajes esenciales** (asignaciones nuevas o modificadas, cancelaciones, remociones, solicitudes de consentimiento y cambios en el aviso de privacidad) siguen llegando.
+3. Selecciona **Guardar**.
+
+### 3. Administrar canales de notificación, campana en la app y WhatsApp [#notification-channels]
+
+1. En las pestañas de **Visualización** dentro de **Configuración**, abre la pestaña **Canales de notificación**.
+2. Elige si deseas activar **Notificaciones por correo electrónico** y **Notificaciones por WhatsApp**, y guarda los cambios.
+3. Haz clic en la campana (**Notificaciones**) arriba a la derecha para leer avisos recientes dentro de la app y seleccionar **Marcar todas como leídas**.
+4. Si tu iglesia envía mensajes de WhatsApp mediante **Meta Cloud API**, autoriza tu número cuando se te solicite (o en **Configuración → Mis iglesias**). Puedes retirar la autorización en cualquier momento, o usar **Dejar de recibir mensajes por WhatsApp** desde una notificación para desactivar WhatsApp sin iniciar sesión.
+5. Cada correo de recordatorio incluye además un enlace **Dejar los recordatorios** para silenciar recordatorios con un clic sin iniciar sesión.
+
+## Resultado verificable [#observable-success]
+
+- Al guardar tu perfil aparece **Perfil guardado**, y tu nombre o foto actualizados se muestran de inmediato en el **Menú del usuario** abajo a la izquierda y en tus ministerios.
+- Al guardar visualización aparece **Preferencias guardadas**, y al guardar canales aparece **Se guardaron los canales de notificación.**.
+- Al abrir la campana **Notificaciones** arriba a la derecha aparecen tus avisos recientes de asignaciones, cambios y recordatorios.
+
+## Problemas comunes y recuperación [#common-problems]
+
+- **No estás recibiendo correos de asignación ni recordatorios:**
+    1. Revisa spam, correo no deseado y promociones buscando mensajes desde la dirección de la instalación de tu iglesia.
+    2. Abre **Configuración → Visualización → Canales de notificación** y verifica que **Notificaciones por correo electrónico** esté activado. Si solo faltan recordatorios previos al culto, revisa **Recibir recordatorios** en la pestaña **General**.
+    3. Confirma que tu **Correo electrónico** en **Perfil** esté escrito sin errores.
+    4. Pide a tu **líder de ministerio** (por ejemplo, Rafael Mendes) o al **administrador de la iglesia** (Helena Rocha) que revise el **Registro de envíos**. Un líder de ministerio puede pulsar **Reenviar** en una notificación de asignación una vez confirmado el correo; si el Registro de envíos muestra una falla del proveedor, el administrador de la iglesia contactará al **administrador de la instalación** (Daniel Costa).
+- **No estás recibiendo mensajes por WhatsApp:**
+    1. Verifica que tu **Teléfono** en **Configuración → Perfil** incluya el código de país (por ejemplo, `+55...`).
+    2. Confirma que **Notificaciones por WhatsApp** esté activado en **Configuración → Visualización → Canales de notificación**.
+    3. Si la iglesia usa Meta Cloud API, revisa **Configuración → Mis iglesias** para confirmar que tu número figure como **Autorizado** (si es un menor, el **responsable** debe autorizar si los mensajes van al número del menor o al suyo).
+    4. Pide al **administrador de la iglesia** que revise si el WhatsApp de la iglesia está conectado o desconectado; si el proveedor rechaza credenciales, el **administrador de la instalación** deberá restablecerlo.
+- **El cambio de correo falla con "Otra persona de [Iglesia] usa este correo":** Dos personas en la misma iglesia no pueden compartir el mismo correo. Habla con el **administrador de la iglesia** (Helena Rocha) para resolver el registro duplicado.
+- **El enlace de cambio de correo indica que no es válido o venció:** Los enlaces vencen y solo sirven una vez. Vuelve a **Configuración → Perfil**, selecciona **Cambiar** y solicita uno nuevo.
+
+## Próximos pasos [#next-steps]
+
+- Revisa cómo maneja tu iglesia tus datos personales en [Privacidad, consentimiento y tus datos](/es/docs/miembros/privacidad-y-consentimiento).
+- Declara viajes o compromisos semanales en [Registrar vacaciones e indisponibilidad](/es/docs/miembros/indisponibilidad).
+
+## Preguntas frecuentes [#faq]
+
+### Si desactivo "Recibir recordatorios", ¿dejaré de enterarme de una nueva asignación o de un culto cancelado? [#faq-essential-messages]
+
+No. Desactivar **Recibir recordatorios** solo detiene recordatorios previos al culto y antes de los plazos de confirmación. Advenia sigue enviando mensajes esenciales cuando recibes una asignación nueva o modificada, cuando se quita una asignación, cuando se cancela un culto o cuando cambian el consentimiento o el aviso de privacidad.
+
+### ¿Quién puede ver mi teléfono y mi correo electrónico? [#faq-contact-visibility]
+
+Todas las personas de la iglesia ven tu nombre y tu foto en ministerios y turnos, mientras que tu teléfono y tu correo electrónico quedan restringidos a los líderes de tus ministerios, los administradores de la iglesia y (en supervisión de solo lectura) el administrador de la instalación.

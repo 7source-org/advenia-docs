@@ -1,0 +1,124 @@
+---
+pageId: church-administrators-setup-and-permissions
+slug: administradores-da-igreja/configuracoes-e-permissoes
+title: Configurações, preferências e permissões da igreja
+description: Configure nome, país, fuso horário e idioma padrão da igreja, entenda as permissões e os limites do administrador da igreja e diagnostique ações ausentes pela igreja selecionada e pelo papel concedido.
+release: "0.1.0"
+sourceHash: "fc40e0053bea"
+---
+
+## Objetivo [#goal]
+
+Conferir os dados principais e padrões regionais da sua igreja (nome, país, fuso horário e idioma padrão), entender o que os **administradores da igreja** podem ou não fazer em comparação com **líderes de ministério** e **administradores da instalação**, e diagnosticar rapidamente por que um menu ou botão esperado não aparece.
+
+## Pré-requisitos [#prerequisites]
+
+- O **administrador da instalação** (como **Daniel Costa** em `advenia.example.org`) criou sua igreja e convidou você como primeiro **administrador da igreja**.
+- Você aceitou o [convite](/pt/docs/primeiros-passos/entrar-em-uma-igreja) e entrou no computador (como **Helena Rocha** na **Igreja Esperança Central**).
+
+## Permissões [#permissions]
+
+Somente um **administrador da igreja** com **vínculo** ativo na igreja selecionada pode alterar **Configurações da igreja**, cadastrar ou convidar pessoas em toda a igreja, criar ou excluir ministérios, planejar cultos, publicar o **Aviso de privacidade**, configurar o WhatsApp e gerar uma **exportação da igreja**.
+
+Observe dois limites propositais:
+
+- **Administrador da instalação (Daniel Costa):** Cria, desativa, importa e exclui igrejas, altera o endereço web (slug) de uma igreja e configura os provedores de e-mail e WhatsApp da instalação. Dentro de uma igreja, o administrador da instalação tem visualização somente leitura, a menos que seja nomeado administrador daquela igreja — e **nunca** vê observações reservadas de pessoas, motivos de indisponibilidade, motivos de trocas ou exportações da igreja.
+- **Líder de ministério (Rafael Mendes, Camila Silva):** Gerencia funções, participantes, rascunhos, escalas publicadas e relatórios **apenas dos ministérios que lidera**. Liderar um ministério nunca dá acesso a outro ministério, ao planejamento de **Cultos** nem a **Configurações da igreja**.
+- **Cargo na igreja (por exemplo, Anciã ou Diaconisa):** É apenas informativo — nunca concede permissões no Advenia.
+
+## Passo a passo [#steps]
+
+### 1. Confirme se você está na igreja certa [#check-active-church]
+
+1. Olhe para o topo da barra lateral esquerda (acima de **Início**). Verifique se aparece o nome da sua igreja (por exemplo, **Igreja Esperança Central**).
+2. Se você serve em mais de uma igreja na mesma instalação, clique no seletor de igreja na barra superior e escolha a igreja que deseja administrar.
+3. Confirme se os links administrativos aparecem na barra lateral esquerda: **Pessoas**, **Cultos**, **Escalas**, **Ministérios**, **Aviso de privacidade**, **Configurações da igreja**, **Registro de envios**, **Relatórios**, **Auditoria da igreja** e **Webhooks da igreja**.
+
+### 2. Revise e salve os dados e padrões regionais da igreja [#church-details]
+
+1. Selecione **Configurações da igreja** na barra lateral esquerda. A página abre na aba **Geral** (ao lado de **WhatsApp** e **Exportação**).
+2. Em **Configurações**, confira quatro campos:
+    - **Nome:** O nome da igreja local exibido em todas as telas, notificações e folhas do mural (por exemplo, **Igreja Esperança Central**).
+    - **País:** Define o código telefônico padrão ao cadastrar pessoas e orienta padrões de privacidade (por exemplo, **Brasil**).
+    - **Fuso horário:** Define o relógio local para cada culto, prazo de confirmação e lembrete (por exemplo, **America/Sao_Paulo**). Escolher o fuso exato evita erros de uma hora em mudanças de horário de verão.
+    - **Idioma padrão:** O idioma usado para pessoas da sua igreja que ainda não escolheram um idioma pessoal e para os **ministérios padrão** adicionados do catálogo (por exemplo, **Português (Brasil)**, **English** ou **Español (Latinoamérica)**).
+3. Selecione **Salvar configurações** para aplicar as mudanças.
+
+<AnnotatedScreenshot
+    screenId="church-admin-settings"
+    locale="pt"
+    alt="Página Configurações da igreja de Helena Rocha na Igreja Esperança Central mostrando as abas Geral, WhatsApp e Exportação, os campos Nome, País, Fuso horário e Idioma padrão, o botão Salvar configurações e o cartão Prazo de confirmação."
+    caption="Configurações da igreja na Igreja Esperança Central exibindo as abas Geral, WhatsApp e Exportação junto aos dados principais e ao prazo de confirmação."
+    annotations={[
+        {
+            number: 1,
+            x: 27,
+            y: 20,
+            label: "Abas Geral, WhatsApp e Exportação",
+            description:
+                "Alterne entre preferências principais da igreja, conexão do WhatsApp e exportação da igreja para mudança de instalação.",
+        },
+        {
+            number: 2,
+            x: 34,
+            y: 44,
+            label: "Dados e padrões regionais da igreja",
+            description:
+                "Nome, País, Fuso horário e Idioma padrão regem horários dos cultos, DDI de telefones e idioma padrão das mensagens.",
+        },
+        {
+            number: 3,
+            x: 24,
+            y: 73,
+            label: "Salvar configurações",
+            description: "Salva imediatamente alterações no nome, país, fuso horário ou idioma padrão da igreja.",
+        },
+        {
+            number: 4,
+            x: 35,
+            y: 89,
+            label: "Prazo de confirmação (e Lembretes/Privacidade abaixo)",
+            description: "Role a aba Geral para configurar prazos, lembretes, contato de proteção de dados, consentimento e retenção.",
+        },
+    ]}
+/>
+
+### 3. Acompanhe "Atenção da igreja" na tela inicial [#church-attention]
+
+1. Selecione **Início** na barra lateral esquerda sempre que entrar.
+2. Verifique o cartão **Atenção da igreja**, que reúne pendências de responsabilidade exclusiva dos administradores da igreja:
+    - **Cultos que precisam de revisão de fuso horário** (`Ver todos os cultos`) — Aparece se uma regra de fuso ou horário de verão pular ou repetir o horário de um culto.
+    - **Ministérios sem líder ativo** (`Ver todos os ministérios`) — Lembra você de nomear um líder de ministério.
+    - **Pessoas ativas aguardando consentimento** (`Ver pessoas`) — Facilita acompanhar pedidos de consentimento pendentes.
+    - **WhatsApp desconectado** (`Reconectar WhatsApp`) — Avisa quando a conexão de WhatsApp da igreja caiu.
+3. Abaixo de **Atenção da igreja**, você também vê **Pendências dos ministérios** dividido em **Ministérios que você lidera** (por exemplo, Helena Rocha lidera **Música** e **Pregação**) e **Outros ministérios da igreja**, permitindo enxergar rascunhos não publicados ou recusas sem substituto em toda a igreja.
+
+## Como confirmar que deu certo [#observable-success]
+
+- Salvar os dados da igreja exibe **Configurações salvas** e reflete imediatamente o nome, país, fuso horário ou idioma padrão atualizado em **Configurações da igreja** e nos novos **Cultos**.
+- Quando não há pendências gerais atrasadas, **Atenção da igreja** em **Início** mostra **Tudo em dia na administração da igreja.**
+
+## Problemas comuns e como resolver [#common-problems]
+
+- **Não vejo Configurações da igreja, Pessoas ou Cultos na barra lateral esquerda:**
+    1. Confira o nome da igreja no topo da barra lateral esquerda — você pode estar em outra igreja onde participa como membro comum, e não como administrador da igreja.
+    2. Confirme se você aceitou o convite **com o papel de administrador da igreja**, ou peça a outro administrador da igreja para abrir **Pessoas → [Seu nome] → Acesso** e clicar em **Tornar administrador da Igreja**. (Se a igreja estiver sem administrador ativo, o **administrador da instalação**, Daniel Costa, precisa primeiro nomear a si mesmo administrador da igreja antes de promover você.)
+    3. Verifique se o seu vínculo nessa igreja não foi desativado. Desativar um **vínculo** encerra automaticamente os papéis de administrador da igreja e liderança de ministério; ao reativar, é necessário conceder o papel novamente.
+- **Configurações da igreja abre somente para leitura com "Só os administradores desta igreja podem alterar estas configurações":** Você entrou como **administrador da instalação** visualizando a igreja em modo somente leitura. Peça a um administrador da igreja que faça a alteração ou nomeie-se administrador caso a igreja esteja sem administrador ativo.
+- **Quero mudar o endereço web da igreja (por exemplo, `/esperanca-central`):** Apenas o **administrador da instalação** altera o endereço de uma igreja, e **links e favoritos antigos não são redirecionados** — combine com Daniel Costa antes de alterar e avise todas as pessoas sobre o novo endereço.
+
+## Próximos passos [#next-steps]
+
+- Cadastre a congregação e envie convites em [Cadastrar pessoas, enviar convites e gerenciar acessos](/pt/docs/administradores-da-igreja/pessoas-e-convites).
+- Crie os ministérios e nomeie líderes em [Criar ministérios e nomear líderes de ministério](/pt/docs/administradores-da-igreja/ministerios-e-lideres).
+- Precisa de uma consulta rápida sobre papéis e termos? Veja [Papéis de usuário](/pt/docs/primeiros-passos/papeis-de-usuario) e o [Glossário](/pt/docs/glossario).
+
+## Perguntas frequentes [#faq]
+
+### Mudar o Idioma padrão da igreja muda a tela para todo mundo? [#faq-default-language]
+
+Não. Quem já escolheu o próprio idioma nas configurações pessoais mantém sua preferência. O **Idioma padrão** vale para quem ainda não definiu um idioma pessoal, para notificações enviadas a pessoas sem acesso e para **ministérios padrão** adicionados do catálogo.
+
+### Nossa igreja pode ter mais de um administrador da igreja? [#faq-multiple-admins]
+
+Sim — e é altamente recomendável ter pelo menos dois (por exemplo, um ancião e a secretaria da igreja) para que a igreja nunca fique parada se alguém viajar ou se afastar. O Advenia sempre exige ao menos um administrador da igreja ativo.

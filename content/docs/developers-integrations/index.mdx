@@ -1,0 +1,28 @@
+---
+pageId: developers-integrations-index
+slug: developers-and-integrations
+title: Developers and integrations
+description: Step-by-step guides to Advenia API basics, API keys, authentication, permissions, pagination, filters, signed Church webhooks, and integration practices.
+release: "0.1.0"
+---
+
+## What this section covers [#scope]
+
+Guides written in plain language for anyone connecting external tools to Advenia's versioned `/api/v1` API—whether you are writing your first script for a Church website or building an automated integration.
+
+- [API basics, keys, and your first requests](/en/docs/developers-and-integrations/api-basics-and-keys) — understand how the API works, create a scoped personal **API key**, verify your profile with `GET /api/v1/me`, and list upcoming **Services** for a Church.
+- [Authentication, permissions, pagination, errors, and best practices](/en/docs/developers-and-integrations/authentication-permissions-and-errors) — learn how roles and key scopes interact, how to filter and paginate responses, how to tell invalid credentials, insufficient permissions, and a valid empty list of Services apart, and how API versioning works.
+- [Sign in with a person's account](/en/docs/developers-and-integrations/account-sessions) — build an app where each person signs in with email, password and second factor, and end or renew their session.
+- [Church webhooks and signature verification](/en/docs/developers-and-integrations/church-webhooks) — register a Church webhook endpoint, verify Standard Webhooks signatures in cURL, JavaScript, TypeScript, and Python, test delivery, and diagnose signature or delivery failures.
+
+## Common integration use cases [#use-cases]
+
+- **Publish upcoming Services on a Church website** using a `Read only` API key belonging to a Ministry leader or Church administrator.
+- **Keep an external directory or notice screen up to date** by subscribing a Church webhook to `service.created`, `service.updated`, `schedule.published`, and `person.removed`.
+- **Generate custom attendance or workload summaries** by reading paginated reports and Schedules without manual spreadsheet exports.
+
+## Related sections [#related]
+
+- Browse every released endpoint, parameter, schema, and outgoing webhook payload in [Reference](/en/docs/reference).
+- Review how Church roles and permissions work in [User roles](/en/docs/getting-started/user-roles).
+- Deploying or operating the Advenia Instance itself? See [Instance administrators](/en/docs/instance-administrators).

@@ -1,0 +1,29 @@
+---
+pageId: reference-uploads
+slug: referencia/archivos-subidos
+title: Archivos subidos
+description: Sube archivos en streaming, lee metadatos de carga, descarga archivos almacenados y elimina cargas.
+release: "0.1.0"
+sourceHash: "53be4189fdb4"
+---
+
+## Resumen [#overview]
+
+Endpoints de carga directa en streaming respaldados por el almacenamiento de objetos compatible con S3 de la instalación.
+
+## Autenticación y permisos [#authentication]
+
+Requiere una persona autenticada. `POST /api/v1/uploads` transmite el cuerpo sin procesar directamente al almacenamiento sin almacenamiento en búfer ni repetición de `Idempotency-Key`.
+
+## Operaciones [#operations]
+
+- `POST /api/v1/uploads`
+- `GET /api/v1/uploads/{id}`
+- `DELETE /api/v1/uploads/{id}`
+- `GET /api/v1/uploads/{id}/download`
+
+<ApiReferenceGroup tag="Uploads" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

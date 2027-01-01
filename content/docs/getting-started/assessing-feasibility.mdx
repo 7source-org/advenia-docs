@@ -1,0 +1,65 @@
+---
+pageId: getting-started-feasibility
+slug: getting-started/assessing-feasibility
+title: Assessing feasibility with an Instance administrator
+description: Work with a prospective Instance administrator to agree on hosting, operating costs, backups, and ownership—including what to do when technical help is missing.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Complete a joint feasibility assessment between Church leadership (such as Helena Rocha at Hope Central Church) and a prospective **Instance administrator** (such as Daniel Costa) so you can decide confidently whether to proceed to installation—or clearly identify what is still missing.
+
+## Prerequisites [#prerequisites]
+
+- Church leadership has reviewed the [Product tour](/en/docs/getting-started/product-tour) and [Software and hosting costs](/en/docs/getting-started/costs-and-hosting).
+- You have identified at least one person with IT experience willing to evaluate running a self-hosted Instance (or you want to know what to arrange before looking for one).
+
+## Permissions [#permissions]
+
+No Advenia account is required. This guide coordinates two roles before installation: local Church leadership and the prospective **Instance administrator**.
+
+## Joint assessment steps [#steps]
+
+1. **Share the requirements with your prospective IT specialist.** Send the link to this guide or the `#getting-started` section of the Advenia home page so your technical contact can review what self-hosting involves in the same language.
+2. **Confirm who will operate the Instance.** Agree on who takes ongoing responsibility for:
+    - Provisioning and updating the server, PostgreSQL database, private S3-compatible storage, and HTTPS domain (for example, `advenia.example.org`).
+    - Configuring email delivery (SMTP or Resend) so Invitations, password resets, and Notifications arrive reliably.
+    - Taking automated backups, testing restores, and handling upgrades.
+    - Deciding whether a second trusted backup operator should also have recovery access in case the primary operator is unavailable.
+3. **Agree on hosting and messaging costs.** Confirm whether the local Church, a shared district group, or a hosting sponsor covers the recurring bill for infrastructure, domain renewal, email, and optional WhatsApp.
+4. **Confirm Church-level ownership.** Name at least one initial **Church administrator** (for example, Helena Rocha) who will receive the first Invitation after installation, publish the Church's Privacy notice, create Ministries, and invite Ministry leaders.
+5. **Hand off technical verification to the Instance administrator.** Once both sides agree on budget and responsibilities, the Instance administrator continues directly to the [Installation](/en/docs/installation) guide to validate the deployment, create the Church, and send the first Church administrator Invitation.
+
+## Observable success [#observable-success]
+
+Your Church is ready to proceed when all four decisions are written down and agreed:
+
+- **Named Instance administrator:** who installs, backs up, and maintains the Instance (plus a contingency contact).
+- **Approved infrastructure and budget:** server, PostgreSQL, storage, domain, email provider, and optional WhatsApp plan.
+- **Named first Church administrator:** who takes over Church setup once the Instance is running.
+- **Confirmed next action:** the Instance administrator opens [Installation](/en/docs/installation) and schedules the deployment test.
+
+## Common problems and recovery [#common-problems]
+
+- **Our Church does not have an IT specialist yet:** Do not rush to pay for a server without an operator. Instead:
+    1. Ask nearby Seventh-day Adventist Churches or your pastoral district if someone already runs a shared Advenia Instance—one Instance can serve multiple Churches while keeping every Church's data separate.
+    2. Look for a member, university student, or trusted volunteer with Linux/Docker administration experience who can review [Installation](/en/docs/installation) before committing.
+    3. Hold off on announcing Advenia to Ministry leaders until both hosting and ongoing maintenance have a confirmed owner.
+- **We have a technical volunteer, but no hosting budget yet:** Check whether multiple Churches in the district can share one modest Instance, start with email only (deferring optional WhatsApp), and confirm low-cost hosting options with your Church treasurer before deploying.
+- **Only one person knows the server passwords:** Before inviting members, store domain, hosting, and backup credentials in a Church-controlled recovery vault so the Church does not lose access if a volunteer moves away.
+
+## Next steps [#next-steps]
+
+- **Instance administrator:** Proceed directly to [Installation](/en/docs/installation).
+- **Church administrator waiting for the Instance:** Review [User roles](/en/docs/getting-started/user-roles) and [Desktop interface orientation](/en/docs/getting-started/desktop-interface) to prepare for setup.
+
+## Frequently asked questions [#faq]
+
+### Can an Instance administrator also serve as a Church administrator? [#faq-dual-role]
+
+Yes, in a small Church one person can hold both responsibilities, though separating them (as Daniel Costa and Helena Rocha do at Hope Central Church) keeps technical infrastructure duties clear from day-to-day Ministry coordination.
+
+### What if we later need to move our Church to another Instance? [#faq-move-instance]
+
+A Church administrator can generate a password-protected **Church export**, and the receiving Instance administrator can import and verify the Church at the new Instance before deactivating the old one.

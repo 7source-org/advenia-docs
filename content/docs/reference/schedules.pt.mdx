@@ -1,0 +1,48 @@
+---
+pageId: reference-schedules
+slug: referencia/escalas-e-designacoes
+title: Escalas e designações
+description: Consulte escalas publicadas, edite rascunhos, gere prévias de preenchimento automático, publique escalas, confirme ou recuse designações e gere PDFs para mural.
+release: "0.1.0"
+sourceHash: "32dbacc1fe2e"
+---
+
+## Visão geral [#overview]
+
+Ciclo completo de escalas e designações dos ministérios: visão mensal unificada, edição de rascunhos, verificação de conflitos, publicação, respostas de membros e PDFs para impressão.
+
+## Autenticação e permissões [#authentication]
+
+Consultar escalas publicadas exige `church:schedules`. Editar rascunhos e publicar exige permissão de administrador da igreja ou líder daquele ministério.
+
+## Operações [#operations]
+
+- `GET /api/v1/churches/{id}/schedules`
+- `GET /api/v1/churches/{id}/schedules/{serviceId}`
+- `GET /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}`
+- `PATCH /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}`
+- `DELETE /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}`
+- `POST /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/assignments`
+- `PATCH /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/assignments/{assignmentId}`
+- `DELETE /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/assignments/{assignmentId}`
+- `POST /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/assignments/{assignmentId}/resend`
+- `POST /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/assignments/{assignmentId}/respond`
+- `POST /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/auto-fill`
+- `GET /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/auto-fill-preview`
+- `GET /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/candidates`
+- `POST /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/candidates/search`
+- `POST /api/v1/churches/{id}/schedules/{serviceId}/{ministryId}/publish`
+- `POST /api/v1/churches/{id}/schedules/auto-fill`
+- `GET /api/v1/churches/{id}/schedules/auto-fill-preview`
+- `GET /api/v1/churches/{id}/schedules/monthly`
+- `GET /api/v1/churches/{id}/schedules/my-assignments`
+- `POST /api/v1/churches/{id}/schedules/publish-month`
+- `GET /api/v1/churches/{id}/schedules/publish-preview`
+- `GET /api/v1/churches/{id}/schedules/unified`
+- `POST /api/v1/me/assignments/decline`
+
+<ApiReferenceGroup tag="Schedules" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

@@ -1,0 +1,112 @@
+---
+pageId: ministry-leaders-monthly-notice-board
+slug: lideres-de-ministerio/turno-mensual-y-tablero
+title: Turno mensual y hojas para el tablero de avisos
+description: Genera PDFs A4 del Turno del mes para tus ministerios y hojas del Tablero de avisos desde Turnos generales, revisa advertencias de pendientes por publicar y resuelve nombres ausentes o en blanco.
+release: "0.1.0"
+sourceHash: "76bc0d150c87"
+---
+
+## Objetivo [#goal]
+
+Generar PDFs A4 limpios y listos para imprimir para colocar en el tablero de avisos de la iglesia o compartir con tu equipo — tanto el **Turno del mes** de tu ministerio (todos los cultos publicados del mes juntos) como la hoja del **Tablero de avisos** de un culto específico (todos los ministerios publicados de ese sábado) — y comprender por qué un nombre o culto puede faltar o aparecer como línea en blanco.
+
+## Requisitos previos [#prerequisites]
+
+- Iniciaste sesión como **líder de ministerio** de al menos un ministerio.
+- Hay al menos un turno **Publicado** para el culto o el mes que deseas imprimir. Los **Borradores** privados nunca se incluyen en las hojas del tablero.
+
+## Permisos [#permissions]
+
+- Los **líderes de ministerio** pueden descargar el PDF del **Turno del mes** de cualquier ministerio que lideran (desde **Turnos → Tablero de avisos**) y la hoja del **Tablero de avisos** de cualquier culto con turnos publicados (desde el **Turno general** de ese culto).
+- Los **administradores de la iglesia** (como **Helena Rocha**) tienen además opciones para toda la iglesia (**Todos los ministerios** y **Todos los cultos del mes**) en **Turnos → Tablero de avisos**.
+- Los **miembros** regulares y el **administrador de la instalación** pueden consultar el **Turno general** en pantalla, pero no ven los botones **Descargar PDF** del tablero.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Generar el PDF del Turno del mes para tu ministerio [#monthly-schedule-pdf]
+
+1. Selecciona **Turnos** en la barra lateral izquierda y usa las flechas `<` / `>` para elegir el mes deseado (por ejemplo, **Enero de 2027**).
+2. Selecciona **Tablero de avisos** arriba a la derecha en **Turnos** para abrir **Tablero de avisos: [Mes]**.
+3. Si lideras más de un ministerio, elige el ministerio cuyo **Turno del mes** deseas imprimir.
+4. Revisa las advertencias antes de descargar:
+    - **Estos cultos no tienen un turno publicado y no estarán en la hoja:** Enumera los cultos del mes en los que tu ministerio aún está en **Borrador** o **Sin turnos**. Publica primero esos borradores si quieres incluirlos.
+    - **El horario de estos cultos está en revisión: se imprimirá el horario anunciado:** Advierte si un culto espera revisión de zona horaria por el administrador de la iglesia.
+5. Selecciona **Descargar PDF** para guardar el PDF A4 del **Turno del mes** (en el idioma predeterminado de la iglesia, con sello **Generada el [fecha] a las [hora]**, mostrando nombres asignados y lugares **Vacante**, nunca las respuestas individuales).
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="es"
+    alt="Página Turnos para Rafael Mendes mostrando el botón Tablero de avisos arriba a la derecha junto a Autocompletar y Publicar mes, selector de mes Enero de 2027 y nombres de cultos clicables como Culto Divino para abrir el Turno general."
+    caption="Cómo abrir el diálogo del Turno del mes desde Tablero de avisos, o hacer clic en un culto para abrir su Turno general y descargar la hoja del culto."
+    annotations={[
+        {
+            number: 1,
+            x: 80,
+            y: 11,
+            label: "Botón Tablero de avisos",
+            description: "Abre la ventana para descargar el PDF del Turno del mes correspondiente al mes seleccionado y tus ministerios.",
+        },
+        {
+            number: 2,
+            x: 27,
+            y: 20,
+            label: "Selector de mes",
+            description: "Cambia de mes antes de generar el PDF del Turno del mes para incluir las fechas correctas.",
+        },
+        {
+            number: 3,
+            x: 27,
+            y: 27,
+            label: "Nombre del culto (enlace al Turno general)",
+            description: "Abre el Turno general lado a lado del Culto Divino, donde los líderes descargan la hoja de ese culto.",
+        },
+    ]}
+/>
+
+### 2. Preparar la hoja del tablero para un solo culto (Turno general) [#service-notice-board]
+
+1. En **Turnos** (o en **Próximo culto → Ver turnos** en **Inicio**), haz clic en el **nombre del culto** (por ejemplo, **Culto Divino**).
+2. Revisa en pantalla el **Turno general**, que muestra lado a lado cada ministerio publicado para ese culto con sus nombres y lugares **Vacante**.
+3. Ubica el panel **Tablero de avisos** en la página:
+    - Revisa **Estos ministerios aún no publicaron y no estarán en la hoja:** para saber si otro líder aún debe publicar antes de imprimir para el tablero.
+    - Revisa si existe algún aviso de horario en revisión.
+4. Selecciona **Descargar PDF** para descargar la hoja A4 del culto (`[Culto] - [Fecha].pdf`) e imprimirla para el tablero de la iglesia.
+
+### 3. Cuándo coordinar con un administrador de la iglesia [#church-admin-handoff]
+
+Si tu iglesia desea un solo paquete PDF que reúna **Todos los ministerios** o **Todos los cultos del mes** de toda la iglesia, coordina con un **administrador de la iglesia** (como **Helena Rocha**), quien tiene permisos de impresión mensual general.
+
+## Resultado verificable [#observable-success]
+
+- Seleccionar **Descargar PDF** guarda un PDF A4 formateado con el pie **Generada el [fecha] a las [hora]** en el idioma predeterminado de la iglesia.
+- Cada función publicada muestra los voluntarios asignados y los espacios **Vacante**, sin exponer respuestas personales ni motivos de cambio.
+
+## Cómo diagnosticar nombres ausentes o en blanco en las hojas impresas [#common-problems]
+
+Si falta el nombre de un voluntario o un culto entero en tu **Turno del mes** o en la hoja del **Tablero de avisos**, verifica estas cuatro causas en orden:
+
+1. **El consentimiento sigue pendiente (línea en blanco en el PDF):** Por privacidad, cuando una persona está **En espera de consentimiento** (por ejemplo, el menor **Mateus Souza** en **Recepción** mientras su responsable **Carla Souza** aún no otorga consentimiento), Advenia imprime intencionalmente una **línea en blanco** en el PDF del tablero en lugar de su nombre (y muestra **Nombre no disponible** en pantalla a miembros regulares). Pide al **administrador de la iglesia** (Helena Rocha) que verifique o reenvíe la solicitud de consentimiento.
+2. **El turno sigue en Borrador privado (sin publicar):** Los borradores (como **Culto Joven de Puesta de Sol · Sonido y Medios**) nunca aparecen en los PDFs del tablero y figuran en **aún no publicaron**. Abre el borrador, selecciona **Publicar turno** y descarga un PDF actualizado.
+3. **Mes o fecha incorrectos:** Verifica el mes seleccionado en **Turnos** (`<` / `>`) antes de pulsar **Tablero de avisos**. Si todavía no hay turnos publicados en ese mes, Advenia muestra **Aún no hay nada publicado para este mes, así que no hay qué imprimir.**.
+4. **Alcance de ministerio o reglas de visibilidad:**
+    - El cuadro de **Turno del mes** de un líder muestra únicamente los ministerios que lidera. Para imprimir el turno mensual de otro ministerio o un paquete de toda la iglesia, comunícate con ese líder o con un **administrador de la iglesia** (Helena Rocha).
+    - Las asignaciones **Rechazadas** salen de inmediato del equipo activo y aparecen como **Vacante** hasta que asignes un reemplazo.
+    - Las personas **eliminadas** aparecen como **Persona eliminada** en registros históricos.
+
+- **Mensaje "Demasiadas hojas en un minuto: espera un minuto e intenta de nuevo":** Advenia permite hasta 20 hojas de tablero por minuto por usuario. Espera un minuto y vuelve a seleccionar **Descargar PDF**.
+
+## Próximos pasos [#next-steps]
+
+- ¿Necesitas cubrir un espacio **Vacante** que apareció en la hoja? Sigue [Seguir respuestas, sustituciones y revisar turnos publicados](/es/docs/lideres-de-ministerio/seguir-respuestas-y-revisiones).
+- ¿Quieres revisar participación y cobertura antes de imprimir el próximo mes? Consulta [Reportes de participación y distribución de carga](/es/docs/lideres-de-ministerio/reportes-y-distribucion-de-carga).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Por qué la hoja impresa del tablero no muestra quién confirmó ni quién sigue pendiente? [#faq-no-responses-on-sheet]
+
+Las hojas del tablero están pensadas para exhibirse públicamente en el templo. Para cuidar la privacidad de las personas y mantener clara la impresión, Advenia muestra únicamente quién está asignado y qué lugares están **Vacante**, nunca respuestas individuales ni motivos de indisponibilidad o cambio.
+
+### ¿En qué idioma se genera el PDF impreso? [#faq-pdf-language]
+
+Los PDFs del tablero y del Turno del mes se generan siempre en el **idioma predeterminado de la iglesia** (configurado por el administrador de la iglesia), aunque tú navegues personalmente en Advenia en otro idioma.

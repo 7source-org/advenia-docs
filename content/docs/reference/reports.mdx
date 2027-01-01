@@ -1,0 +1,30 @@
+---
+pageId: reference-reports
+slug: reference/reports
+title: Reports
+description: Query participation, workload frequency, Ministry summaries, Schedule coverage, Swaps, and personal Assignment history.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Read-only analytical reports for Church administrators and Ministry leaders, plus personal Assignment history (`/api/v1/me/assignment-history`).
+
+## Authentication and permissions [#authentication]
+
+Church reports respect the caller's role scope (Church-wide for administrators, led Ministries for Ministry leaders) and honor Consent visibility rules.
+
+## Operations [#operations]
+
+- `GET /api/v1/churches/{id}/reports/frequency`
+- `GET /api/v1/churches/{id}/reports/ministries`
+- `GET /api/v1/churches/{id}/reports/participation`
+- `GET /api/v1/churches/{id}/reports/schedules`
+- `GET /api/v1/churches/{id}/reports/swaps`
+- `GET /api/v1/me/assignment-history`
+
+<ApiReferenceGroup tag="Reports" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

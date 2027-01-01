@@ -1,0 +1,195 @@
+---
+pageId: glossary-index
+slug: glossary
+title: Glossary
+description: Every Advenia domain term explained through familiar local Church situations, aligned with the product glossary and linked to related guides.
+release: "0.1.0"
+---
+
+Advenia uses clear, consistent words for local Seventh-day Adventist Church life. Every term below is explained using **Hope Central Church** (`advenia.example.org`) so you can recognize it immediately on screen and jump straight to the guide where you use it.
+
+## Hosting, Churches, and roles [#churches-and-roles]
+
+### Instance [#instance]
+
+One self-hosted installation of Advenia, run by whoever deploys and maintains it, serving one Church or several under its own web address (for example, `advenia.example.org` operated by **Daniel Costa**). Related: [Software and hosting costs](/en/docs/getting-started/costs-and-hosting).
+
+### Church [#church]
+
+A local congregation—the boundary whose people, Ministries, Services, Schedules, and Consent an Instance keeps completely separate from every other Church (for example, **Hope Central Church**). Related: [Church settings, preferences, and permissions](/en/docs/church-administrators/setup-and-permissions).
+
+### Instance administrator [#instance-administrator]
+
+The technical volunteer or IT specialist who operates an **Instance**: installs and upgrades Advenia, creates, deactivates, imports, and deletes Churches, names each Church's first administrator, and configures Instance-wide email and WhatsApp providers (for example, **Daniel Costa**). Related: [Assessing feasibility with an Instance administrator](/en/docs/getting-started/assessing-feasibility).
+
+### Church administrator [#church-administrator]
+
+A person with a **Login** who runs one local Church's settings, people, Ministries, Services, Privacy notice, and every Schedule, and who names or removes the Church's other administrators (a Church always keeps at least one—for example, **Helena Rocha**). Related: [Church administrators](/en/docs/church-administrators).
+
+### Ministry leader [#ministry-leader]
+
+A person with a **Login** who coordinates one Ministry and builds its Schedules (for example, **Rafael Mendes** for **Sound & Media** or **Camila Silva** for **Welcome**), named by a Church administrator or another leader of that Ministry. Leading one Ministry grants no access to other Ministries. Related: [Ministry leaders](/en/docs/ministry-leaders).
+
+### Church office [#church-office]
+
+The local post a Church records a Person as holding—such as _Head Elder_, _Deaconess_, or _Treasurer_—stored on their **Link**. It is informative only: it is not a system role and grants no permissions. Related: [User roles](/en/docs/getting-started/user-roles).
+
+## People, access, and privacy [#people-and-privacy]
+
+### Person [#person]
+
+Someone a Church schedules—whether or not they have a Login: a local church member, a child, a visiting Guest from another church, or a non-Adventist speaker alike (Advenia does not record baptism or church membership). Without a Login, a Person belongs to the Church that registered them; with a Login, they own their own identity across the Instance. Related: [Registering people, Invitations, and managing access](/en/docs/church-administrators/people-and-invitations).
+
+### Login [#login]
+
+The way a Person signs in to Advenia with an email address unique across the Instance (at most one Login per Person). Having a Login lets them update their own name, email, photo, language, notification preferences, and personal Unavailabilities. Related: [Accepting an Invitation, signing in, and recovering your password](/en/docs/members/account-access).
+
+### Invitation [#invitation]
+
+A Church's email offer inviting a registered Person to create a **Login**—or link an existing Login—to that Church. Nothing changes until the person accepts, and they may decline. After a **Church import**, previous Login holders arrive with **unsent** Invitations until the Church sends them. Related: [Joining an existing Church by Invitation](/en/docs/getting-started/join-a-church).
+
+### Link [#link]
+
+A Person's tie to one specific Church, holding what that Church keeps about them: Ministries, Church office, private notes, Guest mark, Consent, Guardian, and whether they are active or administer that Church. Deactivating or removing someone acts on their Link. Related: [Registering people, Invitations, and managing access](/en/docs/church-administrators/people-and-invitations).
+
+### Guest [#guest]
+
+A Person who serves a Church without being part of it—such as a visiting preacher or musician (for example, **Pr. Marcos Oliveira** in **Preaching**). Reports can include or exclude Guests with one checkbox. Related: [Registering people, Invitations, and managing access](/en/docs/church-administrators/people-and-invitations).
+
+### Guardian [#guardian]
+
+The adult who answers for a Person a Church treats as a minor (for example, **Carla Souza** for **Mateus Souza**). Recording a Guardian on a Link marks the Person as a minor; the Guardian holds their Consent and receives copies of their Notifications. Related: [Privacy and Consent](/en/docs/members/privacy-and-consent).
+
+### Privacy notice [#privacy-notice]
+
+The published text telling a Church's people what personal data the Church keeps, why, and for how long, stored in numbered versions that never change once published. Consent is always recorded against one exact version. Related: [Consent, privacy, reports, and Church export](/en/docs/church-administrators/privacy-reports-and-export#privacy-notice).
+
+### Data protection contact [#data-protection-contact]
+
+The named person or role who answers a Church's people about their data (for example, **Helena Rocha** or _Church secretary_), shown directly beside the **Privacy notice**. Related: [Consent, privacy, reports, and Church export](/en/docs/church-administrators/privacy-reports-and-export#privacy-notice).
+
+### Consent [#consent]
+
+A Person's own agreement—or a Guardian's agreement for a minor—allowing a Church to keep and use their data under a specific version of its **Privacy notice**. It is given, refused, or revoked per Link, and nobody in the Church can grant it on someone else's behalf. Related: [Privacy and Consent](/en/docs/members/privacy-and-consent).
+
+### Consent request [#consent-request]
+
+The message asking a Person—or a minor's Guardian—for **Consent**, containing a private link to the page where they can read the Privacy notice and grant or refuse Consent. Related: [Consent, privacy, reports, and Church export](/en/docs/church-administrators/privacy-reports-and-export#consent-and-whatsapp).
+
+### WhatsApp authorization [#whatsapp-authorization]
+
+Permission for a Church to send WhatsApp **Notifications** to a specific phone number under a Person's Link when using **Meta Cloud API**. For a minor, the **Guardian** decides and may authorize the minor's own number. Related: [Response deadlines, reminders, and email/WhatsApp delivery](/en/docs/church-administrators/deadlines-reminders-and-delivery#whatsapp-settings).
+
+### Removal [#removal]
+
+Permanently erasing a Person's **Link** from a Church (unlike deactivating it, which is reversible). Everything the Church knew about them is erased, a Person without a Login is removed completely, and past Schedules show only **Removed person**. Triggered by a Church administrator (**Remove data**), by the person leaving the Church, by the Retention period, or by deleting the Login. Related: [Registering people, Invitations, and managing access](/en/docs/church-administrators/people-and-invitations#deactivate-or-remove).
+
+### Retention period [#retention-period]
+
+How many months a Church keeps an inactive **Link** before automatic **Removal**, counted from deactivation (set by the Church, which may also choose **Never**). Related: [Consent, privacy, reports, and Church export](/en/docs/church-administrators/privacy-reports-and-export#consent-and-whatsapp).
+
+## Ministries, Services, and Schedules [#ministries-and-schedules]
+
+### Ministry [#ministry]
+
+A group of people in a Church who serve together in its Services—such as **Sound & Media**, **Welcome**, **Music**, or **Preaching**. Every Schedule belongs to one Ministry. Related: [Creating Ministries and appointing Ministry leaders](/en/docs/church-administrators/ministries-and-leaders).
+
+### Default Ministry [#default-ministry]
+
+One of the eight standard Ministries offered when creating a Church or via **Add from catalog** (**Sound**, **Music**, **Welcome**, **Preaching**, **Cleaning**, **Sabbath School**, **Deacons**, and **Deaconesses**), named in the Church's default language. Once added, it behaves like any ordinary Ministry. Related: [Creating Ministries and appointing Ministry leaders](/en/docs/church-administrators/ministries-and-leaders#create-ministries).
+
+### Position [#position]
+
+A specific function within a **Ministry** that volunteers fill during a Service—such as **Audio desk** or **Projection** in **Sound & Media**. Every Ministry starts with one implicit **General** Position until active explicit Positions are added, and each volunteer can be open to any Position or limited to chosen ones. Related: [Configuring Positions and Service coverage](/en/docs/ministry-leaders/positions-and-service-coverage).
+
+### Coverage target [#coverage-target]
+
+The planned number of people needed for a **Position** in a **Schedule** (for example, `2` people for **Main entrance** in **Welcome**), with a Ministry default that can be adjusted per Service series, Service, or Schedule. Related: [Configuring Positions and Service coverage](/en/docs/ministry-leaders/positions-and-service-coverage).
+
+### Service [#service]
+
+A gathering of a Church on a specific date with local start and end times for which Ministries may be scheduled—either part of a **Service series** (such as **Sabbath Divine Worship**) or a one-time gathering (such as **Youth Vespers**). Related: [Planning Services, weekly series, and the Unified Schedule](/en/docs/church-administrators/services-and-unified-schedule).
+
+### Service series [#service-series]
+
+A Church's weekly repeating pattern for a **Service**—with name, weekday, hours, and participating Ministries (for example, **Sabbath Divine Worship** every Saturday from `10:45` to `12:15`). Editing one date creates a **Series exception**, while an occurrence keeps its original Monday-to-Sunday week even if moved to another day. Related: [Planning Services, weekly series, and the Unified Schedule](/en/docs/church-administrators/services-and-unified-schedule#weekly-series).
+
+### Schedule [#schedule]
+
+The **Assignments** for one **Ministry** in one **Service**. While in **Draft**, it stays private to the Ministry's leaders and Church administrators; publishing makes it visible to the Church and triggers Notifications. Related: [Creating Draft Schedules, resolving Conflicts, and publishing](/en/docs/ministry-leaders/drafts-conflicts-and-publishing).
+
+### Assignment [#assignment]
+
+One **Person** serving in one **Position** on a **Schedule** (for example, **Lucas Ferreira** on **Sound & Media · Projection** for Sabbath Divine Worship), which that person confirms or declines. Related: [Finding Saturday's Schedule and responding](/en/docs/members/view-schedule).
+
+### Monthly Schedule [#monthly-schedule]
+
+One **Ministry's** Published Schedules across all Services of a month read together, downloadable as an A4 notice-board PDF. Related: [Monthly Schedule and notice-board sheets](/en/docs/ministry-leaders/monthly-schedule-and-notice-board).
+
+### Unified Schedule [#unified-schedule]
+
+Every Published Schedule of one **Service**—all participating Ministries read together side by side (for example, **Music**, **Preaching**, **Sound & Media**, and **Welcome** for Sabbath Divine Worship). It has no Draft/Published state of its own. Related: [Planning Services, weekly series, and the Unified Schedule](/en/docs/church-administrators/services-and-unified-schedule#unified-schedule).
+
+### Notice-board sheet [#notice-board-sheet]
+
+A printable A4 PDF of a **Monthly Schedule** or **Unified Schedule** made to pin on the church wall: it shows names by Ministry and Position only—never how anyone responded—and prints a blank line for any open vacancy, anyone awaiting a Consent the Church requires, or any removed person. Related: [Monthly Schedule and notice-board sheets](/en/docs/ministry-leaders/monthly-schedule-and-notice-board).
+
+## Availability, Conflicts, Swaps, and Notifications [#availability-and-notifications]
+
+### Unavailability [#unavailability]
+
+A period a Person cannot serve—either a date range (like **Lucas Ferreira's** family trip) or a repeating weekday (like **Beatriz Lima's** Wednesday evening classes), all day or within specific hours. Declared by a Login holder, it applies across every Church they serve; recorded by a Church, it applies only in that Church. Related: [Recording vacation and Unavailability](/en/docs/members/unavailability).
+
+### Conflict [#conflict]
+
+A warning shown on an **Assignment** when the volunteer is unavailable then (like **Lucas Ferreira** on Next Sabbath) or holds another Assignment in an overlapping Service of the same Church (like **Camila Silva** in both **Welcome** and **Music**). Conflicts warn leaders clearly without ever hard-blocking an Assignment. Related: [Creating Draft Schedules, resolving Conflicts, and publishing](/en/docs/ministry-leaders/drafts-conflicts-and-publishing#resolve-conflicts).
+
+### Swap [#swap]
+
+Two people scheduled in the same Ministry trading their Assignments directly—requested by one and accepted by the other, with no leader approval required (for example, **Lucas Ferreira** and **Sofia Almeida** trading two Sabbath **Projection** dates). Related: [Swap or hand over an Assignment](/en/docs/members/swap-schedule).
+
+### Handover [#handover]
+
+One person passing their Assignment to a teammate in the same Ministry who is not already filling that Position, without taking another date in return (for example, **Lucas Ferreira** handing **Audio desk** over to **Tiago Nunes**). Related: [Swap or hand over an Assignment](/en/docs/members/swap-schedule).
+
+### Notification [#notification]
+
+A message Advenia sends a Person about Assignments, Swaps/Handovers, Consent, or Privacy notice updates, delivered across every channel they have enabled (**E-mail**, **WhatsApp**, and **In the app**). Login Invitations and password resets are not Notifications. Related: [Response deadlines, reminders, and email/WhatsApp delivery](/en/docs/church-administrators/deadlines-reminders-and-delivery).
+
+### Reminder [#reminder]
+
+A **Notification** sent a configured number of days before a Service (at the Service's local time), or the day before a confirmation deadline, to assigned people who have not declined and have not turned off reminders. Related: [Response deadlines, reminders, and email/WhatsApp delivery](/en/docs/church-administrators/deadlines-reminders-and-delivery#reminders).
+
+### Response link [#response-link]
+
+The direct link inside a Notification allowing the recipient (or a minor's Guardian) to **Confirm** or **Decline** one Assignment without signing in, valid until the Service ends. Related: [Finding Saturday's Schedule and responding](/en/docs/members/view-schedule#respond-via-link).
+
+### Stop reminders link [#stop-reminders-link]
+
+The link included in every **Reminder** that lets a Person (or Guardian) turn off future reminders without a Login, while essential Assignment Notifications keep arriving. Related: [Response deadlines, reminders, and email/WhatsApp delivery](/en/docs/church-administrators/deadlines-reminders-and-delivery#common-problems).
+
+### Delivery log [#delivery-log]
+
+The Church's 90-day record of every **Notification** sent, broken down by recipient, kind, channel, and delivery status—helping leaders and Church administrators separate personal notification preferences from provider failures. Related: [Response deadlines, reminders, and email/WhatsApp delivery](/en/docs/church-administrators/deadlines-reminders-and-delivery#delivery-log).
+
+## Reports, history, transfers, and voice [#reports-and-transfers]
+
+### Report [#report]
+
+A read-only summary of a Church's Published Schedules over a period (**Schedules per period**, **Participation per Person**, **Frequency per Ministry**, and **Swap history**), computed on demand, never stored on the server, and downloadable as PDF, CSV, or XLSX. Related: [Participation and workload reports](/en/docs/ministry-leaders/reports-and-workload).
+
+### Assignment history [#assignment-history]
+
+A signed-in person's own record of past and upcoming Assignments on Published Schedules across every Church where they have a Link, visible only to that person. Related: [Reviewing your participation history](/en/docs/members/participation-history).
+
+### Church export [#church-export]
+
+A complete, password-protected `.advenia` file of one Church's data created solely by a **Church administrator** to move that Church to another **Instance** via a **Church import**—never a backup and never a single-person export. Related: [Consent, privacy, reports, and Church export](/en/docs/church-administrators/privacy-reports-and-export#church-export).
+
+### Church import [#church-import]
+
+Creating a Church on a destination **Instance** from an encrypted **Church export** file (performed by the destination **Instance administrator**; the Church arrives deactivated until verified and activated). Related: [Consent, privacy, reports, and Church export](/en/docs/church-administrators/privacy-reports-and-export#church-export).
+
+### Welcome phrase [#welcome-phrase]
+
+A short, warm phrase in Advenia's own voice paired with a fitting Bible verse shown at the bottom of screens (tailored to the screen and time of day, shared by everyone on that screen). Notice-board PDFs and certain messages carry the verse alone. Related: [Desktop interface orientation](/en/docs/getting-started/desktop-interface).

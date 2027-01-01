@@ -1,0 +1,85 @@
+---
+pageId: troubleshooting-account-access-invitations
+slug: solucao-de-problemas/acesso-senha-e-convites
+title: Não consigo entrar, esqueci a senha ou falta o convite
+description: Recuperação orientada por sintoma para senha esquecida, links de redefinição expirados, convites ausentes ou expirados e acesso à igreja errada.
+release: "0.1.0"
+sourceHash: "915c09afe396"
+---
+
+## Sintoma 1: Esqueci minha senha ou o link de redefinição expirou [#forgotten-password]
+
+### Causas prováveis [#forgotten-password-causes]
+
+- A senha digitada não coincide com o login criado para o seu e-mail.
+- Você abriu um link de redefinição antigo depois que ele expirou ou depois de pedir um novo link.
+- Você ainda não aceitou um **convite** da igreja, portanto não existe login criado para esse e-mail nesta instalação (o Advenia não tem cadastro aberto — o login só é criado por convite).
+
+### Passo a passo de recuperação [#forgotten-password-recovery]
+
+1. Abra o endereço do Advenia da sua igreja (por exemplo, `advenia.example.org`) e clique em **Esqueci minha senha** na tela de login.
+2. Informe o **E-mail** exato vinculado ao seu login e selecione **Enviar link**.
+3. Em **Verifique seu e-mail**, procure a mensagem na caixa de entrada e na pasta de spam/lixo eletrônico. O Advenia sempre mostra _Se existir uma conta para [e-mail], o link está a caminho_ para proteger a privacidade das contas. Clique em **Enviar de novo** se nada chegar.
+4. Abra o link mais recente, digite a **Nova senha** e **Confirme a senha**, e clique em **Salvar senha**.
+5. Se aparecer **Este link é inválido ou expirou**, selecione **Pedir um novo link** e use o e-mail mais recente imediatamente.
+
+### Como confirmar que deu certo [#forgotten-password-confirm]
+
+O Advenia exibe **Senha salva. Entre com a nova senha.**, e ao entrar abre a tela **Início** da sua igreja com o seu nome no canto inferior esquerdo.
+
+### Quem procurar se o problema continuar [#forgotten-password-contact]
+
+- Se o e-mail de redefinição não chegar após 10 minutos (mesmo olhando o spam), peça ao **administrador da igreja** (por exemplo, **Helena Rocha**) que verifique em **Pessoas** se o seu cadastro mostra **Tem acesso** e qual e-mail está registrado.
+- Se o login existir com o e-mail correto e nenhum e-mail de recuperação estiver chegando, o administrador da igreja deve acionar o **administrador da instalação** (**Daniel Costa**) para checar o envio de e-mails da instalação.
+
+---
+
+## Sintoma 2: Não recebi o e-mail de convite ou o link diz que é inválido/expirado [#missing-invitation]
+
+### Causas prováveis [#missing-invitation-causes]
+
+- A igreja cadastrou o seu nome sem marcar **Convidar para o Advenia** (lembre-se: pessoas sem login ainda podem ser escaladas e responder por links de resposta).
+- Houve um erro de digitação no seu e-mail em **Pessoas**, ou um administrador alterou o e-mail enquanto o convite estava pendente (o que cancela o link anterior automaticamente).
+- O e-mail caiu no spam/promoções, expirou (links valem por 7 dias), foi cancelado ou substituído por um **Reenviar convite** mais novo.
+- A igreja foi importada recentemente de outra instalação e o convite ainda aparece como **Ainda não enviado**.
+
+### Passo a passo de recuperação [#missing-invitation-recovery]
+
+1. Pesquise na caixa de entrada e no spam pelo nome da sua igreja (por exemplo, **Igreja Esperança Central**) ou por **Advenia**.
+2. Confirme se você está clicando no e-mail de convite **mais recente** caso mais de um tenha sido enviado.
+3. Peça ao **administrador da igreja** (**Helena Rocha**) que abra **Pessoas**, filtre por **Convite de login**, abra a aba **Acesso** do seu cadastro, confira o e-mail e clique em **Convidar para o Advenia**, **Enviar convite** ou **Reenviar convite**.
+4. Abra o novo link no computador, confira o nome da igreja e o aviso de privacidade e conclua o acesso ou criação de senha (veja [Entrar em uma igreja existente por convite](/pt/docs/primeiros-passos/entrar-em-uma-igreja)).
+
+### Como confirmar que deu certo [#missing-invitation-confirm]
+
+Após aceitar o convite, abre a tela **Início** da sua igreja e o selo do seu nome em **Pessoas** muda de **Convite pendente** para **Tem acesso**.
+
+### Quem procurar se o problema continuar [#missing-invitation-contact]
+
+- Procure primeiro o **administrador da igreja** (**Helena Rocha**) para conferir seu e-mail e reenviar o convite.
+- Se **Reenviar convite** funcionar na tela, mas nenhum e-mail chegar à sua caixa (ou outros convidados relatarem o mesmo), o administrador da igreja deve contatar o **administrador da instalação** (**Daniel Costa**) para verificar a configuração de SMTP/Resend.
+
+---
+
+## Sintoma 3: Entrei e vejo a igreja errada — ou nenhuma igreja [#wrong-church]
+
+### Causas prováveis [#wrong-church-causes]
+
+- Você participa de mais de uma igreja na mesma instalação e abriu a outra igreja na última visita.
+- Você abriu um favorito de um endereço web (slug) antigo depois que um administrador da instalação mudou o endereço (endereços antigos não redirecionam).
+- O seu **vínculo** nessa igreja foi desativado, ou a própria igreja foi desativada temporariamente na instalação.
+
+### Passo a passo de recuperação [#wrong-church-recovery]
+
+1. Clique no **seletor de igreja** na barra superior, que aparece para quem tem mais de uma igreja (ou acesse **Sua conta → Configurações → Igrejas**) e verifique se a igreja desejada (como **Igreja Esperança Central**) aparece em **Suas igrejas**.
+2. Se você participa de várias igrejas, selecione a igreja correta no seletor.
+3. Se a igreja não aparecer, confirme o endereço exato com o **administrador da igreja** (por exemplo, `advenia.example.org/esperanca-central`).
+
+### Como confirmar que deu certo [#wrong-church-confirm]
+
+O topo da barra lateral esquerda exibe exatamente o nome da sua igreja (**Igreja Esperança Central**) e **Início** mostra os próximos cultos e escalações dela.
+
+### Quem procurar se o problema continuar [#wrong-church-contact]
+
+- Peça ao **administrador da igreja** (**Helena Rocha**) que confira em **Pessoas** (inclusive no filtro **Inativos**) se o seu **vínculo** está ativo e associado ao e-mail do seu login.
+- Se ninguém na igreja conseguir abrir o endereço da igreja, procure o **administrador da instalação** (**Daniel Costa**) para confirmar o slug atual e se a igreja está ativa.

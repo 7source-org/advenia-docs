@@ -1,0 +1,123 @@
+---
+pageId: members-view-schedule
+slug: membros/consultar-escala
+title: Consultar sua escala e responder às escalações
+description: Encontre sua escalação publicada para o sábado no Início da igreja ou em Escalas, confirme ou recuse no Advenia ou pelo link de resposta, confira sua resposta salva e resolva escalações ausentes.
+release: "0.1.0"
+sourceHash: "3827d4cd383f"
+---
+
+## Objetivo [#goal]
+
+Encontrar sua escalação para o próximo sábado na igreja (como **Lucas Ferreira** conferindo o **Culto Divino** em **Som e Mídia** na **Igreja Esperança Central**), confirmar ou recusar para que o líder de ministério saiba se pode contar com você, conferir se a resposta foi registrada e identificar por que uma escalação esperada pode não aparecer.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está vinculado à sua igreja com uma conta ativa (ou recebeu um **link de resposta** privado em um e-mail de escalação ou mensagem do WhatsApp).
+- O líder do seu ministério (como **Rafael Mendes** em Som e Mídia) já **publicou** a escala daquele culto. Rascunhos privados não aparecem para membros.
+
+## Permissões [#permissions]
+
+Qualquer membro ativo pode ver escalas publicadas na igreja, abrir a **Escala geral** de um culto e confirmar ou recusar suas próprias escalações futuras publicadas até o fim do culto (exceto se o culto foi cancelado ou se o horário estiver em revisão de fuso). Membros não podem editar escalas nem ver rascunhos não publicados.
+
+## Encontrar a designação do sábado [#sabbath-assignment]
+
+1. Entre no Advenia e confira se o topo da barra lateral mostra a sua igreja (por exemplo, **Igreja Esperança Central**).
+2. Em **Início**, olhe a lista **Suas próximas escalações**. Cada cartão mostra o nome do culto, data, horário local, ministério, função (como **Som e Mídia · Projeção** ou **Som e Mídia · Mesa de som**), o selo atual (**Aguarda resposta** ou **Confirmada**) e qualquer aviso pessoal de conflito (como **Você está indisponível nesse horário** ou **Você também está escalado em ...**).
+3. Para navegar pelo mês inteiro ou ver quem mais serve com você, clique em **Escalas** no menu lateral esquerdo (ou em **Ver escalas** no Início).
+    - Use as setas de mês (`<` / `>`) para ir ao mês correto e use o filtro **Ministério** se quiser focar em um único ministério.
+    - Clique no **nome do ministério** abaixo de um culto para ver a escala publicada daquele ministério.
+    - Clique no **nome do culto** (por exemplo, **Culto Divino**) para abrir a **Escala geral**, que mostra lado a lado todos os ministérios publicados para aquele culto (sem expor como cada pessoa respondeu).
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="pt"
+    alt="Início da Igreja Esperança Central para Lucas Ferreira mostrando Suas próximas escalações, selos Confirmada e Aguarda resposta, botões Confirmar e Recusar, aviso pessoal de indisponibilidade e o Próximo culto abaixo."
+    caption="Consultando as escalações de sábado e respondendo diretamente no Início da igreja."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Nome da igreja",
+            description:
+                "A igreja em que você está. Quem serve em mais de uma igreja na mesma instalação também vê o seletor de igreja na barra superior.",
+        },
+        {
+            number: 2,
+            x: 42,
+            y: 27,
+            label: "Selo da resposta registrada",
+            description: "Mostra Confirmada, Aguarda resposta ou Recusada ao lado do nome do culto.",
+        },
+        {
+            number: 3,
+            x: 86,
+            y: 43,
+            label: "Botões Confirmar e Recusar",
+            description: "Registram sua resposta diretamente no Início sem precisar abrir outra tela.",
+        },
+        {
+            number: 4,
+            x: 43,
+            y: 51,
+            label: "Aviso pessoal de conflito",
+            description:
+                "Alerta você (por exemplo, Você está indisponível nesse horário) se uma escalação coincidir com sua indisponibilidade.",
+        },
+    ]}
+/>
+
+## Confirmar ou recusar sua participação [#confirm-response]
+
+### Opção A: Responder dentro do Advenia [#respond-in-app]
+
+1. Em **Início**, dentro de **Suas próximas escalações** (ou dentro da escala publicada em **Escalas**), localize a escalação marcada como **Aguarda resposta**.
+2. Se puder servir, clique em **Confirmar**. O Advenia mostra **Escalação confirmada.** e altera o selo ao lado do culto para **Confirmada**.
+3. Se não puder servir, clique em **Recusar**, leia o aviso (**Recusar esta escalação?**) e clique novamente em **Recusar**.
+    - Recusar libera sua vaga imediatamente e avisa os líderes do ministério para organizarem cobertura.
+    - Se você já confirmou antes e seus planos mudaram, ainda pode clicar em **Recusar** (ou combinar antes uma substituição em [Troca de escala](/pt/docs/membros/troca-de-escala)).
+
+### Opção B: Responder pelo link de resposta do e-mail ou WhatsApp (sem fazer login) [#respond-via-link]
+
+1. Abra o e-mail de escalação e clique no **link de resposta**, ou abra o botão da mensagem de WhatsApp e escolha **Responder por [Ministério e função]**.
+2. Confira **Quando**, **Culto**, **Ministério e função** e **Sua resposta**.
+    - Se aparecer **Esta escala mudou depois que o seu e-mail foi enviado. Confira os detalhes abaixo antes de responder.**, releia a data, horário ou função atualizados antes de responder.
+    - Se o prazo de confirmação já passou, o Advenia informa o prazo vencido e ainda permite responder até o fim do culto.
+3. Clique em **Confirmar** (o Advenia mostra **Obrigado! Sua escalação está confirmada**) ou em **Recusar** e confirme na caixa de diálogo (**Você recusou esta escalação**).
+    - Se a escala mudar enquanto a página está aberta, nada é enviado. O Advenia mostra o que mudou. Confira e responda de novo.
+
+## Sinais observáveis de sucesso [#observable-success]
+
+Você tem certeza de que a resposta foi gravada quando:
+
+- **No Advenia:** Aparece o aviso **Escalação confirmada.** (ou **Escalação recusada.**), o selo do cartão muda para **Confirmada** (e o contador de pendências no topo direito, como **1 escalação para confirmar**, diminui) ou a escalação recusada sai da lista ativa.
+- **Pelo link de resposta:** A página atualiza **Sua resposta:** para **Confirmada** ou **Recusada** com a mensagem de confirmação. Se entrar depois no sistema, **Início** e **Escalas** mostram exatamente a mesma situação.
+
+## Quando uma escalação esperada não aparece [#common-problems]
+
+Se você esperava servir no sábado, mas não vê nenhuma escalação em **Início** ou **Escalas**, verifique estas causas em ordem:
+
+1. **Igreja errada selecionada:** Olhe o nome da igreja no topo da barra lateral. Se você serve em mais de uma igreja na mesma instalação, use o **seletor de igreja** na barra superior para trocar para a igreja certa (como **Igreja Esperança Central**).
+2. **Mês ou data errados:** Abra **Escalas**, confira o mês exibido (use `<` / `>` para chegar ao mês certo) e verifique a data exata do sábado.
+3. **Filtro de ministério ativo:** Em **Escalas**, confira a seleção **Ministério** no canto superior direito, volte para **Todos os ministérios** e clique em **Filtrar**.
+4. **A escala ainda está em Rascunho (não publicada):** Os líderes montam as escalas em **Rascunho** privado (como o rascunho de Rafael Mendes para o **Culto Jovem de Pôr do Sol**). Membros só veem escalas depois da publicação. Confirme com seu **líder de ministério** se a escala já foi publicada.
+5. **Culto cancelado, escalação já recusada ou vínculo inativo:** Abra **Menu do usuário → Meu histórico** para ver se a escalação aparece como **Recusada** ou **Cancelada**. Se seu vínculo ficou inativo (por exemplo, após revogar o consentimento), fale com o **administrador da igreja** (Helena Rocha).
+
+- **Os botões de resposta estão indisponíveis com "Os horários deste culto estão em revisão":** Uma regra de fuso horário ou horário de verão afetou o horário local do culto. As respostas ficam suspensas até que um **administrador da igreja** confirme o horário.
+- **O link de resposta exibe "Este link não é válido" ou "Esta escalação não vale mais":** Procure um e-mail de escalação mais recente ou entre no Advenia para confirmar se a escalação foi removida, substituída ou se o culto foi cancelado.
+
+## Próximos passos [#next-steps]
+
+- Vai viajar? Avise os líderes com antecedência em [Registrar férias e indisponibilidade](/pt/docs/membros/indisponibilidade).
+- Precisa trocar de data ou passar sua vaga a um colega? Acesse [Troca de escala](/pt/docs/membros/troca-de-escala).
+
+## Perguntas frequentes [#faq]
+
+### E se eu recusei por engano e afinal puder servir? [#faq-declined-by-mistake]
+
+Recusar libera sua vaga imediatamente para que a liderança cubra o ministério. Você não consegue reconfirmar uma escalação recusada por conta própria — fale com seu **líder de ministério** (como Rafael Mendes) e peça para escalar você novamente naquela função.
+
+### Outros membros veem se eu confirmei ou recusei? [#faq-response-privacy]
+
+Na **Escala geral** de um culto e nas **folhas impressas do mural**, todos veem quem está escalado e quais vagas estão em aberto, nunca o estado individual de resposta. No cartão **Próximo culto** do **Início**, ícones simples de confirmação ou pendência aparecem ao lado dos nomes ativos, enquanto escalações recusadas saem da lista ativa e o acompanhamento completo das respostas fica restrito aos líderes do ministério e aos administradores da igreja.

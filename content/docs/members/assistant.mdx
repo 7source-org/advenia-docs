@@ -1,0 +1,81 @@
+---
+pageId: members-assistant
+slug: members/assistant
+title: Use the assistant on the web and WhatsApp
+description: Members and Ministry leaders can choose access, ask for instructions and check what a task actually changed.
+release: "0.1.0"
+---
+
+## Choose your Church and review access [#access]
+
+Sign in and open **My assistant** at `/settings/assistant`. Find your name and Church. Select its assistant (Daniel in this example). Read how configured providers, possibly external, process your messages, preferences and permitted records. If you agree, choose **Accept assistant processing** and check for **Access enabled**. Repeat for each Church you want to use.
+
+<AnnotatedScreenshot
+    screenId="member-assistant"
+    locale="en"
+    alt="Lucas Ferreira and Daniel in My assistant"
+    caption="Each Church chooses its own assistant name."
+    annotations={[{ number: 1, x: 77, y: 32, label: "Daniel", description: "Select the name to manage access for this Church." }]}
+/>
+
+Acceptance is optional and separate from any required Church Consent. A minor needs a Guardian. The Guardian signs in with the email on the Church record, selects **Verify my email**, follows the link and returns to the minor’s row to **Authorize as Guardian**. If only a phone is listed, ask the Church office to add the email.
+
+## Ask first, then decide whether to act [#chat]
+
+Open the chat button in your Church or visit its `/hope-central/chat` page. Ask “How do I record Unavailability?” Follow the cited guide and check your dates are unchanged. Without a compatible guide, expect an explanation of the gap and available actions.
+
+The **Ask Daniel** shortcut on a Service, Schedule or Ministry page opens the chat with that page attached. The chip above the message box shows what is attached. Remove it to ask about something else.
+
+Useful first questions:
+
+- “When do I serve next?”
+- “What are the Services this month?”
+- “Who can take my place on Sabbath?”
+- “How do I turn off WhatsApp messages?”
+
+Only if you intend a change, ask “Mark me unavailable all day on 12 June 2027.” Some operations run immediately. If asked, check the date and scope before approving. Verify the entry in [Unavailability](/en/docs/members/unavailability). A Ministry leader asking to publish a Schedule should check the Service and Ministry before approving and then open the published Schedule. Confirmation cannot grant permissions.
+
+<AnnotatedScreenshot
+    screenId="member-chat"
+    locale="en"
+    alt="Chat page with a question about the Church office hours, Daniel's reply and the Church source it quotes"
+    caption="Lucas asks about the Church office. Daniel quotes the Church source that holds the answer."
+    annotations={[]}
+/>
+
+## Keep your conversations organized [#conversations]
+
+Open the full page from the chat, or choose **Chat with assistant** in the Church menu. There you can search conversations by title, pin the ones you use most, rename them and delete them. When you delete one with open tasks, choose whether to keep or cancel the tasks.
+
+Under each reply you can copy it, mark it as helpful or unhelpful, or ask again when it stopped early. You may write the next message while a reply is still being written. It waits and is sent when the reply ends. A message that could not be sent stays above the box so that you can put it back.
+
+The Church decides how long messages are kept. To erase what the assistant remembers without deleting conversations, open **My assistant** and choose **Clear memory**.
+
+## Dictate instead of typing [#voice]
+
+When your Instance has a voice model, a microphone appears beside the message box. Record, read the transcript, correct it and only then send. The audio is not stored. The browser needs your permission and an HTTPS address. Recording stops by itself at the time limit shown.
+
+## What it does not answer [#limits]
+
+The assistant answers only about your Church and Advenia. Other requests get a fixed refusal. If they repeat, it warns you once and then pauses for a while, by default 15 minutes. Your conversations and tasks stay available during the pause.
+
+Never send passwords, verification codes or API keys. The assistant cannot use them. There are also limits on message length and on how many messages you may send in a minute.
+
+## Continue on WhatsApp [#whatsapp]
+
+The same assistant answers on WhatsApp from the phone number registered in your profile. You can also confirm an Assignment by replying to the Notification. See [Use the assistant on WhatsApp](/en/docs/members/assistant-on-whatsapp).
+
+## Track or cancel a task [#tasks]
+
+Choose **Run in background** or open **Tasks** when a multi-step request moves there. View progress, completed steps and pending confirmations. Pause to correct the plan, then review and resume. To stop pending work, cancel and check the history. Completed changes remain. Only untouched Drafts can be discarded separately. In private WhatsApp send `tasks`, then `task ID` or `cancel ID` using the listed identifier.
+
+## Stop using it [#leave]
+
+In **My assistant**, select **Opt out** to pause access or **Opt back in** to return. **Revoke acceptance** permanently deletes conversations, summaries and preferences for this Church and cancels tasks. Church Consent and ordinary notifications are unchanged.
+
+## Related guides [#related]
+
+- [Use the assistant on WhatsApp](/en/docs/members/assistant-on-whatsapp)
+- [Set up the Advenia assistant](/en/docs/instance-administrators/assistant)
+- [Choose how your Church uses the assistant](/en/docs/church-administrators/assistant)
+- [Assistant unavailable, request blocked or guide missing](/en/docs/troubleshooting/assistant)

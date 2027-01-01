@@ -1,0 +1,42 @@
+---
+pageId: reference-notifications
+slug: reference/notifications
+title: Notifications & delivery log
+description: Read in-app notifications, inspect Church email and WhatsApp delivery logs, handle response links, and receive provider delivery webhooks.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Covers personal in-app notifications, Church delivery logs and resends, one-click response/stop-reminder/WhatsApp action links, and inbound Resend/EvolutionAPI delivery webhooks.
+
+## Authentication and permissions [#authentication]
+
+Personal notifications require an authenticated caller. Delivery logs require Church administrator permissions; token links and inbound provider webhooks use their respective tokens or signatures.
+
+## Operations [#operations]
+
+- `GET /api/v1/churches/{id}/delivery-log`
+- `POST /api/v1/churches/{id}/delivery-log/{deliveryId}/resend`
+- `GET /api/v1/me/notifications`
+- `POST /api/v1/me/notifications/{id}/read`
+- `POST /api/v1/me/notifications/read-all`
+- `GET /api/v1/me/notifications/unread-count`
+- `GET /api/v1/me/reminders`
+- `GET /api/v1/response-links/{token}`
+- `POST /api/v1/response-links/{token}/confirm`
+- `POST /api/v1/response-links/{token}/decline`
+- `GET /api/v1/stop-reminders/{token}`
+- `GET /api/v1/stop-reminders/{token}/stop`
+- `POST /api/v1/stop-reminders/{token}/stop`
+- `POST /api/v1/webhooks/evolution`
+- `POST /api/v1/webhooks/resend`
+- `GET /api/v1/whatsapp-actions/{token}`
+- `GET /api/v1/whatsapp-opt-out/{token}`
+- `POST /api/v1/whatsapp-opt-out/{token}/confirm`
+
+<ApiReferenceGroup tag="Notifications" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

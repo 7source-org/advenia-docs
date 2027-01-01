@@ -1,0 +1,29 @@
+---
+pageId: reference-uploads
+slug: referencia/uploads
+title: Uploads
+description: Envie arquivos por streaming, leia metadados de upload, baixe arquivos armazenados e exclua uploads.
+release: "0.1.0"
+sourceHash: "53be4189fdb4"
+---
+
+## Visão geral [#overview]
+
+Endpoints de envio direto por streaming apoiados pelo armazenamento de objetos compatível com S3 da instalação.
+
+## Autenticação e permissões [#authentication]
+
+Exige pessoa autenticada. `POST /api/v1/uploads` transmite o corpo bruto diretamente ao armazenamento sem buffer intermediário nem replay de `Idempotency-Key`.
+
+## Operações [#operations]
+
+- `POST /api/v1/uploads`
+- `GET /api/v1/uploads/{id}`
+- `DELETE /api/v1/uploads/{id}`
+- `GET /api/v1/uploads/{id}/download`
+
+<ApiReferenceGroup tag="Uploads" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

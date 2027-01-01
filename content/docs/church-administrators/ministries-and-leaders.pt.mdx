@@ -1,0 +1,114 @@
+---
+pageId: church-administrators-ministries-and-leaders
+slug: administradores-da-igreja/ministerios-e-lideres
+title: Criar ministérios e nomear líderes de ministério
+description: Crie ministérios do zero ou adicione ministérios padrão do catálogo, edite ou exclua ministérios com segurança, nomeie líderes de ministério, adicione participantes e passe o bastão das funções e escalas.
+release: "0.1.0"
+sourceHash: "6a6716af9e09"
+---
+
+## Objetivo [#goal]
+
+Organizar os **ministérios** da sua igreja (como **Som e Mídia**, **Recepção**, **Música** e **Pregação** na **Igreja Esperança Central**), nomear um ou mais **líderes de ministério** para cada equipe, adicionar os primeiros participantes e saber onde termina a sua configuração e começa o trabalho de cada líder.
+
+## Pré-requisitos [#prerequisites]
+
+- Você entrou como **administrador da igreja** (como **Helena Rocha**).
+- Quem você pretende nomear como **líder de ministério** já possui **login** ativo na igreja (veja [Cadastrar pessoas, enviar convites e gerenciar acessos](/pt/docs/administradores-da-igreja/pessoas-e-convites)).
+
+## Permissões [#permissions]
+
+Apenas **administradores da igreja** podem criar, editar, adicionar do catálogo padrão ou excluir ministérios. Tanto os **administradores da igreja** quanto os próprios **líderes de ministério** podem nomear ou remover líderes daquele ministério, adicionar ou remover participantes, configurar **funções** e gerenciar **escalas**.
+
+## Passo a passo [#steps]
+
+### 1. Crie um ministério do zero ou adicione ministérios padrão [#create-ministries]
+
+1. Selecione **Ministérios** na barra lateral esquerda.
+2. Escolha um dos dois caminhos no canto superior direito:
+    - **Adicionar do catálogo:** Abre **Adicionar ministérios padrão** com os oito ministérios habituais de igrejas locais (**Som**, **Música**, **Recepção**, **Pregação**, **Limpeza**, **Escola Sabatina**, **Diáconos** e **Diaconisas**), nomeados no **idioma padrão** da igreja. Marque os que sua igreja utiliza e clique em **Adicionar ministérios**. Depois de adicionados, cada um vira um ministério comum que você pode renomear, recolorir ou excluir livremente.
+    - **Novo ministério:** Informe o **Nome** (obrigatório, por exemplo **Som e Mídia**), uma **Descrição (opcional)** e escolha **Ícone** e **Cor**. Selecione **Criar ministério**.
+3. Para renomear ou trocar cor e ícone depois, clique no menu `...` do cartão do ministério e escolha **Editar** → **Salvar alterações**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-ministries"
+    locale="pt"
+    alt="Página Ministérios de Helena Rocha na Igreja Esperança Central exibindo os botões Adicionar do catálogo e Novo ministério, busca e os cartões de Música, Pregação, Som e Mídia e Recepção com seus líderes."
+    caption="Visão geral de Ministérios na Igreja Esperança Central exibindo Adicionar do catálogo, Novo ministério, ações do cartão e líderes nomeados."
+    annotations={[
+        {
+            number: 1,
+            x: 84,
+            y: 11,
+            label: "Adicionar do catálogo",
+            description: "Adicione rapidamente qualquer um dos oito ministérios padrão no idioma padrão da sua igreja.",
+        },
+        {
+            number: 2,
+            x: 94,
+            y: 11,
+            label: "Novo ministério",
+            description: "Crie um ministério personalizado com nome, descrição, cor e ícone próprios.",
+        },
+        {
+            number: 3,
+            x: 84,
+            y: 31,
+            label: "Abrir um ministério",
+            description: "Clique no cartão de um ministério (como Som e Mídia) para nomear líderes, adicionar pessoas e revisar funções.",
+        },
+        {
+            number: 4,
+            x: 43,
+            y: 28,
+            label: "Editar ou excluir ministério",
+            description: "Use o menu de três pontos para renomear, trocar a cor ou excluir um ministério sem cultos futuros vinculados.",
+        },
+    ]}
+/>
+
+### 2. Nomeie líderes de ministério [#appoint-leaders]
+
+1. Clique no cartão de um ministério (por exemplo, **Som e Mídia** ou **Recepção**) para abrir a página dele.
+2. Em **Líderes**, selecione **Nomear líder**.
+3. Digite o nome da pessoa em **Pessoa** (por exemplo, **Rafael Mendes** para **Som e Mídia** ou **Camila Silva** para **Recepção**).
+    - **Importante:** Aparecem nessa busca apenas pessoas com **acesso ativo** à igreja que ainda não lideram este ministério.
+4. Selecione a pessoa e clique em **Nomear líder**.
+5. Um ministério pode ter vários líderes ao mesmo tempo; para retirar alguém depois, clique em **Remover** ao lado do nome (a pessoa continua com acesso à igreja; só termina a liderança daquele ministério).
+
+### 3. Adicione participantes e passe o bastão aos líderes [#add-participants-handoff]
+
+1. Ainda dentro da página do ministério, vá até **Pessoas** e clique em **Adicionar pessoa** para incluir membros ativos da igreja (com ou sem login — por exemplo, **Lucas Ferreira**, **Sofia Almeida** e **Tiago Nunes** em **Som e Mídia**, ou **Mateus Souza** em **Recepção**).
+2. **Passagem de bastão para os líderes de ministério:** Assim que o ministério tiver ao menos um **líder de ministério** (como Rafael Mendes ou Camila Silva), ele pode assumir a criação das **funções** (`Mesa de som`, `Projeção`), definir quais funções cada pessoa desempenha, escrever o **Recado nas notificações** e montar e publicar as **escalas** da equipe. Indique a seção [Líderes de ministério](/pt/docs/lideres-de-ministerio).
+
+### 4. Exclua um ministério com segurança [#delete-ministry]
+
+1. Em **Ministérios**, abra o menu `...` do cartão e selecione **Excluir**.
+2. Leia o aviso (**Excluir o ministério [Nome]?**): ele desaparece para todos na igreja, libera o nome para outro ministério e não pode ser desfeito pela tela (relatórios passados preservam o histórico marcado como `(Excluído)`).
+3. Se o ministério ainda estiver em algum **culto futuro** ou **série semanal**, o Advenia bloqueia a exclusão com **Não é possível excluir [Nome]** e lista os cultos e séries afetados — clique em **Abrir cultos**, remova o ministério desses planos primeiro e então exclua.
+
+## Como confirmar que deu certo [#observable-success]
+
+- Ao criar, aparece **Ministério [Nome] criado** (ou **[N] ministérios adicionados** pelo catálogo) e o cartão aparece em **Ministérios**.
+- Ao nomear um líder, aparece **[Nome] agora lidera [Ministério]**, o nome dele aparece no cartão do ministério e o Advenia libera para ele **Pessoas** (com contatos do seu ministério), **Cultos** (somente leitura), **Escalas**, **Registro de envios** e **Relatórios**.
+
+## Problemas comuns e como resolver [#common-problems]
+
+- **A pessoa que quero nomear como líder não aparece em "Nomear líder":** Leia o aviso do campo: _aparecem aqui só pessoas com acesso ativo à igreja que ainda não lideram este ministério._ Confira em **Pessoas** se ela já tem **Tem acesso** (e não apenas cadastro sem login ou convite pendente/expirado). Envie ou reenvie o convite primeiro, aguarde o aceite e depois faça a nomeação.
+- **Aparece "Não é possível excluir [Ministério]" ao tentar excluir:** A janela lista cada **Culto futuro** e **Série semanal** que ainda usa o ministério. Clique em **Abrir cultos**, edite os cultos e séries listados para remover o ministério (removendo antes qualquer escala publicada, se houver) e volte a **Ministérios** para concluir a exclusão.
+- **Um cartão mostra "Ainda sem líder" (e "Atenção da igreja" alerta sobre ministério sem líder):** Nomeie ao menos uma pessoa com acesso ativo em **Líderes → Nomear líder**, ou assuma temporariamente a liderança como administrador da igreja.
+
+## Próximos passos [#next-steps]
+
+- Planeje os cultos e séries semanais da igreja em [Planejar cultos, séries semanais e gerar a escala geral](/pt/docs/administradores-da-igreja/cultos-e-escala-geral).
+- Compartilhe o guia inicial com os novos líderes: [Responsabilidades do líder de ministério e participantes](/pt/docs/lideres-de-ministerio/responsabilidades-e-participantes).
+
+## Perguntas frequentes [#faq]
+
+### Nomear alguém líder de Som e Mídia permite editar as escalas de Recepção? [#faq-ministry-scope]
+
+Não. A liderança vale estritamente para aquele ministério. **Rafael Mendes** pode editar escalas, funções e participantes apenas em **Som e Mídia** — nunca em **Recepção**, **Música** ou **Pregação**.
+
+### Devo configurar as funções agora ou deixar para cada líder de ministério? [#faq-positions-handoff]
+
+As duas opções funcionam. Todo ministério começa com uma função implícita **Geral** (que funciona muito bem para ministérios simples como **Pregação**). Em equipes com várias funções, como **Som e Mídia** ou **Recepção**, você pode criar as funções antes ou deixar que o **líder de ministério** configure ao entrar.

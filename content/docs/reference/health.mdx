@@ -1,0 +1,27 @@
+---
+pageId: reference-health
+slug: reference/health
+title: Health & metrics
+description: Liveness, readiness, and Prometheus metrics endpoints for monitoring an Advenia Instance.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Operational probes and Prometheus metrics exposed by an Advenia Instance. Use `/api/health` for liveness, `/api/health/ready` for database and storage readiness, and `/api/metrics` for scraping.
+
+## Authentication and permissions [#authentication]
+
+`/api/health` and `/api/health/ready` require no credentials. `/api/metrics` requires `Authorization: Bearer <METRICS_TOKEN>`, and always answers 401 in production while `METRICS_TOKEN` is unset.
+
+## Operations [#operations]
+
+- `GET /api/health`
+- `GET /api/health/ready`
+- `GET /api/metrics`
+
+<ApiReferenceGroup tag="Health" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

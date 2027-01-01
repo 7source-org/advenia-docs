@@ -1,0 +1,107 @@
+---
+pageId: ministry-leaders-reports-workload
+slug: ministry-leaders/reports-and-workload
+title: Participation and workload reports
+description: Use Reports to compare participation per person, coverage and confirmation rates per Ministry and Position, published Schedules per period, and Swap history, export PDF/CSV/XLSX, and diagnose missing names.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Compare how evenly serving responsibilities are distributed across your Ministry (such as **Rafael Mendes** reviewing **Sound & Media** at **Hope Central Church**), spot high decline rates or frequent vacancies by Position, export clean PDF, Excel (`.xlsx`), or CSV files, and troubleshoot why an expected name or Schedule might not appear in a report.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in as a **Ministry leader** for at least one Ministry.
+- Your Ministry has published Schedules within the selected period.
+
+## Permissions [#permissions]
+
+As a **Ministry leader**, you can open **Reports** for **the Ministries you lead** (never other Ministries unless you also lead them or are a Church administrator). You can see full names—including people **Awaiting consent** (marked clearly with a note)—and optional **Swap reasons** for your Ministries. Only a **Church administrator** (Helena Rocha) or **Instance administrator** (read-only, without Swap reasons or awaiting-Consent names) can report across every Ministry in the Church, including deleted Ministries.
+
+## Step-by-step instructions [#steps]
+
+### 1. Open Reports and choose the right report type [#choose-report]
+
+1. Select **Reports** in the left sidebar.
+2. In the left report menu, pick one of the four built-in reports:
+    - **Participation per Person** — Shows how many Assignments each person **Served**, has **Confirmed (upcoming)**, left **Pending/No response**, or **Declined**, with sortable columns and **Totals**. Use this report to balance workload fairly across volunteers.
+    - **Frequency per Ministry** — Shows how each Ministry and Position was covered: **Services**, **Target**, **Filled**, **Vacant**, **Over target**, **Confirmed**, **Pending**, **Declined**, **Confirmation rate (%)**, and **Decline rate (%)**. Use this report to see which Positions consistently struggle for coverage.
+    - **Schedules per period** — Lists every Service with its Ministries, Positions, targets, filled/vacant counts, and who serves, laid out cleanly for review or notice-board archives.
+    - **Swap history** — Lists every **Swap** and **Handover** request in the period regardless of outcome (**Pending**, **Accepted**, **Refused**, **Withdrawn**, or **Void**), including **Void reason** and optional **Reason**.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-reports"
+    locale="en"
+    alt="Reports screen for Rafael Mendes showing the four report kinds on the left (Schedules per period, Participation per Person, Frequency per Ministry, Swap history), Download PDF/XLSX/CSV buttons, Period presets and custom dates, Ministries filter, Include Guests checkbox, summary cards, and the sortable per-person table."
+    caption="Participation per Person report for Sound & Media showing filters, export buttons, summary counts, and sortable workload table."
+    annotations={[
+        {
+            number: 1,
+            x: 27,
+            y: 30,
+            label: "Report switcher",
+            description: "Switch between Schedules per period, Participation per Person, Frequency per Ministry, and Swap history.",
+        },
+        {
+            number: 2,
+            x: 52,
+            y: 17,
+            label: "Download PDF, XLSX, and CSV",
+            description: "Exports the active filtered report to print, share with leadership, or analyze in a spreadsheet.",
+        },
+        {
+            number: 3,
+            x: 66,
+            y: 35,
+            label: "Period, Ministries, and Include Guests filters",
+            description: "Choose a preset or custom date range (up to one year), filter Ministries, toggle Guests, and click Show Report.",
+        },
+        {
+            number: 4,
+            x: 66,
+            y: 67,
+            label: "Sortable workload table",
+            description:
+                "Click column headers (Person, Served, Confirmed, Pending/No response, Declined) to spot overloaded or under-scheduled teammates.",
+        },
+    ]}
+/>
+
+### 2. Filter by period, Ministry, Guests, or outcomes [#filter-reports]
+
+1. Under **Period**, select a preset (**This month**, **Next month**, **This quarter**, or **This year**) or enter custom **From** and **To** dates (up to one year per report).
+2. Under **Ministries**, keep **All Ministries** (which includes every Ministry you lead) or select specific Ministries.
+3. Tick or untick **Include Guests** depending on whether you want visiting speakers or one-time Guests (such as **Pr. Marcos Oliveira** in Preaching) included in the results.
+4. On **Swap history**, you can also narrow by **Kinds** (**Swaps and Handovers**) and **Outcomes**.
+5. Select **Show Report**. The filters apply only after you select it.
+6. To reorder a table, select a column header, or use **Sort by** on a small screen.
+
+### 3. Export to PDF, Excel (XLSX), or CSV [#export-reports]
+
+1. After reviewing the filtered data on screen, select **Download PDF**, **Download XLSX**, or **Download CSV** at the top of the report.
+2. Each export reflects the exact filters shown on screen (period, Ministries, and whether Guests were included or left out).
+
+## Observable success [#observable-success]
+
+- Selecting **Show Report** updates the summary cards and sortable table (for example, showing **Lucas Ferreira**, **Rafael Mendes**, **Sofia Almeida**, and **Tiago Nunes** with their exact counts for the chosen period).
+- Selecting **Download PDF**, **Download XLSX**, or **Download CSV** downloads a complete file matching the active filters.
+
+## Troubleshooting missing names or unexpected counts [#common-problems]
+
+If someone you expected to see is missing from a report (or their numbers look lower than expected), check these four causes in order:
+
+1. **Date range (`From` / `To`) excludes the Service:** Check the active **Period** preset and dates—for example, **This month** excludes Services on the first Saturday of next month. Switch to **Next month**, **This quarter**, or a custom range (up to one year) and select **Show Report**.
+2. **Ministry scope:** A Ministry leader's reports only include **Ministries you lead**. If a volunteer served in **Welcome** or **Music**, Rafael Mendes (who leads only **Sound & Media**) will not see those Assignments in his reports; ask a **Church administrator** (Helena Rocha) for a church-wide report.
+3. **Unpublished Drafts are excluded:** Reports count only **Published** Schedules. If a Service is still a **Draft** (such as **Youth Vespers** in Sound & Media), its Assignments do not appear in Reports until published.
+4. **Guests filter, inactive people, or Consent notes:**
+    - If a visiting Guest (such as **Pr. Marcos Oliveira**) is missing, tick **Include Guests** and select **Show Report**.
+    - People **Awaiting consent** (such as **Mateus Souza**) still appear in your Ministry leader reports with an **Awaiting consent** note (whereas on printed **notice-board sheets**, awaiting-Consent names are intentionally left blank for privacy).
+    - If a person's data was permanently removed from the Church, historical rows show **Removed person**.
+
+- **Message: "Too many Reports in a minute: wait a minute and try again":** Advenia rate-limits rapid report downloads to protect server health. Wait one minute and select the download button again.
+
+## Next steps [#next-steps]
+
+- Produce printable A4 schedules for the church bulletin board in [Monthly Schedule and notice-board sheets](/en/docs/ministry-leaders/monthly-schedule-and-notice-board).
+- Rebalance upcoming Drafts using what you learned in [Creating Draft Schedules, resolving Conflicts, and publishing](/en/docs/ministry-leaders/drafts-conflicts-and-publishing).

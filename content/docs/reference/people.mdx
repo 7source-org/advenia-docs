@@ -1,0 +1,37 @@
+---
+pageId: reference-people
+slug: reference/people
+title: People
+description: Register, list, search, update, export, invite, and remove People in a Church.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Manage a Church's People directory, Invitations, photos, status counts, and individual data exports.
+
+## Authentication and permissions [#authentication]
+
+Visibility and write operations depend on Church administrator or Ministry leader permissions inside the target Church.
+
+## Operations [#operations]
+
+- `POST /api/v1/churches/{id}/invitations/send-unsent`
+- `GET /api/v1/churches/{id}/invitations/unsent`
+- `GET /api/v1/churches/{id}/persons`
+- `POST /api/v1/churches/{id}/persons`
+- `GET /api/v1/churches/{id}/persons/{personId}`
+- `PATCH /api/v1/churches/{id}/persons/{personId}`
+- `DELETE /api/v1/churches/{id}/persons/{personId}`
+- `POST /api/v1/churches/{id}/persons/{personId}/invitation`
+- `DELETE /api/v1/churches/{id}/persons/{personId}/invitation`
+- `GET /api/v1/churches/{id}/persons/{personId}/photo`
+- `GET /api/v1/churches/{id}/persons/counts`
+- `POST /api/v1/churches/{id}/persons/counts/search`
+- `POST /api/v1/churches/{id}/persons/search`
+
+<ApiReferenceGroup tag="People" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

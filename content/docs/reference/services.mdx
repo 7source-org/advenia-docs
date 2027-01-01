@@ -1,0 +1,38 @@
+---
+pageId: reference-services
+slug: reference/services
+title: Services & recurring series
+description: Read monthly Services, create one-off Services, manage recurring Service series, resolve DST pending times, and cancel or reopen Services.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Inspect dated Services by month (`GET /api/v1/churches/{id}/services`), manage weekly recurring Service series, and handle daylight-saving pending times.
+
+## Authentication and permissions [#authentication]
+
+Reading Services requires `church:services` (Church administrators, Ministry leaders, or Instance administrators). Creating, editing, cancelling, or deleting Services requires `church:manage-services` (Church administrators).
+
+## Operations [#operations]
+
+- `GET /api/v1/churches/{id}/service-series`
+- `POST /api/v1/churches/{id}/service-series`
+- `GET /api/v1/churches/{id}/service-series/{seriesId}`
+- `PATCH /api/v1/churches/{id}/service-series/{seriesId}`
+- `POST /api/v1/churches/{id}/service-series/{seriesId}/pause`
+- `POST /api/v1/churches/{id}/service-series/{seriesId}/resume`
+- `GET /api/v1/churches/{id}/services`
+- `POST /api/v1/churches/{id}/services`
+- `GET /api/v1/churches/{id}/services/{serviceId}`
+- `PATCH /api/v1/churches/{id}/services/{serviceId}`
+- `DELETE /api/v1/churches/{id}/services/{serviceId}`
+- `POST /api/v1/churches/{id}/services/{serviceId}/cancel`
+- `POST /api/v1/churches/{id}/services/{serviceId}/reopen`
+- `PATCH /api/v1/churches/{id}/services/{serviceId}/time`
+
+<ApiReferenceGroup tag="Services" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

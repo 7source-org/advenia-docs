@@ -1,0 +1,28 @@
+{
+    "title": "Referência",
+    "pages": [
+        "index",
+        "health",
+        "authentication",
+        "users",
+        "instance",
+        "churches",
+        "home",
+        "people",
+        "invitations",
+        "ministries",
+        "services",
+        "schedules",
+        "swaps",
+        "unavailability",
+        "notifications",
+        "privacy",
+        "reports",
+        "webhooks",
+        "outgoing-webhooks",
+        "uploads",
+        "audit",
+        "welcome-phrases",
+        "assistant"
+    ]
+}

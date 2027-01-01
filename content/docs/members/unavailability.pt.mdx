@@ -1,0 +1,111 @@
+---
+pageId: members-unavailability
+slug: membros/indisponibilidade
+title: Registrar férias e indisponibilidade
+description: Informe dias isolados, períodos de viagem ou compromissos semanais fixos para que os líderes de ministério vejam quando você não pode servir antes de escalar você, e trate escalações já publicadas com segurança.
+release: "0.1.0"
+sourceHash: "76c66656dd71"
+---
+
+## Objetivo [#goal]
+
+Registrar férias, viagens ou compromissos semanais recorrentes (como **Lucas Ferreira** registrando sua viagem em família ou **Beatriz Lima** registrando suas aulas às quartas à noite) para que todo líder de ministério veja quando você não pode servir ao montar as escalas.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está autenticado na instalação do Advenia da sua igreja em um navegador no computador.
+
+## Permissões [#permissions]
+
+Você pode declarar, editar e excluir suas próprias indisponibilidades a qualquer momento. As indisponibilidades declaradas por você valem em **todas** as igrejas em que você serve nesta instalação (**Vale em todas as suas igrejas**), e somente você pode editá-las ou excluí-las. Se um **líder de ministério** ou **administrador da igreja** registrou uma indisponibilidade específica em seu nome (marcada como **Registrada por [Igreja]**), ela vale apenas naquela igreja e você ainda pode alterá-la ou excluí-la em **Configurações**.
+
+## Passo a passo [#steps]
+
+### 1. Abrir "Quando não posso servir" em Configurações [#open-unavailability]
+
+1. Clique no **Menu do usuário** no canto inferior esquerdo e escolha **Configurações**.
+2. Role logo abaixo do cartão **Perfil** até a seção **Quando não posso servir**.
+3. Clique em **+ Adicionar** para abrir a janela **Quando você não pode servir?**.
+
+<AnnotatedScreenshot
+    screenId="member-settings"
+    locale="pt"
+    alt="Página Configurações de Lucas Ferreira mostrando a seção Quando não posso servir na parte inferior com o botão + Adicionar, o registro de sábado 9 de janeiro Dia inteiro de viagem em família e os botões Editar e Excluir."
+    caption="A seção Quando não posso servir em Configurações mostrando a indisponibilidade de viagem em família de Lucas Ferreira."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 86,
+            label: "Botão + Adicionar",
+            description: "Abre o formulário para informar um dia único, um período de férias ou uma indisponibilidade semanal.",
+        },
+        {
+            number: 2,
+            x: 56,
+            y: 94,
+            label: "Indisponibilidade registrada e alcance",
+            description: "Mostra data ou regra semanal, horário (Dia inteiro ou faixa horária), selo de alcance e motivo opcional.",
+        },
+        {
+            number: 3,
+            x: 91,
+            y: 95,
+            label: "Controles Editar e Excluir",
+            description: "Permitem atualizar datas ou apagar a indisponibilidade sempre que seus planos mudarem.",
+        },
+    ]}
+/>
+
+### 2. Registrar um dia único ou período de férias (viagem do Lucas) [#date-range]
+
+1. Em **Repetição**, deixe selecionada a opção **Datas**.
+2. Informe o **Primeiro dia** da sua ausência.
+3. Para uma viagem ou férias de vários dias, preencha **Último dia (opcional)**. Para um único dia (como um sábado específico), deixe **Último dia (opcional)** em branco.
+4. Deixe **Dia inteiro** marcado se não puder servir em nenhum horário dessas datas, ou desmarque **Dia inteiro** e informe **Das** e **Às**.
+5. Se quiser, escreva um **Motivo (opcional)** curto (por exemplo, **Viagem em família** ou apenas **Motivo pessoal**). Logo abaixo do campo, o Advenia informa quais igrejas terão líderes e administradores com acesso a esse motivo.
+6. Clique em **Salvar**.
+
+### 3. Registrar um compromisso semanal recorrente (aulas da Beatriz) [#recurring-weekly]
+
+1. Clique em **+ Adicionar** em **Quando não posso servir**.
+2. Em **Repetição**, escolha **Toda semana**.
+3. Selecione o **Dia da semana** (por exemplo, **Quarta-feira** para as aulas noturnas de Beatriz Lima).
+4. Se o compromisso tiver data para terminar (como o fim do semestre), preencha **Até (opcional)**; caso contrário, deixe em branco para continuar valendo até você excluir.
+5. Escolha **Dia inteiro** ou desmarque para preencher **Das** e **Às** (por exemplo, apenas o período da noite).
+6. Adicione um **Motivo (opcional)** (como **Aulas às quartas à noite**) e clique em **Salvar**.
+
+### 4. Tratar escalações publicadas que coincidem com o período [#overlapping-assignments]
+
+1. Se você já tiver escalações publicadas no período que acabou de bloquear, o Advenia abre imediatamente a tela **Você tem escalações nestes horários** após salvar.
+2. Confira cada culto listado (com igreja, ministério, função e se está **Aguardando sua resposta** ou **Confirmada**).
+3. Deixe marcadas as escalações que você não poderá cumprir e clique em **Recusar [N]** para avisar os líderes na hora — ou desmarque as que ainda vai cumprir (ou clique em **Manter todas** se quiser combinar uma troca ou repasse primeiro).
+    - Se você clicar em **Manter todas**, o Advenia ainda mostra o aviso **Você está indisponível nesse horário** na escalação e avisa a liderança para evitar surpresas.
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- O Advenia exibe **Indisponibilidade salva** e o novo registro aparece imediatamente em **Quando não posso servir** com as datas ou regra semanal, horários e selo de alcance.
+- Indisponibilidades por data somem automaticamente depois que passam, mantendo sua lista limpa.
+- Quando um líder de ministério montar uma escala para aquelas datas, o Advenia marcará você como **Indisponível** antes de adicioná-lo.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **Você ainda foi escalado em uma data marcada como indisponível:** A indisponibilidade avisa o líder sem bloquear à força a escalação — ou a escala pode ter sido publicada antes de você registrar a ausência. Abra a escalação no **Início**, veja se consegue combinar uma substituição em [Troca de escala](/pt/docs/membros/troca-de-escala) ou clique em **Recusar** e avise seu líder de ministério.
+- **Você quer bloquear apenas uma igreja, não todas em que serve:** Indisponibilidades declaradas por você valem em todas as igrejas do seu login porque não é possível estar em dois lugares ao mesmo tempo. Se o impedimento vale apenas para uma igreja específica, peça ao **líder de ministério** ou ao **administrador da igreja** para registrar uma indisponibilidade restrita àquela igreja (exibida como **Registrada por [Igreja]**).
+- **Seus planos mudaram e você já pode servir novamente:** Abra **Configurações → Quando não posso servir**, clique em **Editar** para encurtar as datas ou em **Excluir** e confirme **Excluir esta indisponibilidade?**. Apagar a indisponibilidade não recoloca você automaticamente em uma escala — avise seu líder de ministério que voltou a ficar disponível.
+- **Você não tem login (ou cuida de um menor sem login):** Peça ao **líder de ministério** ou ao **administrador da igreja** (Helena Rocha) para registrar a indisponibilidade diretamente no cadastro da igreja.
+
+## Próximos passos [#next-steps]
+
+- Já está escalado em uma data em que não poderá ir? Veja como trocar ou repassar em [Troca de escala](/pt/docs/membros/troca-de-escala).
+- Consulte suas próximas escalações de sábado em [Consultar sua escala e responder às escalações](/pt/docs/membros/consultar-escala).
+
+## Perguntas frequentes [#faq]
+
+### Preciso explicar o motivo da minha indisponibilidade? [#faq-reason-optional]
+
+Não. O campo **Motivo (opcional)** é totalmente opcional — como o próprio formulário orienta, _"motivo pessoal"_ ou deixá-lo em branco já basta. Apenas os líderes dos seus ministérios (ou das escalas em que você aparece) e os administradores da igreja veem o motivo; membros comuns e o administrador da instalação nunca o veem.
+
+### Registrar indisponibilidade recusa automaticamente minhas escalações já existentes? [#faq-auto-decline]
+
+Não. Salvar uma indisponibilidade nunca cancela escalações sem a sua confirmação. Em vez disso, se houver escalações publicadas no mesmo horário, o Advenia abre **Você tem escalações nestes horários** para que você decida quais recusar e quais manter.

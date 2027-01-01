@@ -1,0 +1,111 @@
+---
+pageId: getting-started-user-roles
+slug: primeros-pasos/roles-de-usuario
+title: Roles de usuario
+description: Comprende qué puede hacer una persona sin acceso, un miembro, un líder de ministerio, un administrador de la iglesia y un administrador de la instalación en Advenia.
+release: "0.1.0"
+sourceHash: "fa7cb672631e"
+---
+
+## Objetivo [#goal]
+
+Saber exactamente qué puede ver y modificar cada rol en Advenia, comprender quién toma el relevo en cada etapa y evitar confundir un **cargo de iglesia** (como anciano o diaconisa) con un permiso del sistema.
+
+## Requisitos previos [#prerequisites]
+
+- Conocer la estructura básica descrita en [Orientación de la interfaz de escritorio](/es/docs/primeros-pasos/interfaz-de-escritorio).
+
+## Permisos [#permissions]
+
+Cualquier persona puede leer esta guía. Solo un **administrador de la iglesia** otorga o retira el acceso de administrador de iglesia y administra los roles generales; los **líderes de ministerio** también pueden nombrar otros líderes en su propio ministerio. Solo un **administrador de la instalación** gestiona iglesias y accesos a nivel de instalación.
+
+## Cómo funcionan los roles en la Iglesia Esperanza Central [#steps]
+
+1. **Persona sin acceso (por ejemplo, Mateus Souza o Pr. Marcos Oliveira):** Puede quedar registrada en una iglesia e incluirse en turnos publicados. Puede responder asignaciones mediante **enlaces de respuesta** enviados por correo o WhatsApp (o a través de un **responsable** registrado en el caso de menores), sin iniciar sesión.
+2. **Miembro con acceso (por ejemplo, Lucas Ferreira, Sofia Almeida, Tiago Nunes o Beatriz Lima):** Inicia sesión para revisar Inicio, confirmar o rechazar asignaciones, registrar indisponibilidades personales, solicitar cambios o traspasos y gestionar su perfil, preferencias de notificación, consentimiento e historial de asignaciones.
+3. **Líder de ministerio (por ejemplo, Rafael Mendes en Sonido y Medios, o Camila Silva en Recepción):** Conserva todas las acciones de miembro y además gestiona participantes de su ministerio, funciones, metas de cobertura, borradores, conflictos, publicación, reemplazos, reportes del ministerio, programación mensual y hojas del mural. Liderar un ministerio no concede permisos de edición sobre otros ministerios.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="es"
+    alt="Barra lateral y pantalla de Turnos del líder de ministerio Rafael Mendes en la Iglesia Esperanza Central mostrando Personas, Cultos, Turnos, Registro de envíos y Reportes sin Configuración de la iglesia ni Webhooks."
+    caption="Qué ve un líder de ministerio (Rafael Mendes liderando Sonido y Medios en la Iglesia Esperanza Central)."
+    annotations={[
+        {
+            number: 1,
+            x: 9,
+            y: 26,
+            label: "Barra lateral de líder de ministerio",
+            description:
+                "Añade Personas, Cultos, Registro de envíos y Reportes, manteniendo ocultos Configuración de la iglesia, Auditoría de la iglesia y Webhooks.",
+        },
+        {
+            number: 2,
+            x: 88,
+            y: 11,
+            label: "Acciones de gestión de turnos",
+            description: "Permite a Rafael generar hojas del mural y publicar los turnos revisados de Sonido y Medios.",
+        },
+    ]}
+/>
+
+4. **Administrador de la iglesia (por ejemplo, Helena Rocha):** Administra una iglesia de principio a fin: configuración de la iglesia, personas, invitaciones, ministerios, nombramiento de líderes, cultos únicos y series semanales, turnos de todos los ministerios, programación general, plazos y recordatorios, aviso de privacidad, gestión de consentimiento, reportes, registro de envíos, auditoría de la iglesia, webhooks y exportación de la iglesia. Cada iglesia conserva siempre al menos un administrador de la iglesia.
+
+<AnnotatedScreenshot
+    screenId="church-admin-services"
+    locale="es"
+    alt="Barra lateral y pantalla de Cultos de la administradora de la iglesia Helena Rocha en la Iglesia Esperanza Central mostrando Configuración de la iglesia, Registro de envíos, Reportes, Auditoría de la iglesia y Webhooks de la iglesia."
+    caption="Qué ve un administrador de la iglesia (Helena Rocha en la Iglesia Esperanza Central)."
+    annotations={[
+        {
+            number: 1,
+            x: 9,
+            y: 43,
+            label: "Enlaces de administración de la iglesia",
+            description:
+                "Añade Configuración de la iglesia, Auditoría de la iglesia y Webhooks de la iglesia, manteniendo separada la administración de la instalación.",
+        },
+        {
+            number: 2,
+            x: 95,
+            y: 28,
+            label: "Planificación de cultos de la iglesia",
+            description: "Permite a Helena crear, editar, cancelar o eliminar cultos para todos los ministerios participantes.",
+        },
+    ]}
+/>
+
+5. **Administrador de la instalación (por ejemplo, Daniel Costa):** Opera la instalación autohospedada de Advenia: crea, importa, desactiva o reactiva iglesias, invita al primer administrador de cada iglesia, configura proveedores de WhatsApp de la instalación, administra usuarios y supervisa operaciones técnicas y respaldos.
+6. **Recuerda que el cargo de iglesia no otorga permisos:** Registrar un **cargo** como "Anciana", "Diaconisa" o "Tesorero" en el vínculo de una persona es solo informativo. Los permisos provienen únicamente de ser líder de ministerio, administrador de la iglesia o administrador de la instalación.
+
+| Rol                             | Alcance                               | Acciones principales                                                                                                                        | Quién lo otorga                                                              |
+| ------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Persona sin acceso              | Una iglesia                           | Incluida en turnos; responde por enlace de respuesta o responsable                                                                          | Registrada por administrador de la iglesia o líder de ministerio             |
+| Miembro con acceso              | Personal + iglesias vinculadas        | Confirma/rechaza asignaciones, indisponibilidad, cambios, traspasos, consentimiento, perfil                                                 | Acepta una invitación de un administrador de la iglesia                      |
+| Líder de ministerio             | Ministerios específicos de la iglesia | Funciones, metas de cobertura, borradores, conflictos, publicación, hojas del mural y reportes del ministerio                               | Administrador de la iglesia u otro líder de ese ministerio                   |
+| Administrador de la iglesia     | Toda una iglesia                      | Configuración de la iglesia, personas, invitaciones, ministerios, cultos, todos los turnos, aviso de privacidad, recordatorios, exportación | Administrador de la instalación (primero) u otro administrador de la iglesia |
+| Administrador de la instalación | Toda la instalación de Advenia        | Hospedaje, actualizaciones, respaldos, ciclo de vida de iglesias, importación, WhatsApp de la instalación                                   | Instalación inicial / administrador de instalación existente                 |
+
+## Resultado observable [#observable-success]
+
+Comprendes de inmediato por qué una opción del menú está visible u oculta en tu pantalla y sabes a quién acudir en tu iglesia si necesitas ajustar un permiso.
+
+## Problemas frecuentes y cómo actuar [#common-problems]
+
+- **Figuro como anciano o diaconisa, pero no puedo editar cultos ni enviar invitaciones:** El **cargo** de iglesia es solo descriptivo. Pide a un **administrador de la iglesia** actual que te nombre administrador de la iglesia o líder de ministerio si esas tareas forman parte de tu servicio.
+- **Lidero Recepción, ¿por qué no puedo editar los turnos de Sonido y Medios?** Los permisos de líder de ministerio aplican estrictamente a los ministerios que lideras. Coordina con el líder de Sonido y Medios (Rafael Mendes) o con un administrador de la iglesia (Helena Rocha).
+- **Soy administrador de la iglesia, pero no puedo crear una segunda iglesia ni configurar WhatsApp de la instalación:** La creación de varias iglesias y la configuración de proveedores de la instalación corresponden al **administrador de la instalación** (Daniel Costa).
+
+## Próximos pasos [#next-steps]
+
+- ¿Necesitas saber a quién escribir cuando surge un problema? Lee [Dónde obtener ayuda](/es/docs/primeros-pasos/donde-obtener-ayuda).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Una misma persona puede liderar dos ministerios al mismo tiempo? [#faq-multiple-ministries]
+
+Sí. Una persona puede liderar más de un ministerio, o ser líder en uno y participante común en otro, tal como Camila Silva lidera Recepción y sirve como miembro en Música en la Iglesia Esperanza Central.
+
+### ¿El último administrador de la iglesia puede quitarse ese rol a sí mismo? [#faq-last-admin]
+
+No. Advenia garantiza que toda iglesia activa mantenga siempre al menos un administrador de la iglesia para evitar quedarse sin nadie autorizado para gestionar personas y configuración.

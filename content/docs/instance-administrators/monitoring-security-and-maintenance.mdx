@@ -1,0 +1,160 @@
+---
+pageId: instance-administrators-monitoring-security
+slug: instance-administrators/monitoring-security-and-maintenance
+title: Monitoring, security, access control, and routine maintenance
+description: Monitor Advenia with health checks, Prometheus metrics, privacy-safe JSON logs, and OpenTelemetry traces; harden access control and run routine maintenance.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Operate a reliable, hardened Advenia **Instance** by configuring liveness and readiness probes, Prometheus metrics, privacy-safe structured logs, optional OpenTelemetry tracing, Instance-level access controls, and routine maintenance checks.
+
+## Prerequisites [#prerequisites]
+
+- A running production Advenia Instance deployed via [Installation](/en/docs/installation).
+- `METRICS_TOKEN` configured if Prometheus or another monitoring agent will read `/api/metrics`. In production, the endpoint answers `401` until you set it.
+- An **Instance administrator** account to review `/users` and `/audit-log`.
+
+## Permissions [#permissions]
+
+Only **Instance administrators** can view or manage Instance-wide **Users** (`/users`), **Audit log** (`/audit-log`), **Churches** (`/churches`), and **WhatsApp settings** (`/churches/whatsapp-settings`). Infrastructure telemetry endpoints (`/api/health`, `/api/health/ready`, `/api/metrics`) are operated at the network/monitoring layer.
+
+## Health checks and graceful shutdown [#health-checks]
+
+Advenia exposes two distinct probe routes so orchestrators and load balancers never confuse a database blip with a dead process:
+
+| Route               | Probe type | Behavior                                                                                                                                                                                                                                                                       | Recommended use                                                                   |
+| ------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `/api/health`       | Liveness   | Always returns `200 {"status":"ok"}` while the Node.js HTTP server is responsive; deliberately checks no external services                                                                                                                                                     | Container liveness check only (do not restart pods just because Postgres is busy) |
+| `/api/health/ready` | Readiness  | Runs `SELECT 1` on PostgreSQL and `HeadBucket` on S3; returns `200 {"status":"ok","checks":{"database":"ok","storage":"ok"}}` when healthy, `503 {"status":"error","checks":{...}}` if a dependency fails, or `503 {"status":"shutting-down"}` once `SIGTERM`/`SIGINT` arrives | Load balancer health check, Kubernetes readiness probe, and external uptime alert |
+
+Because the production Docker image sets `NEXT_MANUAL_SIG_HANDLE=true`, Advenia drains gracefully on `SIGTERM`: readiness flips to `503`, in-flight requests get `SHUTDOWN_DRAIN_SECONDS` (default `5` s), active `pg-boss` jobs get `SHUTDOWN_JOBS_TIMEOUT_SECONDS` (default `20` s), and then connections close cleanly.
+
+## Prometheus metrics and alerting [#metrics]
+
+`GET /api/metrics` exposes Prometheus text-format metrics powered by `@prometheus-io/client`:
+
+- **Authentication:** Set `METRICS_TOKEN` in production. Requests without `Authorization: Bearer <METRICS_TOKEN>` receive `401 Unauthorized`, and so does every request while the token is not set.
+- **Included series:**
+    - Default Node.js process, CPU, event-loop lag, garbage collection, and heap memory metrics (`process_*`, `nodejs_*`).
+    - `http_request_duration_seconds` histogram labeled by `method`, `route`, and `status` with buckets `[0.01, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]`.
+
+**Example Prometheus scrape job:**
+
+```yaml
+scrape_configs:
+    - job_name: advenia
+      scheme: https
+      metrics_path: /api/metrics
+      authorization:
+          type: Bearer
+          credentials_file: /etc/prometheus/secrets/advenia_metrics_token
+      static_configs:
+          - targets: ["advenia.example.org"]
+```
+
+**Recommended alerts:**
+
+1. `/api/health/ready` returns non-200 for more than 1 minute (alert immediately on `database` or `storage` check failure).
+2. 5xx response ratio from `http_request_duration_seconds_count{status=~"5.."}` exceeds 1% over 5 minutes.
+3. p95 request latency (`histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))`) stays above 1.5 s.
+4. PostgreSQL disk usage > 80%, active connections > 80% of `max_connections`, or failed backup job.
+
+## Structured logs, audit log, and OpenTelemetry traces [#logs-and-tracing]
+
+- **Application logs (`pino`):** Emitted as structured JSON to `stdout` with `requestId` on HTTP requests and `job` / `jobId` / `durationMs` on `pg-boss` background jobs. Control verbosity with `LOG_LEVEL` (`info` in production; temporarily `debug` when diagnosing an issue).
+- **Privacy invariant:** Advenia application logs contain **no personal data** (no names, email addresses, phone numbers, birth dates, or personal notes). Configure your reverse proxy and log pipeline to preserve that boundary—do not log request bodies or sensitive query strings.
+- **OpenTelemetry tracing (optional):** Set `OTEL_EXPORTER_OTLP_ENDPOINT` (for example, `http://otel-collector:4318`) and optional `OTEL_SERVICE_NAME` / `OTEL_EXPORTER_OTLP_HEADERS` to export traces over OTLP HTTP to Grafana Tempo, Jaeger, or another collector.
+- **Instance audit log (`/audit-log`):** Records Instance-level administrative events outside any single Church (sign-ins, account changes, Instance administrator role grants/revocations, Church creation, slug changes, imports, and deactivations). Enabled by default (`AUDIT_LOG_ENABLED=true`) and retained for `AUDIT_LOG_RETENTION_DAYS` (default `365` days; `0` keeps indefinitely).
+
+## Security hardening and access control [#access-control]
+
+### Infrastructure and runtime security controls [#security-controls]
+
+Verify these security defaults in production:
+
+- **Secrets management:** Generate `BETTER_AUTH_SECRET` with `openssl rand -base64 32` and store it in a secret manager or `0600`-protected file. Never commit secrets into Docker images.
+- **Invite-only registration:** Set `AUTH_SIGN_UP_ENABLED=false` (and `AUTH_REQUIRE_EMAIL_VERIFICATION=true`) after bootstrapping the first Instance administrator so accounts are created only through Invitations (from `/users` or a Church's **People** screen).
+- **Optional OAuth providers:** Google (`AUTH_GOOGLE_*`), Microsoft (`AUTH_MICROSOFT_*`, `AUTH_MICROSOFT_TENANT_ID`), and GitHub (`AUTH_GITHUB_*`) activate automatically when client ID and secret are set, using callback URL `<BETTER_AUTH_URL>/api/auth/callback/<google|microsoft|github>`. With `AUTH_SIGN_UP_ENABLED=false`, only existing accounts can sign in via OAuth. If you open registration, keep `AUTH_REQUIRE_EMAIL_VERIFICATION=true`: Advenia does not start in production with open registration and OAuth (or `AUTH_ADMIN_EMAILS`) without it.
+- **Runtime CSP & headers:** Advenia emits strict runtime Content Security Policy headers (`default-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`, `upgrade-insecure-requests` on HTTPS).
+- **Rate limiting:** Keep `RATE_LIMIT_ENABLED=true`. Limits are stored atomically in PostgreSQL (`rateLimiterFlexible`), so they hold consistently across multiple replicas (default `100` API requests/minute per key/user/IP, `30` Invitations/hour per inviter, `5` Church import attempts/hour).
+- **SSRF & API inventory protection:** Keep `WEBHOOKS_ALLOW_LOCAL_URLS=false`, `EVOLUTION_ALLOW_LOCAL_URLS=false` (unless EvolutionAPI runs on a trusted private network), `META_ALLOW_LOCAL_URLS=false`, and `API_DOCS_ENABLED=false` in production (disables `/api-docs` and `/api/docs`).
+- **Private S3 bucket:** Block all public read/list policies; every file transfer is authorized and streamed by Advenia.
+
+### Managing Instance-level users and roles (`/users`) [#manage-users]
+
+Open **Users** (`/users`) as an Instance administrator to inspect every login account across the Instance:
+
+1. **Invite a new operator or user:** Click **Invite user**, enter their name and email, and click **Send invite** (they receive an email link to choose a password).
+2. **Grant or revoke Instance administrator access:** Open the **Actions** menu on a user's row and choose **Name Instance administrator** (for example, to appoint a backup operator) or **Remove Instance administrator**. Always keep at least two trusted operators with recovery access—or store emergency credentials in a Church-controlled vault.
+3. **Deactivate or reactivate an account:** Choose **Deactivate** to immediately sign the user out and block all sessions and API keys without erasing historical records; choose **Reactivate** to restore access later.
+
+<AnnotatedScreenshot
+    screenId="instance-admin-users"
+    locale="en"
+    alt="Instance Users screen showing the Invite user button, table of all Instance accounts with Name, Email, Created, Role, Status, and Actions columns."
+    caption="Instance Users screen (/users) where Instance administrators invite operators, grant or revoke Instance administrator privileges, and deactivate compromised accounts."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 11,
+            label: "Invite user",
+            description: "Send an Instance-level Invitation email when AUTH_SIGN_UP_ENABLED=false.",
+        },
+        {
+            number: 2,
+            x: 62,
+            y: 31,
+            label: "Role and Status columns",
+            description: "Distinguish Instance administrators from standard users and verify Active vs. Inactive account status.",
+        },
+        {
+            number: 3,
+            x: 94,
+            y: 26,
+            label: "Account actions",
+            description:
+                "Name or remove Instance administrator access, or deactivate an account to immediately revoke sessions and API keys.",
+        },
+    ]}
+/>
+
+## Routine maintenance and built-in housekeeping [#routine-maintenance]
+
+Advenia runs recurring maintenance automatically inside its `pg-boss` worker (all cron schedules run in **UTC**):
+
+| Job queue                 | Schedule (UTC)                  | What it maintains                                                                                                                                                                                                                                                                                                                   |
+| ------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `notifications.dispatch`  | Every minute                    | Flushes Notifications whose quiet window (`NOTIFICATION_QUIET_WINDOW_SECONDS=600`) has elapsed                                                                                                                                                                                                                                      |
+| `notifications.reminders` | Every minute                    | Dispatches due Service reminders (catches up missed runs for up to 30 minutes)                                                                                                                                                                                                                                                      |
+| `swaps.expire`            | Every 5 minutes (`*/5 * * * *`) | Expires stale open Swap and Handover requests when their Service passes                                                                                                                                                                                                                                                             |
+| `privacy.retention`       | Daily `04:00` (`0 4 * * *`)     | Applies each Church's configured **Retention period** to inactive Links and erases expired personal data                                                                                                                                                                                                                            |
+| `maintenance.cleanup`     | Daily `03:15` (`15 3 * * *`)    | Independently cleans expired idempotency keys, old webhook deliveries (`WEBHOOK_DELIVERY_RETENTION_DAYS=30`), Resend submissions/events, old audit logs (`AUDIT_LOG_RETENTION_DAYS`), stale uploads, orphan profile photos, expired notifications/response links/unavailabilities, and abandoned/expired Church exports and imports |
+
+### Operator maintenance checklist [#maintenance-checklist]
+
+- **Weekly:** Verify off-server PostgreSQL and S3 backup jobs succeeded and check disk space and container restart counts.
+- **Monthly:** Apply Linux OS and Docker security patches, review `/audit-log` and `/users` for stale Instance administrator privileges, and inspect PostgreSQL autovacuum/disk growth.
+- **Quarterly:** Rehearse an [isolated restore](/en/docs/instance-administrators/upgrades-and-backups#isolated-restore) and verify TLS certificate auto-renewal, email deliverability (SPF/DKIM/DMARC), and optional Meta WhatsApp template status.
+
+## Observable success [#observable-success]
+
+Your monitoring and security baseline is verified when:
+
+- `/api/health/ready` is actively monitored and alerts fire on 503 responses.
+- `/api/metrics` rejects unauthenticated requests with `401` and scrapes cleanly with `METRICS_TOKEN`.
+- `AUTH_SIGN_UP_ENABLED=false`, `RATE_LIMIT_ENABLED=true`, `API_DOCS_ENABLED=false`, and all `*_ALLOW_LOCAL_URLS=false` are enforced in production.
+- `pino` logs show daily `maintenance cleanup` entries with zero unhandled task failures.
+
+## Common problems and recovery [#common-problems]
+
+- **Scheduled notifications or daily cleanup stop running:** Check that at least one container runs with `JOBS_WORKER_ENABLED=true` and inspect logs for `"job worker started"` and `pg-boss` errors.
+- **Users report 429 Too Many Requests behind a reverse proxy:** Confirm your reverse proxy sends accurate `X-Forwarded-For` or `X-Real-IP` headers so all users behind the proxy are not bucketed under `127.0.0.1` or `"unknown"`. Then set `TRUSTED_PROXY_HOPS` to the number of proxies that add an address to `X-Forwarded-For` (default `1`). `0` ignores that header and uses only `X-Real-IP`.
+- **Meta WhatsApp shows "Unavailable" across all Churches:** Open `/churches/whatsapp-settings` → **Meta Cloud API** to check for a red incident banner (Meta refused the shared credentials or account) and save updated working credentials to restore availability.
+
+## Next steps [#next-steps]
+
+- Learn how to add more Churches and safely coordinate Church transfers in [Multiple Churches and Church transfers](/en/docs/instance-administrators/multi-church-and-transfers).
+- Review backup and isolated restore rehearsals in [Upgrades, migrations, backups, and disaster recovery](/en/docs/instance-administrators/upgrades-and-backups).

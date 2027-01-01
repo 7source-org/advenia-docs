@@ -1,0 +1,85 @@
+---
+pageId: troubleshooting-missing-schedules-names
+slug: solucao-de-problemas/escalas-e-nomes-ausentes
+title: Escalas, escalações ou nomes estão ausentes
+description: Recuperação orientada por sintoma quando sua escalação de sábado não aparece, um ministério falta na Escala geral ou um nome sai em branco no PDF do mural ou em um Relatório.
+release: "0.1.0"
+sourceHash: "90b7d7ba4005"
+---
+
+## Sintoma 1: Minha escalação de sábado não aparece em Início nem em Escalas [#missing-assignment]
+
+### Causas prováveis [#missing-assignment-causes]
+
+- **Igreja errada selecionada:** Você serve em mais de uma igreja na instalação e está com a outra igreja aberta.
+- **Mês ou data errados:** Você está olhando outro mês em **Escalas**, ou o culto já terminou (escalações passadas vão para **Histórico**).
+- **A escala ainda está em Rascunho privado:** O **líder de ministério** ainda está montando o rascunho e não clicou em **Publicar escala**.
+- **Você recusou, foi substituído ou concluiu uma troca/repasse:** Após recusa ou repasse aceito, a escalação sai de **Suas próximas escalações**.
+- **Cadastro duplicado sem login:** Você foi escalado em um cadastro antigo sem login em vez do cadastro vinculado ao seu login.
+
+### Passo a passo de recuperação [#missing-assignment-recovery]
+
+1. Confira o nome da igreja no topo da barra lateral esquerda e verifique se é sua igreja (por exemplo, **Igreja Esperança Central**).
+2. Abra **Escalas**, confirme o mês exibido (`Janeiro de 2027`) e limpe qualquer filtro de **Ministério** escolhendo **Todos os ministérios → Filtrar**.
+3. Clique no **nome do culto** (por exemplo, **Culto Divino**) para abrir a **Escala geral** e veja se o seu ministério aparece em **Estes ministérios ainda não publicaram**.
+4. Confira **Sua conta → Histórico** se a data do culto já passou, ou **Trocas e repasses** se concluiu recentemente uma troca ou repasse.
+
+### Como confirmar que deu certo [#missing-assignment-confirm]
+
+O culto de sábado aparece em **Início → Suas próximas escalações** e dentro do cartão do seu ministério em **Escalas** com sua função e situação (**Confirmada** ou **Aguarda resposta**).
+
+### Quem procurar se o problema continuar [#missing-assignment-contact]
+
+- Peça ao seu **líder de ministério** (**Rafael Mendes** em **Som e Mídia**, **Camila Silva** em **Recepção**) para confirmar se a escala está **Publicada** e se o seu nome consta na data correta.
+- Se o líder vir seu nome duplicado em **Pessoas** (um com **Tem acesso** e outro sem), peça ao **administrador da igreja** (**Helena Rocha**) para resolver a duplicidade.
+
+---
+
+## Sintoma 2: Um nome saiu em branco no PDF do mural ou faltou em um Relatório [#missing-name-pdf-report]
+
+### Causas prováveis [#missing-name-pdf-report-causes]
+
+- **Aguardando consentimento (quando Solicitar consentimento está ativado):** Nas **folhas do mural** em PDF (Escala do mês e Escala geral), o Advenia imprime intencionalmente uma **linha em branco** para quem aguarda um consentimento exigido pela igreja (por exemplo, **Mateus Souza** antes de sua responsável **Carla Souza** consentir), evitando expor o nome no mural sem concordância.
+- **Convidados desmarcados nos filtros do relatório:** Em **Relatórios**, a opção **Incluir convidados** está desmarcada, ocultando convidados como **Pr. Marcos Oliveira**.
+- **Filtro de ministério ou período:** Um **líder de ministério** só vê relatórios dos ministérios que lidera, e um **Período** fora da data do culto omite essas escalações.
+- **Pessoa removida:** Se os dados de alguém foram apagados definitivamente (**Remover dados**), escalas e relatórios passados mostram **Pessoa removida** na tela, e as **folhas do mural** impressas exibem uma **linha em branco**.
+
+### Passo a passo de recuperação [#missing-name-pdf-report-recovery]
+
+1. Confira **Pessoas → Consentimento pendente** (como administrador da igreja) para verificar se a pessoa (ou seu responsável) já está com **Concedido**. Se estiver pendente, envie ou reenvie o **pedido de consentimento** e aguarde a resposta antes de baixar novamente o PDF.
+2. Em **Relatórios**, verifique se o **Período** cobre a data do culto, selecione **Todos os ministérios** (ou o ministério desejado), marque **Incluir convidados** quando aplicável e clique em **Ver relatório**.
+3. Confirme se a escala está **Publicada** — relatórios e folhas do mural nunca incluem **rascunhos** privados.
+
+### Como confirmar que deu certo [#missing-name-pdf-report-confirm]
+
+Depois que o consentimento aparece como **Concedido** (ou os filtros são corrigidos), baixar novamente o PDF ou clicar em **Ver relatório** exibe o nome completo na função esperada.
+
+### Quem procurar se o problema continuar [#missing-name-pdf-report-contact]
+
+- Procure o **administrador da igreja** (**Helena Rocha**) para conferir a situação do consentimento em **Pessoas → [Pessoa] → Privacidade** ou consultar relatórios de todos os ministérios.
+
+---
+
+## Sintoma 3: Um ministério ou culto não aparece em Escalas ou na Escala geral [#missing-ministry-unified]
+
+### Causas prováveis [#missing-ministry-unified-causes]
+
+- **Ainda não publicado:** A Escala geral e os PDFs do mural só mostram escalas **publicadas**; ministérios pendentes aparecem em **Estes ministérios ainda não publicaram**.
+- **Ministério fora do planejamento do culto:** O administrador da igreja criou o culto sem adicionar esse ministério em **Ministérios e funções**.
+- **Série semanal pausada:** Uma série **Pausada** oculta as ocorrências futuras até a **Data de retomada** ou clique manual em **Retomar**.
+- **Culto cancelado e reaberto:** Reabrir um culto cancelado recupera suas escalas como **rascunhos privados** que precisam ser publicados novamente.
+
+### Passo a passo de recuperação [#missing-ministry-unified-recovery]
+
+1. Abra a **Escala geral** do culto em **Escalas** e confira o aviso no rodapé (**Estes ministérios ainda não publicaram**).
+2. Se o ministério constar como não publicado, peça ao **líder de ministério** que abra o rascunho e clique em **Publicar escala**.
+3. Se o ministério não aparecer no culto (ou se o próprio culto não aparecer no mês), peça ao **administrador da igreja** (**Helena Rocha**) que abra **Cultos**, verifique se a série semanal está **Pausada** e edite o culto para incluir o ministério em **Ministérios e funções**.
+
+### Como confirmar que deu certo [#missing-ministry-unified-confirm]
+
+O culto aparece em **Cultos do mês**, o ministério mostra **Publicada** sob aquele culto em **Escalas** e seu cartão aparece lado a lado na **Escala geral** e no PDF baixado.
+
+### Quem procurar se o problema continuar [#missing-ministry-unified-contact]
+
+- Peça ao **líder de ministério** para publicar eventuais rascunhos pendentes.
+- Peça ao **administrador da igreja** (**Helena Rocha**) para incluir ministérios ausentes no planejamento do culto ou retomar uma **série semanal** pausada.

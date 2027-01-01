@@ -1,0 +1,85 @@
+---
+pageId: troubleshooting-missing-schedules-names
+slug: solucion-de-problemas/turnos-y-nombres-ausentes
+title: Faltan turnos, asignaciones o nombres
+description: Recuperación orientada por síntoma cuando tu asignación del sábado no aparece, falta un ministerio en el Turno general o un nombre sale en blanco en el PDF del tablero o en un Reporte.
+release: "0.1.0"
+sourceHash: "90b7d7ba4005"
+---
+
+## Síntoma 1: Mi asignación del sábado no aparece en Inicio ni en Turnos [#missing-assignment]
+
+### Causas probables [#missing-assignment-causes]
+
+- **Iglesia equivocada seleccionada:** Sirves en más de una iglesia dentro de la instalación y tienes abierta la otra iglesia.
+- **Mes o fecha incorrectos:** Estás mirando otro mes en **Turnos**, o el culto ya terminó (las asignaciones pasadas pasan a **Historial**).
+- **El turno sigue en Borrador privado:** Tu **líder de ministerio** todavía está armando el borrador y aún no seleccionó **Publicar turno**.
+- **Rechazaste, te reemplazaron o se completó un cambio/traspaso:** Tras un rechazo o traspaso aceptado, la asignación sale de **Tus próximas asignaciones**.
+- **Ficha duplicada sin acceso:** Te asignaron en un registro antiguo sin acceso en lugar de tu registro unido a tu cuenta de acceso.
+
+### Recuperación paso a paso [#missing-assignment-recovery]
+
+1. Revisa el nombre de la iglesia arriba en la barra lateral izquierda y confirma que es tu iglesia (por ejemplo, **Iglesia Esperanza Central**).
+2. Abre **Turnos**, verifica el mes mostrado (`Enero de 2027`) y quita cualquier filtro de **Ministerio** eligiendo **Todos los ministerios → Filtrar**.
+3. Haz clic en el **nombre del culto** (por ejemplo, **Culto Divino**) para abrir el **Turno general** y ver si tu ministerio figura en **Estos ministerios aún no publicaron**.
+4. Revisa **Tu cuenta → Historial** si la fecha ya pasó, o **Cambios y traspasos** si completaste un cambio o traspaso recientemente.
+
+### Cómo confirmar que funcionó [#missing-assignment-confirm]
+
+El culto del sábado aparece en **Inicio → Tus próximas asignaciones** y dentro de la tarjeta de tu ministerio en **Turnos** con tu función exacta y estado (**Confirmada** o **Espera respuesta**).
+
+### A quién contactar si el problema persiste [#missing-assignment-contact]
+
+- Pide a tu **líder de ministerio** (**Rafael Mendes** en **Sonido y Medios**, **Camila Silva** en **Recepción**) que confirme que el turno esté **Publicado** y que tu nombre figure en la fecha correcta.
+- Si el líder ve tu nombre duplicado en **Personas** (uno con **Tiene acceso** y otro sin acceso), pide a tu **administrador de la iglesia** (**Helena Rocha**) que resuelva el duplicado.
+
+---
+
+## Síntoma 2: Un nombre sale en blanco en el PDF del tablero o falta en un Reporte [#missing-name-pdf-report]
+
+### Causas probables [#missing-name-pdf-report-causes]
+
+- **En espera de consentimiento (cuando Solicitar consentimiento está activado):** En las **hojas del tablero de avisos** en PDF (Turno del mes y Turno general), Advenia imprime intencionalmente una **línea en blanco** para quien espera un consentimiento requerido por la iglesia (por ejemplo, **Mateus Souza** antes de que su responsable **Carla Souza** consienta) para no publicar su nombre sin autorización.
+- **Invitados excluidos en filtros del reporte:** En **Reportes**, la opción **Incluir invitados** está desmarcada y oculta a invitados como **Pr. Marcos Oliveira**.
+- **Alcance de ministerio o período:** Un **líder de ministerio** solo ve reportes de los ministerios que lidera, y un **Período** que no incluye la fecha del culto omite esas asignaciones.
+- **Persona eliminada:** Si los datos de alguien se borraron definitivamente (**Eliminar datos**), los turnos y reportes pasados muestran **Persona eliminada** en pantalla, y las **hojas del tablero de avisos** impresas muestran una **línea en blanco**.
+
+### Recuperación paso a paso [#missing-name-pdf-report-recovery]
+
+1. Revisa **Personas → Consentimiento pendiente** (como administrador de la iglesia) para comprobar si la persona (o su responsable) ya figura como **Otorgado**. Si sigue pendiente, envía o reenvía la **solicitud de consentimiento** y espera su respuesta antes de volver a descargar el PDF.
+2. En **Reportes**, verifica que **Período** incluya la fecha del culto, selecciona **Todos los ministerios** (o el ministerio correspondiente), marca **Incluir invitados** si aplica y haz clic en **Ver reporte**.
+3. Confirma que el turno esté **Publicado**: los reportes y las hojas del tablero nunca incluyen **borradores** privados.
+
+### Cómo confirmar que funcionó [#missing-name-pdf-report-confirm]
+
+Cuando el consentimiento figura como **Otorgado** (o los filtros se corrigen), al volver a descargar el PDF o hacer clic en **Ver reporte** aparece el nombre completo en la función esperada.
+
+### A quién contactar si el problema persiste [#missing-name-pdf-report-contact]
+
+- Contacta a tu **administrador de la iglesia** (**Helena Rocha**) para verificar el estado del consentimiento en **Personas → [Persona] → Privacidad** o consultar reportes de todos los ministerios.
+
+---
+
+## Síntoma 3: Falta un ministerio o culto en Turnos o en el Turno general [#missing-ministry-unified]
+
+### Causas probables [#missing-ministry-unified-causes]
+
+- **Aún no publicado:** El Turno general y los PDF del tablero solo muestran turnos **publicados**; los pendientes aparecen en **Estos ministerios aún no publicaron**.
+- **Ministerio no incluido en el plan del culto:** El administrador de la iglesia creó el culto sin agregar ese ministerio en **Ministerios y funciones**.
+- **Serie semanal pausada:** Una serie **Pausada** oculta las fechas futuras hasta su **Fecha de reanudación** o hasta hacer clic manualmente en **Reanudar**.
+- **Culto cancelado y reabierto:** Reabrir un culto cancelado devuelve sus turnos como **borradores privados** que deben volver a publicarse.
+
+### Recuperación paso a paso [#missing-ministry-unified-recovery]
+
+1. Abre el **Turno general** del culto desde **Turnos** y revisa el aviso inferior (**Estos ministerios aún no publicaron**).
+2. Si el ministerio aparece como no publicado, pide a su **líder de ministerio** que abra el borrador y seleccione **Publicar turno**.
+3. Si el ministerio falta por completo del culto (o el culto falta del mes), pide a tu **administrador de la iglesia** (**Helena Rocha**) que abra **Cultos**, verifique si la serie semanal está **Pausada** y edite el culto para agregar el ministerio en **Ministerios y funciones**.
+
+### Cómo confirmar que funcionó [#missing-ministry-unified-confirm]
+
+El culto aparece en **Cultos del mes**, el ministerio muestra **Publicado** bajo ese culto en **Turnos** y su tarjeta aparece lado a lado en el **Turno general** y en el PDF descargado.
+
+### A quién contactar si el problema persiste [#missing-ministry-unified-contact]
+
+- Pide al **líder de ministerio** que publique cualquier borrador pendiente.
+- Pide a tu **administrador de la iglesia** (**Helena Rocha**) que agregue los ministerios faltantes al plan del culto o reanude una **serie semanal** pausada.

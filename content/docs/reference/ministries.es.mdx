@@ -1,0 +1,49 @@
+---
+pageId: reference-ministries
+slug: referencia/ministerios-lideres-y-posiciones
+title: Ministerios, líderes y posiciones
+description: Crea y organiza ministerios, líderes de ministerio, participantes, posiciones y el catálogo predeterminado de ministerios.
+release: "0.1.0"
+sourceHash: "29b0ec4a634c"
+---
+
+## Resumen [#overview]
+
+Gestiona los ministerios de la iglesia, nombra o quita líderes de ministerio, organiza quién sirve en cada ministerio y configura posiciones explícitas.
+
+## Autenticación y permisos [#authentication]
+
+Leer ministerios requiere `church:ministries`. Crear o eliminar ministerios requiere `church:manage-ministries` (administradores de la iglesia); gestionar participantes y posiciones está disponible para administradores de la iglesia y líderes de ese ministerio.
+
+## Operaciones [#operations]
+
+- `GET /api/v1/churches/{id}/ministries`
+- `POST /api/v1/churches/{id}/ministries`
+- `GET /api/v1/churches/{id}/ministries/{ministryId}`
+- `PATCH /api/v1/churches/{id}/ministries/{ministryId}`
+- `DELETE /api/v1/churches/{id}/ministries/{ministryId}`
+- `GET /api/v1/churches/{id}/ministries/{ministryId}/leader-candidates`
+- `POST /api/v1/churches/{id}/ministries/{ministryId}/leader-candidates/search`
+- `GET /api/v1/churches/{id}/ministries/{ministryId}/leaders`
+- `POST /api/v1/churches/{id}/ministries/{ministryId}/leaders`
+- `DELETE /api/v1/churches/{id}/ministries/{ministryId}/leaders/{personId}`
+- `GET /api/v1/churches/{id}/ministries/{ministryId}/people`
+- `POST /api/v1/churches/{id}/ministries/{ministryId}/people`
+- `GET /api/v1/churches/{id}/ministries/{ministryId}/people-candidates`
+- `POST /api/v1/churches/{id}/ministries/{ministryId}/people-candidates/search`
+- `PATCH /api/v1/churches/{id}/ministries/{ministryId}/people/{personId}`
+- `DELETE /api/v1/churches/{id}/ministries/{ministryId}/people/{personId}`
+- `POST /api/v1/churches/{id}/ministries/{ministryId}/people/search`
+- `GET /api/v1/churches/{id}/ministries/{ministryId}/positions`
+- `POST /api/v1/churches/{id}/ministries/{ministryId}/positions`
+- `GET /api/v1/churches/{id}/ministries/{ministryId}/positions/{positionId}`
+- `PATCH /api/v1/churches/{id}/ministries/{ministryId}/positions/{positionId}`
+- `POST /api/v1/churches/{id}/ministries/{ministryId}/positions/{positionId}/archive`
+- `GET /api/v1/churches/{id}/ministry-catalog`
+- `POST /api/v1/churches/{id}/ministry-catalog`
+
+<ApiReferenceGroup tag="Ministries" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

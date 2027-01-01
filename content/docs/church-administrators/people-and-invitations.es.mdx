@@ -1,0 +1,144 @@
+---
+pageId: church-administrators-people-and-invitations
+slug: administradores-de-iglesia/personas-e-invitaciones
+title: Registrar personas, enviar invitaciones y gestionar accesos
+description: Registra personas con o sin inicio de sesión (incluidos menores con responsables e invitados), envía o gestiona invitaciones, otorga acceso de administrador de la iglesia y desactiva o elimina vínculos con seguridad.
+release: "0.1.0"
+sourceHash: "49582c3d47a1"
+---
+
+## Objetivo [#goal]
+
+Construir y mantener el directorio de **Personas** de tu iglesia: registrar adultos, menores con **responsable** e **invitados** visitantes, enviar **invitaciones** a quienes necesitan **acceso**, otorgar o quitar el rol de **administrador de la iglesia** y desactivar o eliminar con seguridad a quienes dejan de participar.
+
+## Prerrequisitos [#prerequisites]
+
+- Iniciaste sesión como **administrador de la iglesia** (como **Helena Rocha** en la **Iglesia Esperanza Central**).
+- Tienes el nombre completo y al menos un medio de contacto (teléfono o correo) de cada persona, o el nombre y teléfono o correo del **responsable** si se trata de un menor de edad.
+
+## Permisos [#permissions]
+
+Los **administradores de la iglesia** pueden registrar a cualquier persona en la iglesia, ver y editar los datos que la iglesia guarda (cargo, notas privadas, marca de invitado, responsable, ministerios), enviar/reenviar/cancelar invitaciones, nombrar o quitar otros administradores de la iglesia (siempre queda al menos uno), desactivar/reactivar vínculos y borrar definitivamente los datos de una persona (**Eliminar datos**).
+
+Ten en cuenta una regla importante de titularidad: **cuando una persona acepta una invitación y tiene acceso, ella misma mantiene su nombre, correo y foto** en toda la instalación. En su ficha verás _El nombre, el correo y la foto son de la propia persona, que tiene acceso a Advenia._ Tú sigues administrando lo que la iglesia guarda en su **vínculo** (cargo, notas, ministerios, recordatorios, responsable y situación).
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Registra una persona (con o sin acceso) [#register-person]
+
+No todas las personas que sirven necesitan iniciar sesión: quienes no tienen acceso pueden ser asignados normalmente y confirmar o rechazar sus asignaciones mediante el **enlace de respuesta** por correo o WhatsApp.
+
+1. Selecciona **Personas** en la barra lateral izquierda y haz clic en **Registrar persona** en la esquina superior derecha.
+2. Completa **Nombre completo** y al menos un contacto: **Teléfono (WhatsApp)** (empieza con el país de la iglesia; para otro país, escribe `+` y el código) o **Correo**.
+3. Completa los campos opcionales según la persona:
+    - **Nacimiento (opcional):** Útil para el registro interno de los ministerios.
+    - **Invitado de otra iglesia o lugar:** Márcalo para predicadores o músicos visitantes (por ejemplo, **Pr. Marcos Oliveira** en **Predicación**) e indica opcionalmente **De dónde viene**.
+    - **Cargo en la iglesia (opcional):** Registra un cargo informativo como _Anciana_, _Diaconisa_ o _Tesorero_.
+    - **Menor de edad:** Márcalo para niños o adolescentes (por ejemplo, **Mateus Souza** en **Recepción**) e ingresa **Nombre del responsable** y al menos **Teléfono del responsable** o **Correo del responsable** (por ejemplo, **Carla Souza**, `carla.souza@example.org`). El responsable gestiona el consentimiento y recibe copia de las notificaciones.
+    - **Sirve en (opcional):** Agrega a la persona a uno o varios ministerios desde el inicio.
+    - **Notas (opcional):** Notas administrativas visibles solo para los administradores de la iglesia y la propia persona (nunca para el administrador de la instalación).
+    - **Invitar a Advenia:** Márcalo si ya ingresaste un correo y quieres enviar la invitación de acceso inmediatamente al registrar.
+4. Selecciona **Registrar**.
+    - Si una familia comparte el mismo WhatsApp, Advenia pregunta _Ya con este teléfono: [nombres]. ¿Una familia que comparte el WhatsApp?_ — confirma con **Registrar de todos modos** si es intencional.
+
+<AnnotatedScreenshot
+    screenId="church-admin-people"
+    locale="es"
+    alt="Directorio de Personas de Helena Rocha en la Iglesia Esperanza Central mostrando el botón Registrar persona, búsqueda, filtros (Activos, Invitados, Invitación de login, Sin ministerio, Inactivos, Consentimiento pendiente, Eliminación programada), filtro de ministerio y miembros con etiquetas de situación."
+    caption="Directorio de Personas en la Iglesia Esperanza Central con búsqueda, filtros de estado, filtro por ministerio y etiquetas de acceso, rol, invitado y consentimiento."
+    annotations={[
+        {
+            number: 1,
+            x: 93,
+            y: 11,
+            label: "Registrar persona",
+            description:
+                "Abre el formulario para registrar adultos, menores con responsable o invitados, con opción de enviar la invitación de inmediato.",
+        },
+        {
+            number: 2,
+            x: 42,
+            y: 26,
+            label: "Búsqueda y filtros de estado",
+            description:
+                "Filtra por Activos, Invitados, Invitación de login, Sin ministerio, Inactivos, Consentimiento pendiente, Eliminación programada o Ministerio.",
+        },
+        {
+            number: 3,
+            x: 84,
+            y: 48,
+            label: "Etiquetas de rol, acceso y consentimiento",
+            description:
+                "Muestra de un vistazo quién tiene acceso, quién es Administrador de la Iglesia o Invitado y el estado del consentimiento.",
+        },
+        {
+            number: 4,
+            x: 26,
+            y: 59,
+            label: "Abrir los detalles de cualquier persona",
+            description:
+                "Haz clic en una fila (como Mateus Souza o Pr. Marcos Oliveira) para gestionar Datos, Ministerios, Indisponibilidad, Privacidad y Acceso.",
+        },
+    ]}
+/>
+
+### 2. Envía, reenvía o cancela una invitación [#manage-invitations]
+
+1. En **Personas**, selecciona el nombre de la persona para abrir su ficha y entra en la pestaña **Acceso**.
+2. Si aún no tiene acceso, selecciona **Invitar a Advenia**.
+    - Para otorgarle permisos administrativos al aceptar, marca **Como administrador de la Iglesia, aplicado cuando acepte**.
+    - Advenia envía un correo con el nombre de la iglesia y el tuyo; nada cambia hasta que acepte, y puede rechazarla.
+3. Da seguimiento con el filtro **Invitación de login** en **Personas** (`Pendiente`, `Aún no enviada`, `Vencida` o `Rechazada`):
+    - **Reenviar invitación:** Envía un nuevo enlace por correo (el anterior deja de funcionar de inmediato).
+    - **Cancelar invitación:** Invalida el enlace; podrás volver a invitarla más adelante.
+    - **Después de importar una iglesia:** Quienes tenían acceso en la instalación anterior aparecen como **Invitación no enviada**. Usa **Invitar a todos los que tenían acceso** en **Personas** (una vez por hora; enlaces válidos por 7 días) o **Enviar invitación** en cada ficha.
+
+### 3. Gestiona el acceso de administrador de la iglesia [#manage-administrators]
+
+1. Abre la ficha de la persona en **Personas** y ve a la pestaña **Acceso**.
+2. Si ya tiene **acceso** activo en tu iglesia, selecciona **Hacer administrador de la Iglesia** (o **Quitar administrador de la Iglesia** para volver al acceso normal). Lee la pregunta con el nombre de la persona y confirma.
+3. Recuerda: una iglesia **siempre debe conservar al menos un administrador de la iglesia activo**; Advenia impide quitar al último.
+
+### 4. Desactiva, reactiva o elimina datos definitivamente [#deactivate-or-remove]
+
+Elige con cuidado entre **Desactivar** (reversible) y **Eliminar datos** (definitivo):
+
+- **Desactivar (recomendado cuando alguien se muda o pausa su servicio):**
+    1. Abre **Personas → [Persona] → Privacidad** y selecciona **Desactivar**.
+    2. Confirma **¿Desactivar a [Nombre]?**. Deja de ser programada y terminan su rol de administrador de la iglesia y sus liderazgos de ministerios. Su ficha, historial y ministerios en los que sirve se conservan.
+    3. Para traerla de vuelta después, cambia el filtro en **Personas** a **Inactivos**, abre la pestaña **Privacidad** de su ficha y selecciona **Reactivar** (y vuelve a asignar roles o liderazgos si corresponde).
+- **Eliminar datos (borrado definitivo — úsalo cuando alguien pida ser olvidado):**
+    1. Abre **Personas → [Persona] → Privacidad** y selecciona **Eliminar datos**.
+    2. Revisa qué se borra (su registro en esta iglesia, ministerios, rol e invitación pendiente; si tiene acceso, su cuenta y sus otras iglesias siguen intactas) y qué permanece (los turnos pasados muestran **Persona eliminada** y la auditoría queda sin datos personales).
+    3. Escribe el nombre exacto de la persona y selecciona **Eliminar para siempre**. Esta acción no se puede deshacer.
+
+## Cómo confirmar que funcionó [#observable-success]
+
+- Al registrar aparece **Se registró a [Nombre]** (o **[Nombre] fue registrado e invitado**) y la persona aparece en la lista **Activos** de **Personas**.
+- Al enviar una invitación aparece **Invitación enviada a [correo]** y la etiqueta **Invitación pendiente** hasta que acepte (entonces cambia a **Tiene acceso**).
+- Al nombrar un administrador de la iglesia aparece **[Nombre] ahora es administrador(a) de la Iglesia** con la etiqueta azul **Administrador de la Iglesia**.
+
+## Problemas comunes y solución [#common-problems]
+
+- **"Otra persona cambió esto antes de que guardaras":** Otro administrador guardó la misma ficha primero. Lo que escribiste sigue en la página. Copia lo que necesites, selecciona **Cargar la versión actual** y vuelve a hacer el cambio.
+- **Aparece "¿Descartar los cambios?" al cerrar una ventana:** Hay texto sin guardar. Selecciona **Seguir editando** para volver y guardar, o **Descartar** para abandonarlo.
+- **"[Nombre] (inactivo) ya usa este correo en esta Iglesia":** No crees un registro duplicado. Haz clic en **Abrir [Nombre]** (o usa el filtro **Inactivos** en **Personas**), entra a **Privacidad** y selecciona **Reactivar**.
+- **No puedo hacer clic en "Invitar a Advenia":** Verifica los dos requisitos indicados en **Acceso**: la persona debe tener un **Correo** registrado (`Registra un correo`) y estar **Activa** (`Reactiva a esta persona para invitarla`).
+- **Edité el correo de alguien con invitación pendiente y su enlace dejó de funcionar:** Cambiar o borrar el correo cancela automáticamente la invitación pendiente por seguridad. Abre **Acceso** y envía una nueva invitación al correo corregido.
+- **No puedo editar el nombre o el correo de un miembro:** Cuando alguien tiene **acceso**, solo esa persona puede cambiar su nombre, correo o foto en su **Configuración** personal (para que una iglesia no sobrescriba la identidad usada en otra iglesia). Pídele actualizarlo en [Perfil, preferencias y notificaciones](/es/docs/miembros/perfil-preferencias-y-notificaciones).
+
+## Próximos pasos [#next-steps]
+
+- Organiza los equipos de tu iglesia y nombra líderes en [Crear ministerios y nombrar líderes de ministerio](/es/docs/administradores-de-iglesia/ministerios-y-lideres).
+- Configura el consentimiento y el aviso de privacidad antes de imprimir o generar reportes en [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion).
+- ¿Ayudando a alguien que no encuentra su correo de invitación? Consulta [No puedo iniciar sesión, olvidé la contraseña o falta la invitación](/es/docs/solucion-de-problemas/acceso-contrasena-e-invitaciones).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Puedo programar a alguien que no quiere crear acceso en Advenia? [#faq-no-login]
+
+Sí. Registrar a la persona con teléfono o correo basta para agregarla a ministerios y turnos. Recibirá notificaciones con un **enlace de respuesta** para confirmar o rechazar sin crear acceso (como **Pr. Marcos Oliveira** en **Predicación**).
+
+### ¿Qué pasa si desactivo a alguien que ya está asignado el próximo sábado? [#faq-deactivate-scheduled]
+
+Deja de estar disponible para futuros turnos y pierde de inmediato su rol de administrador de la iglesia o liderazgo de ministerio. Revisa los próximos turnos publicados de sus ministerios para que el líder cubra su lugar si ya no servirá.

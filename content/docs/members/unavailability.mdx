@@ -1,0 +1,110 @@
+---
+pageId: members-unavailability
+slug: members/unavailability
+title: Recording vacation and Unavailability
+description: Declare single days, vacation date ranges, or recurring weekly commitments so Ministry leaders see when you cannot serve before scheduling you, and handle already-published Assignments cleanly.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Record vacation dates, travel, or recurring weekly commitments (such as **Lucas Ferreira** recording his family trip out of town or **Beatriz Lima** recording her Wednesday evening classes) so every Ministry leader sees when you cannot serve while building Schedules.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in to your Church's Advenia Instance on a desktop web browser.
+
+## Permissions [#permissions]
+
+You can declare, edit, and delete your own Unavailabilities at any time. Unavailabilities you declare apply across **every** Church where you serve on this Instance (**Holds in all your Churches**), and only you can edit or delete them. If a **Ministry leader** or **Church administrator** recorded a Church-specific Unavailability on your behalf (tagged **Recorded by [Church]**), it applies only in that Church, and you can still edit or delete it from your **Settings**.
+
+## Step-by-step instructions [#steps]
+
+### 1. Open "When I can't serve" in Settings [#open-unavailability]
+
+1. Select the **User menu** in the bottom-left corner and choose **Settings**.
+2. Scroll just below the **Profile** card to **When I can't serve**.
+3. Select **+ Add** to open the **When can't you serve?** dialog.
+
+<AnnotatedScreenshot
+    screenId="member-settings"
+    locale="en"
+    alt="Lucas Ferreira's Settings page showing the When I can't serve section at the bottom with the + Add button, his Saturday January 9 All day family trip entry, and Edit and Delete buttons."
+    caption="The When I can't serve section inside Settings showing Lucas Ferreira's recorded family-trip Unavailability."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 84,
+            label: "+ Add button",
+            description: "Opens the form to declare a single day, a vacation date range, or a recurring weekly commitment.",
+        },
+        {
+            number: 2,
+            x: 52,
+            y: 91,
+            label: "Recorded Unavailability and scope",
+            description: "Shows the date or weekly rule, hours (All day or time range), scope badge, and optional reason.",
+        },
+        {
+            number: 3,
+            x: 91,
+            y: 93,
+            label: "Edit and Delete controls",
+            description: "Update dates or remove an Unavailability whenever your plans change.",
+        },
+    ]}
+/>
+
+### 2. Record a single day or vacation date range (Lucas's family trip) [#date-range]
+
+1. Under **Repeats**, leave **Dates** selected.
+2. Enter the **First day** of your absence.
+3. For a multi-day trip or vacation, enter the **Last day (optional)**. For a single day (such as one Saturday), leave **Last day (optional)** empty.
+4. Leave **All day** checked if you cannot serve at any hour on those dates, or uncheck **All day** and enter **From** and **Until** times.
+5. Optionally enter a short **Reason (optional)** (for example, **Family trip out of town** or simply **Personal reason**). Advenia tells you right below the field which Churches' leaders and administrators will see the reason.
+6. Select **Save**.
+
+### 3. Record a recurring weekly commitment (Beatriz's Wednesday classes) [#recurring-weekly]
+
+1. Select **+ Add** in **When I can't serve**.
+2. Under **Repeats**, select **Every week**.
+3. Choose the **Day of the week** (for example, **Wednesday** for Beatriz Lima's evening classes).
+4. Optionally set **Until (optional)** if the commitment ends on a known date (such as the end of a semester), or leave it empty so it stays active until you delete it.
+5. Choose **All day** or uncheck it and specify **From** and **Until** hours (for example, evening hours only).
+6. Add an optional **Reason (optional)** (such as **Wednesday evening classes**) and select **Save**.
+
+### 4. Handle overlapping published Assignments immediately [#overlapping-assignments]
+
+1. If you already have published Assignments during the time you just blocked, Advenia immediately opens **You are scheduled at these times** after saving.
+2. Review each listed Service (showing Church, Ministry, Position, and whether it is **Awaiting your answer** or **Confirmed**).
+3. Leave checked the Assignments you can no longer serve and select **Decline [N]** so leaders are alerted right away—or untick any Assignment you will still keep (or select **Keep all** if you plan to arrange a Swap or Handover first).
+    - If you choose **Keep all**, Advenia still displays a **You are unavailable then** warning on that Assignment and notifies leaders so nobody is caught off guard.
+
+## Observable success [#observable-success]
+
+- Advenia displays **Unavailability saved**, and the new entry appears immediately under **When I can't serve** with its dates or weekly schedule, hours, and scope badge.
+- Past date-based Unavailabilities disappear automatically once they have passed, keeping your list clean.
+- When a Ministry leader builds a Schedule for those dates, Advenia flags you as **Unavailable** before they add you.
+
+## Common problems and recovery [#common-problems]
+
+- **You were still scheduled during a date you marked unavailable:** Unavailability warns Ministry leaders without hard-blocking assignment—or the Schedule may have been published before you declared the absence. Check your Assignment on **Home**, see whether you can trade or pass it in [Swap or hand over an Assignment](/en/docs/members/swap-schedule), or **Decline** it and notify your Ministry leader.
+- **You only want to block one Church, not all Churches you serve in:** Self-declared Unavailability always applies to every Church on your Login because you cannot be in two places at once. If a commitment affects only one specific Church, ask that Church's **Ministry leader** or **Church administrator** to record a Church-scoped Unavailability on your profile (which shows **Recorded by [Church]**).
+- **Your plans changed and you can serve again:** Open **Settings → When I can't serve**, select **Edit** to shorten the dates or **Delete** and confirm **Delete this Unavailability?**. Removing an Unavailability does not automatically put you back onto a Schedule—tell your Ministry leader if you are available again.
+- **You do not have a Login (or are managing a minor without a Login):** Ask your **Ministry leader** or **Church administrator** (Helena Rocha) to record your Unavailability directly on your Church record.
+
+## Next steps [#next-steps]
+
+- Already scheduled on a date you cannot make? Learn how to trade or transfer it in [Swap or hand over an Assignment](/en/docs/members/swap-schedule).
+- Review your upcoming Sabbath Assignments in [View your schedule and respond to Assignments](/en/docs/members/view-schedule).
+
+## Frequently asked questions [#faq]
+
+### Do I have to explain why I am unavailable? [#faq-reason-optional]
+
+No. The **Reason (optional)** field is completely optional—as Advenia notes in the form, _"personal reason"_ or leaving it blank is enough. Only the leaders of your Ministries (or Schedules assigning you) and your Church administrators can read a reason you enter; regular members and the Instance administrator never see it.
+
+### Does recording Unavailability automatically decline my existing Assignments? [#faq-auto-decline]
+
+No. Saving an Unavailability never silently cancels an Assignment without your confirmation. Instead, if any published Assignments overlap the new period, Advenia opens **You are scheduled at these times** so you choose which ones to decline and which ones to keep.

@@ -1,0 +1,39 @@
+---
+pageId: reference-services
+slug: referencia/cultos-e-series-recorrentes
+title: Cultos e séries recorrentes
+description: Leia cultos mensais, crie cultos avulsos, gerencie séries recorrentes, resolva horários pendentes de horário de verão e cancele ou reabra cultos.
+release: "0.1.0"
+sourceHash: "2410a73d639f"
+---
+
+## Visão geral [#overview]
+
+Consulte cultos datados por mês (`GET /api/v1/churches/{id}/services`), gerencie séries semanais recorrentes e resolva horários pendentes de mudança de fuso.
+
+## Autenticação e permissões [#authentication]
+
+Ler cultos exige `church:services` (administradores da igreja, líderes de ministério ou administradores da instalação). Criar, editar, cancelar ou excluir cultos exige `church:manage-services` (administradores da igreja).
+
+## Operações [#operations]
+
+- `GET /api/v1/churches/{id}/service-series`
+- `POST /api/v1/churches/{id}/service-series`
+- `GET /api/v1/churches/{id}/service-series/{seriesId}`
+- `PATCH /api/v1/churches/{id}/service-series/{seriesId}`
+- `POST /api/v1/churches/{id}/service-series/{seriesId}/pause`
+- `POST /api/v1/churches/{id}/service-series/{seriesId}/resume`
+- `GET /api/v1/churches/{id}/services`
+- `POST /api/v1/churches/{id}/services`
+- `GET /api/v1/churches/{id}/services/{serviceId}`
+- `PATCH /api/v1/churches/{id}/services/{serviceId}`
+- `DELETE /api/v1/churches/{id}/services/{serviceId}`
+- `POST /api/v1/churches/{id}/services/{serviceId}/cancel`
+- `POST /api/v1/churches/{id}/services/{serviceId}/reopen`
+- `PATCH /api/v1/churches/{id}/services/{serviceId}/time`
+
+<ApiReferenceGroup tag="Services" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

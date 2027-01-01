@@ -1,0 +1,134 @@
+---
+pageId: church-administrators-deadlines-reminders-delivery
+slug: administradores-da-igreja/prazos-lembretes-e-envios
+title: Prazos de confirmação, lembretes e envios por e-mail e WhatsApp
+description: Configure prazos de confirmação e lembretes antes dos cultos, conecte o WhatsApp da igreja, acompanhe envios no registro de envios e distinga preferências pessoais de falhas de serviço que exigem o administrador da instalação.
+release: "0.1.0"
+sourceHash: "dab964cd4fa5"
+---
+
+## Objetivo [#goal]
+
+Definir expectativas claras com **Prazos de confirmação** e **Lembretes**, conectar o canal de WhatsApp da sua igreja quando habilitado na instalação, acompanhar e-mails e mensagens de WhatsApp no **Registro de envios** e separar com clareza preferências pessoais de notificação das falhas de provedor que exigem o **administrador da instalação**.
+
+## Pré-requisitos [#prerequisites]
+
+- Você entrou como **administrador da igreja** (como **Helena Rocha** na **Igreja Esperança Central**).
+- O envio de e-mail está configurado na instalação pelo **administrador da instalação** (Daniel Costa); para usar WhatsApp, o administrador da instalação precisa primeiro disponibilizar a **EvolutionAPI** ou a **Meta Cloud API** para as igrejas.
+
+## Permissões [#permissions]
+
+Apenas **administradores da igreja** podem alterar **Prazo de confirmação**, **Lembretes** e configurações de **WhatsApp** da igreja, além de ver o **Registro de envios** completo (todos os tipos de notificação de todos os ministérios). Tanto **administradores da igreja** quanto **líderes de ministério** (nos próprios ministérios) podem clicar em **Reenviar** em notificações de escalação. Apenas o **administrador da instalação** configura credenciais SMTP/Resend, URL/chave da EvolutionAPI ou credenciais e modelos da Meta Cloud API.
+
+## Passo a passo [#steps]
+
+### 1. Configure o Prazo de confirmação [#confirmation-deadline]
+
+1. Abra **Configurações da igreja** na barra lateral esquerda (aba **Geral**) e role até **Prazo de confirmação**.
+2. Marque **Definir prazo de confirmação nas escalas publicadas**.
+3. Informe **Dias antes do culto** (um número inteiro de `1` a `365`; por exemplo, `2` dias antes do culto de sábado para que as confirmações ocorram até quinta-feira à meia-noite).
+4. Clique em **Salvar prazo**.
+    - O prazo termina sempre à **meia-noite da data local resultante no fuso horário do culto**.
+    - Alterar ou desativar essa opção mantém intactos os prazos já anunciados em escalas publicadas.
+    - Quando há prazo ativo, o Advenia envia também um **Lembrete de prazo** no dia anterior ao vencimento para quem ainda não respondeu e mantém lembretes ativos.
+
+### 2. Configure os Lembretes automáticos [#reminders]
+
+1. Role até **Lembretes**, logo abaixo de **Prazo de confirmação** em **Configurações da igreja**.
+2. Informe até **três números diferentes** de `1` a `30` dias antes de cada culto (por exemplo, **Lembrete 1:** `3` dias antes e **Lembrete 2:** `1` dia antes). Deixe os três campos vazios para ficar **Sem lembretes**.
+3. Clique em **Salvar lembretes**.
+    - O Advenia envia cada lembrete no **horário local do culto** para pessoas escaladas que não recusaram e não desativaram lembretes.
+    - As mudanças valem apenas para lembretes ainda não enviados.
+
+### 3. Configure o WhatsApp da igreja (opcional) [#whatsapp-settings]
+
+1. Em **Configurações da igreja**, abra a aba **WhatsApp**.
+2. Em **Provedor**, escolha entre as opções disponibilizadas pelo **administrador da instalação** (ou mantenha **Desligado**):
+    - **EvolutionAPI:** Clique em **Conectar WhatsApp**, abra **Aparelhos conectados** no WhatsApp do celular da igreja e escaneie o código QR (**Atualizar código QR** se expirar). A situação muda de **Aguardando conexão** para **Conectado**. Se desconectar depois, **Atenção da igreja** em **Início** avisa com **Reconectar WhatsApp**.
+    - **Meta Cloud API:** Usa o número comercial oficial aprovado na instalação (`Número remetente`). Com a Meta Cloud API, cada pessoa (ou o **responsável** de um menor) precisa conceder **autorização para receber mensagens pelo WhatsApp** para o número dela (veja [Consentimento, privacidade, relatórios e exportação](/pt/docs/administradores-da-igreja/privacidade-relatorios-e-exportacao#consent-and-whatsapp)).
+3. Clique em **Salvar alterações**.
+
+### 4. Acompanhe envios de e-mail e WhatsApp no Registro de envios [#delivery-log]
+
+1. Selecione **Registro de envios** na barra lateral esquerda. O Advenia guarda cada registro por **90 dias** antes da exclusão automática.
+2. Filtre por **De**, **Até**, **Todas as situações** e **Todos os ministérios** e clique em **Aplicar**.
+3. Leia cada linha em **Quando**, **Destinatário** (incluindo **Responsável por [Nome]** para menores ou **Pessoa removida** para cadastros apagados), **Tipo** (`Escalações`, `Lembrete`, `Lembrete de prazo`, `Recusas`, `Pedido de troca ou repasse`, `Pedido de consentimento`, `Mudança no aviso de privacidade`, `Exportação da igreja pronta`), **Canal** (`E-mail`, `No app`, `WhatsApp`), **Situação** e **Escalações**:
+    - **Enviando / Enviado / Aceito pelo provedor / Aceito pelo Resend / Entregue ao servidor de e-mail:** O envio está em andamento ou foi aceito/entregue.
+    - **Falhou / Falha na entrega / Desconhecido:** Leia o motivo exato exibido na linha.
+4. Se um e-mail de escalação falhou por erro de digitação no endereço, corrija o contato em **Pessoas** primeiro (ou peça que quem tem login corrija nas configurações pessoais), clique em **Reenviar** na linha do Registro de envios (ou na escala publicada) e confirme **Reenviar esta notificação?**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-delivery-log"
+    locale="pt"
+    alt="Página Registro de envios de Helena Rocha na Igreja Esperança Central exibindo filtros De, Até, Todas as situações e Todos os ministérios e linhas com Quando, Destinatário, Tipo, Canal (E-mail e No app), Situação (Enviado) e Escalações."
+    caption="Registro de envios na Igreja Esperança Central exibindo histórico de 90 dias filtrável por período, situação e ministério."
+    annotations={[
+        {
+            number: 1,
+            x: 45,
+            y: 25,
+            label: "Filtros de período, situação e ministério",
+            description: "Filtre os últimos 90 dias por data, situação do envio (como Falhou) ou ministério específico.",
+        },
+        {
+            number: 2,
+            x: 52,
+            y: 37,
+            label: "Tipo de notificação",
+            description: "Identifica Escalações, Lembretes, Lembretes de prazo, Trocas/Repasses, Consentimento e Aviso de privacidade.",
+        },
+        {
+            number: 3,
+            x: 65,
+            y: 37,
+            label: "Canal de envio",
+            description: "Separa linhas de E-mail, No app e WhatsApp para mostrar exatamente qual canal entregou ou falhou.",
+        },
+        {
+            number: 4,
+            x: 71,
+            y: 37,
+            label: "Situação do envio",
+            description:
+                "Exibe Enviando, Enviado, Aceito pelo Resend, Entregue ao servidor de e-mail, Falhou, Falha na entrega ou Desconhecido com motivos.",
+        },
+    ]}
+/>
+
+### 5. Diferencie preferências pessoais de falhas na instalação [#diagnose-missing-messages]
+
+Quando alguém disser _"Não recebi a mensagem da minha escala"_, verifique nesta ordem:
+
+| O que você observa                                                                                                                                                                                                                                                                                                             | Causa provável                                                                                                                                                                                                                                                                                                                                     | Quem resolve                                                                                                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Não há linha no **Registro de envios** para aquele canal (ou só existe **No app**)                                                                                                                                                                                                                                             | A pessoa desligou **Notificações por e-mail**, **Notificações pelo WhatsApp** ou **Recebe lembretes** (nas **Configurações** pessoais, pelo **link para parar lembretes** ou por **Desativar mensagens pelo WhatsApp**), não tem e-mail/telefone em **Pessoas**, não autorizou o WhatsApp (Meta Cloud API) ou a escala ainda está em **Rascunho**. | **Você ou a pessoa:** Confira o contato em **Pessoas** (incluindo a opção **Recebe lembretes** para quem não tem login), confirme se a escala está **Publicada** ou oriente a reativação nas **Configurações** pessoais. |
+| A linha mostra **Falhou** com _O destinatário ou a conexão do WhatsApp deixou de atender aos requisitos de envio_                                                                                                                                                                                                              | Telefone ausente/alterado, autorização do WhatsApp retirada ou número da igreja desconectado.                                                                                                                                                                                                                                                      | **Administrador da igreja (você):** Verifique telefone/autorização em **Pessoas** e **Configurações da igreja → WhatsApp** (reconecte o código QR se a EvolutionAPI desconectou).                                        |
+| A linha mostra **Falhou** com _O Resend está temporariamente indisponível_, _O Resend recusou o envio_, _O provedor de WhatsApp estava indisponível_, _O EvolutionAPI não conseguiu configurar as atualizações de entrega_ ou qualquer erro de _modelo da Meta_ (`não está aprovado`, `pausado`, `Marketing`, `novo endereço`) | Problema de infraestrutura, serviço de e-mail, servidor EvolutionAPI ou credenciais/modelos da Meta Cloud API na instalação.                                                                                                                                                                                                                       | **Administrador da instalação (Daniel Costa):** Envie a data, o canal e o motivo exato exibidos no **Registro de envios** para que ele ajuste o provedor da instalação.                                                  |
+
+## Como confirmar que deu certo [#observable-success]
+
+- Salvar o prazo exibe **Prazo de confirmação salvo**; salvar lembretes exibe **Lembretes salvos**.
+- Publicar uma escala cria registros visíveis no **Registro de envios** com **Enviado**, **Aceito pelo Resend** ou **Entregue ao servidor de e-mail** nos canais ativos.
+- Clicar em **Reenviar** após corrigir um e-mail exibe **Reenviada com [N] escalação(ões)** e adiciona uma nova linha no **Registro de envios**.
+
+## Problemas comuns e como resolver [#common-problems]
+
+- **Uma pessoa sem login pede para parar de receber lembretes:** Abra **Pessoas → [Pessoa] → Editar**, desligue **Recebe lembretes** e salve (ou deixe que ela clique no **link para parar lembretes** em qualquer lembrete). As mensagens essenciais de escalação continuam chegando.
+- **Os lembretes não saíram mesmo estando salvos:** Confirme se a escala está **Publicada** (rascunhos nunca geram lembretes), se a pessoa não **Recusou** e se os lembretes não foram desativados por ela.
+- **A aba WhatsApp mostra "Indisponível":** Na Meta Cloud API, a Meta recusou as credenciais ou a conta comercial; na EvolutionAPI, o servidor está fora do ar. Contate o **administrador da instalação** (Daniel Costa) para restabelecer o provedor.
+- **Um voluntário clicou em "Desativar mensagens pelo WhatsApp" sem querer:** Se tiver login, ele reativa **Notificações pelo WhatsApp** nas **Configurações** pessoais (e reautoriza o número na Meta Cloud API). Se não tiver login, verifique as abas **Privacidade** / **Dados** em **Pessoas** para ajudar na reautorização.
+
+## Próximos passos [#next-steps]
+
+- Gerencie aviso de privacidade, pedidos de consentimento, relatórios e exportação da igreja em [Consentimento, privacidade, relatórios e exportação da igreja](/pt/docs/administradores-da-igreja/privacidade-relatorios-e-exportacao).
+- Precisa de um guia rápido a partir do sintoma de mensagens ausentes? Veja [Mensagens por e-mail ou WhatsApp não estão chegando](/pt/docs/solucao-de-problemas/mensagens-e-notificacoes-ausentes).
+
+## Perguntas frequentes [#faq]
+
+### Convites de acesso ou e-mails de redefinição de senha aparecem no Registro de envios? [#faq-invitations-not-in-log]
+
+Não. O **Registro de envios** guarda **notificações** da igreja (escalações, lembretes, trocas/repasses, pedidos de consentimento, mudanças no aviso de privacidade, exportação pronta e desconexão do WhatsApp). **Convites** e recuperação de senha são mensagens do login — acompanhe convites pelo filtro **Convite de login** em **Pessoas**.
+
+### Por quanto tempo o Advenia mantém os registros no Registro de envios? [#faq-retention-90-days]
+
+O Advenia guarda os registros do **Registro de envios** por **90 dias** e apaga os mais antigos automaticamente. Esses registros também não vão na **exportação da igreja**.

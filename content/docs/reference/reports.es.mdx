@@ -1,0 +1,31 @@
+---
+pageId: reference-reports
+slug: referencia/reportes
+title: Reportes
+description: Consulta reportes de participación, frecuencia de carga, resúmenes de ministerios, cobertura de turnos, intercambios e historial personal.
+release: "0.1.0"
+sourceHash: b1bd1f868ed3
+---
+
+## Resumen [#overview]
+
+Reportes analíticos de solo lectura para administradores de la iglesia y líderes de ministerio, además del historial personal de asignaciones (`/api/v1/me/assignment-history`).
+
+## Autenticación y permisos [#authentication]
+
+Los reportes de la iglesia respetan el alcance del rol de quien consulta (toda la iglesia para administradores, ministerios liderados para líderes) y las reglas de consentimiento.
+
+## Operaciones [#operations]
+
+- `GET /api/v1/churches/{id}/reports/frequency`
+- `GET /api/v1/churches/{id}/reports/ministries`
+- `GET /api/v1/churches/{id}/reports/participation`
+- `GET /api/v1/churches/{id}/reports/schedules`
+- `GET /api/v1/churches/{id}/reports/swaps`
+- `GET /api/v1/me/assignment-history`
+
+<ApiReferenceGroup tag="Reports" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

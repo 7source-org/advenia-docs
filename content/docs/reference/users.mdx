@@ -1,0 +1,43 @@
+---
+pageId: reference-users
+slug: reference/users
+title: Users & current profile
+description: Read or update the current user profile, preferences, sessions, data export, and Instance user accounts.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Endpoints for the authenticated caller (`/api/v1/me/**`) and Instance-wide account management (`/api/v1/users/**`). Start with `GET /api/v1/me` to verify your first API key.
+
+## Authentication and permissions [#authentication]
+
+Send `x-api-key` on every call. `/api/v1/users/**` requires Instance administrator permissions (`users:read` or `users:manage`).
+
+## Operations [#operations]
+
+- `GET /api/v1/me`
+- `PATCH /api/v1/me`
+- `DELETE /api/v1/me`
+- `POST /api/v1/me/avatar`
+- `DELETE /api/v1/me/avatar`
+- `POST /api/v1/me/email`
+- `GET /api/v1/me/export`
+- `GET /api/v1/me/preferences`
+- `PATCH /api/v1/me/preferences`
+- `GET /api/v1/me/sessions`
+- `DELETE /api/v1/me/sessions`
+- `DELETE /api/v1/me/sessions/{id}`
+- `DELETE /api/v1/me/sessions/current`
+- `GET /api/v1/users`
+- `POST /api/v1/users`
+- `GET /api/v1/users/{id}`
+- `PATCH /api/v1/users/{id}`
+- `GET /api/v1/users/{id}/avatar`
+- `POST /api/v1/users/search`
+
+<ApiReferenceGroup tag="Users" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

@@ -1,0 +1,123 @@
+---
+pageId: members-profile-preferences-notifications
+slug: members/profile-preferences-notifications
+title: Personal details, preferences, and notifications
+description: Update your profile, photo, phone, or email address, choose your language, time zone, reminders, and email or WhatsApp channels, and recover when messages do not arrive.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Keep your personal details accurate across every Church where you serve, set your preferred display language and time zone, control how and where Advenia sends reminders and notifications, and know how to diagnose missing emails or WhatsApp messages.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in to your Church's Advenia Instance on a desktop web browser.
+- If you want to change your email address, you have access to **both** your current inbox and your new inbox.
+- If you want WhatsApp notifications, your Church must have WhatsApp enabled and your phone number must be saved with its country code.
+
+## Permissions [#permissions]
+
+You can edit your own profile, picture, language, time zone, reminder preference, notification channels, and WhatsApp authorizations at any time. Profile changes appear immediately in every Church where you serve without waiting for administrator approval. Only a **Church administrator** (such as Helena Rocha) can inspect the Church's **Delivery log** across all channels, and only an **Instance administrator** (Daniel Costa) can fix Instance-wide email or WhatsApp provider issues.
+
+## Step-by-step instructions [#steps]
+
+### 1. Update your personal details and photo [#update-profile]
+
+1. Select the **User menu** in the bottom-left corner and choose **Settings**.
+2. In the **Profile** card:
+    - Select **Choose photo** to add a PNG, JPEG, or WebP photo, frame your face, and select **Use this photo**. Later, use **Change photo** or **Remove photo**.
+    - Edit your **Name**, **Phone (optional)** (starting with the country code of your last Church, or type `+` for another country), and **Birth date (optional)**.
+    - Select **Save profile**.
+3. To change your email address, select **Change** next to **E-mail**, enter the **New e-mail**, and select **Send link**.
+    - Advenia first sends a confirmation link to your **current** email address, and then a verification link to your **new** address. Your email changes only after you confirm both links.
+
+<AnnotatedScreenshot
+    screenId="member-settings"
+    locale="en"
+    alt="Lucas Ferreira's Settings page showing the Profile card with Choose photo, Name, Phone, Birth date, Save profile, E-mail with Change button, and the When I can't serve section below."
+    caption="Personal Profile and Unavailability sections inside Settings."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 33,
+            label: "Profile photo",
+            description: "Upload or remove a PNG, JPEG, or WebP photo shown alongside your name in Ministries and Schedules.",
+        },
+        {
+            number: 2,
+            x: 24,
+            y: 65,
+            label: "Save profile",
+            description: "Applies name, phone, and birth date updates immediately across every Church where you serve.",
+        },
+        {
+            number: 3,
+            x: 95,
+            y: 74,
+            label: "Change e-mail",
+            description: "Starts the two-step confirmation flow using both your current and new inboxes.",
+        },
+        {
+            number: 4,
+            x: 94,
+            y: 84,
+            label: "When I can't serve",
+            description: "Declare travel dates or weekly commitments directly below your Profile card.",
+        },
+    ]}
+/>
+
+### 2. Set your language, time zone, and reminder preference [#display-preferences]
+
+1. Scroll below **When I can't serve** on the **Settings** page to the **Display** tabs.
+2. On the **General** tab:
+    - Choose your **Language** (English, Brazilian Portuguese, or Latin American Spanish) or leave **System default**. You can also switch language quickly from the globe button in the top-right header.
+    - Choose your **Time zone** (search by city or region, or check **Detected on this device**). Service hours in Schedules and emails always remain anchored to the Church's local time zone, while timestamps in your personal screens follow your preference.
+    - Toggle **Receive reminders** on or off. Turning reminders off stops pre-Service and confirmation-deadline reminders in every Church, while **essential messages** (new or changed Assignments, cancellations, removals, Consent requests, and Privacy notice changes) continue to arrive.
+3. Select **Save**.
+
+### 3. Manage notification channels, in-app bell, and WhatsApp [#notification-channels]
+
+1. In the **Display** tabs on **Settings**, select the **Notification channels** tab.
+2. Choose whether to enable **E-mail notifications** and **WhatsApp notifications**, then save your changes.
+3. Check the bell icon (**Notifications**) in the top-right bar at any time to read recent alerts in the app and select **Mark all as read**.
+4. If your Church sends WhatsApp messages through **Meta Cloud API**, authorize your phone number when prompted (or inside **Settings → My Churches**). You can withdraw WhatsApp authorization at any time, or use the **Stop WhatsApp messages** link inside a WhatsApp notification to turn off WhatsApp notifications without signing in.
+5. Every reminder email also includes a **Stop reminders** link if you prefer to silence reminders with one click without signing in.
+
+## Observable success [#observable-success]
+
+- Saving your profile shows **Profile saved**, and your updated name or photo appears immediately in the bottom-left **User menu** and in your Ministries.
+- Saving display preferences shows **Preferences saved**, and saving channels shows **Notification channels saved.**.
+- Clicking the top-right **Notifications** bell displays your recent Assignment, Swap, and reminder entries.
+
+## Common problems and recovery [#common-problems]
+
+- **You are not receiving Assignment emails or reminders:**
+    1. Check spam, junk, and promotions folders for messages from your Church's Instance address.
+    2. Open **Settings → Display → Notification channels** and confirm **E-mail notifications** is turned on. If you only missed pre-Service reminders, check **Receive reminders** on the **General** tab.
+    3. Verify that your **E-mail** in **Profile** has no typos.
+    4. Ask your **Ministry leader** (for example, Rafael Mendes) or **Church administrator** (Helena Rocha) to check the **Delivery log**. A Ministry leader can **Resend** an Assignment notification directly after your email is confirmed; if the Delivery log shows a provider failure, the Church administrator will contact the **Instance administrator** (Daniel Costa).
+- **You are not receiving WhatsApp messages:**
+    1. Confirm your **Phone** in **Settings → Profile** includes the correct country code (for example, `+55...`).
+    2. Confirm **WhatsApp notifications** is turned on under **Settings → Display → Notification channels**.
+    3. If your Church uses Meta Cloud API, check **Settings → My Churches** to make sure your number shows **Authorized** (for a minor, the **Guardian** must authorize whether messages go to the minor's number or the Guardian's number).
+    4. Ask your **Church administrator** to check whether the Church's WhatsApp connection is active or disconnected; if the provider reports an error, the **Instance administrator** must restore it.
+- **Email change fails with "Another person of [Church] uses this e-mail":** Two people in the same Church cannot share one email address. Talk to your **Church administrator** (Helena Rocha) to resolve the duplicate record.
+- **Email change link says it is invalid or expired:** Confirmation links expire and work only once. Return to **Settings → Profile**, select **Change**, and request a fresh link.
+
+## Next steps [#next-steps]
+
+- Review how your Church handles your personal information in [Privacy, Consent, and your data](/en/docs/members/privacy-and-consent).
+- Declare travel dates or weekly commitments in [Recording vacation and Unavailability](/en/docs/members/unavailability).
+
+## Frequently asked questions [#faq]
+
+### If I turn off "Receive reminders", will I miss a new Assignment or a Service cancellation? [#faq-essential-messages]
+
+No. Turning off **Receive reminders** only stops pre-Service reminders and confirmation-deadline reminders. Advenia still sends essential messages when you are newly assigned, when an Assignment changes or is removed, when a Service is cancelled, or when Consent or the Privacy notice changes.
+
+### Who can see my phone number and email address? [#faq-contact-visibility]
+
+Everyone in your Church can see your name and photo in Ministries and Schedules, while your phone number and email address are restricted to the leaders of your Ministries, your Church administrators, and (in read-only oversight) the Instance administrator.

@@ -1,0 +1,101 @@
+---
+pageId: church-administrators-church-knowledge
+slug: church-administrators/church-knowledge
+title: Teach the assistant about your Church
+description: Add texts, documents and web pages the assistant can cite, choose who may read each one and delegate categories to editors.
+release: "0.1.0"
+---
+
+Church knowledge holds the answers only your Church can give, such as office hours, room rules or how to request a baptism. The assistant cites these sources and never shows one to a person who may not read it.
+
+## Before you start [#prerequisites]
+
+- Your Church's assistant is enabled. See [Choose how your Church uses the assistant](/en/docs/church-administrators/assistant).
+- The Instance has a verified embedding model. Without one, **Enable Church knowledge** stays unavailable. Ask your Instance administrator.
+
+## Enable and create a category [#category]
+
+1. Open **Church assistant**, check **Enable Church knowledge** and select **Save changes**.
+2. Under **Categories**, select **New category**, enter a title such as “Church office” and select **Save category**.
+
+Each source belongs to one category. Categories also decide what you can delegate to other people.
+
+<AnnotatedScreenshot
+    screenId="church-admin-knowledge"
+    locale="en"
+    alt="Knowledge page with one category and two sources"
+    caption="One source is published and the other is still a draft."
+    annotations={[]}
+/>
+
+## Add a source [#source]
+
+Select **New source**, choose the category and one kind of content:
+
+| Content      | What to provide                                                         | Good for                       |
+| ------------ | ----------------------------------------------------------------------- | ------------------------------ |
+| **Text**     | A text or answer, with an optional question                             | Short answers you keep by hand |
+| **File**     | A PDF with text, DOCX, Markdown or TXT file                             | Rules, handbooks and forms     |
+| **Web page** | A public address, up to 5 MB, and how often to read it again (in hours) | Pages someone else updates     |
+
+A scanned PDF has no text to read. Convert it first or type the answer as text.
+
+Then set:
+
+- **Who can read this source?** Choose the whole Church, Ministry leaders, selected Ministries, specific people or Church administrators.
+- **Valid from** and **Valid until**. Outside these dates the source stays out of answers. Leave them empty for no limit.
+- **Priority (0–100)**. Higher values are listed first. Sources that disagree are always shown together, so correct or remove the outdated one.
+- **Published**. Leave it off to keep a draft.
+
+Select **Save source**. The status changes from **Indexing** to **Indexed** when it is ready.
+
+## Test before publishing [#test]
+
+1. Under **Test a question**, type what a member would ask.
+2. Check **Include drafts and sources outside their validity period** to try a source before publishing it.
+3. Select **Show answer** and check the text and the cited source.
+4. Edit the source, check **Published** and save.
+5. Ask the same question in the chat with an account that should read it, and with one that should not.
+
+The test reads every source, including restricted ones. Only the last step proves who can see the answer.
+
+## Delegate a category [#delegate]
+
+You can let another person keep a category up to date without making them an administrator.
+
+1. Under **Delegated editors**, choose the category and the person.
+2. Choose how they publish:
+    - **Publishes directly** — their changes are used as soon as they are published and indexed.
+    - **Needs administrator approval** — their changes wait for you.
+3. Select **Delegate**.
+
+The editor works on the **Knowledge** page of the Church and sees only the sources of their categories. To review pending changes, select **Show awaiting approval** and then **Approve**.
+
+An editor who needs approval cannot change or delete a source that is already in use. They create a new one or ask you to make the change.
+
+To end a delegation, select **Withdraw**. The sources stay.
+
+## Keep sources current [#maintain]
+
+- **Web pages** — Select **Read again** to update a page now. If a refresh fails, the reason appears next to the source and the last text read stays in use.
+- **Change history** — Select **Show change history** to see who created, edited, approved, published or deleted each source.
+- **Quotas** — The Instance may limit sources, document size and monthly indexing. You receive a warning at 80% and 100% of the monthly indexing.
+- **Copies** — Keep the original files. Church exports do not include this knowledge.
+
+## The answer is missing or wrong [#troubleshoot]
+
+Check these in order:
+
+1. The source is **Published** and **Indexed**.
+2. No change is **Awaiting approval**.
+3. Today is within the validity dates.
+4. The person is among the readers.
+5. **Test a question** finds the source. If it does not, use the words people actually use in the title, the question or the text.
+
+If **Indexing failed** appears, edit and save the source to try again.
+
+## Related guides [#related]
+
+- [Choose how your Church uses the assistant](/en/docs/church-administrators/assistant)
+- [Use the assistant on the web and WhatsApp](/en/docs/members/assistant)
+- [Assistant unavailable, request blocked or guide missing](/en/docs/troubleshooting/assistant)

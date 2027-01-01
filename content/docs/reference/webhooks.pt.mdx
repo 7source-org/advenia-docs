@@ -1,0 +1,34 @@
+---
+pageId: reference-webhooks
+slug: referencia/endpoints-de-webhook
+title: Endpoints e entregas de webhook
+description: Registre, atualize, pause, exclua, teste, inspecione entregas e reenvie eventos de endpoints de webhook da igreja.
+release: "0.1.0"
+sourceHash: "6ccc5ca7905b"
+---
+
+## Visão geral [#overview]
+
+Gerencie assinaturas de webhooks de saída da igreja, envie eventos `webhook.test`, inspecione tentativas de entrega e acione reenvio manual. Veja Payloads de webhooks enviados para o formato completo de cada evento.
+
+## Autenticação e permissões [#authentication]
+
+Listar endpoints e entregas exige `church:webhooks` (administradores da igreja ou da instalação). Criar, atualizar, excluir, testar ou reenviar exige `church:administer` (administradores da igreja) com escopo `write`.
+
+## Operações [#operations]
+
+- `GET /api/v1/churches/{id}/webhooks`
+- `POST /api/v1/churches/{id}/webhooks`
+- `GET /api/v1/churches/{id}/webhooks/{webhookId}`
+- `PATCH /api/v1/churches/{id}/webhooks/{webhookId}`
+- `DELETE /api/v1/churches/{id}/webhooks/{webhookId}`
+- `GET /api/v1/churches/{id}/webhooks/{webhookId}/deliveries`
+- `POST /api/v1/churches/{id}/webhooks/{webhookId}/deliveries/{deliveryId}/redeliver`
+- `POST /api/v1/churches/{id}/webhooks/{webhookId}/test`
+
+<ApiReferenceGroup tag="Webhooks" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Webhooks da igreja e verificação de assinatura](/pt/docs/desenvolvedores-e-integracoes/webhooks-da-igreja)
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

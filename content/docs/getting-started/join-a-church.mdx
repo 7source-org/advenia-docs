@@ -1,0 +1,99 @@
+---
+pageId: getting-started-join-church
+slug: getting-started/join-a-church
+title: Joining an existing Church by Invitation
+description: Open your Church's Invitation email, confirm you are entering the right Church, set your password or link your Login, and recover from missing or expired Invitations.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Accept an **Invitation** sent by your local Church (such as **Hope Central Church** at `advenia.example.org`), land signed in on the right Church Home screen, and know how to recover if the Invitation is missing, expired, or points to the wrong Church.
+
+## Prerequisites [#prerequisites]
+
+- Your Church already runs on an Advenia **Instance** and a **Church administrator** (for example, Helena Rocha) has registered you and sent an **Invitation** to your email address.
+- You have access to that email inbox on a desktop web browser.
+
+## Permissions [#permissions]
+
+You do not need an existing Advenia Login to receive an Invitation. Only a Church administrator can issue or resend an Invitation to your email address.
+
+## Step-by-step instructions [#steps]
+
+{/* passage:id=invitation-link-intro;meaning=join-by-invitation-link:v1 */}
+Open the Invitation link from your Church's email to confirm you are joining the right Church before setting your password.
+{/* /passage */}
+
+1. **Check the sender, web address, and Church name.** Open the email titled as an Invitation to your Church and select its link. Verify that the browser address matches your Church's Instance domain (for example, `advenia.example.org`) and that the page heading displays your exact Church name—such as **Join Hope Central Church on Advenia**—along with who invited you and the expiration date.
+2. **Review the Privacy notice.** Select **Read the Church’s privacy notice** if you want to check how your Church handles contact and scheduling details. As shown on the page, accepting the Invitation records your **Consent** to the Church using your data under that Privacy notice.
+3. **Complete acceptance based on whether your email already has a Login on this Instance:**
+    - **If you are new to this Advenia Instance:** Enter your password in **Choose a password** and **Confirm password**, then select **Accept and sign in**.
+    - **If your email already has a Login on this Instance** (for example, you already serve at another Church on the same Instance): Select **Sign in to accept**, sign in with your existing email and password, review the summary confirming your own name, photo, and contacts stay intact, and select **Accept**.
+    - **If a different account is signed in on the browser:** Select **Sign out** when prompted, then sign in with the invited email address and select **Accept**.
+4. **Confirm you landed on the right Church Home.** Advenia signs you in and opens your Church's home address (such as `/hope-central`).
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="en"
+    alt="Church Home for Hope Central Church showing the Church name at the top of the sidebar, greeting for Lucas Ferreira, and upcoming Assignments."
+    caption="Observable success after accepting an Invitation to Hope Central Church."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Church name",
+            description:
+                "The Church you are in. With more than one Church on the same Instance, the Church switcher appears in the top bar.",
+        },
+        {
+            number: 2,
+            x: 34,
+            y: 12,
+            label: "Personal greeting",
+            description: "Confirms you are signed in with your own Login.",
+        },
+        {
+            number: 3,
+            x: 9,
+            y: 95,
+            label: "User menu",
+            description: "Shows your name and email address at the bottom left so you can check account settings or sign out.",
+        },
+    ]}
+/>
+
+## Observable success [#observable-success]
+
+You know joining succeeded when:
+
+- The browser URL ends with your Church's address (for example, `advenia.example.org/hope-central`).
+- The top of the sidebar displays your Church's name (such as **Hope Central Church**).
+- Your own name appears in the **Hello, ...** greeting and in the bottom-left user menu.
+- Any published Assignments already created for you appear under **Your upcoming Assignments**.
+
+## Common problems and recovery [#common-problems]
+
+- **You never received an Invitation email:**
+    1. Check your spam, junk, or promotions folders for messages from your Church's Instance address.
+    2. Confirm with your **Church administrator** (such as Helena Rocha) that they typed your email address correctly and actually sent the Invitation (imported or newly registered people do not receive a Login link until an Invitation is sent).
+    3. Ask the Church administrator to resend the Invitation. If no emails from the Instance arrive at all, the Church administrator will escalate to the **Instance administrator** to check email delivery.
+- **The page says "This invitation has expired" or "This invitation link isn't valid":** Invitation links expire after their listed date and work only once—sending a newer Invitation also cancels earlier links. Ask your Church administrator to send a fresh Invitation and open the newest email.
+- **The page shows the wrong Church name:** Do **not** accept. Select **Decline** (and confirm in the dialog) or close the tab—nothing is linked to you when you decline. Ask your Church administrator to confirm your Church's exact web address and send an Invitation from the right Church.
+- **The page says "You're signed in as..." with someone else's email:** A family member or another account is currently signed in on that computer. Select **Sign out**, then sign in with your own invited email address to accept.
+
+## Next steps [#next-steps]
+
+- Learn where everything lives on screen in [Desktop interface orientation](/en/docs/getting-started/desktop-interface).
+- Ready to respond to Saturday's Service? Go to [View your schedule](/en/docs/members/view-schedule).
+
+## Frequently asked questions [#faq]
+
+### Can I join my Church without an Invitation? [#faq-no-invitation]
+
+No. Advenia does not allow public self-sign-up into a Church. A Church administrator registers you and sends an Invitation so only authorized people join that Church.
+
+### What if I only want to decline the Invitation? [#faq-decline]
+
+Select **Decline** on the Invitation page and confirm. The link stops working immediately, nothing is linked to your Login, and the Church can invite you again later if needed.

@@ -1,0 +1,60 @@
+---
+pageId: instance-administrators-assistant
+slug: administradores-de-instalacion/asistente
+title: Configurar el asistente de Advenia
+description: Prueba un modelo local o alojado, controla los costos y mantén las guías oficiales disponibles para las iglesias.
+release: "0.1.0"
+sourceHash: "5c7a17b8a636"
+---
+
+## Guarda un modelo antes de habilitar el acceso [#model]
+
+Como administrador de la instalación, aplica las migraciones y abre **Asistente de IA de la instancia** en `/churches/ai`. Empieza con un modelo que converse y llame herramientas. Deja el asistente desactivado durante la preparación.
+
+- **Local** — Para Ollama o un servidor compatible con OpenAI, incluye la URL exacta de confianza (por ejemplo, `http://ollama:11434/v1`) en `AI_LOCAL_URLS` en cada servidor. Separa las URL con comas, sin barra final, y reinicia la aplicación. Incluye solo servicios que procesen localmente. Guarda **Usar solo IA local** antes de probar. Una función local ausente seguirá sin estar disponible aunque haya una alternativa externa.
+
+- **Alojado** — Elige el proveedor y sustituye `PROVIDER_API_KEY` en el campo de clave por su credencial. Mantén la clave fuera del chat y de las capturas. Si cambias `BETTER_AUTH_SECRET`, vuelve a ingresar las claves.
+
+Ingresa el alias `central`, el identificador real del modelo en lugar de `MODEL_ID` y la URL base con `/v1` para un servicio personalizado. Elige **Guardar modelo**. Aún no está activo.
+
+## Prueba y activa [#checks]
+
+**Antes de confirmar**, revisa el precio. El proveedor puede cobrar por las pruebas sintéticas. No envían datos de la iglesia. La transcripción prueba cinco formatos de audio por separado.
+
+1. Selecciona **Conversación**, confirma y repite en **Llamadas a herramientas**. Una prueba pendiente no demuestra compatibilidad. Si alguna falla, se bloquea la activación. Revisa identificador, URL, clave y soporte de herramientas. Guarda y vuelve a pulsar la prueba.
+
+2. Cuando ambas pruebas pasen, elige `central` en **Modelo principal**, marca **Activar asistente** y pulsa **Guardar configuración**. Recarga y comprueba la selección. El texto funciona sin transcripción. Prueba por separado los informes de tokens y cargos antes de usar los costos.
+
+3. En **Modelos por propósito**, deja **El modelo principal** o elige otro modelo verificado para conversación, resúmenes, tareas complejas, transcripción y vectores. Elige las **Alternativas** autorizadas en el orden en que deben probarse. Revisa a dónde pueden ir los datos antes de agregar una.
+
+**Los resúmenes de conversaciones** pueden usar el modelo principal como último recurso, incluso con la lista de alternativas vacía. Si el modelo de resúmenes es local y el principal está alojado, un fallo puede enviar el contenido de la conversación al proveedor externo. Activa **Usar solo IA local** para evitarlo.
+
+<AnnotatedScreenshot
+    screenId="instance-admin-ai"
+    locale="es"
+    alt="Modelo local con pruebas de conversación y herramientas aprobadas"
+    caption="El modelo es local y pasó todas las pruebas que admite."
+    annotations={[
+        { number: 1, x: 21, y: 82, label: "Pruebas del modelo", description: "Comprueba ambos resultados antes de activar el asistente." },
+    ]}
+/>
+
+## Define límites por iglesia [#limits]
+
+Define máximos en días por separado para mensajes y resúmenes. Elige la moneda de los informes y usa **Agregar una moneda** para cada tipo de cambio. Luego define topes mensuales de tokens o gasto. Para limitar gastos, todos los modelos en uso deben informar costos o tener estimaciones locales. Elige porcentajes de alerta y si se suspenden nuevas solicitudes al llegar al límite. Los administradores de iglesia reciben alertas y pueden reducir los límites. El historial sigue disponible durante la suspensión.
+
+En **Límites y salvaguardas**, define los topes por persona: mensajes y transcripciones por minuto, tareas en segundo plano, tamaño de mensajes y notas de voz y la pausa por pedidos ajenos al tema. Las iglesias solo pueden reducir los límites.
+
+Abre el informe de uso y costos del mes. Compara cada iglesia con la actividad separada de la instalación, como las pruebas de modelos. Un cargo ausente deja el total incompleto. Nunca lo cuentes como cero.
+
+## Comprueba las guías oficiales [#guides]
+
+Mantén activo el procesador de tareas. Las guías se sincronizan al activar, tras actualizar y a diario. Pulsa **Actualizar guías** para reintentar. Revisa el último intento, la versión documentada y la cantidad de secciones por idioma. La descarga no envía datos personales ni de la iglesia ni utiliza modelos. Las guías oficiales funcionan sin vectores.
+
+Para la base opcional de la iglesia, instala pgvector 0.7+ con `halfvec` en el esquema `public` antes de las migraciones y verifica los vectores. En **Cuotas del conocimiento de las Iglesias**, define cuántas fuentes, qué tamaño de archivo, cuánto almacenamiento y cuántos tokens de indexación por mes puede usar cada iglesia. Un campo vacío no limita. Elegir otro modelo de vectores nunca cambia el índice en uso. En **Índice del conocimiento de las Iglesias**, revisa la estimación y pulsa **Reconstruir el índice**. El anterior sigue respondiendo hasta el cambio si su modelo sigue permitido.
+
+## Guías relacionadas [#related]
+
+- [Definir cómo usa la iglesia el asistente](/es/docs/administradores-de-iglesia/asistente)
+- [Usar el asistente en la web y WhatsApp](/es/docs/miembros/asistente)
+- [Asistente no disponible, solicitud bloqueada o guía ausente](/es/docs/solucion-de-problemas/asistente)

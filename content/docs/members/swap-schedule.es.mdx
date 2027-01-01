@@ -1,0 +1,130 @@
+---
+pageId: members-swap-schedule
+slug: miembros/intercambio-de-turno
+title: Cambiar o traspasar una asignación
+description: Contrasta cambio y traspaso con ejemplos separados de Iglesia Esperanza Central, envía o responde solicitudes directamente con colegas y sabe qué hacer cuando no hay reemplazo disponible.
+release: "0.1.0"
+sourceHash: "23056750e081"
+---
+
+## Objetivo [#goal]
+
+Coordinar un reemplazo directo con un colega de tu ministerio cuando tus planes cambian — sabiendo exactamente cuándo elegir un **cambio** o un **traspaso** — seguir solicitudes pendientes, responder pedidos de compañeros y saber qué hacer cuando no hay nadie disponible para cubrirte.
+
+## Requisitos previos [#prerequisites]
+
+- Iniciaste sesión en la instalación de Advenia de tu iglesia y tienes una asignación futura publicada y activa (no rechazada, culto no cancelado, culto que aún no comenzó y sin horario en revisión de zona horaria).
+- Existe al menos otra persona activa elegible en el mismo ministerio.
+
+## Permisos [#permissions]
+
+Cualquier miembro activo puede proponer, retirar, aceptar o rechazar **cambios** y **traspasos** sobre sus propias asignaciones elegibles dentro del mismo ministerio. **No se requiere aprobación del líder:** apenas tu colega acepta, Advenia actualiza el turno automáticamente, marca las asignaciones resultantes como **Confirmada** y avisa a los líderes del ministerio.
+
+## Cuándo solicitar un cambio de turno [#when-to-swap]
+
+Solicita un **cambio** o un **traspaso** tan pronto sepas que no podrás servir en una fecha publicada — siempre antes de que empiece el culto — para mantener la cobertura completa sin abrir una vacante. Si necesitas cambiar mi turno o intercambiar tu asignación con otro voluntario del mismo ministerio, abre **Cambios y traspasos** en la barra lateral izquierda (o usa la acción **Cambiar** / **Traspasar** en tu asignación).
+
+## Diferencia entre cambio y traspaso [#swap-vs-handover]
+
+| Característica                           | Cambio                                                                                                                                                                                               | Traspaso                                                                                                                                                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Qué ocurre**                           | Dos colegas ya asignados en el mismo ministerio **intercambian sus fechas** (y asignaciones).                                                                                                        | **Transfieres tu turno** a un colega elegible del mismo ministerio **sin pedir nada a cambio**.                                                                                              |
+| **Quién queda asignado después**         | Ambos colegas siguen asignados, cada uno en la fecha del otro, ambos como **Confirmada**.                                                                                                            | Tu colega toma tu asignación (como **Confirmada**) y tú **dejas esta asignación**.                                                                                                           |
+| **Ejemplo en Iglesia Esperanza Central** | **Lucas Ferreira** (Proyección en el **Culto Divino**) cambia fecha con **Sofia Almeida** (Proyección en el **Próximo sábado**) para asistir al bautismo de su sobrino y servir el sábado siguiente. | **Lucas Ferreira** (Consola de sonido en el **Próximo sábado**) traspasa su turno a **Tiago Nunes** (quien sirve en Sonido y Medios y no está en esa función) porque viajará con su familia. |
+
+<AnnotatedScreenshot
+    screenId="member-swaps"
+    locale="es"
+    alt="Pantalla Cambios y traspasos de Lucas Ferreira en Iglesia Esperanza Central mostrando su traspaso pendiente a Tiago Nunes y su cambio pendiente con Sofia Almeida a la izquierda, y la vista previa Antes y después, Motivo, Línea de tiempo y botón Retirar solicitud a la derecha."
+    caption="Pantalla Cambios y traspasos de Lucas Ferreira con un traspaso pendiente para Tiago Nunes y un cambio pendiente con Sofia Almeida."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 30,
+            label: "Solicitud de traspaso (Lucas → Tiago)",
+            description:
+                "Transfiere la asignación de Consola de sonido del próximo sábado de Lucas a Tiago Nunes sin intercambio de fechas.",
+        },
+        {
+            number: 2,
+            x: 35,
+            y: 40,
+            label: "Solicitud de cambio (Lucas → Sofia)",
+            description:
+                "Intercambia la fecha de Proyección de Lucas en el Culto Divino por la fecha de Proyección de Sofia Almeida del próximo sábado.",
+        },
+        {
+            number: 3,
+            x: 71,
+            y: 43,
+            label: "Resumen Antes y después",
+            description: "Muestra con claridad quién deja la asignación y quién queda como Confirmada al aceptar.",
+        },
+        {
+            number: 4,
+            x: 58,
+            y: 79.5,
+            label: "Retirar solicitud",
+            description:
+                "Cancela una solicitud pendiente que enviaste antes de que tu colega responda, manteniendo tu asignación original.",
+        },
+    ]}
+/>
+
+## Instrucciones paso a paso [#steps]
+
+### Ejemplo 1: Solicitar un cambio (Lucas intercambia fechas con Sofia) [#request-swap]
+
+1. Selecciona **Cambios y traspasos** en la barra lateral izquierda y haz clic en **Nueva solicitud**.
+2. En **1. Tu asignación**, elige la asignación que quieres intercambiar (por ejemplo, **Culto Divino · Sonido y Medios · Proyección**).
+3. En **2. ¿Qué deseas hacer?**, selecciona **Cambio**.
+4. En **3. Elige la asignación de un colega**, selecciona el colega y la fecha deseada (por ejemplo, **Sofia Almeida · Culto Divino (Próximo sábado) · Proyección**).
+    - Si la nueva fecha genera algún conflicto personal para ti, Advenia muestra la etiqueta **Tu conflicto** solo para ti: aún puedes decidir si continuar.
+5. Revisa el panel **Vista previa** (**Antes y después**) a la derecha para confirmar que Sofia asume tu fecha y tú asumes la de ella.
+6. Si lo consideras útil, escribe un **Motivo (opcional)** breve (por ejemplo, _"Cambiando las fechas de proyección para asistir al bautismo de mi sobrino."_). Recuerda la nota debajo del campo: el motivo es visible para tu colega, los líderes del ministerio y los administradores de la iglesia, y nunca se envía por correo.
+7. Selecciona **Enviar solicitud**.
+
+### Ejemplo 2: Solicitar un traspaso (Lucas cede el turno a Tiago) [#request-handover]
+
+1. Abre **Cambios y traspasos** y selecciona **Nueva solicitud**.
+2. En **1. Tu asignación**, elige el turno que necesitas cubrir (por ejemplo, **Culto Divino (Próximo sábado) · Sonido y Medios · Consola de sonido**).
+3. En **2. ¿Qué deseas hacer?**, selecciona **Traspaso**.
+4. En **3. Elige un colega de este ministerio**, selecciona un integrante elegible (por ejemplo, **Tiago Nunes**).
+5. Revisa **Vista previa** (**Antes y después**) para confirmar que **Tiago Nunes** queda como **Confirmada** y **Lucas Ferreira** aparece como **Deja esta asignación**.
+6. Agrega un **Motivo (opcional)** (como _"Viajaré con mi familia este sábado; ¿puedes cubrir la consola de sonido?"_) y selecciona **Enviar solicitud**.
+
+### Responder o retirar una solicitud [#respond-to-request]
+
+- **Cuando un colega te envía una solicitud:** Abre **Inicio** (en **Cambios y traspasos esperando tu respuesta**) o **Cambios y traspasos** (filtro **Pendientes**). Revisa el panel **Antes y después** y cualquier aviso en **Tus conflictos en este culto**, y luego selecciona **Aceptar cambio** / **Aceptar traspaso**, o selecciona **Rechazar** y confirma **¿Rechazar esta solicitud?**.
+- **Si enviaste una solicitud y cambiaste de opinión:** Abre la solicitud pendiente en **Inicio** o en **Cambios y traspasos**, selecciona **Retirar solicitud** y confirma **¿Retirar esta solicitud?**. Tu asignación original sigue igual.
+
+## Resultado verificable [#observable-success]
+
+- Al enviar la solicitud aparece **Solicitud enviada.**, tu tarjeta en **Inicio** muestra la etiqueta **Cambio pendiente** o **Traspaso pendiente** y el pedido queda en **Pendientes** dentro de **Cambios y traspasos**.
+- Al aceptar la solicitud aparece **Solicitud aceptada. El turno fue actualizado.**, el registro pasa a **Historial** como **Aceptado**, **Turnos** e **Inicio** muestran de inmediato el nuevo estado **Confirmada** y tu líder de ministerio recibe **Cambio completado en tu ministerio** (o **Traspaso completado en tu ministerio**).
+
+## Cuando no hay reemplazo disponible y problemas comunes [#common-problems]
+
+- **Advenia muestra "Nadie en este ministerio tiene una asignación que puedas cambiar por esta" o "Nadie más en este ministerio puede asumir esta asignación" (o el colega rechaza):**
+    1. Prueba primero la otra opción si corresponde (por ejemplo, si no hay fechas para un cambio, revisa **Traspaso** para ver compañeros libres ese sábado).
+    2. Si ningún colega puede cubrirte, selecciona **Retirar solicitud** en cualquier pedido abierto sin respuesta y **Rechaza** tu asignación en **Inicio** o **Turnos** cuanto antes.
+    3. Comunícate con tu **líder de ministerio** (como **Rafael Mendes** en Sonido y Medios) para avisar que no hubo reemplazo entre colegas, de modo que pueda asignar a otra persona o ajustar la cobertura.
+    4. Más tarde, abre **Turnos** (o el **Turno general** del culto) para verificar quién quedó asignado en tu función y confirmar que el culto quedó cubierto.
+- **No puedes crear una solicitud sobre una asignación:** Advenia impide nuevas solicitudes cuando la asignación ya tiene una solicitud **Pendiente**, fue **rechazada**, el culto fue **cancelado** o **ya comenzó**, o su horario está **en revisión de zona horaria**.
+- **Una solicitud pendiente pasó a "Anulado":** Advenia anula automáticamente solicitudes sin respuesta si una asignación involucrada se quita, se mueve o se rechaza, si el culto comienza, se cancela o se reprograma, si se elimina el turno o el ministerio o si un participante pierde la elegibilidad activa (por ejemplo, desactivación, salida del ministerio o rechazo/revocación de consentimiento). Revisa el motivo de anulación en el panel de detalles y abre **Turnos** para confirmar tu situación actual.
+
+## Próximos pasos [#next-steps]
+
+- Planifica viajes futuros con anticipación en [Registrar vacaciones e indisponibilidad](/es/docs/miembros/indisponibilidad).
+- Consulta todas tus asignaciones pasadas y próximas en [Revisar tu historial de participación](/es/docs/miembros/historial-de-participacion).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Mi líder de ministerio debe aprobar un cambio o un traspaso? [#faq-no-approval]
+
+No. Los cambios y traspasos se acuerdan directamente entre colegas elegibles del mismo ministerio. Apenas tu colega acepta, el turno se actualiza de forma automática y el líder de ministerio recibe una notificación para mantenerse al tanto.
+
+### ¿Puedo enviar dos solicitudes al mismo tiempo por la misma asignación? [#faq-one-pending]
+
+No. Cada asignación admite solo una solicitud **Pendiente** a la vez. Si un colega todavía no respondió y quieres preguntarle a otra persona, selecciona primero **Retirar solicitud** y luego crea una nueva solicitud.

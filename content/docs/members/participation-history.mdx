@@ -1,0 +1,88 @@
+---
+pageId: members-participation-history
+slug: members/participation-history
+title: Reviewing your participation history
+description: Review your past and upcoming Assignments across every Church where you serve, understand each status and summary count, and download a CSV copy.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Check every published Assignment recorded for your Login—newest first, across every Church where you serve—understand your summary counts and status badges, and download a CSV copy for your own records.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in to your Church's Advenia Instance on a desktop web browser.
+
+## Permissions [#permissions]
+
+Your participation history (**My Assignment history**) is personal to your Login. Only you can open `/history` for your account, and it shows your Assignments across all active and deactivated Churches linked to your Login.
+
+## Step-by-step instructions [#steps]
+
+1. Select the **User menu** in the bottom-left corner (your name and email address).
+2. Select **My history**.
+3. Review the four summary cards at the top under **Your counts**:
+    - **Served** — Past published Assignments you confirmed and completed.
+    - **Confirmed (upcoming)** — Upcoming Assignments you have already confirmed.
+    - **Pending** — Upcoming Assignments still waiting for your confirmation.
+    - **Declined** — Assignments you declined.
+4. Scroll through the chronological list grouped by month (newest first). Each entry displays the **Service**, **Date**, **Hours** (including `(next day)` for overnight Services and the local **Time zone** when needed), **Church**, **Ministry**, **Position**, and **Status**.
+5. To keep a spreadsheet copy on your computer, select **Download CSV** in the top-right corner.
+
+<AnnotatedScreenshot
+    screenId="member-history"
+    locale="en"
+    alt="Lucas Ferreira's My Assignment history page showing the Download CSV button, four summary count cards (Served, Confirmed upcoming, Pending, Declined), and chronological Assignment entries with status badges."
+    caption="My Assignment history showing Lucas Ferreira's summary counts, Download CSV button, and chronological Assignment list."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 10,
+            label: "Download CSV",
+            description: "Saves a spreadsheet-ready CSV file of your Assignment history to your computer.",
+        },
+        {
+            number: 2,
+            x: 50,
+            y: 23,
+            label: "Your counts",
+            description: "Summarizes Served, Confirmed (upcoming), Pending, and Declined Assignments at a glance.",
+        },
+        {
+            number: 3,
+            x: 93,
+            y: 37,
+            label: "Assignment status badge",
+            description: "Shows whether each entry is Served, Confirmed (upcoming), Pending, No response, Declined, or Cancelled.",
+        },
+    ]}
+/>
+
+### Understanding every status badge [#status-meanings]
+
+| Status                   | What it means                                                 |
+| ------------------------ | ------------------------------------------------------------- |
+| **Served**               | The Service ended and your Assignment was confirmed.          |
+| **Confirmed (upcoming)** | You confirmed this upcoming Assignment.                       |
+| **Pending**              | The Service has not ended yet and you have not answered yet.  |
+| **No response**          | The Service ended without a recorded confirmation or decline. |
+| **Declined**             | You declined this Assignment.                                 |
+| **Cancelled**            | The Service was cancelled after the Schedule was published.   |
+
+## Observable success [#observable-success]
+
+- **My Assignment history** loads with your four **Your counts** cards and your chronological list of Assignments across your Churches.
+- Selecting **Download CSV** downloads a `.csv` file containing your columns (**Church**, **Ministry**, **Service**, **Date**, **Hours**, **Position**, **Status**, and **Time zone**).
+
+## Common problems and recovery [#common-problems]
+
+- **A recent Schedule does not appear in My history:** Only **published** Schedules appear in history—private Drafts are not listed. If you are missing a past or upcoming Assignment, confirm with your **Ministry leader** that the Schedule was published and that you were assigned on that date.
+- **You see a Church marked "(Deactivated)":** If a Church on the Instance was deactivated, your historical Assignments from that Church remain readable in **My history** with a **(Deactivated)** label so your personal record stays complete.
+- **You need a full privacy export beyond Assignments (including Swaps, Unavailabilities, and Consent proof):** Open **User menu → Settings → Your data** and select **Download my data** (JSON) or **Print my data** as described in [Privacy, Consent, and your data](/en/docs/members/privacy-and-consent).
+
+## Next steps [#next-steps]
+
+- Need to confirm a **Pending** Assignment? Go to [View your schedule and respond to Assignments](/en/docs/members/view-schedule).
+- Want to inspect or export all data your Churches hold about you? Read [Privacy, Consent, and your data](/en/docs/members/privacy-and-consent).

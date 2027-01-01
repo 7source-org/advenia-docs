@@ -1,0 +1,120 @@
+---
+pageId: ministry-leaders-positions-coverage
+slug: ministry-leaders/positions-and-service-coverage
+title: Configuring Positions and Service coverage
+description: Configure explicit Positions versus the implicit General Position, set Default coverage, inspect the Church Services calendar, and override Coverage targets per Schedule.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Define the exact **Positions** your Ministry needs (such as **Audio desk** and **Projection** in **Sound & Media**, or **Main entrance** and **Sanctuary ushers** in **Welcome** at **Hope Central Church**), set how many volunteers each Position normally requires, and understand how Service plans and per-Schedule **Target overrides** work together.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in as a **Ministry leader** for the Ministry you are configuring.
+- For checking upcoming Service coverage, a **Church administrator** (such as **Helena Rocha**) has planned at least one upcoming Service (such as **Sabbath Divine Worship** or **Youth Vespers**) with your Ministry included.
+
+## Permissions [#permissions]
+
+As a **Ministry leader**, you can create, edit, and archive **Positions** and set each Position's **Default coverage** for Ministries you lead. You can also browse the Church's **Services** calendar read-only and set a **Target override** inside a **Draft Schedule** for a specific Service. Only a **Church administrator** can create or edit Services, attach or remove Ministries from a Service plan, or resolve **Plan needs review** warnings on Services.
+
+## Step-by-step instructions [#steps]
+
+### 1. Decide between explicit Positions and the implicit "General" Position [#explicit-vs-general]
+
+- **Implicit "General" Position:** Whenever a Ministry has **no active explicit Positions** (for example, **Preaching** at Hope Central Church), Advenia automatically provides one implicit **General** Position with default coverage of 1 so you can schedule immediately without extra setup.
+- **Explicit Positions:** As soon as you create your first explicit Position (for example, **Audio desk** and **Projection** for **Sound & Media**), Advenia switches new Service plans and Schedules for that Ministry to use your explicit Positions instead of **General**.
+
+### 2. Create, edit, or archive a Position [#manage-positions]
+
+1. Open **Ministries** in the left sidebar and select your Ministry (for example, **Sound & Media**).
+2. Scroll to the **Positions** table and select **New Position**.
+3. Enter the Position **Name** (for example, **Audio desk** or **Main entrance**).
+4. Set **Default coverage** to the number of volunteers normally needed for this Position (for example, `1` for **Audio desk** and **Projection**, or `2` for **Main entrance** in Welcome).
+5. Select **Create Position**.
+6. To adjust a Position later, select **Edit Position**, update the **Name** or **Default coverage**, and select **Save changes**.
+7. To retire a Position you no longer use, select **Archive Position** and confirm **Archive [Name]?**. Archiving removes the Position from new Service plans and frees its name for reuse while preserving past Schedules and history.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-ministry"
+    locale="en"
+    alt="Sound & Media Ministry page showing the Positions section with New Position, Audio desk (Default coverage 1), Projection (Default coverage 1), and Edit Position and Archive Position actions."
+    caption="Positions table in Sound & Media with Default coverage set for Audio desk and Projection."
+    annotations={[
+        {
+            number: 1,
+            x: 62,
+            y: 76,
+            label: "New Position",
+            description: "Creates an explicit Position with its own Default coverage count.",
+        },
+        {
+            number: 2,
+            x: 33,
+            y: 86,
+            label: "Default coverage column",
+            description: "Defines how many people are normally needed each time this Ministry is planned in a Service.",
+        },
+        {
+            number: 3,
+            x: 51,
+            y: 86,
+            label: "Edit and Archive Position",
+            description: "Adjusts a Position's name or usual headcount, or retires it from future Service plans.",
+        },
+    ]}
+/>
+
+### 3. Check planned Services and override Coverage targets for one Service [#service-coverage]
+
+1. Select **Services** in the left sidebar to inspect the Church's monthly calendar and list of **Services this month** (such as weekly **Sabbath Divine Worship** and one-time **Youth Vespers**). Confirm which dates include your Ministry.
+2. To adjust how many people your Ministry needs for **one special Service** without changing your usual **Default coverage**, open **Schedules** in the left sidebar and click your Ministry under that Service (for example, **Sound & Media** under **Youth Vespers**).
+3. Inside the **Draft** Schedule, find the Position card (for example, **Audio desk**), enter the custom number in **Target override**, and select **Save target**.
+    - Advenia immediately updates **Coverage target** and recalculates **Vacancies** (or **Above target** if more people are assigned than the target).
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedule-draft"
+    locale="en"
+    alt="Draft Schedule for Sound & Media on Youth Vespers showing Audio desk and Projection cards, each displaying Coverage target: 1, Vacancies: 0, Target override input, and Save target button."
+    caption="Draft Schedule editor showing per-Position Coverage target, Vacancies count, and Target override controls."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 16,
+            label: "Draft status badge",
+            description: "Confirms you are editing a private Draft Schedule before publishing.",
+        },
+        {
+            number: 2,
+            x: 25,
+            y: 36,
+            label: "Coverage target and Vacancies",
+            description: "Compares how many people are needed against how many are currently assigned.",
+        },
+        {
+            number: 3,
+            x: 35,
+            y: 46,
+            label: "Target override and Save target",
+            description: "Adjusts the headcount needed for this specific Service without changing Default coverage for other Services.",
+        },
+    ]}
+/>
+
+## Observable success [#observable-success]
+
+- Creating a Position shows **Position created** and adds the Position with its **Default coverage** to the **Positions** table.
+- Saving a **Target override** inside a Draft shows **Coverage target saved.** and immediately recalculates **Vacancies** or **Above target** on that Position card.
+
+## Common problems and recovery [#common-problems]
+
+- **Your Ministry does not appear under an upcoming Service on Schedules:** Only a **Church administrator** (Helena Rocha) can add or remove Ministries on a Service or weekly Service series. Check the **Services** calendar and ask your Church administrator to include your Ministry in that Service's plan.
+- **A Schedule warns "The Service plan needs review by a Church administrator" (or "Positions to review"):** You created your first explicit Position (replacing **General**) or archived a Position that was already attached to a planned Service. Ask your **Church administrator** (Helena Rocha) to review and update the Service plan on **Services**, and move or remove any **Assignments to resolve** on removed Positions before publishing.
+- **You changed a Position's Default coverage, but an existing Service still shows the old target:** A custom target may be set on that Service series, Service plan, or Draft Schedule. Enter the number you need in **Target override** inside the Draft Schedule, or ask your **Church administrator** to reset the Service or series target back to the Position default.
+
+## Next steps [#next-steps]
+
+- Use your Positions and coverage targets to build a Schedule in [Creating Draft Schedules, resolving Conflicts, and publishing](/en/docs/ministry-leaders/drafts-conflicts-and-publishing).
+- Review each participant's allowed Positions in [Ministry leader responsibilities and participants](/en/docs/ministry-leaders/responsibilities-and-participants).

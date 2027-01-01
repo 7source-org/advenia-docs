@@ -1,0 +1,113 @@
+---
+pageId: church-administrators-ministries-and-leaders
+slug: church-administrators/ministries-and-leaders
+title: Creating Ministries and appointing Ministry leaders
+description: Create Ministries from scratch or add Default Ministries from the catalog, edit or delete Ministries safely, appoint Ministry leaders, add participants, and hand off Positions and Schedules.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Organize your Church's **Ministries** (such as **Sound & Media**, **Welcome**, **Music**, and **Preaching** at **Hope Central Church**), appoint one or more **Ministry leaders** for each team, add initial participants, and know where your setup ends and each Ministry leader's work begins.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in as a **Church administrator** (such as **Helena Rocha**).
+- Anyone you plan to appoint as a **Ministry leader** already has an active **Login** in your Church (see [Registering people, Invitations, and managing access](/en/docs/church-administrators/people-and-invitations)).
+
+## Permissions [#permissions]
+
+Only **Church administrators** can create, edit, add from the default catalog, or delete Ministries. Both **Church administrators** and a Ministry's own **Ministry leaders** can name or remove leaders of that Ministry, add or remove participants, configure **Positions**, and manage **Schedules**.
+
+## Step-by-step instructions [#steps]
+
+### 1. Create a Ministry from scratch or add Default Ministries [#create-ministries]
+
+1. Select **Ministries** in the left sidebar.
+2. Choose one of two quick paths in the top-right corner:
+    - **Add from catalog:** Opens **Add default Ministries** with the eight standard Seventh-day Adventist local Church Ministries (**Sound**, **Music**, **Welcome**, **Preaching**, **Cleaning**, **Sabbath School**, **Deacons**, and **Deaconesses**), named in your Church's **Default language**. Tick the ones your Church uses and select **Add Ministries**. Once added, each becomes an ordinary Ministry you can rename, recolor, or delete freely.
+    - **New Ministry:** Enter a **Name** (required, for example **Sound & Media**), an optional **Description**, and choose an **Icon** and **Color**. Select **Create Ministry**.
+3. To rename, recolor, or change the icon later, click the `...` menu on the Ministry card and choose **Edit** → **Save changes**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-ministries"
+    locale="en"
+    alt="Ministries page for Helena Rocha at Hope Central Church showing Add from catalog and New Ministry buttons, search bar, and Ministry cards for Music, Preaching, Sound & Media, and Welcome with their leaders."
+    caption="Ministries overview at Hope Central Church showing Add from catalog, New Ministry, card actions, and appointed leaders."
+    annotations={[
+        {
+            number: 1,
+            x: 84,
+            y: 11,
+            label: "Add from catalog",
+            description: "Quickly add any of the eight Default Ministries in your Church's default language.",
+        },
+        {
+            number: 2,
+            x: 94,
+            y: 11,
+            label: "New Ministry",
+            description: "Create a custom Ministry with its own name, description, color, and icon.",
+        },
+        {
+            number: 3,
+            x: 84,
+            y: 31,
+            label: "Open a Ministry",
+            description: "Click a Ministry card (such as Sound & Media) to appoint leaders, add participants, and review Positions.",
+        },
+        {
+            number: 4,
+            x: 43,
+            y: 28,
+            label: "Edit or Delete Ministry",
+            description: "Use the three-dot menu to rename, recolor, or delete a Ministry not referenced by future Services.",
+        },
+    ]}
+/>
+
+### 2. Appoint Ministry leaders [#appoint-leaders]
+
+1. Select a Ministry card (for example, **Sound & Media** or **Welcome**) to open its page.
+2. Under **Leaders**, select **Name leader**.
+3. Type the person's name under **Person** (for example, **Rafael Mendes** for **Sound & Media**, or **Camila Silva** for **Welcome**).
+    - **Important:** Only people with an **active Login** in your Church who do not already lead that Ministry appear in this search.
+4. Select the person and click **Name leader**.
+5. You can appoint multiple co-leaders for any Ministry, or remove a leader later using **Remove** next to their name (their Church access remains intact; only their leadership of that Ministry ends).
+
+### 3. Add initial participants and hand off to Ministry leaders [#add-participants-handoff]
+
+1. Still inside the Ministry page, open the **People** section and select **Add person** to add active Church members (with or without a Login—for example, **Lucas Ferreira**, **Sofia Almeida**, and **Tiago Nunes** in **Sound & Media**, or **Mateus Souza** in **Welcome**).
+2. **Role handoff to Ministry leaders:** Once a Ministry has at least one **Ministry leader** (such as Rafael Mendes or Camila Silva), they can take over configuring explicit **Positions** (`Audio desk`, `Projection`), setting participant Position scopes, writing the **Note for Notifications**, and building and publishing their team's **Schedules**. Point them to [Ministry leaders](/en/docs/ministry-leaders).
+
+### 4. Delete a Ministry safely [#delete-ministry]
+
+1. On **Ministries**, open the `...` menu on the Ministry card and select **Delete**.
+2. Read the confirmation warning (**Delete the Ministry [Name]?**): deleting disappears the Ministry for everyone in the Church, frees its name for reuse, and cannot be undone from the screen (past Reports still preserve historical data labeled `(Deleted)`).
+3. If the Ministry is still included in any **future Service** or **weekly Service series**, Advenia blocks deletion with **Cannot delete [Name]** and lists the affected Services and series—click **Open Services**, remove the Ministry from those plans first, and then delete it.
+
+## Observable success [#observable-success]
+
+- Creating a Ministry displays **Ministry [Name] created** (or **[N] Ministries added** from the catalog) and displays its card on **Ministries**.
+- Naming a leader displays **[Name] now leads [Ministry]**, displays their name on the Ministry card, and unlocks **People** (with contacts for their Ministry), **Services** (read-only), **Schedules**, **Delivery log**, and **Reports** for them.
+
+## Common problems and recovery [#common-problems]
+
+- **The person I want to name as Ministry leader does not appear in "Name leader":** Read the helper note: _only people with active access to the Church who don't lead this Ministry yet appear here._ Check **People** to verify they have an active **Login** (not just a registration without Login and not an expired/pending Invitation). Send or resend their Invitation first, wait for them to accept, and then name them leader.
+- **"Cannot delete [Ministry]" appears when trying to delete a Ministry:** The dialog lists every **Future Service** and **Weekly Service series** still referencing that Ministry. Select **Open Services**, edit the listed Services and series to remove the Ministry (removing any published Schedule first if needed), then return to **Ministries** to delete it.
+- **A Ministry card shows "No leader yet" (and "Church attention" warns about a leaderless Ministry):** Appoint at least one active Login holder under **Leaders → Name leader**, or lead it yourself temporarily as Church administrator.
+
+## Next steps [#next-steps]
+
+- Plan your Church's Services and weekly Service series in [Planning Services, weekly series, and the Unified Schedule](/en/docs/church-administrators/services-and-unified-schedule).
+- Share the leader onboarding guide with your new leaders: [Ministry leader responsibilities and participants](/en/docs/ministry-leaders/responsibilities-and-participants).
+
+## Frequently asked questions [#faq]
+
+### Does appointing someone as leader of Sound & Media let them edit Welcome's Schedules? [#faq-ministry-scope]
+
+No. Leadership is strictly per Ministry. **Rafael Mendes** can edit Schedules, Positions, and participants only for **Sound & Media**—never for **Welcome**, **Music**, or **Preaching**.
+
+### Should I configure Positions myself or leave them to each Ministry leader? [#faq-positions-handoff]
+
+Either works. Every Ministry starts with one implicit **General** Position (which works well for simple Ministries like **Preaching**). For multi-position teams like **Sound & Media** or **Welcome**, you can either define Positions up front or let the appointed **Ministry leader** configure them once they sign in.

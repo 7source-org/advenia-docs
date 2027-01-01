@@ -1,0 +1,109 @@
+---
+pageId: getting-started-user-roles
+slug: getting-started/user-roles
+title: User roles
+description: Understand what a Person without a Login, Member, Ministry leader, Church administrator, and Instance administrator can do in Advenia.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Know exactly what each role in Advenia can view and change, understand who takes over at each handoff, and avoid confusing a **Church office** (such as elder or deaconess) with a software permission.
+
+## Prerequisites [#prerequisites]
+
+- Familiarity with the basic layout shown in [Desktop interface orientation](/en/docs/getting-started/desktop-interface).
+
+## Permissions [#permissions]
+
+Anyone can read this overview. Only a **Church administrator** can grant or remove Church administrator access or manage Church-wide roles; **Ministry leaders** can also appoint additional leaders for their own Ministry. Only an **Instance administrator** manages Instance-level access and Churches.
+
+## How roles work at Hope Central Church [#steps]
+
+1. **Person without a Login (for example, Mateus Souza or Pr. Marcos Oliveira):** Can be registered in a Church and placed on published Schedules. They can respond to Assignments via **Response links** sent by email or WhatsApp (or through a recorded **Guardian** for minors), without ever signing in.
+2. **Member with a Login (for example, Lucas Ferreira, Sofia Almeida, Tiago Nunes, or Beatriz Lima):** Signs in to check Church Home, confirm or decline Assignments, record personal Unavailability, request Swaps or Handovers, manage their own profile, notification preferences, Consent, and Assignment history.
+3. **Ministry leader (for example, Rafael Mendes for Sound & Media, or Camila Silva for Welcome):** Keeps every Member capability plus manages their assigned Ministry's participants, Positions, Coverage targets, Draft Schedules, Conflicts, publication, substitutions, Ministry reports, Monthly Schedules, and notice-board sheets. Leading one Ministry grants no editing rights over other Ministries.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="en"
+    alt="Ministry leader sidebar and Schedules screen for Rafael Mendes at Hope Central Church showing People, Services, Schedules, Delivery log, and Reports without Church settings or Church webhooks."
+    caption="What a Ministry leader sees (Rafael Mendes leading Sound & Media at Hope Central Church)."
+    annotations={[
+        {
+            number: 1,
+            x: 9,
+            y: 26,
+            label: "Ministry leader sidebar",
+            description:
+                "Adds People, Services, Delivery log, and Reports while hiding Church settings, Church audit log, and Church webhooks.",
+        },
+        {
+            number: 2,
+            x: 88,
+            y: 11,
+            label: "Schedule management actions",
+            description: "Allows Rafael to generate notice-board sheets and publish reviewed Schedules for Sound & Media.",
+        },
+    ]}
+/>
+
+4. **Church administrator (for example, Helena Rocha):** Manages one Church end to end: Church settings, People, Invitations, Ministries, appointing leaders, one-time and recurring Services, every Ministry's Schedules, Unified Schedules, deadlines and reminders, Privacy notice, Consent management, Church reports, Delivery log, Church audit log, webhooks, and Church export. Every Church always keeps at least one Church administrator.
+
+<AnnotatedScreenshot
+    screenId="church-admin-services"
+    locale="en"
+    alt="Church administrator sidebar and Services screen for Helena Rocha at Hope Central Church showing Church settings, Delivery log, Reports, Church audit log, and Church webhooks."
+    caption="What a Church administrator sees (Helena Rocha at Hope Central Church)."
+    annotations={[
+        {
+            number: 1,
+            x: 9,
+            y: 43,
+            label: "Church administration links",
+            description: "Adds Church settings, Church audit log, and Church webhooks while keeping Instance-wide administration separate.",
+        },
+        {
+            number: 2,
+            x: 95,
+            y: 28,
+            label: "Church-wide Service planning",
+            description: "Lets Helena create, edit, cancel, or delete Services across all participating Ministries.",
+        },
+    ]}
+/>
+
+5. **Instance administrator (for example, Daniel Costa):** Operates the self-hosted Advenia Instance itself: creates, imports, deactivates, or reactivates Churches, invites each Church's first Church administrator, configures Instance-level WhatsApp providers, manages Instance users, and monitors technical operations and backups.
+6. **Remember that Church office grants no permissions:** Recording a **Church office** such as "Head Elder", "Deaconess", or "Treasurer" on a person's Link is informative only. Permissions come exclusively from being a Ministry leader, Church administrator, or Instance administrator.
+
+| Role                   | Scope                           | Key actions                                                                                                         | Who grants it                                                  |
+| ---------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Person without a Login | One Church                      | Scheduled on Services; responds via Response link or Guardian                                                       | Registered by Church administrator or Ministry leader          |
+| Member with a Login    | Personal + linked Churches      | Confirms/declines Assignments, Unavailability, Swaps, Handovers, Consent, profile                                   | Accepts an Invitation from a Church administrator              |
+| Ministry leader        | Specific Ministries in a Church | Positions, Coverage targets, Drafts, Conflicts, publication, Ministry notice-board sheets, Ministry reports         | Church administrator or another leader of that Ministry        |
+| Church administrator   | One entire Church               | Church settings, People, Invitations, Ministries, Services, all Schedules, Privacy notice, reminders, Church export | Instance administrator (first) or another Church administrator |
+| Instance administrator | Entire Advenia Instance         | Hosting, upgrades, backups, Churches lifecycle, Church import, Instance WhatsApp setup                              | Instance setup / existing Instance administrator               |
+
+## Observable success [#observable-success]
+
+You can tell immediately why a menu item appears or is hidden on your screen, and you know which person in your Church to ask if you need a role updated.
+
+## Common problems and recovery [#common-problems]
+
+- **I am listed as an elder or deaconess, but I cannot edit Services or send Invitations:** A **Church office** is descriptive only. Ask an existing **Church administrator** to appoint you as a Church administrator or Ministry leader if your Church expects you to manage those areas.
+- **I lead Welcome, so why can't I edit Sound & Media's Schedule?** Ministry leader permissions apply strictly to the Ministries you lead. Coordinate with Sound & Media's leader (Rafael Mendes) or a Church administrator (Helena Rocha).
+- **I am a Church administrator, but I cannot create a second Church or configure Instance WhatsApp:** Multi-Church creation and Instance-level provider configuration belong to the **Instance administrator** (Daniel Costa).
+
+## Next steps [#next-steps]
+
+- Need to know whom to contact when something goes wrong? Read [Where to get help](/en/docs/getting-started/where-to-get-help).
+
+## Frequently asked questions [#faq]
+
+### Can one person lead two Ministries at the same time? [#faq-multiple-ministries]
+
+Yes. A person can lead more than one Ministry—or be a Ministry leader in one Ministry and a regular member in another, just as Camila Silva leads Welcome while serving as a member in Music at Hope Central Church.
+
+### Can the last Church administrator remove themselves? [#faq-last-admin]
+
+No. Advenia ensures every active Church always keeps at least one Church administrator so the Church is never locked out of managing its people and settings.

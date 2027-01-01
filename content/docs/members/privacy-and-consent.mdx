@@ -1,0 +1,114 @@
+---
+pageId: members-privacy-and-consent
+slug: members/privacy-and-consent
+title: Privacy, Consent, and your data
+description: Read your Church's Privacy notice, understand Consent and Guardian permissions for minors, inspect or export your data, revoke Consent, leave a Church, or delete your account.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Understand what your Church stores about you in Advenia, how **Consent** works for adults and minors, how to inspect or download your personal data, and the difference between revoking Consent, leaving a Church, and deleting your account.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in to your Church's Advenia Instance, **or** you have a private **Consent** or **Manage consent** link sent to you (or to a minor's **Guardian**) by the Church.
+
+## Permissions [#permissions]
+
+Every adult member controls their own Consent, data exports, Church departure, and account deletion. For a minor (such as **Mateus Souza** at Hope Central Church), the registered **Guardian** (such as **Carla Souza**) controls Consent and WhatsApp message routing, while the minor can still read their own data. Only a **Church administrator** (Helena Rocha) can update the Church's **Privacy notice** or **Data protection contact**.
+
+## Step-by-step instructions [#steps]
+
+### 1. Read your Church's Privacy notice and Data protection contact [#privacy-notice]
+
+1. In the left sidebar under your Church's name (such as **Hope Central Church**), select **Privacy notice**.
+2. Read the **Current version** (with its version number and publication date) to see what data the Church keeps, why it is kept, and for how long inactive records are retained.
+3. Check the **Data protection contact** block for the name or role, email, and phone number of the person you can contact with any privacy question. You can also select **Open the public page** to share or bookmark the public notice URL.
+
+<AnnotatedScreenshot
+    screenId="member-privacy-notice"
+    locale="en"
+    alt="Privacy notice screen for Lucas Ferreira in Hope Central Church showing the Privacy notice navigation link, Current version (Version 1), what data the Church keeps and why, and the Open the public page button."
+    caption="Published Privacy notice inside Hope Central Church showing the current version, data summary, and public page link."
+    annotations={[
+        {
+            number: 1,
+            x: 10,
+            y: 31,
+            label: "Privacy notice in the sidebar",
+            description: "Available to every linked Member under the active Church name.",
+        },
+        {
+            number: 2,
+            x: 28,
+            y: 28,
+            label: "Current version and date",
+            description: "Shows the exact published version number and date so you know what your Consent covers.",
+        },
+        {
+            number: 3,
+            x: 93,
+            y: 11,
+            label: "Open the public page",
+            description: "Opens the shareable public Privacy notice page for the Church.",
+        },
+    ]}
+/>
+
+### 2. Review Consent and your Links in My Churches [#my-churches]
+
+1. Open the **User menu** in the bottom-left corner and select **Settings**.
+2. Scroll down to the **Your data** card and open **My Churches**.
+3. Review every Church holding your data, including any inactive Links, along with each Church's **Status** (**Active** or **Inactive**) and **Consent** state (**Given**, **Pending**, **Expired**, **Refused**, **Revoked**, or **Not requested**).
+4. Select a Church from the list to:
+    - Read the exact Privacy notice version you consented to and the **Current privacy notice**.
+    - Select **See my data** to view everything that Church keeps about you (identity, Link, Ministries, Assignments, Swaps and Handovers, Unavailabilities, Consent proof, Notifications from the last 90 days, WhatsApp authorizations, notes, and activity history).
+    - Select **Download (JSON)** or **Print my data** to keep a personal copy.
+    - Authorize or withdraw **WhatsApp** messaging if your Church uses Meta Cloud API.
+
+### 3. Understand Consent for minors and Guardians [#minor-consent]
+
+1. When a minor (such as **Mateus Souza**) is registered in Hope Central Church, Advenia directs Consent requests to their **Guardian** (**Carla Souza**).
+2. The Guardian opens the private Consent link, confirms **I confirm I am their Guardian**, and selects **Consent** or **Refuse**.
+3. Using the private **Manage consent** link, the Guardian can also choose under **WhatsApp messages** whether WhatsApp notifications go to the minor's number, the Guardian's number, or both (if both numbers are identical, Advenia sends one message).
+4. If the minor signs in and opens **My Churches**, Advenia shows **Consent is with your Guardian. You can read your data here.** Until Consent is given, the minor's name appears as a blank line on printed notice-board sheets and as **Name unavailable** to regular Church members.
+
+### 4. Know the difference between revoking Consent, leaving a Church, and deleting your account [#revoke-leave-delete]
+
+| Action                | Where to find it                                                                                                  | What happens immediately                                                                                                                                                                                  |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Revoke consent**    | **Settings → Your data → My Churches → [Church]** (or private **Manage consent** link)                            | Stops the Church from using your data and sets your Link to **Inactive**. Your data stays stored until scheduled removal under the Church's retention period. Your Login stays active for other Churches. |
+| **Leave this Church** | **Settings → Your data → My Churches → [Church]** → **Leave this Church** (type the exact Church name to confirm) | Permanently removes your Link and everything that Church holds about you. Your Login remains active for any other Churches where you serve.                                                               |
+| **Delete my account** | **Settings → Your data → Delete account** → **Delete my account** (type your email to confirm)                    | Permanently deletes your Login, active sessions, API keys, and everything **every** Church holds about you. Cannot be undone.                                                                             |
+
+Before removing data or deleting your account, select **Download my data** (JSON) or **Print my data** under **Settings → Your data** if you want to keep a personal record.
+
+## Observable success [#observable-success]
+
+- Opening **Privacy notice** shows your Church's published version and **Data protection contact**.
+- Opening **Settings → Your data → My Churches** displays your current **Consent** state (such as **Given**) and lets you view or download your Church record cleanly.
+- If you download your data, your browser saves a JSON file containing your profile, Unavailabilities, and Church records.
+
+## Common problems and recovery [#common-problems]
+
+- **Your Consent link says "This link is no longer valid" or "This link has expired":** Consent links expire and are replaced whenever a newer request is sent or after a Church moves to another Instance. Ask your **Church administrator** (Helena Rocha) to resend a fresh Consent request.
+- **Advenia says the privacy notice changed while the page was open:** Nothing was sent. Read the new version shown on the page and answer again.
+- **You see "Nothing published yet" on the Privacy notice page:** Your Church administrator has not published the first Privacy notice version yet. Contact your **Church administrator** if you have questions about how your Church handles data.
+- **You cannot delete your account because you are the last active administrator of a Church:** Advenia blocks account deletion with a message naming the affected Church. Name another **Church administrator** in that Church first (or ask the **Instance administrator** for help), then try again.
+- **You revoked Consent by mistake and want to serve again:** Contact your **Church administrator** (Helena Rocha). They can reactivate your Link and send a fresh Consent request so you can give Consent again.
+
+## Next steps [#next-steps]
+
+- View your upcoming Assignments in [View your schedule and respond to Assignments](/en/docs/members/view-schedule).
+- Review your full record across Churches in [Reviewing your participation history](/en/docs/members/participation-history).
+
+## Frequently asked questions [#faq]
+
+### Does accepting an Invitation count as giving Consent? [#faq-invitation-consent]
+
+Yes, when your Church requires Consent and has published its Privacy notice. The Invitation page links to **Read the Church's privacy notice** and records your Consent with the exact notice version, date, language, and channel (**Invitation**) when you accept.
+
+### Can I manage my Consent if I do not have a Login? [#faq-no-login-consent]
+
+Yes. People without a Login (and Guardians of minors) receive a private **Manage consent** link after giving Consent. Keep that link to view your data, download JSON, adjust minor WhatsApp routing, revoke Consent, or remove your data from that Church. Do not forward it: anyone who opens it sees your data.

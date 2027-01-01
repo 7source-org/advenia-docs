@@ -1,0 +1,252 @@
+---
+pageId: getting-started-first-sabbath
+slug: primeros-pasos/primer-sabado
+title: Organizando el primer sábado de tu iglesia
+description: Tutorial integral entre roles que sigue a la Iglesia Esperanza Central desde la configuración inicial, ministerios, invitaciones y planificación del culto hasta la publicación de turnos, respuestas de miembros, reemplazo tras un rechazo e impresión de la hoja del tablero de avisos.
+release: "0.1.0"
+sourceHash: "22b43258ce9e"
+---
+
+## Objetivo [#goal]
+
+Recorrer un **Culto Divino** completo de principio a fin en la **Iglesia Esperanza Central** (`advenia.example.org`), viendo exactamente qué hace cada rol, dónde termina la responsabilidad de una persona, quién toma el relevo a continuación y cómo llega la **hoja del tablero de avisos** lista a la pared de la iglesia.
+
+## Prerrequisitos [#prerequisites]
+
+- Tu **administrador de la instalación** (**Daniel Costa**) desplegó Advenia, creó la **Iglesia Esperanza Central** e invitó a **Helena Rocha** como primera **administradora de la iglesia**.
+- Cada participante usa un navegador en computadora (quienes no tienen acceso igual pueden confirmar o rechazar desde el **enlace de respuesta** recibido por correo o WhatsApp).
+
+## Resumen de roles y relevos [#handoff-overview]
+
+| Etapa | Rol activo                      | Ejemplo en la iglesia                                   | Qué se realiza                                                                                           | Próximo relevo                                                                               |
+| ----- | ------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| 1     | **Administrador de la iglesia** | **Helena Rocha**                                        | Verifica configuración de la iglesia, aviso de privacidad, ministerios, personas, invitaciones y líderes | Base lista para planificar cultos                                                            |
+| 2     | **Administrador de la iglesia** | **Helena Rocha**                                        | Planifica la serie semanal del **Culto Divino** con los cuatro ministerios participantes                 | El culto planificado aparece en **Turnos** para los líderes                                  |
+| 3     | **Líderes de ministerio**       | **Rafael Mendes** y **Camila Silva**                    | Configuran funciones, arman borradores, resuelven conflictos y publican los turnos                       | Las asignaciones publicadas aparecen en **Inicio** de los miembros y disparan notificaciones |
+| 4     | **Miembros**                    | **Lucas Ferreira**, **Sofia Almeida**, **Beatriz Lima** | Confirman o rechazan las asignaciones del sábado                                                         | El rechazo de Beatriz abre 1 vacante y notifica a Camila Silva                               |
+| 5     | **Líder de ministerio**         | **Camila Silva**                                        | Reemplaza a Beatriz Lima por **Tiago Nunes** en el turno publicado de Recepción                          | Los cuatro ministerios están publicados y cubiertos                                          |
+| 6     | **Administrador de la iglesia** | **Helena Rocha**                                        | Revisa el **Turno general**, comprueba consentimientos y descarga el PDF A4 del **tablero de avisos**    | La hoja impresa se coloca en el tablero de avisos de la iglesia                              |
+
+## Tutorial paso a paso [#steps]
+
+### Relevo 0 → 1: Administrador de la instalación a Administradora de la iglesia [#handoff-instance-to-church]
+
+**Daniel Costa** (administrador de la instalación) ya creó la **Iglesia Esperanza Central** y envió la primera invitación a Helena Rocha. En cuanto Helena acepta su invitación, Daniel vuelve a encargarse únicamente de la infraestructura: la operación cotidiana de la iglesia pasa a **Helena Rocha**.
+
+### Etapa 1 (Administradora de la iglesia — Helena Rocha): Configurar iglesia, ministerios, personas, invitaciones y líderes [#stage-church-setup]
+
+1. **Verificar Configuración de la iglesia y Aviso de privacidad:** Helena abre **Configuración de la iglesia**, confirma **Nombre** (`Iglesia Esperanza Central`), **País** (`Brasil`), **Zona horaria** (`America/Sao_Paulo`), **Idioma predeterminado**, **Plazo de confirmación** (`2` días antes del culto) y **Recordatorios** (`3` y `1` día antes). Guarda su propio nombre como **Contacto de protección de datos** y publica la **Versión 1** en **Aviso de privacidad**.
+    - Guía completa: [Configuración, preferencias y permisos de la iglesia](/es/docs/administradores-de-iglesia/configuracion-y-permisos) y [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion).
+2. **Crear Ministerios:** Helena abre **Ministerios** y crea **Sonido y Medios**, **Recepción**, **Música** y **Predicación** (mediante **Agregar del catálogo** o **Nuevo ministerio**).
+3. **Registrar Personas y enviar Invitaciones:** En **Personas**, Helena registra a todo el equipo:
+    - Voluntarios activos con invitación de acceso: **Rafael Mendes**, **Camila Silva**, **Lucas Ferreira**, **Sofia Almeida**, **Tiago Nunes** y **Beatriz Lima**.
+    - Un menor sin acceso: **Mateus Souza** (marcando **Menor de edad** con su **responsable** **Carla Souza**, `carla.souza@example.org`, para que Carla gestione el consentimiento y reciba copia de las notificaciones).
+    - Un invitado visitante sin acceso: **Pr. Marcos Oliveira** (marcando **Invitado** para **Predicación**).
+    - Guía completa: [Registrar personas, enviar invitaciones y gestionar accesos](/es/docs/administradores-de-iglesia/personas-e-invitaciones).
+4. **Nombrar líderes de ministerio y agregar participantes:** Una vez que Rafael Mendes y Camila Silva aceptan sus invitaciones, Helena abre **Ministerios**, nombra a **Rafael Mendes** líder de **Sonido y Medios** y a **Camila Silva** líder de **Recepción** (manteniendo **Música** y **Predicación** bajo su propio liderazgo) y agrega a cada voluntario a sus ministerios.
+    - Guía completa: [Crear ministerios y nombrar líderes de ministerio](/es/docs/administradores-de-iglesia/ministerios-y-lideres).
+
+<AnnotatedScreenshot
+    screenId="church-admin-settings"
+    locale="es"
+    alt="Página Configuración de la iglesia de Helena Rocha en la Iglesia Esperanza Central mostrando las pestañas General, WhatsApp y Exportación, Nombre, País, Zona horaria, Idioma predeterminado, Guardar configuración y Plazo de confirmación configurado a 2 días antes del culto."
+    caption="Etapa 1: Helena Rocha confirma los datos de la Iglesia Esperanza Central, la zona horaria, el plazo de confirmación y los valores de privacidad."
+    annotations={[
+        {
+            number: 1,
+            x: 34,
+            y: 44,
+            label: "Datos y zona horaria de la iglesia",
+            description:
+                "Nombre, País, Zona horaria e Idioma predeterminado mantienen alineados cada culto del sábado y cada recordatorio.",
+        },
+        {
+            number: 2,
+            x: 35,
+            y: 89,
+            label: "Plazo de confirmación",
+            description: "Fijar 2 días antes del culto da margen a los líderes antes del sábado para reemplazar cualquier rechazo.",
+        },
+    ]}
+/>
+
+### Etapa 2 (Administradora de la iglesia — Helena Rocha): Planificar el culto del sábado [#stage-plan-sabbath]
+
+1. Helena abre **Cultos** y baja hasta **Series semanales → Nueva serie semanal**.
+2. Crea **Culto Divino** (`sábado, 10:45–12:15`), agrega los cuatro ministerios participantes (**Sonido y Medios**, **Recepción**, **Música** y **Predicación**), revisa la meta de cobertura de cada función y hace clic en **Crear serie**.
+3. Para el programa especial del viernes siguiente por la noche, también selecciona **Nuevo culto** para crear el culto puntual **Culto Joven de Puesta de Sol** (`viernes, 19:30–21:00`) con **Sonido y Medios** y **Música**.
+    - Guía completa: [Planificar cultos, series semanales y generar el turno general](/es/docs/administradores-de-iglesia/cultos-y-turno-general).
+
+<AnnotatedScreenshot
+    screenId="church-admin-services"
+    locale="es"
+    alt="Calendario de Cultos de Helena Rocha mostrando Culto Divino, Culto Joven de Puesta de Sol y Culto Divino (Próximo sábado) con ministerios participantes y metas de funciones."
+    caption="Etapa 2: Helena Rocha planifica el Culto Divino con Música, Predicación, Sonido y Medios y Recepción."
+    annotations={[
+        {
+            number: 1,
+            x: 95,
+            y: 28,
+            label: "Fechas del sábado planificadas",
+            description: "El calendario resalta cada culto sabático y programa especial de un vistazo.",
+        },
+        {
+            number: 2,
+            x: 49,
+            y: 79,
+            label: "Ministerios y funciones",
+            description: "Incluir los ministerios participantes entrega automáticamente el culto en la pantalla Turnos de cada líder.",
+        },
+    ]}
+/>
+
+### Relevo 1 → 2: Administradora de la iglesia a Líderes de ministerio [#handoff-church-to-leaders]
+
+La planificación de Helena para este sábado está lista. En cuanto se guarda **Culto Divino** con **Sonido y Medios**, **Recepción**, **Música** y **Predicación**, cada ministerio aparece automáticamente en **Turnos** para sus **líderes de ministerio** (**Rafael Mendes**, **Camila Silva** y **Helena Rocha**).
+
+### Etapa 3 (Líderes de ministerio — Rafael Mendes y Camila Silva): Armar borradores, resolver conflictos y publicar [#stage-publish-schedules]
+
+1. **Configurar funciones:** Rafael confirma **Consola de sonido** (`Meta predeterminada: 1`) y **Proyección** (`Meta predeterminada: 1`) en **Sonido y Medios**; Camila confirma **Entrada principal** (`2`) y **Ujieres del templo** (`1`) en **Recepción**.
+    - Guía completa: [Configurar funciones y cobertura de cultos](/es/docs/lideres-de-ministerio/funciones-y-cobertura-de-cultos).
+2. **Armar borradores privados y revisar conflictos:**
+    - En **Turnos**, Rafael abre **Sonido y Medios** en el **Culto Divino**, asigna a **Sofia Almeida** (`Consola de sonido`) y **Lucas Ferreira** (`Proyección`), y comprueba cero conflictos y `Vacantes: 0`. (En el **Próximo sábado**, Advenia advierte sobre la **indisponibilidad** por viaje familiar declarada por Lucas Ferreira para que Rafael lo resuelva antes de publicar.)
+    - Camila abre **Recepción**, asigna a **Camila Silva** y **Beatriz Lima** (`Entrada principal`) más **Mateus Souza** (`Ujieres del templo`) y detecta el aviso de conflicto porque Camila también está en **Música** (`Alabanza`) a la misma hora; coordina con Helena cómo manejarlo.
+3. **Publicar:** Cada líder selecciona **Publicar turno** (o **Publicar mes** en **Turnos**) y confirma **¿Publicar este turno?**.
+    - Guía completa: [Crear borradores de turno, resolver conflictos y publicar](/es/docs/lideres-de-ministerio/borradores-conflictos-y-publicacion).
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedule-draft"
+    locale="es"
+    alt="Editor de borrador de turno de Rafael Mendes mostrando funciones de Sonido y Medios, Meta de cobertura, Vacantes, Agregar persona, Mover a y Quitar."
+    caption="Etapa 3: Los líderes de ministerio arman y revisan borradores privados, verifican metas y conflictos y publican cuando todo está listo."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 16,
+            label: "Borrador privado hasta publicar",
+            description: "Los miembros no ven nada hasta que el líder selecciona explícitamente Publicar turno.",
+        },
+        {
+            number: 2,
+            x: 25,
+            y: 36,
+            label: "Meta de cobertura y Vacantes",
+            description: "Confirma que cada función esté cubierta antes de publicar.",
+        },
+        {
+            number: 3,
+            x: 24,
+            y: 60,
+            label: "Agregar persona según disponibilidad",
+            description: "Muestra primero a quienes están disponibles y advierte de superposiciones o indisponibilidades.",
+        },
+    ]}
+/>
+
+### Relevo 2 → 3: Líderes de ministerio a Miembros [#handoff-leaders-to-members]
+
+Al publicar, los turnos dejan de ser **Borradores** privados. Cada voluntario asignado ve de inmediato su **asignación** del sábado en **Inicio → Tus próximas asignaciones** y recibe una **notificación** por correo (y WhatsApp, si está habilitado) con un **enlace de respuesta** directo.
+
+### Etapa 4 (Miembros — Lucas Ferreira, Sofia Almeida y Beatriz Lima): Confirmar o rechazar [#stage-member-responses]
+
+1. **Lucas Ferreira** y **Sofia Almeida** abren **Inicio** (o hacen clic en el **enlace de respuesta** del correo) y seleccionan **Confirmar** en sus asignaciones de **Sonido y Medios**: cada tarjeta cambia de inmediato a **Confirmada**.
+2. **Beatriz Lima** confirma **Música · Piano**, pero nota que no podrá estar también en la puerta en el mismo culto: selecciona **Rechazar** en **Recepción · Entrada principal** y confirma **¿Rechazar esta asignación?**.
+    - Guía completa: [Consultar el turno del sábado y responder](/es/docs/miembros/consultar-escala).
+    - (Si un miembro ya confirmado necesita intercambiar fechas con un compañero o traspasar su lugar luego, usa [Intercambio de turno y traspaso](/es/docs/miembros/intercambio-de-turno).)
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="es"
+    alt="Inicio de la Iglesia Esperanza Central para Lucas Ferreira mostrando Tus próximas asignaciones con tarjetas Confirmada y Espera respuesta, botones Confirmar y Rechazar y Próximo culto debajo."
+    caption="Etapa 4: Los miembros revisan las asignaciones del sábado directamente en Inicio de la iglesia y confirman o rechazan con un clic."
+    annotations={[
+        {
+            number: 1,
+            x: 42,
+            y: 27,
+            label: "Estado de respuesta registrado",
+            description: "Cambia de Espera respuesta a Confirmada apenas responde el miembro.",
+        },
+        {
+            number: 2,
+            x: 86,
+            y: 43,
+            label: "Botones Confirmar y Rechazar",
+            description: "Confirmar registra la participación; rechazar libera la vacante y avisa al líder del ministerio.",
+        },
+    ]}
+/>
+
+### Relevo 3 → 4: Rechazo de miembro de regreso a la Líder de ministerio [#handoff-decline-to-leader]
+
+Apenas **Beatriz Lima** rechaza **Recepción · Entrada principal**, Advenia libera su lugar al instante (`Vacantes: 1`), notifica a **Camila Silva** y muestra la acción **Rechazó → Reemplazar** en **Inicio → Pendientes de los ministerios**.
+
+### Etapa 5 (Líder de ministerio — Camila Silva): Reemplazar a quien rechazó [#stage-replace-declined]
+
+1. **Camila Silva** abre el turno de **Recepción** para el **Culto Divino** directamente desde **Inicio → Reemplazar** (o desde **Turnos**).
+2. En **Entrada principal** (`Vacantes: 1`), selecciona **Agregar persona**, usa **Buscar por nombre** para elegir a un miembro activo disponible de la iglesia sin etiqueta de conflicto (**Tiago Nunes**, quien normalmente sirve en **Sonido y Medios** y está libre durante este culto) y hace clic en **Agregar**.
+3. Advenia registra a **Tiago Nunes** como **Pendiente**, envía su notificación de asignación al instante y devuelve **Vacantes** a `0`.
+    - Guía completa: [Seguir respuestas, reemplazos y revisar turnos publicados](/es/docs/lideres-de-ministerio/seguir-respuestas-y-revisiones).
+
+### Relevo 4 → 5: Líderes de ministerio a Administradora de la iglesia [#handoff-leaders-to-church]
+
+Con los cuatro ministerios (**Sonido y Medios**, **Recepción**, **Música** y **Predicación**) publicados y cubiertos —y el rechazo de Beatriz ya reemplazado por Camila—, la preparación final de la hoja del tablero vuelve a **Helena Rocha** (administradora de la iglesia).
+
+### Etapa 6 (Administradora de la iglesia — Helena Rocha): Preparar e imprimir la hoja del tablero de avisos [#stage-notice-board]
+
+1. Helena abre **Turnos** y hace clic en el título **Culto Divino** para abrir el **Turno general**.
+2. Comprueba que las cuatro tarjetas de ministerios aparezcan lado a lado sin el aviso **Estos ministerios aún no publicaron** y confirma que **Entrada principal** está cubierta.
+3. Revisa la privacidad del **consentimiento**: como **Mateus Souza** (`Ujieres del templo`) espera el consentimiento de su responsable **Carla Souza** si la iglesia exige consentimiento, su línea saldría en blanco en papel hasta que Carla autorice; por eso Helena revisa **Personas → Consentimiento pendiente** antes de imprimir.
+4. En **Tablero de avisos**, Helena selecciona **Descargar PDF** para obtener la hoja A4 (solo nombres, nunca estados de confirmación) y la coloca en el tablero físico de la iglesia antes del sábado.
+    - Guía completa: [Planificar cultos, series semanales y generar el turno general](/es/docs/administradores-de-iglesia/cultos-y-turno-general#unified-schedule) y [Turno del mes y hojas del tablero de avisos](/es/docs/lideres-de-ministerio/turno-mensual-y-tablero).
+
+<AnnotatedScreenshot
+    screenId="church-admin-unified-schedule"
+    locale="es"
+    alt="Turno general del Culto Divino mostrando Música, Predicación, Sonido y Medios y Recepción lado a lado con el botón Descargar PDF del Tablero de avisos arriba."
+    caption="Etapa 6: Helena Rocha revisa el Turno general de los cuatro ministerios y descarga la hoja A4 lista para el tablero de avisos."
+    annotations={[
+        {
+            number: 1,
+            x: 93,
+            y: 30,
+            label: "Descargar PDF para el Tablero de avisos",
+            description: "Genera una hoja A4 limpia con los nombres por ministerio y función, sin estados personales de respuesta.",
+        },
+        {
+            number: 2,
+            x: 38,
+            y: 50,
+            label: "Todos los ministerios publicados juntos",
+            description: "Confirma que Música, Predicación, Sonido y Medios y Recepción están todos publicados para el Culto Divino.",
+        },
+        {
+            number: 3,
+            x: 68,
+            y: 75,
+            label: "Verificar puestos Vacantes antes de imprimir",
+            description: "Detectar Vacante aquí permite coordinar con Camila Silva para que Tiago Nunes salga en la hoja impresa.",
+        },
+    ]}
+/>
+
+## Cómo confirmar que funcionó [#observable-success]
+
+El flujo del primer sábado de tu iglesia está completo cuando:
+
+- **Culto Divino** muestra **Publicado** para cada ministerio participante en **Turnos**.
+- Los compañeros confirmados figuran como **Confirmada**, el rechazo de Beatriz Lima fue reemplazado por **Tiago Nunes** y todas las funciones marcan `Vacantes: 0`.
+- **Registro de envíos** muestra las notificaciones de asignación como **Enviado** (o **Aceptado por Resend** / **Entregado al servidor de correo**).
+- El PDF A4 del **Turno general** enumera los cuatro ministerios de forma limpia solo con nombres, listo para el tablero de avisos de la iglesia.
+
+## Problemas comunes y solución [#common-problems]
+
+- **Un líder de ministerio no ve el Culto Divino en Turnos:** Abre **Cultos → Editar** como administrador de la iglesia y verifica que el ministerio esté agregado en **Ministerios y funciones**.
+- **Un miembro dice que no encuentra su asignación del sábado:** Confirma que el líder hizo clic en **Publicar turno** (los borradores permanecen ocultos para los miembros) y verifica que el miembro haya elegido la iglesia correcta en el selector superior izquierdo. Consulta [Faltan turnos, asignaciones o nombres](/es/docs/solucion-de-problemas/turnos-y-nombres-ausentes).
+- **Un voluntario no recibió su notificación por correo o WhatsApp:** Revisa el **Registro de envíos** para distinguir preferencias personales de fallos del proveedor que requieren a **Daniel Costa** (administrador de la instalación). Consulta [No llegan los mensajes por correo o WhatsApp](/es/docs/solucion-de-problemas/mensajes-y-notificaciones-faltantes).
+
+## Próximos pasos [#next-steps]
+
+- Explora la sección completa de tu rol: [Miembros](/es/docs/miembros), [Líderes de ministerio](/es/docs/lideres-de-ministerio) o [Administradores de iglesia](/es/docs/administradores-de-iglesia).
+- Ten a mano [Solución de problemas](/es/docs/solucion-de-problemas) y el [Glosario](/es/docs/glosario) mientras tu congregación adopta Advenia semana a semana.

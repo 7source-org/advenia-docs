@@ -1,0 +1,63 @@
+---
+pageId: reference-privacy
+slug: reference/privacy
+title: Privacy, consent & WhatsApp authorization
+description: Manage Church privacy notices, retention previews, Consent requests, self-service consent links, and WhatsApp authorizations.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Comprehensive endpoints for Church privacy notice drafts and published versions, Consent management (for signed-in people and link-only people), data retention previews, and per-Church WhatsApp authorization.
+
+## Authentication and permissions [#authentication]
+
+Church privacy notice administration and retention previews require Church administrator permissions. Self-service endpoints act on the authenticated caller or the bearer consent-management token.
+
+## Operations [#operations]
+
+- `POST /api/v1/churches/{id}/consent-requests`
+- `GET /api/v1/churches/{id}/consent-requests/preview`
+- `POST /api/v1/churches/{id}/consent-requests/resend`
+- `POST /api/v1/churches/{id}/persons/{personId}/consent-link`
+- `POST /api/v1/churches/{id}/persons/{personId}/consent-request`
+- `GET /api/v1/churches/{id}/persons/{personId}/export`
+- `GET /api/v1/churches/{id}/persons/{personId}/whatsapp-authorization`
+- `PUT /api/v1/churches/{id}/persons/{personId}/whatsapp-authorization`
+- `GET /api/v1/churches/{id}/privacy-notice`
+- `GET /api/v1/churches/{id}/privacy-notice/draft`
+- `PUT /api/v1/churches/{id}/privacy-notice/draft`
+- `POST /api/v1/churches/{id}/privacy-notice/draft/pull-ready-text`
+- `POST /api/v1/churches/{id}/privacy-notice/publish`
+- `GET /api/v1/churches/{id}/privacy-notice/versions`
+- `GET /api/v1/churches/{id}/privacy-notice/versions/{number}`
+- `GET /api/v1/churches/{id}/retention-preview`
+- `GET /api/v1/consent-management/{token}`
+- `GET /api/v1/consent-management/{token}/data`
+- `POST /api/v1/consent-management/{token}/remove`
+- `POST /api/v1/consent-management/{token}/revoke`
+- `GET /api/v1/consent-management/{token}/whatsapp-authorization`
+- `PUT /api/v1/consent-management/{token}/whatsapp-authorization`
+- `PUT /api/v1/consent-management/{token}/whatsapp-destinations`
+- `GET /api/v1/consent/{token}`
+- `POST /api/v1/consent/{token}/give`
+- `POST /api/v1/consent/{token}/refuse`
+- `GET /api/v1/consent/{token}/whatsapp-authorization`
+- `PUT /api/v1/consent/{token}/whatsapp-authorization`
+- `GET /api/v1/me/assistant`
+- `GET /api/v1/me/assistant/{id}`
+- `PATCH /api/v1/me/assistant/{id}`
+- `GET /api/v1/me/churches`
+- `GET /api/v1/me/churches/{churchId}`
+- `POST /api/v1/me/churches/{churchId}/consent/give`
+- `POST /api/v1/me/churches/{churchId}/consent/refuse`
+- `POST /api/v1/me/churches/{churchId}/consent/revoke`
+- `POST /api/v1/me/churches/{churchId}/leave`
+- `GET /api/v1/me/churches/{churchId}/whatsapp-authorization`
+- `PUT /api/v1/me/churches/{churchId}/whatsapp-authorization`
+
+<ApiReferenceGroup tag="Privacy" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

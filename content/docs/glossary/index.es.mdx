@@ -1,0 +1,196 @@
+---
+pageId: glossary-index
+slug: glosario
+title: Glosario
+description: Todos los términos de dominio de Advenia explicados con situaciones cotidianas de la iglesia local, alineados con el glosario del producto y enlazados a las guías relacionadas.
+release: "0.1.0"
+sourceHash: "503751e9d766"
+---
+
+Advenia usa palabras claras y coherentes para la vida cotidiana de la iglesia local adventista. Cada término se explica con ejemplos de la **Iglesia Esperanza Central** (`advenia.example.org`) para que lo reconozcas de inmediato en pantalla y vayas directo a la guía donde lo utilizas.
+
+## Hospedaje, iglesias y roles [#churches-and-roles]
+
+### Instalación [#instance]
+
+Una instalación propia (autohospedada) de Advenia, mantenida por quien la despliega y opera, que atiende a una o varias iglesias bajo su propia dirección web (por ejemplo, `advenia.example.org` operada por **Daniel Costa**). Ver también: [Costos de software y hospedaje](/es/docs/primeros-pasos/costos-y-hospedaje).
+
+### Iglesia [#church]
+
+Una congregación local: la unidad cuyos datos de personas, ministerios, cultos, turnos y consentimientos una instalación mantiene totalmente separados de cualquier otra iglesia (por ejemplo, la **Iglesia Esperanza Central**). Ver también: [Configuración, preferencias y permisos de la iglesia](/es/docs/administradores-de-iglesia/configuracion-y-permisos).
+
+### Administrador de la instalación [#instance-administrator]
+
+El voluntario técnico o especialista de TI que opera una **instalación**: instala y actualiza Advenia, crea, desactiva, importa y elimina iglesias, nombra al primer administrador de cada iglesia y configura los proveedores de correo y WhatsApp de la instalación (por ejemplo, **Daniel Costa**). Ver también: [Evaluar la viabilidad con un administrador de instalación](/es/docs/primeros-pasos/evaluar-viabilidad-con-ti).
+
+### Administrador de la iglesia [#church-administrator]
+
+La persona con **acceso** que gestiona la configuración, personas, ministerios, cultos, aviso de privacidad y todos los turnos de una iglesia local, y que nombra o quita a los demás administradores de esa iglesia (toda iglesia conserva siempre al menos uno; por ejemplo, **Helena Rocha**). Ver también: [Administradores de iglesia](/es/docs/administradores-de-iglesia).
+
+### Líder de ministerio [#ministry-leader]
+
+La persona con **acceso** que coordina un ministerio y arma sus turnos (por ejemplo, **Rafael Mendes** en **Sonido y Medios** o **Camila Silva** en **Recepción**), nombrada por un administrador de la iglesia o por otro líder de ese ministerio. Liderar un ministerio no otorga acceso a otros ministerios. Ver también: [Líderes de ministerio](/es/docs/lideres-de-ministerio).
+
+### Cargo en la iglesia [#church-office]
+
+El cargo local que la iglesia registra para una persona —como _Anciana_, _Diaconisa_ o _Tesorero_— guardado en su **vínculo**. Es únicamente informativo: no es un rol del sistema y no concede permisos. Ver también: [Roles de usuario](/es/docs/primeros-pasos/roles-de-usuario).
+
+## Personas, acceso y privacidad [#people-and-privacy]
+
+### Persona [#person]
+
+Alguien a quien la iglesia programa —con o sin acceso—: un miembro local, un niño, un invitado de otra iglesia o un orador visitante (Advenia no registra bautismo ni feligresía). Sin acceso, la persona pertenece a la iglesia que la registró; con acceso, mantiene su propia identidad en toda la instalación. Ver también: [Registrar personas, enviar invitaciones y gestionar accesos](/es/docs/administradores-de-iglesia/personas-e-invitaciones).
+
+### Acceso / Login [#login]
+
+El medio por el cual una persona inicia sesión en Advenia con un correo único en la instalación (como máximo un acceso por persona). Tener acceso le permite actualizar su propio nombre, correo, foto, idioma, preferencias de notificación e indisponibilidades personales. Ver también: [Aceptar invitación, iniciar sesión y recuperar contraseña](/es/docs/miembros/acceso-y-contrasena).
+
+### Invitación [#invitation]
+
+La oferta por correo que una iglesia envía a una persona registrada para crear un **acceso** —o unir uno existente— a esa iglesia. Nada cambia hasta que acepte, y puede rechazarla. Tras una **importación de iglesia**, quienes tenían acceso llegan con invitación **no enviada** hasta que la iglesia la envíe. Ver también: [Unirse a una iglesia existente por invitación](/es/docs/primeros-pasos/unirse-a-una-iglesia).
+
+### Vínculo [#link]
+
+El lazo de una persona con una iglesia específica, que guarda lo que esa iglesia conoce de ella: ministerios, cargo, notas privadas, marca de invitado, consentimiento, responsable y si está activa o administra la iglesia. Desactivar o eliminar a alguien actúa sobre su vínculo. Ver también: [Registrar personas, enviar invitaciones y gestionar accesos](/es/docs/administradores-de-iglesia/personas-e-invitaciones).
+
+### Invitado [#guest]
+
+Una persona que sirve en la iglesia sin formar parte de ella, como un predicador o músico visitante (por ejemplo, **Pr. Marcos Oliveira** en **Predicación**). Los reportes permiten incluir u omitir invitados con una casilla. Ver también: [Registrar personas, enviar invitaciones y gestionar accesos](/es/docs/administradores-de-iglesia/personas-e-invitaciones).
+
+### Responsable [#guardian]
+
+El adulto que responde por una persona a la que la iglesia trata como menor de edad (por ejemplo, **Carla Souza** por **Mateus Souza**). Registrar un responsable en el vínculo marca a la persona como menor; el responsable gestiona su consentimiento y recibe copia de sus notificaciones. Ver también: [Privacidad y consentimiento](/es/docs/miembros/privacidad-y-consentimiento).
+
+### Aviso de privacidad [#privacy-notice]
+
+El texto publicado por la iglesia que explica a las personas qué datos personales guarda, para qué y por cuánto tiempo, en versiones numeradas que nunca cambian tras publicarse. Cada consentimiento se registra sobre una versión exacta. Ver también: [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion#privacy-notice).
+
+### Contacto de protección de datos [#data-protection-contact]
+
+La persona o función que responde consultas de las personas sobre sus datos en la iglesia (por ejemplo, **Helena Rocha** o _Secretaría de la iglesia_), visible junto al **Aviso de privacidad**. Ver también: [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion#privacy-notice).
+
+### Consentimiento [#consent]
+
+El acuerdo dado únicamente por la propia persona —o por el responsable en el caso de un menor— para que la iglesia conserve y use sus datos bajo una versión específica de su **Aviso de privacidad**. Se otorga, rechaza o revoca por vínculo, y nadie en la iglesia puede otorgarlo en nombre de otro. Ver también: [Privacidad y consentimiento](/es/docs/miembros/privacidad-y-consentimiento).
+
+### Solicitud de consentimiento [#consent-request]
+
+El mensaje que solicita el **consentimiento** de una persona —o del responsable de un menor— con un enlace privado a la página donde puede leer el aviso de privacidad y consentir o rechazar. Ver también: [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion#consent-and-whatsapp).
+
+### Autorización de WhatsApp [#whatsapp-authorization]
+
+El permiso para que una iglesia envíe **notificaciones** por WhatsApp a un número específico bajo el vínculo de una persona al usar **Meta Cloud API**. Para un menor, el **responsable** decide y puede autorizar el número del propio menor. Ver también: [Plazos de confirmación, recordatorios y envíos por correo y WhatsApp](/es/docs/administradores-de-iglesia/plazos-recordatorios-y-envios#whatsapp-settings).
+
+### Eliminación [#removal]
+
+El borrado definitivo del **vínculo** de una persona en una iglesia (a diferencia de desactivarlo, que es reversible). Se borra todo lo que la iglesia guardaba de ella, una persona sin acceso se elimina por completo y los turnos pasados muestran solo **Persona eliminada**. Ocurre por acción del administrador (**Eliminar datos**), al salir de la iglesia, por plazo de retención o al borrar el acceso. Ver también: [Registrar personas, enviar invitaciones y gestionar accesos](/es/docs/administradores-de-iglesia/personas-e-invitaciones#deactivate-or-remove).
+
+### Plazo de retención [#retention-period]
+
+Cuántos meses conserva una iglesia un **vínculo** inactivo antes de su **eliminación** automática, contados desde la desactivación (definido por la iglesia, que también puede elegir **Nunca**). Ver también: [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion#consent-and-whatsapp).
+
+## Ministerios, cultos y turnos [#ministries-and-schedules]
+
+### Ministerio [#ministry]
+
+Un grupo de personas en una iglesia que sirve junto en sus cultos —como **Sonido y Medios**, **Recepción**, **Música** o **Predicación**—. Cada turno pertenece a un ministerio. Ver también: [Crear ministerios y nombrar líderes de ministerio](/es/docs/administradores-de-iglesia/ministerios-y-lideres).
+
+### Ministerio predeterminado [#default-ministry]
+
+Uno de los ocho ministerios habituales ofrecidos al crear una iglesia o mediante **Agregar del catálogo** (**Sonido**, **Música**, **Recepción**, **Predicación**, **Limpieza**, **Escuela Sabática**, **Diáconos** y **Diaconisas**), nombrados en el idioma predeterminado de la iglesia. Una vez agregado funciona como cualquier ministerio común. Ver también: [Crear ministerios y nombrar líderes de ministerio](/es/docs/administradores-de-iglesia/ministerios-y-lideres#create-ministries).
+
+### Función [#position]
+
+Una tarea específica dentro de un **ministerio** que los voluntarios cubren en un culto, como **Consola de sonido** o **Proyección** en **Sonido y Medios**. Todo ministerio comienza con una función implícita **General** hasta crear funciones explícitas activas, y cada persona puede cubrir cualquier función o solo las elegidas. Ver también: [Configurar funciones y cobertura de cultos](/es/docs/lideres-de-ministerio/funciones-y-cobertura-de-cultos).
+
+### Meta de cobertura [#coverage-target]
+
+La cantidad planificada de personas necesarias para una **función** en un **turno** (por ejemplo, `2` personas en **Entrada principal** de **Recepción**), con un valor base en el ministerio ajustable por serie semanal, culto o turno. Ver también: [Configurar funciones y cobertura de cultos](/es/docs/lideres-de-ministerio/funciones-y-cobertura-de-cultos).
+
+### Culto [#service]
+
+Una reunión de la iglesia en una fecha específica con hora local de inicio y término para la cual se pueden programar ministerios, ya sea parte de una **serie de cultos** (como el **Culto Divino**) o puntual (como el **Culto Joven de Puesta de Sol**). Ver también: [Planificar cultos, series semanales y generar el turno general](/es/docs/administradores-de-iglesia/cultos-y-turno-general).
+
+### Serie de cultos [#service-series]
+
+El patrón semanal recurrente de un **culto** de la iglesia, con nombre, día de la semana, horarios y ministerios participantes (por ejemplo, **Culto Divino** cada sábado de `10:45` a `12:15`). Editar una fecha crea una **Excepción de la serie**, manteniendo su semana original de lunes a domingo aunque se cambie de día. Ver también: [Planificar cultos, series semanales y generar el turno general](/es/docs/administradores-de-iglesia/cultos-y-turno-general#weekly-series).
+
+### Turno / Escala [#schedule]
+
+Las **asignaciones** de un **ministerio** en un **culto**. Mientras está en **Borrador**, permanece privado para los líderes del ministerio y administradores de la iglesia; al publicarse queda visible para la iglesia y dispara notificaciones. Ver también: [Crear borradores de turno, resolver conflictos y publicar](/es/docs/lideres-de-ministerio/borradores-conflictos-y-publicacion).
+
+### Asignación [#assignment]
+
+Una **persona** cubriendo una **función** en un **turno** (por ejemplo, **Lucas Ferreira** en **Sonido y Medios · Proyección** para el Culto Divino), la cual confirma o rechaza. Ver también: [Consultar el turno del sábado y responder](/es/docs/miembros/consultar-escala).
+
+### Turno del mes [#monthly-schedule]
+
+Todos los turnos publicados de un **ministerio** en los cultos de un mes leídos en conjunto, descargables como PDF A4 para el tablero de avisos. Ver también: [Turno del mes y hojas del tablero de avisos](/es/docs/lideres-de-ministerio/turno-mensual-y-tablero).
+
+### Turno general [#unified-schedule]
+
+Todos los turnos publicados de un mismo **culto** —todos los ministerios participantes vistos lado a lado (por ejemplo, **Música**, **Predicación**, **Sonido y Medios** y **Recepción** para el Culto Divino)—. No tiene estado propio de borrador o publicado. Ver también: [Planificar cultos, series semanales y generar el turno general](/es/docs/administradores-de-iglesia/cultos-y-turno-general#unified-schedule).
+
+### Hoja del tablero de avisos [#notice-board-sheet]
+
+Un PDF A4 imprimible de un **Turno del mes** o **Turno general** pensado para colocar en el tablero físico de la iglesia: muestra solo nombres por ministerio y función —nunca cómo respondió cada persona— e imprime una línea en blanco para cada vacante abierta, quien espera un consentimiento requerido por la iglesia o cualquier persona eliminada. Ver también: [Turno del mes y hojas del tablero de avisos](/es/docs/lideres-de-ministerio/turno-mensual-y-tablero).
+
+## Disponibilidad, conflictos, cambios y notificaciones [#availability-and-notifications]
+
+### Indisponibilidad [#unavailability]
+
+Un período en el que una persona no puede servir, como rango de fechas (como el viaje familiar de **Lucas Ferreira**) o día semanal recurrente (como las clases de miércoles por la noche de **Beatriz Lima**), todo el día o en ciertas horas. Declarada por quien tiene acceso, aplica en todas sus iglesias; registrada por una iglesia, solo en ella. Ver también: [Registrar vacaciones e indisponibilidad](/es/docs/miembros/indisponibilidad).
+
+### Conflicto [#conflict]
+
+Una advertencia en una **asignación** cuando el voluntario está indisponible en ese momento (como **Lucas Ferreira** el Próximo sábado) o tiene otra asignación en un culto superpuesto de la misma iglesia (como **Camila Silva** en **Recepción** y **Música**). Advierte sin impedir nunca la asignación. Ver también: [Crear borradores de turno, resolver conflictos y publicar](/es/docs/lideres-de-ministerio/borradores-conflictos-y-publicacion#resolve-conflicts).
+
+### Cambio [#swap]
+
+Dos personas asignadas en el mismo ministerio que intercambian directamente sus asignaciones: una lo solicita y la otra acepta, sin necesidad de aprobación del líder (por ejemplo, **Lucas Ferreira** y **Sofia Almeida** intercambiando dos sábados de **Proyección**). Ver también: [Intercambio de turno y traspaso](/es/docs/miembros/intercambio-de-turno).
+
+### Traspaso [#handover]
+
+Una persona que cede su asignación a otro compañero del mismo ministerio que no está en esa función, sin recibir otra fecha a cambio (por ejemplo, **Lucas Ferreira** traspasando **Consola de sonido** a **Tiago Nunes**). Ver también: [Intercambio de turno y traspaso](/es/docs/miembros/intercambio-de-turno).
+
+### Notificación [#notification]
+
+Un mensaje que Advenia envía a una persona sobre asignaciones, cambios/traspasos, consentimiento o cambios en el aviso de privacidad, entregado en todos los canales activos (**Correo**, **WhatsApp** y **En la app**). Las invitaciones y restablecimientos de contraseña no son notificaciones. Ver también: [Plazos de confirmación, recordatorios y envíos por correo y WhatsApp](/es/docs/administradores-de-iglesia/plazos-recordatorios-y-envios).
+
+### Recordatorio [#reminder]
+
+Una **notificación** enviada una cantidad configurada de días antes de un culto (a la hora local del culto), o el día previo al plazo de confirmación, a personas asignadas que no rechazaron ni desactivaron recordatorios. Ver también: [Plazos de confirmación, recordatorios y envíos por correo y WhatsApp](/es/docs/administradores-de-iglesia/plazos-recordatorios-y-envios#reminders).
+
+### Enlace de respuesta [#response-link]
+
+El enlace directo en una notificación que permite al destinatario (o al responsable de un menor) **Confirmar** o **Rechazar** una asignación sin iniciar sesión, válido hasta que termina el culto. Ver también: [Consultar el turno del sábado y responder](/es/docs/miembros/consultar-escala#respond-via-link).
+
+### Enlace para detener recordatorios [#stop-reminders-link]
+
+El enlace incluido en cada **recordatorio** que permite a la persona (o responsable) desactivar recordatorios futuros sin iniciar sesión, mientras siguen llegando las notificaciones esenciales de asignación. Ver también: [Plazos de confirmación, recordatorios y envíos por correo y WhatsApp](/es/docs/administradores-de-iglesia/plazos-recordatorios-y-envios#common-problems).
+
+### Registro de envíos [#delivery-log]
+
+El historial de 90 días de la iglesia con cada **notificación** enviada, detallado por destinatario, tipo, canal y estado de entrega, para distinguir preferencias personales de fallos del proveedor. Ver también: [Plazos de confirmación, recordatorios y envíos por correo y WhatsApp](/es/docs/administradores-de-iglesia/plazos-recordatorios-y-envios#delivery-log).
+
+## Reportes, historial, traslados y acogida [#reports-and-transfers]
+
+### Reporte [#report]
+
+Un resumen de solo lectura de los turnos publicados de la iglesia en un período (**Turnos por período**, **Participación por persona**, **Frecuencia por ministerio** e **Historial de cambios**), calculado al instante, nunca guardado en el servidor y descargable en PDF, CSV o XLSX. Ver también: [Reportes de participación y distribución de carga](/es/docs/lideres-de-ministerio/reportes-y-distribucion-de-carga).
+
+### Historial de turnos [#assignment-history]
+
+El registro personal de las asignaciones pasadas y futuras de una persona con acceso en turnos publicados de todas las iglesias donde tiene vínculo, visible solo para esa persona. Ver también: [Consultar tu historial de participación](/es/docs/miembros/historial-de-participacion).
+
+### Exportación de la iglesia [#church-export]
+
+Un archivo `.advenia` completo y protegido con contraseña con los datos de una iglesia, generado exclusivamente por un **administrador de la iglesia** para llevarla a otra **instalación** mediante una **importación de iglesia**: no es una copia de seguridad ni la exportación de una sola persona. Ver también: [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion#church-export).
+
+### Importación de la iglesia [#church-import]
+
+La creación de una iglesia en una **instalación** de destino a partir de un archivo cifrado de **exportación de la iglesia** (realizada por el **administrador de la instalación** de destino; la iglesia llega desactivada hasta ser verificada y activada). Ver también: [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion#church-export).
+
+### Frase de acogida [#welcome-phrase]
+
+Una frase breve en la voz cercana de Advenia acompañada de un versículo bíblico acorde mostrada al pie de las pantallas (adaptada a la pantalla y momento del día, igual para todos en esa pantalla). Las hojas del tablero y algunos mensajes llevan solo el versículo. Ver también: [Orientación de la interfaz de escritorio](/es/docs/primeros-pasos/interfaz-de-escritorio).

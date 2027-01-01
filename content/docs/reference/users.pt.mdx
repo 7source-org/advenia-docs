@@ -1,0 +1,44 @@
+---
+pageId: reference-users
+slug: referencia/usuarios-e-perfil
+title: Usuários e perfil atual
+description: Leia ou atualize o perfil atual, preferências, sessões, exportação de dados e contas da instalação.
+release: "0.1.0"
+sourceHash: "4f6c6fc17174"
+---
+
+## Visão geral [#overview]
+
+Endpoints da pessoa autenticada (`/api/v1/me/**`) e gestão de contas da instalação (`/api/v1/users/**`). Comece por `GET /api/v1/me` para validar sua primeira chave de API.
+
+## Autenticação e permissões [#authentication]
+
+Envie `x-api-key` em todas as chamadas. `/api/v1/users/**` exige permissões de administrador da instalação (`users:read` ou `users:manage`).
+
+## Operações [#operations]
+
+- `GET /api/v1/me`
+- `PATCH /api/v1/me`
+- `DELETE /api/v1/me`
+- `POST /api/v1/me/avatar`
+- `DELETE /api/v1/me/avatar`
+- `POST /api/v1/me/email`
+- `GET /api/v1/me/export`
+- `GET /api/v1/me/preferences`
+- `PATCH /api/v1/me/preferences`
+- `GET /api/v1/me/sessions`
+- `DELETE /api/v1/me/sessions`
+- `DELETE /api/v1/me/sessions/{id}`
+- `DELETE /api/v1/me/sessions/current`
+- `GET /api/v1/users`
+- `POST /api/v1/users`
+- `GET /api/v1/users/{id}`
+- `PATCH /api/v1/users/{id}`
+- `GET /api/v1/users/{id}/avatar`
+- `POST /api/v1/users/search`
+
+<ApiReferenceGroup tag="Users" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

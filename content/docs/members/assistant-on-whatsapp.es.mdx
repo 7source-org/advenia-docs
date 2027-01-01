@@ -1,0 +1,71 @@
+---
+pageId: members-assistant-whatsapp
+slug: miembros/asistente-en-whatsapp
+title: Usar el asistente en WhatsApp
+description: Haz preguntas, confirma una asignación respondiendo a la notificación y sigue tareas desde el teléfono registrado en tu perfil.
+release: "0.1.0"
+sourceHash: "c69e0cdee63e"
+---
+
+## Antes de empezar [#prerequisites]
+
+Necesitas tres cosas:
+
+- Tu iglesia usa WhatsApp y su asistente está activo.
+- Aceptaste el asistente de esa iglesia en **Mi asistente**. Consulta [Usar el asistente en la web y WhatsApp](/es/docs/miembros/asistente#access).
+- Tu propio teléfono está en tu perfil y nadie más en Advenia usa ese número. Si dos personas comparten el número, la secretaría de la iglesia debe corregir los registros.
+
+## Envía el primer mensaje [#first-message]
+
+Escribe en privado al número que envía las notificaciones de la iglesia. Si participas en más de una iglesia, aparece una lista numerada. Responde con el número de la iglesia. El asistente de cada iglesia conoce solo esa iglesia.
+
+Cuando varias iglesias usan el mismo número, envía `iglesia` en cualquier momento para elegir otra. Cada respuesta continúa tu conversación más reciente en esa iglesia, la misma que ves en la web.
+
+También puedes enviar una nota de voz cuando la instalación tiene un modelo de voz.
+
+## Confirma una asignación respondiendo [#confirm]
+
+1. Busca la notificación que anuncia tu asignación.
+2. Usa **Responder** de WhatsApp en ese mensaje.
+3. Escribe **Confirmo**.
+
+Si la notificación tiene una sola asignación pendiente, el asistente la confirma y dice cuál fue. Si hay varias, pregunta cuál. Solo «sí» u «ok» no confirma nada. Eso inicia una conversación normal.
+
+No se confirma nada cuando:
+
+- **El turno cambió después del mensaje.** Recibes un enlace para revisar lo que está publicado ahora.
+- **El servicio ya comenzó.**
+- **Tu iglesia exige otro tipo de confirmación.** Usa el botón de la notificación o inicia sesión en Advenia.
+
+Comprueba el resultado en el inicio de la iglesia, en **Tus próximas asignaciones**. Para rechazar, usa el botón de la notificación.
+
+## Lee una respuesta larga [#long-replies]
+
+Las respuestas largas llegan en un máximo de tres partes. Si hay más, envía `continue` en los siguientes 15 minutos. Después, abre la conversación en Advenia.
+
+## Sigue tareas y aprobaciones [#tasks]
+
+| Envía                                       | Qué ocurre                                            |
+| ------------------------------------------- | ----------------------------------------------------- |
+| `segundo plano` seguido de la solicitud     | Inicia la solicitud como tarea                        |
+| `tareas`                                    | Muestra tus tareas y sus identificadores              |
+| `aprobaciones`                              | Muestra lo que espera tu aprobación                   |
+| `tarea ID`                                  | Muestra una tarea                                     |
+| `pausar ID`, `reanudar ID`, `cancelar ID`   | Controla una tarea. Los cambios hechos permanecen     |
+| `corregir ID` seguido de la nueva solicitud | Sustituye lo que falta de la tarea                    |
+| `deshacer ID`                               | Descarta los borradores creados que nadie modificó    |
+| `aprobar ID` o `rechazar ID`                | Responde a una aprobación, después de leer el resumen |
+| `ayuda`                                     | Repite estos comandos                                 |
+
+Cambia `ID` por el identificador de la lista. Algunas acciones nunca se completan en WhatsApp, como nombrar a un administrador de iglesia. La respuesta lo indica y da la dirección para terminar con sesión iniciada.
+
+## En un grupo [#groups]
+
+El asistente responde solo en un grupo que la iglesia registró. Menciona al asistente o responde a un mensaje suyo. En el grupo aparece solo lo que todos en la iglesia pueden ver. Lo demás llega a tu chat privado.
+
+## Si no hay respuesta [#problems]
+
+- **Te pide registrar tu número.** Corrige el teléfono en tu perfil o consulta a secretaría.
+- **Dice que el asistente no está disponible.** Revisa **Mi asistente** en la web.
+- **Dice que está en pausa.** Espera hasta la hora indicada. Consulta [lo que no responde](/es/docs/miembros/asistente#limits).
+- **No llega nada.** Sigue [Asistente no disponible](/es/docs/solucion-de-problemas/asistente#access).

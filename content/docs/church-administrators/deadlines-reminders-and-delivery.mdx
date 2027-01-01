@@ -1,0 +1,135 @@
+---
+pageId: church-administrators-deadlines-reminders-delivery
+slug: church-administrators/deadlines-reminders-and-delivery
+title: Response deadlines, reminders, and email/WhatsApp delivery
+description: Configure confirmation deadlines and pre-Service reminders, connect Church WhatsApp, trace email and WhatsApp delivery in the Delivery log, and distinguish personal notification choices from service failures requiring the Instance administrator.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Set clear confirmation expectations with **Confirmation deadlines** and **Reminders**, connect your Church's WhatsApp channel when enabled on the Instance, trace outgoing emails and WhatsApp messages in **Delivery log**, and accurately separate personal notification preferences from provider failures that require the **Instance administrator**.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in as a **Church administrator** (such as **Helena Rocha** at **Hope Central Church**).
+- Email delivery is configured on your Instance by the **Instance administrator** (Daniel Costa); WhatsApp requires your Instance administrator to have made **EvolutionAPI** or **Meta Cloud API** available to Churches first.
+
+## Permissions [#permissions]
+
+Only **Church administrators** can change **Confirmation deadline**, **Reminders**, and Church **WhatsApp** settings, and read the entire Church's **Delivery log** (every Notification kind across every Ministry). Both **Church administrators** and **Ministry leaders** (for their own Ministries) can click **Resend** on Assignment Notifications. Only the **Instance administrator** configures Instance-wide SMTP/Resend email credentials, EvolutionAPI server URL/API key, or Meta Cloud API credentials and message templates.
+
+## Step-by-step instructions [#steps]
+
+### 1. Configure Confirmation deadline [#confirmation-deadline]
+
+1. Open **Church settings** in the left sidebar (on the **General** tab) and scroll to **Confirmation deadline**.
+2. Tick **Set a confirmation deadline for published Schedules**.
+3. Enter **Days before the Service** (a whole number from `1` to `365`; for example, `2` calendar days before Saturday's Service so people confirm by Thursday midnight).
+4. Select **Save deadline**.
+    - Deadlines always end at **midnight on the resulting local date in the Service's time zone**.
+    - Changing or turning off this setting leaves deadlines already announced on published Schedules intact.
+    - When a Confirmation deadline is active, Advenia also sends a **Deadline reminder** the day before the deadline to anyone who has not responded and still receives reminders.
+
+### 2. Configure automatic Reminders [#reminders]
+
+1. Scroll to **Reminders** directly below **Confirmation deadline** on **Church settings**.
+2. Enter up to **three different numbers** from `1` to `30` days before each Service (for example, **Reminder 1:** `3` days before and **Reminder 2:** `1` day before). Leave all three fields empty if you want **No reminders**.
+3. Select **Save reminders**.
+    - Advenia sends each Reminder at the **Service's local time** to assigned people who have not declined and have not turned off reminders.
+    - Changes apply only to reminders not yet sent.
+
+### 3. Configure Church WhatsApp (optional) [#whatsapp-settings]
+
+1. On **Church settings**, open the **WhatsApp** tab.
+2. Under **Provider**, choose from the options your **Instance administrator** enabled (or leave it **Off**):
+    - **EvolutionAPI:** Select **Connect WhatsApp**, open **Linked devices** in WhatsApp on the church phone, and scan the QR code (**Refresh QR code** if it expires). Status changes from **Awaiting connection** to **Connected**. If the phone disconnects later, **Church attention** on **Home** alerts you with **Reconnect WhatsApp**.
+    - **Meta Cloud API:** Uses the Instance's approved official WhatsApp Business sender number (`Sender number`). Under Meta Cloud API, each person (or a minor's **Guardian**) must grant **WhatsApp authorization** for their phone number before receiving WhatsApp messages (see [Consent, privacy, reports, and Church export](/en/docs/church-administrators/privacy-reports-and-export#consent-and-whatsapp)).
+3. Select **Save changes**.
+
+### 4. Trace email and WhatsApp delivery in Delivery log [#delivery-log]
+
+1. Select **Delivery log** in the left sidebar. Advenia keeps every delivery record for **90 days** before automatic deletion.
+2. Narrow the list with **From**, **To**, **Every status**, and **Every Ministry**, then select **Apply**.
+3. Read each row across **Time**, **Recipient** (including **Guardian of [Name]** for minors or **Removed person** for erased records), **Kind** (`Assignments`, `Reminder`, `Deadline reminder`, `Declines`, `Swap or Handover requested`, `Consent request`, `Privacy notice change`, `Church export ready`), **Channel** (`E-mail`, `In the app`, `WhatsApp`), **Status**, and **Assignments**:
+    - **Sending / Sent / Accepted by provider / Accepted by Resend / Delivered to mail server:** Delivery is in progress or accepted/delivered.
+    - **Failed / Delivery failed / Unknown:** Read the exact failure reason shown on the row.
+4. If an Assignment email failed because of a typo in the volunteer's email address, fix their contact on **People** first (or ask a Login holder to fix it in their personal Settings), then select **Resend** on the Delivery log row (or next to their name on the published Schedule) and confirm **Resend this Notification?**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-delivery-log"
+    locale="en"
+    alt="Delivery log page for Helena Rocha at Hope Central Church showing From, To, Every status, and Every Ministry filters and rows with Time, Recipient, Kind, Channel (E-mail and In the app), Status (Sent), and Assignments."
+    caption="Delivery log at Hope Central Church showing 90-day delivery records filterable by date range, status, and Ministry."
+    annotations={[
+        {
+            number: 1,
+            x: 45,
+            y: 25,
+            label: "Date, status, and Ministry filters",
+            description: "Filter the last 90 days by date range, delivery status (including Failed), or specific Ministry.",
+        },
+        {
+            number: 2,
+            x: 52,
+            y: 37,
+            label: "Notification kind",
+            description:
+                "Distinguishes Assignments, Reminders, Deadline reminders, Swaps/Handovers, Consent requests, and Privacy notices.",
+        },
+        {
+            number: 3,
+            x: 65,
+            y: 37,
+            label: "Channel",
+            description:
+                "Shows separate rows for E-mail, In the app, and WhatsApp so you can see exactly which channel succeeded or failed.",
+        },
+        {
+            number: 4,
+            x: 71,
+            y: 37,
+            label: "Delivery status",
+            description:
+                "Displays Sending, Sent, Accepted by Resend, Delivered to mail server, Failed, Delivery failed, or Unknown with reasons.",
+        },
+    ]}
+/>
+
+### 5. Distinguish personal preferences from Instance-level failures [#diagnose-missing-messages]
+
+When someone says _"I never received my Schedule message"_, check in this order:
+
+| What you find                                                                                                                                                                                                                                                                     | Root cause                                                                                                                                                                                                                                                                                                                        | Who resolves it                                                                                                                                                                                                                      |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| No row in **Delivery log** for that channel (or only **In the app** exists)                                                                                                                                                                                                       | The person turned off **E-mail notifications**, **WhatsApp notifications**, or **Receives reminders** (via personal **Settings**, **Stop reminders link**, or **Turn off WhatsApp messages**), has no email/phone on **People**, lacks **WhatsApp authorization** (Meta Cloud API), or the Schedule is still a private **Draft**. | **You or the person:** Verify their contact on **People** (including **Receives reminders** toggle for people without a Login), confirm the Schedule is **Published**, or guide them to personal **Settings** to re-enable channels. |
+| Row shows **Failed** with _The recipient or WhatsApp connection is no longer eligible_                                                                                                                                                                                            | Missing/changed phone number, withdrawn WhatsApp authorization, or disconnected Church WhatsApp number.                                                                                                                                                                                                                           | **Church administrator (you):** Check the person's phone/authorization on **People** and **Church settings → WhatsApp** (reconnect QR code if EvolutionAPI disconnected).                                                            |
+| Row shows **Failed** with _Resend is temporarily unavailable_, _Resend could not accept the e-mail_, _WhatsApp provider was unavailable_, _EvolutionAPI could not register delivery updates_, or any _Meta template_ error (`not approved`, `paused`, `Marketing`, `new address`) | Infrastructure, email service, EvolutionAPI server, or Meta Cloud API credentials/template problem across the Instance.                                                                                                                                                                                                           | **Instance administrator (Daniel Costa):** Share the exact date, channel, and failure reason from **Delivery log** so they can inspect Instance mail or WhatsApp settings.                                                           |
+
+## Observable success [#observable-success]
+
+- Saving deadlines displays **Confirmation deadline saved**; saving reminders displays **Reminders saved**.
+- Publishing a Schedule creates visible rows in **Delivery log** showing **Sent**, **Accepted by Resend**, or **Delivered to mail server** for each enabled channel.
+- Selecting **Resend** after correcting an email displays **Resent with [N] Assignment(s)** and records a fresh row in **Delivery log**.
+
+## Common problems and recovery [#common-problems]
+
+- **A person without a Login asks to stop getting Reminders:** Open **People → [Person] → Edit**, turn off **Receives reminders**, and save (or let them click the **Stop reminders link** in any Reminder message). Essential Assignment notifications continue arriving.
+- **Reminders did not go out even though Reminder days are saved:** Confirm the Schedule is **Published** (Drafts never trigger reminders), the person has not already **Declined**, and they have not turned off reminders.
+- **WhatsApp tab shows "Unavailable":** Under Meta Cloud API, Meta refused the Instance credentials or business account; under EvolutionAPI, the EvolutionAPI server is unreachable. Contact your **Instance administrator** (Daniel Costa) to restore the Instance-level provider.
+- **A volunteer says they clicked "Turn off WhatsApp messages" by accident:** If they have a Login, they can turn **WhatsApp notifications** back on in personal **Settings** (and re-authorize their number under Meta Cloud API). If they have no Login, check their **Privacy** / **Data** tabs on **People** and help them restore authorization.
+
+## Next steps [#next-steps]
+
+- Manage Privacy notices, Consent requests, Reports, and Church exports in [Consent, privacy, reports, and Church export for transfers](/en/docs/church-administrators/privacy-reports-and-export).
+- Need a symptom-first checklist for missing messages? See [Email or WhatsApp messages are not arriving](/en/docs/troubleshooting/missing-notifications-and-messages).
+
+## Frequently asked questions [#faq]
+
+### Do Invitations or password-reset emails appear in Delivery log? [#faq-invitations-not-in-log]
+
+No. **Delivery log** records Church **Notifications** (Assignments, Reminders, Swaps/Handovers, Consent requests, Privacy notice changes, Church export ready, and WhatsApp disconnect alerts). Login **Invitations** and password-reset emails are Login messages, not Church Notifications—check Invitation status under **People → Login invitation** instead.
+
+### How long does Advenia keep Delivery log entries? [#faq-retention-90-days]
+
+Advenia retains **Delivery log** entries for **90 days** and deletes older entries automatically. Delivery log entries are also excluded from a **Church export**.

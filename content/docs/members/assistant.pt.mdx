@@ -1,0 +1,82 @@
+---
+pageId: members-assistant
+slug: membros/assistente
+title: Usar o assistente na web e no WhatsApp
+description: Membros e líderes de ministério podem escolher se querem usar o assistente, pedir instruções e conferir o que uma tarefa alterou.
+release: "0.1.0"
+sourceHash: "48d05b82bba2"
+---
+
+## Escolha a igreja e confira o acesso [#access]
+
+Entre e abra **Meu assistente** em `/settings/assistant`. Localize seu nome e sua igreja. Selecione o assistente dela (Daniel neste exemplo). Leia como os provedores configurados, que podem ser externos, processam mensagens, preferências e registros permitidos. Se concordar, escolha **Aceitar o processamento pelo assistente** e confira **Acesso liberado**. Repita em cada igreja que quiser usar.
+
+<AnnotatedScreenshot
+    screenId="member-assistant"
+    locale="pt"
+    alt="Lucas Ferreira e Daniel em Meu assistente"
+    caption="Cada igreja escolhe o nome do assistente."
+    annotations={[{ number: 1, x: 77, y: 32, label: "Daniel", description: "Selecione o nome para gerenciar o acesso nesta igreja." }]}
+/>
+
+O aceite é opcional e separado do consentimento exigido pela igreja. Para menores, o responsável entra com o e-mail registrado na igreja, escolhe **Verificar meu e-mail**, abre o link recebido e volta à linha do menor para **Autorizar como responsável**. Se houver apenas telefone, peça à secretaria para incluir o e-mail.
+
+## Pergunte primeiro e decida se quer agir [#chat]
+
+Abra o botão de conversa na igreja ou acesse a página `/esperanca-central/chat` dela. Pergunte “Como registro uma indisponibilidade?”. Abra o guia citado e confira que as datas continuam iguais. Sem guia compatível, o assistente explica a falta de instruções e oferece as ações disponíveis.
+
+O atalho **Perguntar a Daniel** nas páginas de culto, escala e ministério abre a conversa com aquela página anexada. A etiqueta acima do campo de mensagem mostra o que está anexado. Remova-a para perguntar sobre outro assunto.
+
+Boas perguntas para começar:
+
+- “Quando eu sirvo de novo?”
+- “Quais são os cultos deste mês?”
+- “Quem pode me substituir no sábado?”
+- “Como desativo as mensagens de WhatsApp?”
+
+Só se quiser alterar, peça “Marque minha indisponibilidade no dia 12 de junho de 2027 inteiro”. Algumas operações são imediatas. Se houver confirmação, confira data e alcance antes de aprovar. Verifique o registro em [Indisponibilidade](/pt/docs/membros/indisponibilidade). Ao pedir a publicação de uma escala, o líder deve conferir culto e ministério antes de aprovar e depois abrir a escala publicada. Confirmar não concede permissões.
+
+<AnnotatedScreenshot
+    screenId="member-chat"
+    locale="pt"
+    alt="Página de conversa com uma pergunta sobre o horário da secretaria, a resposta de Daniel e a fonte da igreja citada"
+    caption="Lucas pergunta sobre a secretaria. Daniel cita a fonte da igreja que contém a resposta."
+    annotations={[]}
+/>
+
+## Organize suas conversas [#conversations]
+
+Abra a página inteira a partir da conversa ou escolha **Conversar com o assistente** no menu da igreja. Ali você busca conversas pelo título, fixa as mais usadas, renomeia e exclui. Ao excluir uma conversa com tarefas abertas, escolha se quer manter ou cancelar as tarefas.
+
+Abaixo de cada resposta você pode copiá-la, marcar se foi útil ou pedir de novo quando ela parou antes do fim. É possível escrever a próxima mensagem enquanto a resposta ainda está sendo escrita. Ela aguarda e é enviada quando a resposta termina. Uma mensagem que não pôde ser enviada fica acima do campo para você devolvê-la.
+
+A igreja define por quanto tempo as mensagens são guardadas. Para apagar o que o assistente lembra sem excluir conversas, abra **Meu assistente** e escolha **Limpar memória**.
+
+## Dite em vez de digitar [#voice]
+
+Quando a instalação tem um modelo de voz, um microfone aparece ao lado do campo de mensagem. Grave, leia a transcrição, corrija e só então envie. O áudio não é guardado. O navegador precisa da sua permissão e de um endereço HTTPS. A gravação para sozinha no tempo limite exibido.
+
+## O que ele não responde [#limits]
+
+O assistente responde apenas sobre a sua igreja e o Advenia. Outros pedidos recebem uma recusa fixa. Se eles se repetem, há um aviso e depois uma pausa, de 15 minutos por padrão. Suas conversas e tarefas continuam disponíveis durante a pausa.
+
+Nunca envie senhas, códigos de verificação ou chaves de API. O assistente não pode usá-los. Também há limites para o tamanho da mensagem e para a quantidade de mensagens por minuto.
+
+## Continue no WhatsApp [#whatsapp]
+
+O mesmo assistente responde no WhatsApp, a partir do telefone cadastrado no seu perfil. Você também pode confirmar uma escalação respondendo à notificação. Veja [Usar o assistente no WhatsApp](/pt/docs/membros/assistente-no-whatsapp).
+
+## Acompanhe ou cancele uma tarefa [#tasks]
+
+Escolha **Executar em segundo plano** ou abra **Tarefas** quando um pedido de várias etapas for para lá. Confira progresso, etapas concluídas e confirmações pendentes. Pause para corrigir o plano, revise e retome. Para parar o que falta, cancele e consulte o histórico. Alterações concluídas permanecem. Só rascunhos intactos podem ser descartados separadamente. No WhatsApp privado envie `tarefas`, depois `tarefa ID` ou `cancelar ID` com o identificador listado.
+
+## Pare de usar [#leave]
+
+Em **Meu assistente**, use **Desativar para mim** para pausar o acesso ou **Reativar para mim** para voltar. **Revogar aceite** apaga definitivamente conversas, resumos e preferências dessa igreja e cancela tarefas. O consentimento da igreja e as notificações comuns continuam iguais.
+
+## Guias relacionados [#related]
+
+- [Usar o assistente no WhatsApp](/pt/docs/membros/assistente-no-whatsapp)
+- [Configurar o assistente do Advenia](/pt/docs/administradores-da-instalacao/assistente)
+- [Definir como a igreja usa o assistente](/pt/docs/administradores-da-igreja/assistente)
+- [Assistente indisponível, pedido bloqueado ou guia ausente](/pt/docs/solucao-de-problemas/assistente)

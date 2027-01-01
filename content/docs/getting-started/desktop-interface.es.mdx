@@ -1,0 +1,113 @@
+---
+pageId: getting-started-desktop-interface
+slug: primeros-pasos/interfaz-de-escritorio
+title: Orientación de la interfaz de escritorio
+description: Conoce dónde están el nombre de la iglesia, la barra lateral, las tarjetas de Inicio, los controles superiores y el menú del usuario en computadora.
+release: "0.1.0"
+sourceHash: "9e69c537cd0a"
+---
+
+## Objetivo [#goal]
+
+Orientarte con soltura en Advenia desde una computadora para saber siempre qué iglesia está abierta, dónde revisar asignaciones y turnos y cómo cambiar idioma, tema o configuración personal.
+
+## Requisitos previos [#prerequisites]
+
+- Haber aceptado una invitación e iniciado sesión desde un navegador de escritorio (consulta [Unirse a una iglesia existente por invitación](/es/docs/primeros-pasos/unirse-a-una-iglesia)).
+
+## Permisos [#permissions]
+
+Toda persona autenticada ve la estructura principal que aparece abajo. Los líderes de ministerio, administradores de iglesia y administradores de instalación ven enlaces adicionales en la barra lateral según sus permisos.
+
+## Mapa de la pantalla de escritorio [#steps]
+
+Explora la pantalla de escritorio de Lucas Ferreira en la **Iglesia Esperanza Central**:
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="es"
+    alt="Pantalla anotada de Inicio de la Iglesia Esperanza Central destacando el nombre de la iglesia, la barra lateral, los controles superiores derechos, las próximas asignaciones, el Próximo culto y el menú del usuario."
+    caption="Áreas principales de Advenia en un navegador de escritorio (vista de miembro en la Iglesia Esperanza Central)."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Nombre de la iglesia",
+            description:
+                "La iglesia en la que estás. Quien sirve en más de una iglesia de la misma instalación también ve el selector de iglesia en la barra superior.",
+        },
+        {
+            number: 2,
+            x: 9,
+            y: 23,
+            label: "Barra lateral de navegación",
+            description: "Cambia entre Inicio, Turnos, Cambios y traspasos, Ministerios, Aviso de privacidad y Tu cuenta.",
+        },
+        {
+            number: 3,
+            x: 95,
+            y: 3,
+            label: "Notificaciones, idioma y tema",
+            description:
+                "Abre notificaciones internas, cambia el idioma de la interfaz (inglés, portugués o español) o alterna tema claro/oscuro.",
+        },
+        {
+            number: 4,
+            x: 52,
+            y: 20,
+            label: "Tus próximas asignaciones",
+            description: "Muestra tus asignaciones publicadas con estado, alertas de indisponibilidad y botones Confirmar/Rechazar.",
+        },
+        {
+            number: 5,
+            x: 54,
+            y: 88,
+            label: "Tarjeta Próximo culto",
+            description: "Resume el siguiente culto y los ministerios ya publicados.",
+        },
+        {
+            number: 6,
+            x: 9,
+            y: 95,
+            label: "Menú del usuario",
+            description: "Haz clic en tu nombre abajo a la izquierda para abrir Configuración, Mi historial o Cerrar sesión.",
+        },
+    ]}
+/>
+
+1. **Verifica el nombre de la iglesia (1).** La parte superior de la barra lateral muestra tu iglesia activa (**Iglesia Esperanza Central**). Si tienes vínculo con más de una iglesia en la misma instalación, el **selector de iglesia** también aparece en la barra superior, junto al botón de la barra lateral. Selecciónalo para cambiar de iglesia. El indicador **Pendiente** avisa cuando otra iglesia espera una acción tuya.
+2. **Navega desde la barra lateral izquierda (2).** El menú agrupa las secciones con claridad:
+    - **Iglesia:** **Inicio**, **Turnos**, **Cambios y traspasos**, **Ministerios** y **Aviso de privacidad** (los líderes y administradores también ven **Personas**, **Cultos**, **Reportes**, **Registro de envíos** o **Configuración de la iglesia** según su rol).
+    - **Tu cuenta:** acceso personal para integraciones (**Claves de API**) cuando corresponda.
+    - **Instalación:** visible únicamente para **administradores de la instalación** (**Iglesias**, **Configurar WhatsApp**, **Usuarios**, **Auditoría**).
+3. **Ajusta notificaciones, idioma y tema arriba a la derecha (3).** Haz clic en la campana para consultar **notificaciones**, en el ícono de idioma para cambiar tu idioma personal (`English`, `Português (Brasil)` o `Español (Latinoamérica)`) o en el ícono de tema para elegir modo claro, oscuro o del sistema.
+4. **Atiende tus asignaciones y solicitudes en Inicio (4).** Inicio prioriza lo que requiere tu atención primero: **asignaciones** pendientes con botones **Confirmar** / **Rechazar**, avisos de indisponibilidad y solicitudes de **cambio** o **traspaso** enviadas o recibidas.
+5. **Revisa la tarjeta Próximo culto (5).** Desplázate hacia abajo en Inicio para ver fecha, horario y ministerios publicados del próximo culto, o haz clic en **Ver turnos** para abrir la página completa de Turnos.
+6. **Abre el Menú del usuario (6).** Haz clic en tu nombre y correo en la esquina inferior izquierda para abrir **Configuración** (perfil, notificaciones, indisponibilidad, consentimiento), **Mi historial** (tus asignaciones pasadas entre iglesias) o **Cerrar sesión**.
+
+## Resultado observable [#observable-success]
+
+Puedes ubicar las cuatro referencias clave de la pantalla sin adivinar:
+
+- Sabes qué iglesia está activa mirando la barra superior.
+- Te mueves con facilidad entre **Inicio**, **Turnos**, **Cambios y traspasos** y **Ministerios** desde la barra lateral.
+- Sabes cambiar tu idioma o tema desde los íconos superiores derechos.
+- Puedes abrir **Configuración**, **Mi historial** o **Cerrar sesión** desde tu nombre abajo a la izquierda.
+
+## Problemas frecuentes y cómo actuar [#common-problems]
+
+- **La barra lateral desapareció en una ventana estrecha:** Selecciona el ícono de barra lateral en la esquina superior izquierda para mostrarla u ocultarla.
+- **No veo "Personas", "Cultos" ni "Configuración de la iglesia" en el menú:** Advenia oculta las opciones para las que tu rol actual no tiene permiso. Revisa [Roles de usuario](/es/docs/primeros-pasos/roles-de-usuario) para ver qué permite cada rol o comprueba con el nombre de la iglesia, arriba en la barra lateral, que estás en la iglesia correcta.
+- **La pantalla aparece en otro idioma:** Haz clic en el ícono de idioma arriba a la derecha y elige tu idioma preferido. Ese cambio solo afecta a tu cuenta personal, no a las demás personas de la iglesia.
+
+## Próximos pasos [#next-steps]
+
+- Revisa qué ve y hace cada perfil en [Roles de usuario](/es/docs/primeros-pasos/roles-de-usuario).
+- Practica cómo confirmar o rechazar una asignación en [Consultar tu turno](/es/docs/miembros/consultar-escala).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Puedo contraer la barra lateral para tener más espacio en una laptop? [#faq-collapse]
+
+Sí. Haz clic en el botón para contraer la barra lateral en la esquina superior izquierda del encabezado y vuelve a hacer clic cuando desees mostrar el menú nuevamente.

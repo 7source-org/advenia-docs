@@ -1,0 +1,152 @@
+---
+pageId: getting-started-product-tour
+slug: getting-started/product-tour
+title: Product tour
+description: See how Advenia organizes local Seventh-day Adventist Church Ministries, Services, and Schedules using Hope Central Church.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Understand what Advenia is, how it replaces scattered spreadsheets and group messages in a local Church, and how each person's work connects before your Church decides whether to adopt it.
+
+## Prerequisites [#prerequisites]
+
+- No Advenia account or installation is required.
+- Basic familiarity with how your local Church currently organizes Sabbath Ministries (such as Sound & Media, Welcome, Music, or Preaching).
+
+## Permissions [#permissions]
+
+Anyone can read this tour—pastors, elders, Ministry leaders, Church members, or a prospective Instance administrator.
+
+## How Advenia works in a real Sabbath week [#steps]
+
+Follow how **Hope Central Church** (`advenia.example.org`) organizes **Sabbath Divine Worship** (10:45 AM – 12:15 PM) across four Ministries:
+
+1. **A Church administrator plans the Church calendar.** Helena Rocha (Head Elder and Church administrator) sets up Hope Central Church, adds Ministries, sends Invitations, and schedules weekly Services such as Sabbath Divine Worship and one-time gatherings such as Youth Vespers.
+
+<AnnotatedScreenshot
+    screenId="church-admin-services"
+    locale="en"
+    alt="Services monthly calendar for Hope Central Church showing Sabbath Divine Worship and Youth Vespers in Helena Rocha's Church administrator view."
+    caption="Church administrator view of Services at Hope Central Church."
+    annotations={[
+        {
+            number: 1,
+            x: 9,
+            y: 25,
+            label: "Church navigation",
+            description: "Helena sees Church-wide areas including People, Services, Schedules, Ministries, Church settings, and Reports.",
+        },
+        {
+            number: 2,
+            x: 94,
+            y: 11,
+            label: "New Service button",
+            description: "Creates a one-time Service or a recurring weekly Service series with participating Ministries.",
+        },
+        {
+            number: 3,
+            x: 49,
+            y: 79,
+            label: "Planned Ministries and coverage",
+            description: "Each Service shows which Ministries serve and how many people each Position needs.",
+        },
+    ]}
+/>
+
+2. **Each Ministry leader staffs their own Ministry Schedule.** Rafael Mendes leads **Sound & Media**. He opens **Schedules**, assigns Projection and Audio desk Positions in a private **Draft**, checks **Conflict** warnings (for example, when Lucas Ferreira declared Unavailability for a family trip), and publishes the Schedule when ready.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="en"
+    alt="Schedules overview for Hope Central Church showing published Schedules, a Draft for Youth Vespers, and a Conflict warning in Rafael Mendes's Ministry leader view."
+    caption="Ministry leader view of Schedules at Hope Central Church."
+    annotations={[
+        {
+            number: 1,
+            x: 86,
+            y: 11,
+            label: "Notice board and publishing actions",
+            description: "Leaders generate printable A4 notice-board sheets and publish reviewed Schedules for the month.",
+        },
+        {
+            number: 2,
+            x: 94,
+            y: 62,
+            label: "Private Draft badge",
+            description: "Drafts remain visible only to managers until published, so teams can adjust names without confusing members.",
+        },
+        {
+            number: 3,
+            x: 90,
+            y: 77,
+            label: "Conflict warning",
+            description: "Advenia flags overlapping Assignments or declared Unavailability so leaders resolve them early.",
+        },
+    ]}
+/>
+
+3. **Each member sees clear Assignments and responds in one place.** Lucas Ferreira opens **Home** in Hope Central Church. He immediately sees his upcoming Assignments, confirms or declines with one click, checks his pending Swap with Sofia Almeida or Handover to Tiago Nunes, and previews the Next Service.
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="en"
+    alt="Church Home for Hope Central Church showing Lucas Ferreira's upcoming Assignments, pending Swap and Handover requests, and the Next Service card."
+    caption="Member view of Church Home at Hope Central Church."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Church name",
+            description:
+                "The Church you are in. With more than one Church on the same Instance, the Church switcher appears in the top bar.",
+        },
+        {
+            number: 2,
+            x: 86,
+            y: 43,
+            label: "Confirm or Decline buttons",
+            description: "Members record their response directly, updating the Ministry leader's follow-up view automatically.",
+        },
+        {
+            number: 3,
+            x: 54,
+            y: 88,
+            label: "Next Service overview",
+            description: "Shows the published Ministries serving on the upcoming Sabbath without exposing private response status.",
+        },
+    ]}
+/>
+
+4. **The Church stays organized without replacing denominational systems.** Advenia focuses on the local Church life that ACMS (treasury, secretariat, and inventory) does not cover. There is no technical integration with ACMS and no official denominational affiliation.
+
+## Observable success [#observable-success]
+
+After this tour, you can answer three questions clearly:
+
+- Advenia organizes local **Ministries**, **Services**, **Schedules**, **Assignments**, **Unavailability**, **Swaps**, **Handovers**, **Notifications**, **Consent**, and printable **notice-board sheets**.
+- Advenia is free, open-source, and **self-hosted**—there is no public sign-up button that creates a hosted Church for you.
+- Adopting Advenia requires both local Church leadership and an **Instance administrator** with IT skills to host and maintain the software.
+
+## Common problems and recovery [#common-problems]
+
+- **Looking for a public "Sign up my Church" button:** Advenia does not run a central hosted service. Every Church runs on a self-hosted Instance managed by an Instance administrator. See [Assessing feasibility with an Instance administrator](/en/docs/getting-started/assessing-feasibility).
+- **Expecting ACMS sync or membership records:** Advenia intentionally does not record baptism, membership transfers, tithes, or offerings. Keep using ACMS for secretariat and treasury, and use Advenia for coordinating Ministries and Schedules.
+- **Wanting a public Schedule web link without login:** Advenia intentionally has no public Schedule pages so people's names and Consent stay protected. For the Church wall, generate a printable **notice-board sheet** PDF.
+
+## Next steps [#next-steps]
+
+- Read [Software and hosting costs](/en/docs/getting-started/costs-and-hosting) to understand what is free and what may cost money.
+- If your Church already uses Advenia, go straight to [Joining an existing Church by Invitation](/en/docs/getting-started/join-a-church).
+
+## Frequently asked questions [#faq]
+
+### Does Advenia work on phones too? [#faq-phones]
+
+Yes, Advenia runs in a web browser on computers and phones, and Notifications can include direct **Response links** that let members confirm or decline without signing in. These launch guides focus on the desktop web browser first so every screen control is easy to follow.
+
+### Can one Advenia Instance serve several Churches in a district? [#faq-multi-church]
+
+Yes. One self-hosted **Instance** can serve a single local Church or several Churches while keeping each Church's people, Ministries, Services, Consent, and Schedules completely separate.

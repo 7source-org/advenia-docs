@@ -1,0 +1,102 @@
+---
+pageId: church-administrators-church-knowledge
+slug: administradores-da-igreja/conhecimento-da-igreja
+title: Ensinar ao assistente sobre a sua igreja
+description: Inclua textos, documentos e páginas web que o assistente pode citar, escolha quem consulta cada um e delegue categorias a editores.
+release: "0.1.0"
+sourceHash: "4bb00208f1aa"
+---
+
+A base de conhecimento guarda as respostas que só a sua igreja pode dar, como o horário da secretaria, as regras de uso das salas ou como pedir um batismo. O assistente cita essas fontes e nunca mostra uma delas a quem não pode consultá-la.
+
+## Antes de começar [#prerequisites]
+
+- O assistente da sua igreja está ativo. Veja [Definir como a igreja usa o assistente](/pt/docs/administradores-da-igreja/assistente).
+- A instalação tem um modelo de vetores verificado. Sem ele, **Ativar base de conhecimento da igreja** fica indisponível. Fale com o administrador da instalação.
+
+## Ative e crie uma categoria [#category]
+
+1. Abra **Assistente da igreja**, marque **Ativar base de conhecimento da igreja** e clique em **Salvar alterações**.
+2. Em **Categorias**, clique em **Nova categoria**, dê um título como “Secretaria” e clique em **Salvar categoria**.
+
+Cada fonte pertence a uma categoria. É também por categoria que você delega o trabalho a outras pessoas.
+
+<AnnotatedScreenshot
+    screenId="church-admin-knowledge"
+    locale="pt"
+    alt="Página Conhecimento com uma categoria e duas fontes"
+    caption="Uma fonte está publicada e a outra ainda é rascunho."
+    annotations={[]}
+/>
+
+## Inclua uma fonte [#source]
+
+Clique em **Nova fonte**, escolha a categoria e um tipo de conteúdo:
+
+| Conteúdo       | O que informar                                                        | Bom para                             |
+| -------------- | --------------------------------------------------------------------- | ------------------------------------ |
+| **Texto**      | Um texto ou resposta, com pergunta opcional                           | Respostas curtas mantidas por você   |
+| **Arquivo**    | Um PDF com texto, DOCX, Markdown ou TXT                               | Regulamentos, manuais e formulários  |
+| **Página web** | Um endereço público, de até 5 MB, e de quantas em quantas horas reler | Páginas atualizadas por outra pessoa |
+
+Um PDF escaneado não tem texto para ler. Converta-o antes ou digite a resposta como texto.
+
+Depois defina:
+
+- **Quem pode consultar esta fonte?** Escolha toda a igreja, líderes de ministério, ministérios selecionados, pessoas específicas ou administradores da igreja.
+- **Válida a partir de** e **Válida até**. Fora dessas datas, a fonte não entra nas respostas. Deixe em branco para não limitar.
+- **Prioridade (0–100)**. Valores maiores aparecem primeiro. Fontes que divergem sempre aparecem juntas, então corrija ou exclua a desatualizada.
+- **Publicada**. Deixe desmarcada para manter um rascunho.
+
+Clique em **Salvar fonte**. O status passa de **Em processamento** para **Processada** quando ela estiver pronta.
+
+## Teste antes de publicar [#test]
+
+1. Em **Testar uma pergunta**, digite o que um membro perguntaria.
+2. Marque **Incluir rascunhos e fontes fora da validade** para experimentar uma fonte antes de publicá-la.
+3. Clique em **Mostrar resposta** e confira o texto e a fonte citada.
+4. Edite a fonte, marque **Publicada** e salve.
+5. Faça a mesma pergunta na conversa com uma conta que deve ter acesso e com outra que não deve.
+
+O teste lê todas as fontes, inclusive as restritas. Só o último passo comprova quem vê a resposta.
+
+## Delegue uma categoria [#delegate]
+
+Você pode deixar outra pessoa manter uma categoria em dia sem torná-la administradora.
+
+1. Em **Editores delegados**, escolha a categoria e a pessoa.
+2. Escolha como ela publica:
+    - **Publica diretamente** — as alterações valem assim que forem publicadas e processadas.
+    - **Precisa de aprovação de um administrador** — as alterações esperam por você.
+3. Clique em **Delegar**.
+
+O editor trabalha na página **Conhecimento** da igreja e vê apenas as fontes das categorias dele. Para revisar o que está pendente, clique em **Mostrar aguardando aprovação** e depois em **Aprovar**.
+
+Quem precisa de aprovação não consegue alterar nem excluir uma fonte que já está em uso. A pessoa cria uma nova ou pede a você que faça a mudança.
+
+Para encerrar uma delegação, clique em **Remover**. As fontes continuam.
+
+## Mantenha as fontes em dia [#maintain]
+
+- **Páginas web** — Clique em **Ler de novo** para atualizar uma página na hora. Se a atualização falhar, o motivo aparece junto da fonte e o último texto lido continua em uso.
+- **Histórico** — Clique em **Mostrar histórico de alterações** para ver quem criou, editou, aprovou, publicou ou excluiu cada fonte.
+- **Cotas** — A instalação pode limitar fontes, tamanho dos documentos e processamento mensal. Você recebe um aviso em 80% e em 100% do processamento mensal.
+- **Cópias** — Guarde os arquivos originais. A exportação da igreja não inclui essa base.
+
+## A resposta não aparece ou está errada [#troubleshoot]
+
+Confira nesta ordem:
+
+1. A fonte está **Publicada** e **Processada**.
+2. Nenhuma alteração está **Aguardando aprovação**.
+3. Hoje está dentro da validade.
+4. A pessoa está entre os leitores.
+5. **Testar uma pergunta** encontra a fonte. Se não encontrar, use no título, na pergunta ou no texto as palavras que as pessoas usam de verdade.
+
+Se aparecer **Falha ao processar**, edite e salve a fonte para tentar de novo.
+
+## Guias relacionados [#related]
+
+- [Definir como a igreja usa o assistente](/pt/docs/administradores-da-igreja/assistente)
+- [Usar o assistente na web e no WhatsApp](/pt/docs/membros/assistente)
+- [Assistente indisponível, pedido bloqueado ou guia ausente](/pt/docs/solucao-de-problemas/assistente)

@@ -1,0 +1,26 @@
+---
+pageId: reference-audit
+slug: reference/audit
+title: Audit logs
+description: Read Instance-level and Church-level chronological audit logs.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Query chronological audit entries for administrative and security-relevant actions at either the Instance level or within a specific Church.
+
+## Authentication and permissions [#authentication]
+
+`GET /api/v1/audit-logs` requires `audit:read` (Instance administrators). `GET /api/v1/churches/{id}/audit-logs` requires `church:audit` (Church administrators or Instance administrators).
+
+## Operations [#operations]
+
+- `GET /api/v1/audit-logs`
+- `GET /api/v1/churches/{id}/audit-logs`
+
+<ApiReferenceGroup tag="Audit" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

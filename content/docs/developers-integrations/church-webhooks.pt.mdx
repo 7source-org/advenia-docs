@@ -1,0 +1,228 @@
+---
+pageId: developers-integrations-church-webhooks
+slug: desenvolvedores-e-integracoes/webhooks-da-igreja
+title: Webhooks da igreja e verificação de assinatura
+description: Configure webhooks da igreja, verifique assinaturas Standard Webhooks em cURL, JavaScript, TypeScript e Python, inspecione entregas e diagnostique falhas de assinatura ou entrega.
+release: "0.1.0"
+sourceHash: "55a2095d903b"
+---
+
+## Objetivo [#goal]
+
+Registrar um endpoint de webhook para a igreja, verificar todas as entregas recebidas seguindo a especificação **Standard Webhooks**, testar seu receptor com `webhook.test` e diagnosticar falhas de assinatura ou entrega com precisão.
+
+## Como funcionam os webhooks da igreja [#how-webhooks-work]
+
+- **Escopo por igreja:** cada endpoint pertence a uma única igreja e recebe apenas os eventos confirmados daquela igreja.
+- **Permissões:** administradores da igreja (`church:administer`) criam, atualizam, pausam, retomam, testam, reenviam e excluem endpoints. Administradores da igreja e administradores da instalação (`church:webhooks`) podem listar endpoints e consultar o histórico de entregas.
+- **Proteção SSRF:** instalações em produção exigem URLs públicas `https://` e bloqueiam endereços privados, loopback, link-local e metadados de nuvem (tanto literais quanto após resolução DNS). Redirecionamentos não são seguidos. Somente ambientes locais de desenvolvimento/teste com `WEBHOOKS_ALLOW_LOCAL_URLS=true` aceitam `http://` ou endereços locais.
+- **Política de entrega:** o Advenia envia uma requisição `POST` com `Content-Type: application/json` e espera qualquer resposta `2xx` em até **10 segundos**. Entregas com erro ou timeout são repetidas automaticamente até **7 vezes** com backoff exponencial (8 tentativas no total ao longo de cerca de 1 hora).
+- **Igrejas desativadas ou excluídas:** uma igreja desativada envia `church.deactivated` e, depois disso, não entrega mais nada (nem entregas já enfileiradas) até ser reativada. Uma igreja excluída ou um endpoint excluído não envia mais entregas.
+- **Exclusão de dados pessoais (`person.removed`):** quando uma pessoa é removida da igreja, o Advenia emite `person.removed` com `{ personId, churchId }` e remove do histórico as entregas anteriores que mencionavam essa pessoa. Sua integração deve apagar quaisquer dados pessoais armazenados para aquele `personId` nessa igreja.
+
+## Passo 1: Configurar um endpoint de webhook da igreja [#configure-webhook]
+
+Você pode registrar um endpoint pela interface web ou pela API.
+
+### Pela interface web [#configure-ui]
+
+1. Entre como **administrador da igreja** e abra sua igreja.
+2. Abra **Webhooks** (`/[church]/webhooks`).
+3. Selecione **Novo endpoint**.
+4. Informe a **URL** do seu receptor, uma **Descrição (opcional)** e marque pelo menos um item em **Eventos** (por exemplo, `service.created`, `schedule.published` e `person.removed`).
+5. Selecione **Criar endpoint**.
+6. Copie o **Segredo de assinatura** (iniciado por `whsec_`) imediatamente e selecione **Concluir**. O Advenia exibe o segredo apenas uma vez.
+
+### Pela API (`POST /api/v1/churches/{id}/webhooks`) [#configure-api]
+
+Exige uma chave de API **Leitura e escrita** pertencente a um **administrador da igreja**:
+
+```bash
+curl -sS -X POST "$ADVENIA_URL/api/v1/churches/$ADVENIA_CHURCH_ID/webhooks" \
+  -H "x-api-key: $ADVENIA_WRITE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://integrator.example.org/webhooks/advenia",
+    "description": "Sincronização do calendário no site da igreja",
+    "events": ["service.created", "service.updated", "schedule.published", "person.removed"]
+  }'
+```
+
+A resposta `201 Created` traz o `id` do endpoint e o `secret` único (`whsec_...`). Armazene `secret` com segurança em `ADVENIA_WEBHOOK_SECRET`.
+
+## Passo 2: Receber e verificar eventos assinados [#verify-signatures]
+
+Toda entrega enviada inclui estes cabeçalhos HTTP:
+
+- `webhook-id` — identificador único do evento (`evt_<uuid>`). Guarde os IDs já processados para tratar reenvios de forma idempotente.
+- `webhook-timestamp` — timestamp Unix em segundos de quando o Advenia assinou a entrega. Rejeite timestamps fora da janela de tolerância (em geral ±5 minutos / 300 segundos).
+- `webhook-signature` — assinaturas separadas por espaço no formato `v1,<base64 HMAC-SHA256>`.
+- `user-agent` — `Advenia-Webhooks/1`.
+
+O envelope JSON enviado no corpo é:
+
+```json
+{
+    "type": "webhook.test",
+    "timestamp": "2026-06-13T12:00:00.000Z",
+    "churchId": "00000000-0000-0000-0000-000000000000",
+    "data": {
+        "endpointId": "wh_0195f0c0...",
+        "message": "Test event"
+    }
+}
+```
+
+### Algoritmo de verificação (Standard Webhooks) [#verification-algorithm]
+
+1. Leia os **bytes brutos exatos do corpo da requisição** antes de fazer parse de JSON.
+2. Remova o prefixo `whsec_` do segredo do endpoint e decodifique o restante em base64 para obter os bytes da chave HMAC.
+3. Calcule `HMAC-SHA256(key, "${webhookId}.${webhookTimestamp}.${rawBody}")`, codifique o resultado em base64 e adicione o prefixo `v1,`.
+4. Separe `webhook-signature` por espaço (`" "`) e compare cada candidato com o valor esperado usando comparação em tempo constante (`timingSafeEqual` / `hmac.compare_digest`).
+5. Rejeite a requisição com HTTP `401` se nenhum candidato corresponder ou se `webhook-timestamp` estiver fora da janela de 300 segundos.
+
+### JavaScript (Node.js 24) [#verify-js]
+
+```js
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+export function verifyAdveniaWebhook({ secret, id, timestamp, rawBody, signatureHeader, toleranceSeconds = 300 }) {
+    if (!secret.startsWith("whsec_")) return false;
+    const ts = Number(timestamp);
+    if (!Number.isFinite(ts) || Math.abs(Math.floor(Date.now() / 1000) - ts) > toleranceSeconds) {
+        return false;
+    }
+
+    const key = Buffer.from(secret.slice("whsec_".length), "base64");
+    const expected = Buffer.from(`v1,${createHmac("sha256", key).update(`${id}.${timestamp}.`).update(rawBody).digest("base64")}`);
+
+    return signatureHeader.split(" ").some((candidate) => {
+        const received = Buffer.from(candidate);
+        return received.length === expected.length && timingSafeEqual(received, expected);
+    });
+}
+```
+
+### TypeScript [#verify-ts]
+
+```ts
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+export interface VerifyWebhookParams {
+    secret: string;
+    id: string;
+    timestamp: string | number;
+    rawBody: string | Uint8Array;
+    signatureHeader: string;
+    toleranceSeconds?: number;
+}
+
+export function verifyAdveniaWebhook(params: VerifyWebhookParams): boolean {
+    const { secret, id, timestamp, rawBody, signatureHeader, toleranceSeconds = 300 } = params;
+    if (!secret.startsWith("whsec_")) return false;
+
+    const ts = Number(timestamp);
+    if (!Number.isFinite(ts) || Math.abs(Math.floor(Date.now() / 1000) - ts) > toleranceSeconds) {
+        return false;
+    }
+
+    const key = Buffer.from(secret.slice("whsec_".length), "base64");
+    const expected = Buffer.from(`v1,${createHmac("sha256", key).update(`${id}.${timestamp}.`).update(rawBody).digest("base64")}`);
+
+    return signatureHeader.split(" ").some((candidate) => {
+        const received = Buffer.from(candidate);
+        return received.length === expected.length && timingSafeEqual(received, expected);
+    });
+}
+```
+
+### Python [#verify-python]
+
+```python
+import base64
+import hashlib
+import hmac
+import time
+
+
+def verify_advenia_webhook(
+    secret: str,
+    webhook_id: str,
+    webhook_timestamp: str,
+    raw_body: bytes,
+    signature_header: str,
+    tolerance_seconds: int = 300,
+) -> bool:
+    if not secret.startswith("whsec_"):
+        return False
+    try:
+        ts = int(webhook_timestamp)
+    except ValueError:
+        return False
+    if abs(int(time.time()) - ts) > tolerance_seconds:
+        return False
+
+    key = base64.b64decode(secret[len("whsec_"):])
+    signed_content = f"{webhook_id}.{webhook_timestamp}.".encode("utf-8") + raw_body
+    digest = base64.b64encode(hmac.new(key, signed_content, hashlib.sha256).digest()).decode("ascii")
+    expected = f"v1,{digest}"
+
+    return any(hmac.compare_digest(candidate, expected) for candidate in signature_header.split(" "))
+```
+
+### cURL (testando seu receptor localmente com payload assinado) [#verify-curl]
+
+Use `openssl` e `curl` para enviar um payload `webhook.test` assinado ao seu receptor local antes de expô-lo na internet:
+
+```bash
+WEBHOOK_EVENT_ID="evt_local_test_001"
+WEBHOOK_TS="$(date +%s)"
+RAW_BODY='{"type":"webhook.test","timestamp":"2026-06-13T12:00:00.000Z","churchId":"chu_example","data":{"endpointId":"wh_example","message":"Test event"}}'
+KEY_HEX="$(printf '%s' "${ADVENIA_WEBHOOK_SECRET#whsec_}" | base64 -d | od -An -tx1 | tr -d ' \n')"
+SIG="v1,$(printf '%s.%s.%s' "$WEBHOOK_EVENT_ID" "$WEBHOOK_TS" "$RAW_BODY" | openssl dgst -sha256 -mac HMAC -macopt "hexkey:$KEY_HEX" -binary | base64 -w0)"
+
+curl -i -X POST "http://127.0.0.1:4000/webhooks/advenia" \
+  -H "Content-Type: application/json" \
+  -H "webhook-id: $WEBHOOK_EVENT_ID" \
+  -H "webhook-timestamp: $WEBHOOK_TS" \
+  -H "webhook-signature: $SIG" \
+  --data-raw "$RAW_BODY"
+```
+
+## Passo 3: Enviar evento de teste e inspecionar entregas [#test-and-deliveries]
+
+Dispare um evento `webhook.test` assinado pelo Advenia (funciona mesmo quando o endpoint está **Pausado**):
+
+- **Pela interface web:** abra **Webhooks**, selecione **Enviar evento de teste** no menu **Ações** do endpoint e depois abra **Entregas**.
+- **Pela API:**
+
+```bash
+# Enfileira uma entrega webhook.test (limite de 10 por minuto por usuário)
+curl -sS -X POST "$ADVENIA_URL/api/v1/churches/$ADVENIA_CHURCH_ID/webhooks/$WEBHOOK_ENDPOINT_ID/test" \
+  -H "x-api-key: $ADVENIA_WRITE_API_KEY"
+
+# Consulta as entregas mais recentes e eventuais erros
+curl -sS "$ADVENIA_URL/api/v1/churches/$ADVENIA_CHURCH_ID/webhooks/$WEBHOOK_ENDPOINT_ID/deliveries?page=1&pageSize=10" \
+  -H "x-api-key: $ADVENIA_API_KEY"
+
+# Reenvia uma entrega que falhou após corrigir seu receptor
+curl -sS -X POST "$ADVENIA_URL/api/v1/churches/$ADVENIA_CHURCH_ID/webhooks/$WEBHOOK_ENDPOINT_ID/deliveries/$DELIVERY_ID/redeliver" \
+  -H "x-api-key: $ADVENIA_WRITE_API_KEY"
+```
+
+Cada registro de entrega mostra `status` (`pending`, `succeeded` ou `failed`), `attempts` (até `8`), `responseStatus`, `lastError` e `deliveredAt`.
+
+## Diagnosticando falhas de assinatura e de entrega [#troubleshooting]
+
+| Sintoma                                                                                                         | Causa provável                                                                                                             | Como corrigir e verificar                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| O receptor rejeita toda entrega com assinatura inválida (`401`)                                                 | Calcular o HMAC sobre JSON re-serializado (`JSON.stringify(req.body)`) em vez dos bytes brutos exatos da requisição.       | Capture o corpo bruto UTF-8/bytes antes do middleware JSON, dispare **Enviar evento de teste** e confirme `status: "succeeded"`.                |
+| Assinatura inválida mesmo usando o corpo bruto                                                                  | Usar a string `whsec_` literalmente sem decodificar em base64 o trecho após `whsec_`, ou usar o segredo de outro endpoint. | Decodifique `secret.slice(6)` de base64, confirme que o segredo pertence àquele endpoint e teste novamente.                                     |
+| Registro falha com `400 WEBHOOK_URL_NOT_ALLOWED`                                                                | A URL usa `http://`, `localhost` ou uma faixa de IP privada bloqueada pela proteção SSRF.                                  | Use um endpoint público `https://` (apenas em testes locais o administrador da instalação pode definir `WEBHOOKS_ALLOW_LOCAL_URLS=true`).       |
+| A entrega fica `pending` e termina `failed` com timeout ou HTTP `3xx`/`4xx`/`5xx`                               | O receptor demorou mais de 10 segundos, respondeu redirecionamento (`301`/`302`) ou falhou antes de devolver `2xx`.        | Retorne `200`/`202` logo após verificar a assinatura e enfileirar o processamento assíncrono, evite redirecionamentos e clique em **Reenviar**. |
+| `lastError` informa `Not sent: the Church is deactivated` ou `Not sent: the endpoint or its Church was deleted` | A igreja foi desativada ou o endpoint foi excluído antes da execução do job na fila.                                       | Após reativar a igreja, use **Reenviar** nas entregas pendentes.                                                                                |
+
+## Referência relacionada [#related]
+
+- Veja todos os endpoints em [Referência de endpoints e entregas de webhook](/pt/docs/referencia/endpoints-de-webhook).
+- Consulte todos os 37 envelopes assinados em [Referência de payloads de webhooks enviados](/pt/docs/referencia/webhooks-enviados).

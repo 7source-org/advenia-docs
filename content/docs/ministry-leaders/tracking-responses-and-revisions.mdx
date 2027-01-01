@@ -1,0 +1,115 @@
+---
+pageId: ministry-leaders-tracking-revisions
+slug: ministry-leaders/tracking-responses-and-revisions
+title: Tracking responses, substitutions, and revising published Schedules
+description: Track outstanding confirmations on Church Home and Schedules, resend failed notifications, replace someone who declines, monitor Swaps and Handovers, and revise published Schedules safely.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Stay on top of published Schedules before Saturday arrives—spotting overdue responses and declines on **Church Home**, replacing anyone who declines (such as **Beatriz Lima** in **Welcome** at **Hope Central Church**), monitoring teammate **Swaps** and **Handovers**, revising a published Schedule safely, and confirming that every change is visible to the team.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in as a **Ministry leader** with at least one **Published** upcoming Schedule.
+
+## Permissions [#permissions]
+
+As a **Ministry leader**, you can track responses, **Resend** Assignment notifications (from the Schedule or **Delivery log**), add, move, or remove Assignments on a published Schedule, remove a published Schedule, and read **Swaps and handovers** across the Ministries you lead (`My Ministries`, read-only). Changes to a published Schedule are allowed until the Service starts.
+
+## Step-by-step instructions [#steps]
+
+### 1. Track outstanding responses from Church Home and Schedules [#track-responses]
+
+1. Open **Home** in the left sidebar and check **Ministry attention** under **Ministries you lead**. Advenia summarizes the next 4 weeks of upcoming Services and highlights items that need action:
+    - **No schedule** / **Draft** — Services not published yet (`Create schedule` / `Open draft`).
+    - **Vacant** — Open slots still below target.
+    - **Declined** — A volunteer declined and needs a replacement (`Replace`).
+    - **Overdue** / **Pending** — Volunteers who have not yet confirmed by the Church's confirmation deadline.
+    - **Conflict** — An active overlapping Assignment or Unavailability Conflict.
+    - **Not notified** — An Assignment whose notification could not be sent yet.
+    - **Awaiting consent** — A person whose Consent is still pending.
+2. Select **Open schedule** (or open **Schedules** in the left sidebar and click your Ministry under the Service) to inspect each Position's Assignments and their exact status (**Confirmed**, **Pending**, **Overdue**, or **Declined**).
+3. If someone shows **Not notified** or says they missed their email, open **Delivery log** in the left sidebar (filtered to your Ministries' Assignments) or click **Resend** next to their name on the published Schedule. If their email address had a typo, ask a **Church administrator** (Helena Rocha) to fix it first before selecting **Resend**.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="en"
+    alt="Schedules overview for Rafael Mendes showing Published Sabbath Divine Worship schedules, a Draft Youth Vespers schedule, a 1 Conflict badge on Next Sabbath, and Delivery log and Swaps and handovers in the left sidebar."
+    caption="Tracking published Schedules, Conflict indicators, Delivery log, and Swaps and handovers from the Ministry leader sidebar."
+    annotations={[
+        {
+            number: 1,
+            x: 9,
+            y: 28,
+            label: "Swaps and handovers",
+            description: "Inspect Pending and completed teammate Swaps and Handovers in the Ministries you lead.",
+        },
+        {
+            number: 2,
+            x: 9,
+            y: 38,
+            label: "Delivery log",
+            description: "Check whether Assignment emails or WhatsApp messages were delivered and resend if needed.",
+        },
+        {
+            number: 3,
+            x: 95,
+            y: 35,
+            label: "Published status",
+            description: "Click any Published Ministry link to track individual Confirmed, Pending, Overdue, or Declined responses.",
+        },
+        {
+            number: 4,
+            x: 89,
+            y: 77,
+            label: "Conflict badge",
+            description: "Highlights published Schedules that still have an overlapping Assignment or Unavailability Conflict to review.",
+        },
+    ]}
+/>
+
+### 2. Replace someone who declines (Welcome example with Beatriz Lima) [#replace-declined]
+
+1. When a volunteer declines (for example, **Beatriz Lima** declines **Main entrance** in **Welcome** on **Sabbath Divine Worship**), Advenia notifies the Ministry's leaders immediately, marks Beatriz's entry **Declined**, and opens **1 vacancy** on **Main entrance**.
+2. Open the published Schedule from **Home → Replace** or **Schedules**.
+3. Inside the Position card showing **Vacancies: 1**, select **Add person**.
+4. Pick an available replacement (for example, **Tiago Nunes**, checking that no **Unavailable** or **Serving elsewhere** conflict badge appears) and select **Add**.
+5. Advenia adds the replacement immediately as **Pending**, queues their Assignment notification, and updates **Vacancies** back to `0`. Beatriz's declined record stays in history and out of the active roster.
+
+### 3. Monitor teammate Swaps and Handovers [#monitor-swaps]
+
+1. Select **Swaps and handovers** in the left sidebar.
+2. Switch **View scope** to **My Ministries** (and optionally choose a Ministry in **Filter by Ministry**).
+3. Inspect **Pending** or **History** requests—including optional **Reason** notes—labeled **Read-only (leadership)**.
+    - Teammates complete Swaps and Handovers directly without waiting for leader approval; when a Swap or Handover is accepted, Advenia automatically updates the published Schedule and sends you **Swap completed in your Ministry** (or **Handover completed in your Ministry**).
+
+### 4. Revise a published Schedule safely and confirm visibility [#revise-published]
+
+Before a Service begins, you can update a published Schedule directly without unpublishing it:
+
+1. **Add a person:** Select **Add person** in any Position card and add the volunteer. Only the newly assigned person receives a new Assignment notification.
+2. **Move a person to another Position:** Pick the new Position in **Move to** and select **Move**. **Moving someone keeps their existing confirmation response** (Confirmed stays Confirmed) and sends them an update notification.
+3. **Remove a person:** Select **Remove** and confirm **Remove [name]?**. They receive a removal notice, and any pending Swap/Handover involving that Assignment is voided automatically.
+4. **Remove a published Schedule completely:** If your Ministry will no longer serve in that Service (or before a Church administrator can remove your Ministry from the Service plan), select **Remove Schedule** and confirm **Remove this published Schedule?**. The Schedule disappears from the Church and its Assignments stop applying.
+5. **Confirm visibility of changes:** Return to **Schedules** and select the **Service name** (for example, **Sabbath Divine Worship**) to open the **Unified Schedule**, verifying that your replacement or moved Position appears exactly as Church members and the notice-board PDF will see it.
+
+## Observable success [#observable-success]
+
+- Adding a replacement displays **Person assigned.** and reduces **Vacancies** to `0`.
+- Moving someone displays **Assignment moved.** while keeping their response status intact.
+- Opening the Service's **Unified Schedule** shows the updated roster immediately, and **Delivery log** shows the outgoing notification queued or sent to the affected volunteers.
+
+## Common problems and recovery [#common-problems]
+
+- **A Service was cancelled and later reopened by a Church administrator:** When a Service is cancelled, published Schedules remain visible with **This Service was cancelled. Responses are closed.**. If the Church administrator reopens the Service, Advenia recovers those Schedules as **private Drafts**—open them, review the roster, and **Publish Schedule** again so retained volunteers can re-confirm.
+- **A Church administrator changed the Service's date or hours:** Published Schedules stay published with the same people, and anyone who was **Pending** or **Confirmed** is asked to respond again under the new hours. (Simply renaming the Service leaves existing responses intact.)
+- **A volunteer says they tried to respond from an old email and saw a change notice:** When a published Schedule is edited or republished, Advenia alerts people opening older Response links (**This Schedule changed after your e-mail was sent**) so they verify the current details before answering.
+- **You cannot add, move, or remove Assignments on a published Schedule:** Check whether the **Service has already started** or was **cancelled**, or whether you are opening a Ministry you do not lead. Past and cancelled Services are read-only to protect historical accuracy.
+- **Notifications show "Failed" in Delivery log:** Confirm with a **Church administrator** (Helena Rocha) whether the volunteer's email or WhatsApp authorization is valid; if the failure says the email or WhatsApp provider is unavailable, the Church administrator will escalate to the **Instance administrator** (Daniel Costa).
+
+## Next steps [#next-steps]
+
+- Check workload fairness across your team in [Participation and workload reports](/en/docs/ministry-leaders/reports-and-workload).
+- Download updated printable sheets after revisions in [Monthly Schedule and notice-board sheets](/en/docs/ministry-leaders/monthly-schedule-and-notice-board).

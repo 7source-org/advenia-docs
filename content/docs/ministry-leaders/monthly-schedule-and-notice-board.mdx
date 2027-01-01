@@ -1,0 +1,112 @@
+---
+pageId: ministry-leaders-monthly-notice-board
+slug: ministry-leaders/monthly-schedule-and-notice-board
+title: Monthly Schedule and notice-board sheets
+description: Generate A4 Monthly Schedule PDFs for your Ministries and Service notice-board sheets from Unified Schedules, check unpublished warnings, and troubleshoot missing or blank names.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Generate clean, print-ready A4 PDFs to pin on the church bulletin board or share with your team—both a **Monthly Schedule** for your Ministry (all published Services of the month together) and a single-Service **notice-board sheet** (all published Ministries for one Saturday)—and know why a name or Service might be absent or shown as a blank line.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in as a **Ministry leader** for at least one Ministry.
+- At least one Schedule is **Published** for the Service or month you want to print. Private **Drafts** are never included on notice-board sheets.
+
+## Permissions [#permissions]
+
+- **Ministry leaders** can download a **Monthly Schedule** PDF for any Ministry they lead (from **Schedules → Notice board**) and a single-Service **notice-board sheet** PDF for any Service with published Schedules (from that Service's **Unified Schedule**).
+- **Church administrators** (such as **Helena Rocha**) additionally have whole-month church-wide options (**Every Ministry** and **Every Service of the month**) inside **Schedules → Notice board**.
+- Regular **Members** and the **Instance administrator** can read the on-screen **Unified Schedule**, but they do not see the **Download PDF** notice-board controls.
+
+## Step-by-step instructions [#steps]
+
+### 1. Generate a Monthly Schedule PDF for your Ministry [#monthly-schedule-pdf]
+
+1. Select **Schedules** in the left sidebar and use the `<` / `>` arrows to choose the target month (for example, **January 2027**).
+2. Select **Notice board** in the top-right corner of **Schedules** to open **Notice board: [Month]**.
+3. If you lead more than one Ministry, choose which Ministry's **Monthly Schedule** to print.
+4. Review any warnings shown before downloading:
+    - **These Services have no published Schedule and will not be on the sheet:** Lists Services in that month where your Ministry is still in **Draft** or has **No schedule** yet. Publish those Drafts first if you want them included.
+    - **The hours of these Services are under review: they will be printed as announced:** Alerts you if a Service is awaiting a Church administrator's time-zone review.
+5. Select **Download PDF** to save the A4 **Monthly Schedule** PDF (formatted in the Church's default language, stamped with **Generated on [date] at [time]**, showing assigned names, **Open** slots, and never showing individual Confirmed/Pending/Declined answers).
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="en"
+    alt="Schedules page for Rafael Mendes showing the Notice board button in the top right next to Auto-fill and Publish month, month selector January 2027, and clickable Service names such as Sabbath Divine Worship to open the Unified Schedule."
+    caption="Opening the Monthly Schedule PDF dialog via Notice board, or clicking a Service name to open its Unified Schedule and single-Service notice-board sheet."
+    annotations={[
+        {
+            number: 1,
+            x: 80,
+            y: 11,
+            label: "Notice board button",
+            description: "Opens the Monthly Schedule PDF dialog for the selected month and your Ministries.",
+        },
+        {
+            number: 2,
+            x: 27,
+            y: 20,
+            label: "Month selector",
+            description: "Switch months before generating a Monthly Schedule PDF so the right dates are included.",
+        },
+        {
+            number: 3,
+            x: 27,
+            y: 27,
+            label: "Service name (Unified Schedule link)",
+            description:
+                "Opens the side-by-side Unified Schedule for Sabbath Divine Worship, where leaders download that Service's notice-board sheet.",
+        },
+    ]}
+/>
+
+### 2. Prepare a single-Service notice-board sheet (Unified Schedule) [#service-notice-board]
+
+1. On **Schedules** (or under **Next Service → View schedules** on **Home**), click the **Service name** (for example, **Sabbath Divine Worship**).
+2. Review the on-screen **Unified Schedule**, which displays every published Ministry for that Service side by side with assigned names and **Open** vacancies.
+3. Locate the **Notice board** panel on the page:
+    - Check **These Ministries have not published and will not be on the sheet:** to see whether another Ministry leader still needs to publish before you print for the church bulletin board.
+    - Check for any time-under-review notice.
+4. Select **Download PDF** to download the A4 notice-board sheet (named `[Service] - [Date].pdf`) and print it for the church bulletin board.
+
+### 3. When to hand off to a Church administrator [#church-admin-handoff]
+
+If your church wants a single combined PDF pack containing **Every Ministry** or **Every Service of the month** across the whole church, coordinate with a **Church administrator** (such as **Helena Rocha**), who has church-wide monthly printing permissions.
+
+## Observable success [#observable-success]
+
+- Selecting **Download PDF** saves a formatted A4 PDF stamped with **Generated on [date] at [time]** and the Church's language.
+- Every published Position shows assigned volunteers and any **Open** vacancies cleanly, with no private confirmation statuses or Swap reasons exposed.
+
+## Troubleshooting missing or blank names on printed sheets [#common-problems]
+
+If a volunteer's name or an entire Service is missing from your **Monthly Schedule** or **notice-board sheet**, check these four causes in order:
+
+1. **Consent is still pending (blank line on PDF):** For privacy, whenever a person is **Awaiting consent** (for example, minor **Mateus Souza** in **Welcome** while Guardian **Carla Souza** has not yet granted Consent), Advenia intentionally prints a **blank line** on the notice-board PDF instead of their name (and shows **Name unavailable** to regular Members on screen). Ask a **Church administrator** (Helena Rocha) to check or resend the Consent request.
+2. **Schedule is still a private Draft (unpublished):** Drafts (such as **Youth Vespers · Sound & Media**) never appear on notice-board PDFs and are listed under **not published yet**. Open the Draft and select **Publish Schedule**, then download a fresh PDF.
+3. **Wrong month or Service date:** Verify the month selected on **Schedules** (`<` / `>`) before clicking **Notice board**. If a month has no published Schedules yet, Advenia displays **Nothing is published for this month yet, so there is nothing to print.**.
+4. **Ministry scope or visibility rules:**
+    - A Ministry leader's **Monthly Schedule** dialog only lists Ministries they lead. To print another Ministry's Monthly Schedule or a church-wide monthly pack, contact that Ministry's leader or a **Church administrator** (Helena Rocha).
+    - **Declined** Assignments leave the active roster immediately and appear as **Open** vacancies until you assign a replacement.
+    - **Removed** people appear as **Removed person** if they remain on historical data.
+
+- **Message: "Too many sheets in a minute: wait a minute and try again":** Advenia allows up to 20 notice-board sheets per minute per user. Wait one minute and select **Download PDF** again.
+
+## Next steps [#next-steps]
+
+- Need to fill an **Open** vacancy shown on the sheet? Follow [Tracking responses, substitutions, and revising published Schedules](/en/docs/ministry-leaders/tracking-responses-and-revisions).
+- Want to compare participation and coverage numbers before printing next month? Read [Participation and workload reports](/en/docs/ministry-leaders/reports-and-workload).
+
+## Frequently asked questions [#faq]
+
+### Why does the printed notice-board sheet not show who confirmed or who is still pending? [#faq-no-responses-on-sheet]
+
+Notice-board sheets are meant to be pinned publicly in the church building. To protect people's privacy and keep the printout clear, Advenia shows only who is assigned and which slots are **Open**, never individual confirmation statuses or Unavailability/Swap reasons.
+
+### What language is the printed PDF generated in? [#faq-pdf-language]
+
+Notice-board PDFs and Monthly Schedules are always generated in the **Church's default language** (configured by the Church administrator), even if you personally browse Advenia in a different language.

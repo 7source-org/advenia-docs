@@ -1,0 +1,169 @@
+---
+pageId: church-administrators-services-and-unified-schedule
+slug: administradores-de-iglesia/cultos-y-turno-general
+title: Planificar cultos, series semanales y generar el turno general
+description: Crea cultos puntuales y series semanales recurrentes, verifica las fechas afectadas cuando una fecha difiere, asigna ministerios participantes y metas de cobertura, sigue los turnos y genera el turno general.
+release: "0.1.0"
+sourceHash: "e9ba0133fc48"
+---
+
+## Objetivo [#goal]
+
+Planificar el calendario de tu iglesia en **Cultos**: crear **cultos puntuales** (como el **Culto Joven de Puesta de Sol**) y **series semanales** recurrentes (como el **Culto Divino**), ajustar una sola fecha sin alterar el resto de la serie, definir **Ministerios y funciones**, dar seguimiento a los **turnos** de cada ministerio y generar el **Turno general** y las hojas del tablero de avisos en PDF.
+
+## Prerrequisitos [#prerequisites]
+
+- Iniciaste sesión como **administrador de la iglesia** (como **Helena Rocha** en la **Iglesia Esperanza Central**).
+- La **Zona horaria** de la iglesia está verificada en **Configuración de la iglesia** y los **Ministerios** ya están creados.
+
+## Permisos [#permissions]
+
+Solo los **administradores de la iglesia** pueden crear, editar, cancelar, reabrir o eliminar **Cultos** y **Series semanales**, asignar ministerios participantes y generar las hojas mensuales completas (**Todos los ministerios** o **Todos los cultos del mes**). Los **líderes de ministerio** ven **Cultos** en modo solo lectura para saber qué reuniones necesitan turnos.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Crea un culto puntual [#one-time-service]
+
+Usa un culto puntual para programas especiales, como el **Culto Joven de Puesta de Sol** (`viernes, 19:30–21:00`):
+
+1. Selecciona **Cultos** en la barra lateral izquierda y haz clic en **Nuevo culto** en la esquina superior derecha.
+2. Ingresa **Nombre** (por ejemplo, **Culto Joven de Puesta de Sol**), **Fecha**, **Hora de inicio** (`19:30`) y **Hora de término** (`21:00`). Marca **Termina al día siguiente** solo para vigilias nocturnas. Las horas locales usan automáticamente la zona horaria de tu iglesia (`America/Sao_Paulo`).
+3. En **Ministerios y funciones**, haz clic en **Agregar ministerio** por cada equipo participante (por ejemplo, **Sonido y Medios** y **Música**).
+    - Advenia completa la meta **Predeterminada** de cada función (por ejemplo, `Consola de sonido (1)`, `Proyección (1)`, `Piano (1)`, `Alabanza (2)`). Ajusta la **Meta de cobertura** si este culto especial requiere otra cantidad (`Meta personalizada`), o haz clic en **Restablecer** para volver al valor predeterminado.
+4. Selecciona **Crear culto**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-services"
+    locale="es"
+    alt="Página Cultos de Helena Rocha en la Iglesia Esperanza Central mostrando el botón Nuevo culto, calendario de enero de 2027 con conteos de cultos, lista Cultos del mes con Culto Divino, ministerios y funciones planificados y botones Editar, Cancelar culto y Eliminar culto."
+    caption="Calendario de Cultos y planificación mensual de la Iglesia Esperanza Central con ministerios participantes, metas por función y acciones de ciclo de vida."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 11,
+            label: "Nuevo culto",
+            description: "Crea un culto puntual con fecha, horario local y ministerios y funciones participantes.",
+        },
+        {
+            number: 2,
+            x: 95,
+            y: 28,
+            label: "Calendario mensual",
+            description: "Muestra cuántos cultos hay planificados en cada fecha; usa las flechas para cambiar de mes.",
+        },
+        {
+            number: 3,
+            x: 49,
+            y: 79,
+            label: "Ministerios y funciones participantes",
+            description:
+                "Muestra cada ministerio planificado y sus metas de cobertura; todos aparecen automáticamente en Turnos para sus líderes.",
+        },
+        {
+            number: 4,
+            x: 42,
+            y: 84,
+            label: "Editar, Cancelar culto y Eliminar culto",
+            description:
+                "Ajusta una fecha individual (creando una Excepción de la serie), cancela conservando historial o elimina un culto.",
+        },
+    ]}
+/>
+
+### 2. Crea y mantiene una serie semanal de cultos [#weekly-series]
+
+Usa una **serie semanal** para reuniones regulares como el **Culto Divino** (`sábado, 10:45–12:15`):
+
+1. Desplázate hasta **Series semanales** en **Cultos** y selecciona **Nueva serie semanal**.
+2. En **Empezar con**, elige una sugerencia (**Culto del sábado**, **Culto del miércoles**, **Culto del domingo**) o **Serie personalizada**, y define **Nombre**, **Día de la semana**, **Hora de inicio**, **Hora de término** y **Fecha de inicio de la serie**.
+3. En **Ministerios y funciones**, agrega los ministerios esperados cada semana (por ejemplo, **Sonido y Medios**, **Recepción**, **Música** y **Predicación**) y revisa cada **Meta de la serie**.
+4. Haz clic en **Crear serie**. Advenia genera las fechas semanales automáticamente al navegar a meses futuros.
+5. **Verifica las fechas afectadas cuando una fecha difiere:**
+    - **Cambiar solo una fecha (por ejemplo, un sábado especial a las `10:00` o con un ministerio adicional):** Busca esa fecha en **Cultos del mes** y haz clic en **Editar**. Verás _Los cambios se aplican a esta fecha._ Al guardar, solo esa fecha queda marcada como **Excepción de la serie** sin modificar los demás sábados. Incluso si mueves la fecha dentro de la semana, conserva su semana original (lunes a domingo) dentro de la serie.
+    - **Cambiar todas las fechas futuras desde una fecha elegida:** Haz clic en **Editar** en la serie dentro de **Series semanales**, elige la **Fecha de vigencia**, ajusta horarios o ministerios y guarda. Verás _Los cambios se aplican desde la fecha de vigencia y conservan las excepciones individuales._ Revisa **Cultos del mes** antes y después de la fecha de vigencia para confirmar que las fechas previas y cualquier **Excepción de la serie** quedaron intactas.
+    - **Pausar temporalmente una serie (por ejemplo, por un campamento):** Selecciona **Pausar** en la serie y define la **Fecha de pausa** (y una **Fecha de reanudación** opcional). Las fechas futuras que solo siguen la serie se ocultan, mientras que los cultos editados individualmente o cancelados siguen visibles. Usa **Reanudar** cuando quieras retomarla antes.
+
+### 3. Sigue los turnos de los ministerios en toda la iglesia [#follow-schedules]
+
+Una vez planificados los cultos, cada ministerio participante aparece automáticamente en **Turnos** para sus **líderes de ministerio**:
+
+1. Revisa **Inicio → Pendientes de los ministerios** (tanto **Ministerios que lideras** como **Otros ministerios de la iglesia**) para ver **Sin programación**, **Borradores**, **Vacantes**, **Rechazó**, **Plazo vencido** o **Conflicto** en las próximas 4 semanas.
+2. Abre **Turnos** en la barra lateral izquierda para ver cada culto del mes y la etiqueta de estado (`Sin turnos`, `Borrador` o `Publicado`) de cada ministerio participante.
+3. Como **administrador de la iglesia**, puedes abrir el borrador o turno publicado de cualquier ministerio para cubrir a un líder ausente, o coordinar directamente con el líder (como **Rafael Mendes** o **Camila Silva**) para que publique a tiempo.
+
+### 4. Abre e imprime el turno general [#unified-schedule]
+
+El **Turno general** reúne todos los turnos **publicados** de un mismo culto en una sola vista con todos sus ministerios (no tiene un estado propio de borrador o publicado):
+
+1. Abre **Turnos** en la barra lateral izquierda y haz clic en el **nombre del culto** (por ejemplo, **Culto Divino**).
+2. Revisa todas las tarjetas publicadas lado a lado (**Música**, **Predicación**, **Sonido y Medios**, **Recepción**), verificando si hay alguna posición **Vacante** o el aviso **Estos ministerios aún no publicaron** al pie.
+3. En el panel **Tablero de avisos** arriba, selecciona **Descargar PDF** para descargar la hoja A4 del culto (solo nombres, nunca el estado de respuesta de cada persona, lista para colocar en el tablero físico).
+4. Para imprimir el mes completo de una sola vez, vuelve a **Turnos**, selecciona **Tablero de avisos** en la esquina superior derecha, elige **Todos los ministerios** (una hoja mensual por ministerio) o **Todos los cultos del mes** (un turno general por culto), revisa los avisos de turnos aún sin publicar y haz clic en **Descargar PDF**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-unified-schedule"
+    locale="es"
+    alt="Página Turno general del Culto Divino en la Iglesia Esperanza Central mostrando Volver a los turnos, panel Tablero de avisos con Descargar PDF y tarjetas publicadas de Música, Predicación, Sonido y Medios y Recepción incluyendo puestos Vacantes."
+    caption="Turno general del Culto Divino reuniendo los cuatro ministerios publicados junto al panel de descarga en PDF para el Tablero de avisos."
+    annotations={[
+        {
+            number: 1,
+            x: 24,
+            y: 11,
+            label: "Volver a los turnos",
+            description: "Regresa a la vista mensual de Turnos conservando el mes seleccionado.",
+        },
+        {
+            number: 2,
+            x: 93,
+            y: 30,
+            label: "Tablero de avisos — Descargar PDF",
+            description: "Genera la hoja A4 del turno general lista para imprimir, solo con nombres (sin estados de confirmación).",
+        },
+        {
+            number: 3,
+            x: 38,
+            y: 50,
+            label: "Ministerios publicados lado a lado",
+            description:
+                "Muestra Música, Predicación, Sonido y Medios y Recepción juntos; haz clic en el título de un ministerio para ver su turno.",
+        },
+        {
+            number: 4,
+            x: 68,
+            y: 75,
+            label: "Indicador de puesto Vacante",
+            description: "Destaca lugares aún sin cubrir (como Entrada principal tras el rechazo de Beatriz Lima) antes de imprimir.",
+        },
+    ]}
+/>
+
+## Cómo confirmar que funcionó [#observable-success]
+
+- Al crear aparece **Culto creado** (o **Serie de cultos creada**), el contador del día se muestra en el calendario y los ministerios y metas figuran en **Cultos del mes**.
+- Al editar una sola fecha de una serie, aparece marcada como **Excepción de la serie** sin alterar las semanas vecinas.
+- Al hacer clic en el nombre del culto en **Turnos**, se abre el **Turno general** con todos los ministerios publicados y **Descargar PDF** descarga la hoja A4 del tablero de avisos.
+
+## Problemas comunes y solución [#common-problems]
+
+- **Un culto muestra "Horario pendiente" (y los líderes no pueden publicar sus turnos):** Las reglas de horario de verano de la zona horaria hicieron que la hora de inicio o término se omita o se repita. Selecciona **Resolver horario** en ese culto, elige una hora local válida o uno de los desfases UTC ofrecidos y haz clic en **Guardar horario**.
+- **Un culto muestra "El plan requiere revisión" (y el líder no puede publicar):** Una función usada en la planificación fue archivada o reemplazada. Abre **Editar** en el culto, revisa las funciones marcadas (`revisar`), actualiza el plan y guarda; luego el líder podrá mover o quitar las asignaciones afectadas en el borrador y publicar.
+- **Al quitar un ministerio de un culto aparece "¿Descartar los borradores afectados?":** Si el ministerio solo tiene un **borrador** privado, Advenia pide confirmar **Descartar borradores**. Si ya tiene un turno **publicado** en ese culto, abre el turno y selecciona **Quitar turno** primero antes de quitar el ministerio del culto.
+- **Cancelé un culto por error y quiero recuperarlo:** Haz clic en **Reabrir culto** en el culto cancelado. Ten en cuenta que los turnos ya publicados vuelven como **borradores privados**, así que tú o los líderes deberán revisarlos y volver a seleccionar **Publicar turno**.
+- **Falta un ministerio en el Turno general o en el PDF:** Revisa la lista **Estos ministerios aún no publicaron**: solo los turnos **publicados** aparecen en el turno general y en las hojas del tablero de avisos. Pide al líder de ese ministerio que publique su borrador.
+
+## Próximos pasos [#next-steps]
+
+- Configura plazos de confirmación, recordatorios y seguimiento de envíos en [Plazos de confirmación, recordatorios y envíos por correo y WhatsApp](/es/docs/administradores-de-iglesia/plazos-recordatorios-y-envios).
+- Revisa las reglas de consentimiento y privacidad antes de imprimir el tablero de avisos en [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Qué sucede con las confirmaciones si cambio la hora o la fecha de un culto? [#faq-edit-service-hours]
+
+Si solo cambias el nombre del culto, las respuestas existentes se mantienen. Si cambias la **fecha o el horario**, los turnos siguen publicados con las mismas personas, pero quienes estaban **Pendientes** o **Confirmadas** reciben una notificación para volver a responder con el nuevo horario.
+
+### ¿Cuál es la diferencia entre Cancelar culto y Eliminar culto? [#faq-cancel-vs-delete]
+
+**Cancelar culto** deja el culto en el calendario como **Cancelado** para que todos sepan que no se realizará y las respuestas se cierren (y puedes **Reabrir culto** después). **Eliminar culto** lo quita por completo del calendario y, si pertenece a una serie semanal, garantiza que no vuelva a crearse al abrir el calendario.

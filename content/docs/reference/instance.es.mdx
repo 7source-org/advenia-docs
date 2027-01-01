@@ -1,0 +1,40 @@
+---
+pageId: reference-instance
+slug: referencia/instalacion-y-whatsapp
+title: Instalación y proveedores WhatsApp
+description: Lee metadatos de la instalación, configura EvolutionAPI y Meta Cloud API, gestiona plantillas y recibe webhooks de Meta.
+release: "0.1.0"
+sourceHash: f3a915215d28
+---
+
+## Resumen [#overview]
+
+Identidad de la instalación (`/api/v1/instance`) y endpoints de configuración de proveedores WhatsApp para administradores de la instalación, además de los endpoints webhook de plantillas de Meta.
+
+## Autenticación y permisos [#authentication]
+
+La gestión de proveedores requiere `instance:manage-whatsapp` (administradores de la instalación). `GET /api/v1/instance` es público.
+
+## Operaciones [#operations]
+
+- `GET /api/v1/instance`
+- `GET /api/v1/instance/ai`
+- `PATCH /api/v1/instance/ai`
+- `GET /api/v1/instance/ai/guides`
+- `POST /api/v1/instance/ai/guides/refresh`
+- `GET /api/v1/instance/ai/knowledge-index`
+- `GET /api/v1/instance/ai/usage`
+- `GET /api/v1/instance/whatsapp-providers/evolution`
+- `PATCH /api/v1/instance/whatsapp-providers/evolution`
+- `GET /api/v1/instance/whatsapp-providers/meta`
+- `PATCH /api/v1/instance/whatsapp-providers/meta`
+- `GET /api/v1/instance/whatsapp-providers/meta/templates`
+- `POST /api/v1/instance/whatsapp-providers/meta/templates/{name}/{locale}/submission`
+- `GET /api/v1/webhooks/meta`
+- `POST /api/v1/webhooks/meta`
+
+<ApiReferenceGroup tag="Instance" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

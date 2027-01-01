@@ -1,0 +1,84 @@
+---
+pageId: members-assistant
+slug: miembros/asistente
+title: Usar el asistente en la web y WhatsApp
+description: Miembros y líderes de ministerio pueden elegir si usan el asistente, pedir instrucciones y comprobar qué cambió una tarea.
+release: "0.1.0"
+sourceHash: "48d05b82bba2"
+---
+
+## Elige la iglesia y revisa el acceso [#access]
+
+Inicia sesión y abre **Mi asistente** en `/settings/assistant`. Busca tu nombre e iglesia. Selecciona su asistente (Daniel en este ejemplo). Lee cómo los proveedores configurados, que pueden ser externos, procesan mensajes, preferencias y registros permitidos. Si estás de acuerdo, elige **Aceptar el procesamiento del asistente** y comprueba **Acceso habilitado**. Repite en cada iglesia que quieras usar.
+
+<AnnotatedScreenshot
+    screenId="member-assistant"
+    locale="es"
+    alt="Lucas Ferreira y Daniel en Mi asistente"
+    caption="Cada iglesia elige el nombre del asistente."
+    annotations={[
+        { number: 1, x: 77, y: 32, label: "Daniel", description: "Selecciona el nombre para administrar el acceso en esta iglesia." },
+    ]}
+/>
+
+La aceptación es opcional e independiente del consentimiento exigido por la iglesia. Para menores, el responsable entra con el correo registrado en la iglesia, elige **Verificar mi correo**, abre el enlace y vuelve a la fila del menor para **Autorizar como responsable**. Si solo hay teléfono, pide a secretaría que agregue el correo.
+
+## Pregunta primero y decide si quieres actuar [#chat]
+
+Abre el botón de chat en tu iglesia o entra a su página `/esperanza-central/chat`. Pregunta «¿Cómo registro una indisponibilidad?». Abre la guía citada y comprueba que las fechas siguen iguales. Sin una guía compatible, el asistente explica la falta de instrucciones y ofrece las acciones disponibles.
+
+El acceso directo **Preguntar a Daniel** en las páginas de servicio, turno y ministerio abre el chat con esa página adjunta. La etiqueta sobre el campo de mensaje muestra lo que está adjunto. Quítala para preguntar por otro asunto.
+
+Buenas preguntas para empezar:
+
+- «¿Cuándo sirvo de nuevo?»
+- «¿Qué servicios hay este mes?»
+- «¿Quién puede reemplazarme el sábado?»
+- «¿Cómo desactivo los mensajes de WhatsApp?»
+
+Solo si quieres hacer el cambio, pide «Registra mi indisponibilidad para todo el 12 de junio de 2027». Algunas operaciones son inmediatas. Si se pide confirmación, revisa fecha y alcance antes de aprobar. Comprueba el registro en [Indisponibilidad](/es/docs/miembros/indisponibilidad). Al pedir publicar un turno, el líder debe revisar servicio y ministerio antes de aprobar y después abrir el turno publicado. Confirmar no otorga permisos.
+
+<AnnotatedScreenshot
+    screenId="member-chat"
+    locale="es"
+    alt="Página de chat con una pregunta sobre el horario de secretaría, la respuesta de Daniel y la fuente de la iglesia citada"
+    caption="Lucas pregunta por la secretaría. Daniel cita la fuente de la iglesia que contiene la respuesta."
+    annotations={[]}
+/>
+
+## Organiza tus conversaciones [#conversations]
+
+Abre la página completa desde el chat o elige **Conversar con el asistente** en el menú de la iglesia. Allí puedes buscar conversaciones por título, fijar las que más usas, cambiarles el nombre y eliminarlas. Al eliminar una con tareas abiertas, elige si quieres conservar o cancelar las tareas.
+
+Debajo de cada respuesta puedes copiarla, marcar si fue útil o pedirla de nuevo cuando se detuvo antes de terminar. Puedes escribir el siguiente mensaje mientras la respuesta aún se está escribiendo. Espera y se envía cuando la respuesta termina. Un mensaje que no se pudo enviar queda sobre el campo para que lo recuperes.
+
+La iglesia define cuánto tiempo se guardan los mensajes. Para borrar lo que el asistente recuerda sin eliminar conversaciones, abre **Mi asistente** y elige **Borrar memoria**.
+
+## Dicta en lugar de escribir [#voice]
+
+Cuando la instalación tiene un modelo de voz, aparece un micrófono junto al campo de mensaje. Graba, lee la transcripción, corrígela y solo entonces envíala. El audio no se guarda. El navegador necesita tu permiso y una dirección HTTPS. La grabación se detiene sola en el límite indicado.
+
+## Lo que no responde [#limits]
+
+El asistente responde solo sobre tu iglesia y Advenia. Otros pedidos reciben un rechazo fijo. Si se repiten, hay un aviso y después una pausa, de 15 minutos por defecto. Tus conversaciones y tareas siguen disponibles durante la pausa.
+
+Nunca envíes contraseñas, códigos de verificación ni claves de API. El asistente no puede usarlos. También hay límites para la longitud del mensaje y la cantidad de mensajes por minuto.
+
+## Continúa en WhatsApp [#whatsapp]
+
+El mismo asistente responde en WhatsApp, desde el teléfono registrado en tu perfil. También puedes confirmar una asignación respondiendo a la notificación. Consulta [Usar el asistente en WhatsApp](/es/docs/miembros/asistente-en-whatsapp).
+
+## Sigue o cancela una tarea [#tasks]
+
+Elige **Ejecutar en segundo plano** o abre **Tareas** cuando una solicitud de varios pasos pase allí. Revisa progreso, pasos completados y confirmaciones pendientes. Pausa para corregir el plan, revisa y reanuda. Para detener lo pendiente, cancela y consulta el historial. Los cambios completados permanecen. Solo se pueden descartar por separado borradores intactos. En WhatsApp privado envía `tareas`, después `tarea ID` o `cancelar ID` con el identificador indicado.
+
+## Deja de usarlo [#leave]
+
+En **Mi asistente**, usa **Desactivar para mí** para pausar el acceso o **Reactivar para mí** para volver. **Revocar aceptación** elimina definitivamente conversaciones, resúmenes y preferencias de esa iglesia y cancela tareas. El consentimiento de la iglesia y las notificaciones habituales no cambian.
+
+## Guías relacionadas [#related]
+
+- [Usar el asistente en WhatsApp](/es/docs/miembros/asistente-en-whatsapp)
+- [Configurar el asistente de Advenia](/es/docs/administradores-de-instalacion/asistente)
+- [Definir cómo usa la iglesia el asistente](/es/docs/administradores-de-iglesia/asistente)
+- [Asistente no disponible, solicitud bloqueada o guía ausente](/es/docs/solucion-de-problemas/asistente)

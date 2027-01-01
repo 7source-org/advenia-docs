@@ -1,0 +1,62 @@
+---
+pageId: contributors-code
+slug: colaboradores/codigo
+title: Enviar un cambio de código
+description: Prepara Advenia en tu equipo, prueba un cambio y responde a la revisión del pull request.
+release: "0.1.0"
+sourceHash: "e7592eb1fdab"
+---
+
+## Ejecuta una copia local [#setup]
+
+Necesitas acceso al repositorio. Instala Git, nvm (gestor de versiones de Node.js), Node.js 24 con npm 11 y Docker con Compose. Inicia Docker. Elige **Fork** en el repositorio de la aplicación para crear tu copia y luego **Code → HTTPS** en la copia. Reemplaza `FORK_URL` con la dirección copiada. Usa una carpeta nueva y solo servicios locales. La preparación aplica migraciones e inserta datos de ejemplo en la base de datos.
+
+```bash
+git clone FORK_URL advenia
+cd advenia
+git switch main
+git switch -c test/phone-fallback
+nvm use
+npm install
+npm run setup
+npm run dev
+```
+
+Abre la dirección que muestra el servidor e inicia sesión con el correo de ejemplo y la contraseña `SEED_ADMIN_PASSWORD` del archivo local `.env`. Mantén ese archivo en privado. Si la preparación se detiene, revisa `docker compose ps`, resuelve conflictos de puertos e inténtalo de nuevo.
+
+## Prueba un cambio [#tests]
+
+Las páginas en `src/app` y las rutas HTTP en `/api/v1` comparten reglas de negocio en `src/features/<feature>/service.ts`. Cambia la regla en ese servicio y documenta los endpoints en OpenAPI. Usa inglés para el código y los commits, colores semánticos del tema y los tres archivos de mensajes para textos de la interfaz.
+
+Para practicar, agrega este caso dentro de `describe("formatPhone")` en `src/lib/phone.test.ts`. Un valor guardado que no se puede interpretar como teléfono debe seguir visible.
+
+```ts
+it("preserves the original text when a stored phone cannot be parsed", () => {
+    expect(formatPhone("legacy value", "BR")).toBe("legacy value");
+});
+```
+
+```bash
+npm run test:unit -- src/lib/phone.test.ts
+```
+
+Ejecuta primero la prueba aislada con Vitest. Deben pasar nueve pruebas, contando la tuya. Agrega un `service.db.test.ts` con PostgreSQL para las reglas de negocio y un escenario de Playwright en `tests/e2e/specs/` para la interfaz o la API. Detén el servidor con Ctrl+C y ejecuta las verificaciones completas de abajo. Si falla una prueba, lee la primera diferencia, reproduce la falla por separado y corrige la causa antes de repetir. Si falla el navegador en la integración continua, descarga el artefacto `playwright` de la ejecución.
+
+```bash
+docker compose up -d
+npm run check
+npm run test:db
+npx playwright install
+npm run test:e2e
+```
+
+## Solicita una revisión [#review]
+
+Actualiza las guías afectadas y registra cambios visibles en `[Unreleased]` de `CHANGELOG.md`. Revisa `git diff`, selecciona solo los archivos deseados y envía la rama. En GitHub elige **Compare & pull request** hacia la rama `main` original. En inglés, vincula el issue, explica el motivo e indica los resultados. Si te piden aclarar qué significa “unknown”, por ejemplo, usa el valor antiguo explícito de la prueba anterior, repite las pruebas, envía a la misma rama y responde con el resultado. Comprueba que aparezca el nuevo commit y pasen las verificaciones. Solicita otra revisión.
+
+```bash
+git diff
+git add src/lib/phone.test.ts
+git commit -m "test: protect unreadable stored phone values"
+git push -u origin test/phone-fallback
+```

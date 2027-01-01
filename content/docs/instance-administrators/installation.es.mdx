@@ -1,0 +1,531 @@
+---
+pageId: installation
+slug: instalacion
+title: Instalación
+description: Despliega una instalación autohospedada de Advenia con tres recetas probadas, configura HTTPS, correo y WhatsApp opcional, verifica las sondas de salud e invita al primer administrador de la iglesia.
+release: "0.1.0"
+sourceHash: "f00c0b61d9f3"
+---
+
+## Objetivo [#goal]
+
+Desplegar una **instalación** autohospedada verificada de Advenia mediante una de tres recetas probadas —desarrollo local, servidor Linux en producción con Docker o PostgreSQL y almacenamiento de objetos administrados—, comprobar la salud del despliegue, crear tu primera iglesia e invitar al primer **administrador de la iglesia**.
+
+## Requisitos previos [#prerequisites]
+
+Antes de desplegar una instalación autohospedada, confirma que cuentas con:
+
+- **Advenia 0.1.0:** Los servidores usan las imágenes de contenedor publicadas en Docker Hub como [`7source/advenia`](https://hub.docker.com/r/7source/advenia), para Intel/AMD (`linux/amd64`) y ARM (`linux/arm64`). Solo el desarrollo local necesita el código fuente, en la etiqueta `v0.1.0`.
+- **Herramientas de ejecución:**
+    - **Desarrollo local:** Node.js `>=24` (con npm `>=11`) y Docker Engine con Docker Compose v2.
+    - **Servidor de producción:** Un servidor Linux (mínimo 2 vCPU / 2–4 GB de RAM para una iglesia pequeña) con Docker Engine y Docker Compose v2, o un host de contenedores conectado a PostgreSQL 18 administrado y un bucket privado compatible con S3.
+- **Dominio público y HTTPS:** Registro DNS `A`/`AAAA` (por ejemplo, `advenia.example.org`) y un proxy inverso HTTPS (Caddy, Nginx o balanceador en la nube).
+- **Envío de correo:** Servidor SMTP o cuenta de Resend con dominio remitente verificado (SPF, DKIM y DMARC configurados).
+- **Proveedor de WhatsApp (opcional):** Solo necesario si las iglesias de tu instalación enviarán notificaciones por WhatsApp (servidor EvolutionAPI autohospedado o cuenta Meta WhatsApp Business para Meta Cloud API).
+
+Revisa primero arquitectura, dimensionamiento y costos en [Arquitectura, dimensionamiento, hospedaje y responsabilidades](/es/docs/administradores-de-instalacion/arquitectura-dimensionamiento-y-costos).
+
+## Receta 1: Desarrollo local [#local-development]
+
+Usa esta receta para evaluar Advenia localmente o validar configuraciones antes de aprovisionar un servidor. El `docker-compose.yml` del repositorio levanta PostgreSQL 18, SeaweedFS (almacenamiento compatible con S3 en el puerto `8333`) y Mailpit (servidor SMTP local con bandeja web en `http://localhost:8025`).
+
+1. **Instala dependencias y ejecuta la preparación inicial:**
+
+    ```bash
+    npm ci
+    npm run setup
+    ```
+
+    `npm run setup` es idempotente: copia `.env.example` a `.env`, genera un secreto `BETTER_AUTH_SECRET` de 32+ bytes, ejecuta `docker compose up -d --wait`, aplica `npx prisma migrate deploy` y carga la cuenta administradora inicial (`SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`) y la iglesia de prueba opcional (`SEED_CHURCH_NAME`).
+
+    Si prefieres ejecutar cada paso manualmente (o editar `.env` antes):
+
+    ```bash
+    cp .env.example .env
+    # Genera un secreto y asigna BETTER_AUTH_SECRET en .env
+    openssl rand -base64 32
+    docker compose up -d --wait
+    npx prisma migrate deploy
+    npm run db:seed
+    ```
+
+2. **Inicia el servidor local de desarrollo (o prueba el contenedor de producción localmente):**
+
+    ```bash
+    # Servidor de desarrollo en http://localhost:3000
+    npm run dev
+
+    # Opcional: construir y ejecutar la imagen Docker de producción junto a los servicios locales
+    docker compose --profile app up -d --build
+    ```
+
+3. **Verifica el despliegue local:**
+
+    ```bash
+    curl -fsS http://localhost:3000/api/health
+    # Esperado: {"status":"ok"}
+
+    curl -fsS http://localhost:3000/api/health/ready
+    # Esperado: {"status":"ok","checks":{"database":"ok","storage":"ok"}}
+    ```
+
+    Abre `http://localhost:3000`, inicia sesión con `SEED_ADMIN_EMAIL` y `SEED_ADMIN_PASSWORD` de `.env` y revisa los correos de prueba en `http://localhost:8025`.
+
+## Receta 2: Servidor Linux en producción con Docker [#docker-production]
+
+Usa esta receta para ejecutar Advenia, PostgreSQL 18, almacenamiento S3 privado con SeaweedFS y un proxy inverso HTTPS en un único servidor Linux.
+
+### 1. Prepara el servidor Linux [#server-preparation]
+
+1. Aprovisiona un servidor Linux (Ubuntu LTS o Debian Stable), activa actualizaciones automáticas de seguridad, crea un usuario no-root con `sudo` y acceso por llave SSH e instala Docker Engine + Docker Compose v2.
+2. Restringe el firewall del host (`ufw` o grupo de seguridad) para exponer públicamente **solo** SSH (`22`), HTTP (`80`, para retos TLS/redirecciones) y HTTPS (`443`). Mantén PostgreSQL (`5432`), SeaweedFS (`8333`) y Advenia (`3000`) limitados a la red interna de Docker o `127.0.0.1`.
+3. Apunta el registro DNS de tu dominio (por ejemplo, `advenia.example.org`) a la IP pública del servidor.
+
+### 2. Descarga las imágenes de migración y ejecución [#build-docker-images]
+
+Cada versión tiene dos imágenes con el mismo número: la de la aplicación y la que aplica las migraciones de la base de datos.
+
+```bash
+docker pull 7source/advenia:0.1.0
+docker pull 7source/advenia:0.1.0-migrate
+```
+
+Todos los ajustes se leen cuando el contenedor arranca, incluidos los `NEXT_PUBLIC_*`. Por eso la misma imagen sirve para cualquier dominio y nombre, sin compilar nada.
+
+Para ejecutar una versión con cambios propios, construye las dos imágenes desde el código fuente y usa sus nombres en los pasos siguientes:
+
+```bash
+docker build -t advenia .
+docker build --target migrate -t advenia:migrate .
+```
+
+### 3. Crea el archivo de entorno de producción [#prod-env-file]
+
+Crea `.env.production` con permisos restringidos (`chmod 600 .env.production`) y credenciales robustas generadas (`openssl rand -base64 32` para secretos, `openssl rand -hex 24` para contraseñas y tokens). Escribe los valores sin comillas, porque `docker run --env-file` las conserva como parte del valor:
+
+```dotenv
+# Aplicación
+NEXT_PUBLIC_APP_URL=https://advenia.example.org
+NEXT_PUBLIC_APP_NAME=Advenia
+APP_DEFAULT_LOCALE=es-419
+APP_DEFAULT_TIMEZONE=America/Mexico_City
+
+# PostgreSQL
+POSTGRES_USER=advenia
+POSTGRES_PASSWORD=REEMPLAZA_CON_CONTRASENA_SEGURA_BD
+POSTGRES_DB=advenia
+DATABASE_URL=postgresql://advenia:REEMPLAZA_CON_CONTRASENA_SEGURA_BD@postgres:5432/advenia
+DATABASE_POOL_MAX=10
+DATABASE_STATEMENT_TIMEOUT_MS=30000
+
+# Autenticación (Better Auth)
+BETTER_AUTH_SECRET=REEMPLAZA_CON_OPENSSL_RAND_BASE64_32
+BETTER_AUTH_URL=https://advenia.example.org
+AUTH_SIGN_UP_ENABLED=false
+AUTH_REQUIRE_EMAIL_VERIFICATION=true
+AUTH_ADMIN_EMAILS=daniel.costa@example.org
+
+# Almacenamiento privado compatible con S3 (SeaweedFS en red interna Docker)
+STORAGE_MAX_FILE_SIZE_MB=25
+CHURCH_IMPORT_MAX_FILE_SIZE_MB=1024
+STORAGE_S3_ENDPOINT=http://seaweedfs:8333
+STORAGE_S3_REGION=us-east-1
+STORAGE_S3_BUCKET=advenia-private
+STORAGE_S3_ACCESS_KEY_ID=REEMPLAZA_CLAVE_ACCESO_S3
+STORAGE_S3_SECRET_ACCESS_KEY=REEMPLAZA_CLAVE_SECRETA_S3
+STORAGE_S3_FORCE_PATH_STYLE=true
+
+# Correo (ejemplo SMTP — o configura EMAIL_TRANSPORT=resend más abajo)
+EMAIL_TRANSPORT=smtp
+SMTP_HOST=smtp.example.org
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=smtp-user
+SMTP_PASSWORD=REEMPLAZA_CONTRASENA_SMTP
+EMAIL_FROM=Advenia <no-reply@example.org>
+
+# Worker, seguridad y observabilidad
+JOBS_WORKER_ENABLED=true
+WEBHOOKS_ALLOW_LOCAL_URLS=false
+EVOLUTION_ALLOW_LOCAL_URLS=false
+META_ALLOW_LOCAL_URLS=false
+RATE_LIMIT_ENABLED=true
+TRUSTED_PROXY_HOPS=1
+SHUTDOWN_DRAIN_SECONDS=5
+SHUTDOWN_JOBS_TIMEOUT_SECONDS=20
+LOG_LEVEL=info
+AUDIT_LOG_ENABLED=true
+AUDIT_LOG_RETENTION_DAYS=365
+METRICS_TOKEN=REEMPLAZA_TOKEN_BEARER_METRICAS
+API_DOCS_ENABLED=false
+```
+
+### 4. Crea `compose.prod.yml`, migra e inicia [#compose-prod]
+
+Guarda el siguiente `compose.prod.yml` (observa que ningún puerto de base de datos ni S3 queda expuesto en el host):
+
+```yaml
+services:
+    postgres:
+        image: pgvector/pgvector:pg18
+        restart: unless-stopped
+        env_file: .env.production
+        volumes:
+            - postgres-data:/var/lib/postgresql
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+    seaweedfs:
+        image: chrislusf/seaweedfs:latest
+        restart: unless-stopped
+        command: mini -dir=/data -s3.config=/etc/seaweedfs/s3.json -bucket=${STORAGE_S3_BUCKET:-advenia-private} -admin.ui=false
+        volumes:
+            - seaweedfs-data:/data
+        configs:
+            - source: seaweedfs-s3
+              target: /etc/seaweedfs/s3.json
+
+    migrate:
+        image: 7source/advenia:0.1.0-migrate
+        profiles: ["ops"]
+        env_file: .env.production
+        depends_on:
+            postgres:
+                condition: service_healthy
+
+    app:
+        image: 7source/advenia:0.1.0
+        restart: unless-stopped
+        stop_grace_period: 35s
+        env_file: .env.production
+        ports:
+            - "127.0.0.1:3000:3000"
+        depends_on:
+            postgres:
+                condition: service_healthy
+            seaweedfs:
+                condition: service_started
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "node",
+                    "-e",
+                    "fetch('http://127.0.0.1:3000/api/health/ready').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+                ]
+            interval: 15s
+            timeout: 5s
+            retries: 3
+            start_period: 20s
+
+volumes:
+    postgres-data:
+    seaweedfs-data:
+
+configs:
+    seaweedfs-s3:
+        content: |
+            {
+              "identities": [
+                {
+                  "name": "advenia",
+                  "credentials": [
+                    {
+                      "accessKey": "${STORAGE_S3_ACCESS_KEY_ID}",
+                      "secretKey": "${STORAGE_S3_SECRET_ACCESS_KEY}"
+                    }
+                  ],
+                  "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+                }
+              ]
+            }
+```
+
+Inicia PostgreSQL y SeaweedFS, aplica las migraciones de base de datos e inicia Advenia:
+
+```bash
+docker compose --env-file .env.production -f compose.prod.yml up -d postgres seaweedfs
+docker compose --env-file .env.production -f compose.prod.yml --profile ops run --rm migrate
+docker compose --env-file .env.production -f compose.prod.yml up -d app
+```
+
+### 5. Configura dominio y proxy inverso HTTPS [#domain-and-https]
+
+Coloca Caddy o Nginx delante de `127.0.0.1:3000`. `TRUSTED_PROXY_HOPS=1` indica a Advenia que un proxy agrega la dirección del visitante a `X-Forwarded-For`. Aumenta el número si hay un balanceador o CDN delante de ese proxy. De lo contrario, los límites de solicitudes cuentan a todos los visitantes como uno solo. Mantén el límite de cuerpo del proxy por encima de `STORAGE_MAX_FILE_SIZE_MB` (y por encima de `CHURCH_IMPORT_MAX_FILE_SIZE_MB` durante transferencias de iglesias), desactiva el buffering de solicitudes para cargas en streaming y permite hasta 3600 segundos para archivos grandes en conexiones lentas.
+
+**Ejemplo con Caddy (`/etc/caddy/Caddyfile`):**
+
+```text
+advenia.example.org {
+    reverse_proxy 127.0.0.1:3000 {
+        flush_interval -1
+        transport http {
+            read_timeout 3600s
+            write_timeout 3600s
+        }
+    }
+}
+```
+
+**Ejemplo con Nginx (`/etc/nginx/sites-available/advenia.conf` con TLS de Certbot):**
+
+```nginx
+server {
+    listen 443 ssl http2;
+    server_name advenia.example.org;
+
+    ssl_certificate /etc/letsencrypt/live/advenia.example.org/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/advenia.example.org/privkey.pem;
+
+    # Sube a 1100m al importar una exportación de iglesia hasta CHURCH_IMPORT_MAX_FILE_SIZE_MB=1024
+    client_max_body_size 30m;
+    client_body_timeout 3600s;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_request_buffering off;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+## Receta 3: PostgreSQL y almacenamiento de objetos administrados [#managed-infrastructure]
+
+Usa esta receta cuando despliegues contenedores de Advenia contra un PostgreSQL administrado (RDS, Neon, Supabase Postgres, DigitalOcean Managed PostgreSQL, Cloud SQL) y almacenamiento compatible con S3 administrado (AWS S3, Cloudflare R2, Backblaze B2, DigitalOcean Spaces).
+
+1. **Aprovisiona PostgreSQL 18 administrado:**
+    - Crea una base dedicada (`advenia`) y un rol con privilegios limitados a ese esquema.
+    - Exige TLS (`?sslmode=require` en `DATABASE_URL`).
+    - Si el proveedor firma el certificado del servidor con una CA propia (como RDS y DigitalOcean), descarga el archivo de esa CA. Móntalo en los contenedores web y worker con `-v ./db-ca.pem:/etc/ssl/db-ca.pem:ro -e NODE_EXTRA_CA_CERTS=/etc/ssl/db-ca.pem`. Sin él, las migraciones funcionan, pero `/api/health/ready` falla y el registro muestra `unable to verify the first certificate`.
+    - Confirma que `réplicas × DATABASE_POOL_MAX` quede por debajo de `max_connections` del servidor administrado (reservando margen para mantenimiento y migraciones).
+
+2. **Aprovisiona un bucket S3 estrictamente privado:**
+    - Bloquea todo acceso público (sin política pública, sin ACLs, sin CDN público). Cada carga y descarga se transmite a través de Advenia tras validar sesión y permisos.
+    - Concede a la credencial IAM solo `s3:HeadBucket`, `s3:ListBucket`, `s3:GetObject`, `s3:PutObject` y `s3:DeleteObject` sobre ese bucket.
+
+3. **Configura las variables de base y almacenamiento administrados:**
+
+    ```dotenv
+    # PostgreSQL administrado con TLS
+    DATABASE_URL=postgresql://advenia_app:REEMPLAZA_CONTRASENA@db.example.internal:5432/advenia?sslmode=require
+    DATABASE_POOL_MAX=10
+    DATABASE_STATEMENT_TIMEOUT_MS=30000
+
+    # Opción A: AWS S3 (deja STORAGE_S3_ENDPOINT vacío y force path style en false)
+    STORAGE_S3_ENDPOINT=
+    STORAGE_S3_REGION=us-east-1
+    STORAGE_S3_BUCKET=advenia-prod-private
+    STORAGE_S3_ACCESS_KEY_ID=REEMPLAZA_CLAVE_IAM
+    STORAGE_S3_SECRET_ACCESS_KEY=REEMPLAZA_SECRETO_IAM
+    STORAGE_S3_FORCE_PATH_STYLE=false
+
+    # Opción B: Proveedor compatible con S3 (p. ej., Cloudflare R2 / MinIO / Spaces)
+    # STORAGE_S3_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com
+    # STORAGE_S3_REGION=auto
+    # STORAGE_S3_FORCE_PATH_STYLE=true
+    ```
+
+4. **Ejecuta la imagen `migrate` antes del despliegue y levanta contenedores web y worker:**
+
+    ```bash
+    # 1. Job de migración previo al despliegue (o initContainer/Job en Kubernetes)
+    docker run --rm --env-file .env.production 7source/advenia:0.1.0-migrate
+
+    # 2. Réplica(s) web — desactiva el worker interno al ejecutar varias réplicas web
+    docker run -d --name advenia-web --restart unless-stopped \
+      --stop-timeout 35 \
+      --env-file .env.production \
+      -e JOBS_WORKER_ENABLED=false \
+      -p 127.0.0.1:3000:3000 \
+      7source/advenia:0.1.0
+
+    # 3. Worker dedicado en segundo plano (misma imagen con worker activado)
+    docker run -d --name advenia-worker --restart unless-stopped \
+      --stop-timeout 35 \
+      --env-file .env.production \
+      -e JOBS_WORKER_ENABLED=true \
+      7source/advenia:0.1.0
+    ```
+
+    Si ejecutas un solo contenedor contra PostgreSQL y S3 administrados, omite el paso 3 y deja `JOBS_WORKER_ENABLED=true` en ese contenedor.
+
+## Referencia de variables de entorno [#environment-variables]
+
+Advenia valida todas las variables de entorno al arrancar (`src/lib/env.ts`) y termina de inmediato con un mensaje claro si falta alguna variable obligatoria o tiene un formato inválido.
+
+| Grupo          | Variables                                                                                                                                                                                                                                             | Build vs. runtime | Guía para producción                                                                                                                                                                                                  |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aplicación     | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_APP_NAME`, `APP_DEFAULT_LOCALE`, `APP_DEFAULT_TIMEZONE`                                                                                                                                                           | Runtime           | Debe coincidir con el origen HTTPS público; `APP_DEFAULT_LOCALE` acepta `en`, `pt-BR` o `es-419`                                                                                                                      |
+| Base de datos  | `DATABASE_URL`, `DATABASE_POOL_MAX` (`10`), `DATABASE_STATEMENT_TIMEOUT_MS` (`30000`)                                                                                                                                                                 | Runtime           | Mantén `réplicas × DATABASE_POOL_MAX < max_connections`                                                                                                                                                               |
+| Autenticación  | `BETTER_AUTH_SECRET` (mín. 32 caracteres), `BETTER_AUTH_URL`, `AUTH_SIGN_UP_ENABLED`, `AUTH_REQUIRE_EMAIL_VERIFICATION`, `AUTH_ADMIN_EMAILS`, opcionales `AUTH_GOOGLE_*` / `AUTH_MICROSOFT_*` / `AUTH_GITHUB_*`                                       | Runtime           | Usa `AUTH_SIGN_UP_ENABLED=false` para acceso solo por invitación. Con registro abierto e inicio de sesión social o `AUTH_ADMIN_EMAILS`, Advenia solo arranca en producción con `AUTH_REQUIRE_EMAIL_VERIFICATION=true` |
+| Almacenamiento | `STORAGE_S3_BUCKET`, `STORAGE_S3_ACCESS_KEY_ID`, `STORAGE_S3_SECRET_ACCESS_KEY`, `STORAGE_S3_ENDPOINT`, `STORAGE_S3_REGION`, `STORAGE_S3_FORCE_PATH_STYLE`, `STORAGE_MAX_FILE_SIZE_MB` (`25`), `CHURCH_IMPORT_MAX_FILE_SIZE_MB` (`1024`, máx. `2047`) | Runtime           | Mantén el bucket privado; `STORAGE_S3_FORCE_PATH_STYLE=true` en SeaweedFS/MinIO, `false` en AWS S3                                                                                                                    |
+| Correo         | `EMAIL_TRANSPORT` (`smtp` \| `resend`), `EMAIL_FROM`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `RESEND_API_KEY`, `RESEND_TIMEOUT_MS`, `RESEND_WEBHOOK_SECRET`                                                           | Runtime           | Verifica SPF/DKIM/DMARC para el dominio de `EMAIL_FROM`                                                                                                                                                               |
+| Workers y ops  | `JOBS_WORKER_ENABLED` (`true`), `NOTIFICATION_QUIET_WINDOW_SECONDS` (`600`), `RATE_LIMIT_ENABLED` (`true`), `TRUSTED_PROXY_HOPS` (`1`), `SHUTDOWN_DRAIN_SECONDS` (`5`), `SHUTDOWN_JOBS_TIMEOUT_SECONDS` (`20`)                                        | Runtime           | El tiempo de gracia del contenedor debe superar `SHUTDOWN_DRAIN_SECONDS + SHUTDOWN_JOBS_TIMEOUT_SECONDS`                                                                                                              |
+| Seguridad      | `WEBHOOKS_ALLOW_LOCAL_URLS` (`false`), `EVOLUTION_ALLOW_LOCAL_URLS` (`false`), `META_ALLOW_LOCAL_URLS` (`false`), `API_DOCS_ENABLED` (`false`), `API_CORS_ORIGINS`                                                                                    | Runtime           | Mantén todos los `*_ALLOW_LOCAL_URLS=false` y `API_DOCS_ENABLED=false` en producción                                                                                                                                  |
+| Observabilidad | `LOG_LEVEL` (`info`), `AUDIT_LOG_ENABLED` (`true`), `AUDIT_LOG_RETENTION_DAYS` (`365`), `WEBHOOK_DELIVERY_RETENTION_DAYS` (`30`), `METRICS_TOKEN`, `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME`                                                 | Runtime           | Sin `METRICS_TOKEN`, `/api/metrics` responde `401` en producción                                                                                                                                                      |
+
+## Configuración de correo y proveedor de WhatsApp [#email-and-whatsapp]
+
+### Transporte de correo: SMTP o Resend por HTTPS [#email-setup]
+
+- **SMTP (predeterminado):** Configura `EMAIL_TRANSPORT=smtp`, `SMTP_HOST`, `SMTP_PORT` (`587` con `SMTP_SECURE=false` para STARTTLS, o `465` con `SMTP_SECURE=true` para TLS implícito), `SMTP_USER`, `SMTP_PASSWORD` y `EMAIL_FROM`. Sin `SMTP_HOST`, los correos solo se registran en los logs.
+- **Resend por HTTPS:** Aplica primero las migraciones y actualiza todos los contenedores web y worker; luego:
+    1. Verifica tu dominio remitente en Resend y crea una clave API de envío. Define `EMAIL_TRANSPORT=resend`, `RESEND_API_KEY` y `EMAIL_FROM` con una dirección en ese dominio.
+    2. En Resend, registra un webhook apuntando a `https://<tu-dominio>/api/v1/webhooks/resend` suscrito a `email.sent`, `email.delivered`, `email.delivery_delayed`, `email.bounced`, `email.failed` y `email.suppressed`.
+    3. Configura `RESEND_WEBHOOK_SECRET` (comienza con `whsec_`) tanto en la app web como en el worker.
+    4. Envía una notificación de prueba y comprueba la confirmación en el **Registro de envíos** de la iglesia (los resultados de correos de cuenta quedan en los logs operativos con el ID del mensaje de Resend). Drena trabajos de correo pendientes antes de cambiar transporte o rotar `RESEND_API_KEY`.
+
+### Configuración opcional de WhatsApp [#whatsapp-setup]
+
+WhatsApp es opcional y se configura a nivel de instalación en **Configurar WhatsApp** (`/churches/whatsapp-settings`). Las iglesias solo ven los proveedores habilitados aquí:
+
+1. **EvolutionAPI (vinculación de teléfono por iglesia):**
+    - Abre **Configurar WhatsApp → EvolutionAPI**.
+    - Ingresa **URL del servidor** y **Clave de API** de EvolutionAPI (si EvolutionAPI corre en una red privada/Docker, configura `EVOLUTION_ALLOW_LOCAL_URLS=true` explícitamente; de lo contrario mantenlo en `false` para evitar SSRF).
+    - Marca **Habilitar EvolutionAPI para las iglesias** y haz clic en **Guardar cambios**. Cada administrador de la iglesia podrá vincular el número de su iglesia con código QR en **Configuración de la iglesia → WhatsApp**.
+2. **Meta Cloud API (remitente compartido de la instalación):**
+    - Abre **Configurar WhatsApp → Meta Cloud API**.
+    - Ingresa **ID de la cuenta de WhatsApp Business**, **ID del número de teléfono**, **Token de acceso**, **Clave secreta de la app** y **Token de verificación del webhook**.
+    - En la app de Meta Developer, configura la **URL de retorno del webhook** (`https://<tu-dominio>/api/v1/webhooks/meta`) con ese token de verificación y suscribe `message_template_status_update`, `template_category_update` y `messages`.
+    - Marca **Poner Meta Cloud API a disposición de las iglesias** y haz clic en **Guardar cambios**.
+    - En **Plantillas de mensaje**, haz clic en **Enviar** para cada plantilla de Utilidad (`Cambios de asignaciones`, `Recordatorio`, `Solicitud de consentimiento`, `Consentimiento registrado`) en cada idioma que usen tus iglesias. Los botones requieren `NEXT_PUBLIC_APP_URL` en HTTPS; Advenia usa cada variante solo mientras Meta la apruebe como **Utilidad** (si la reclasifica como Marketing, haz clic en **Enviar de nuevo**).
+
+<AnnotatedScreenshot
+    screenId="instance-admin-whatsapp-settings"
+    locale="es"
+    alt="Pantalla Configuración de WhatsApp de la instalación con el botón Volver a iglesias, pestañas EvolutionAPI y Meta Cloud API, campos URL del servidor y Clave de API, casilla Habilitar EvolutionAPI para las iglesias y navegación de instalación."
+    caption="Pantalla Configuración de WhatsApp de la instalación (/churches/whatsapp-settings), donde el administrador de la instalación habilita EvolutionAPI o Meta Cloud API antes de que las iglesias puedan elegirlos."
+    annotations={[
+        {
+            number: 1,
+            x: 9,
+            y: 24,
+            label: "Navegación de la instalación",
+            description:
+                "Agrupa Iglesias, Configurar WhatsApp, Usuarios y Auditoría exclusivamente para administradores de la instalación.",
+        },
+        {
+            number: 2,
+            x: 27,
+            y: 22,
+            label: "Pestañas de proveedor",
+            description:
+                "Alterna entre EvolutionAPI (vinculación por QR por iglesia) y Meta Cloud API (remitente compartido y plantillas de Utilidad).",
+        },
+        {
+            number: 3,
+            x: 36,
+            y: 46,
+            label: "Credenciales y disponibilidad",
+            description:
+                "Ingresa las credenciales del servidor o de Meta y habilita el proveedor antes de que las iglesias activen notificaciones por WhatsApp.",
+        },
+    ]}
+/>
+
+## Verificar la instalación y crear la primera iglesia [#verify-installation]
+
+1. **Comprueba liveness, readiness y métricas autenticadas:**
+
+    ```bash
+    curl -fsS https://advenia.example.org/api/health
+    # Esperado: {"status":"ok"}
+
+    curl -fsS https://advenia.example.org/api/health/ready
+    # Esperado: {"status":"ok","checks":{"database":"ok","storage":"ok"}}
+
+    # Sin token, /api/metrics debe responder 401
+    curl -s -o /dev/null -w "%{http_code}\n" https://advenia.example.org/api/metrics
+    # Esperado: 401
+
+    curl -fsS -H "Authorization: Bearer ${METRICS_TOKEN}" https://advenia.example.org/api/metrics | head -n 5
+    # Esperado: métricas Prometheus (# HELP ...)
+    ```
+
+2. **Crea el primer administrador de la instalación:**
+    - **Recomendado en despliegues Docker/contenedores de producción:** Habilita temporalmente `AUTH_SIGN_UP_ENABLED=true` y `AUTH_ADMIN_EMAILS=daniel.costa@example.org`, inicia el contenedor, crea tu cuenta en `/sign-up`, abre el enlace de confirmación enviado a tu correo, confirma el rol **Administrador de la instalación** en `/users` y vuelve de inmediato a `AUTH_SIGN_UP_ENABLED=false` reiniciando el contenedor para que las cuentas futuras requieran invitación. Mantén `AUTH_REQUIRE_EMAIL_VERIFICATION=true`: sin eso, Advenia no arranca mientras ambos ajustes estén activos.
+    - _(Nota: `npm run db:seed` con `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` y `SEED_SAMPLE_USERS=0` también está disponible desde un checkout Node.js del código fuente, pero no forma parte de las imágenes Docker publicadas.)_
+3. **Crea la primera iglesia e invita al primer administrador de la iglesia:**
+    - Inicia sesión como administrador de la instalación y abre **Iglesias** (`/churches`).
+    - Selecciona **Crear la primera iglesia** (o **Crear iglesia** → **Desde cero**).
+    - Completa **Nombre** (por ejemplo, `Iglesia Esperanza Central`), **Dirección** (`esperanza-central` → `https://advenia.example.org/esperanza-central`), **País**, **Zona horaria**, **Idioma predeterminado** y **Ministerios predeterminados**.
+    - En **Primer administrador de la iglesia**, ingresa **Correo del administrador** y **Nombre del administrador** (por ejemplo, `helena.rocha@example.org` y `Helena Rocha`) y haz clic en **Crear iglesia**. (Si usas tu propio correo, Advenia te vincula de inmediato como administrador de la iglesia sin enviar invitación.)
+    - Comprueba que la iglesia aparezca como **Activa** en **Iglesias** y verifica que Helena Rocha recibió su correo de invitación y pudo acceder a `https://advenia.example.org/esperanza-central`.
+
+<AnnotatedScreenshot
+    screenId="instance-admin-churches"
+    locale="es"
+    alt="Pantalla Iglesias para el administrador de la instalación mostrando el botón Crear iglesia, buscador, etiqueta Activa, columnas Personas activas y Administradores y menú Acciones."
+    caption="Pantalla Iglesias (/churches) tras crear la primera iglesia e invitar a su administrador de la iglesia."
+    annotations={[
+        {
+            number: 1,
+            x: 93,
+            y: 11,
+            label: "Crear iglesia",
+            description:
+                "Crea una iglesia nueva desde cero (con su primer administrador de la iglesia) o importa una iglesia desde otra instalación.",
+        },
+        {
+            number: 2,
+            x: 54,
+            y: 32,
+            label: "Fila de la iglesia y estado",
+            description:
+                "Muestra el nombre de la iglesia, dirección /{slug}, país, estado Activa o Inactiva, personas activas y administradores.",
+        },
+        {
+            number: 3,
+            x: 94,
+            y: 32,
+            label: "Acciones del ciclo de vida",
+            description: "Abre el menú Acciones para desactivar, reactivar, activar una iglesia importada o eliminar permanentemente.",
+        },
+    ]}
+/>
+
+## Aislando fallas de despliegue [#isolating-failures]
+
+Cuando un despliegue nuevo no arranca bien, aísla la capa afectada en este orden:
+
+| Síntoma de falla                                              | Cómo aislarlo                                                                                                                                                                                   | Resolución                                                                                                                                                                                                               |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **El contenedor termina de inmediato al iniciar**             | Ejecuta `docker logs <app-container>` y busca errores de validación Zod de `src/lib/env.ts`                                                                                                     | Corrige variables faltantes o inválidas (p. ej., `BETTER_AUTH_SECRET` < 32 caracteres, `EMAIL_FROM` con comillas en un `--env-file`, `AUTH_REQUIRE_EMAIL_VERIFICATION=false` con `AUTH_ADMIN_EMAILS` y registro abierto) |
+| **El contenedor de migración falla**                          | Ejecuta `docker compose --profile ops run --rm migrate` y revisa el error Prisma (`P1001`, `P1003`, `P3009`)                                                                                    | Verifica conectividad de `DATABASE_URL`, TLS (`sslmode=require`), permisos del usuario y existencia de la base                                                                                                           |
+| **`/api/health` responde 200 y `/api/health/ready` 503**      | Revisa el JSON `checks` (`{"database":"ok","storage":"error"}` o viceversa)                                                                                                                     | Si `database: "error"`, revisa salud/credenciales de Postgres; si `storage: "error"`, comprueba que `STORAGE_S3_BUCKET` exista, permiso IAM `HeadBucket` y `STORAGE_S3_FORCE_PATH_STYLE`                                 |
+| **`/api/health/ready` devuelve `{"status":"shutting-down"}`** | Revisa los logs del orquestador por señales `SIGTERM` o sondas liveness reiniciando el contenedor                                                                                               | Aumenta `start_period` / periodo de gracia por encima de `SHUTDOWN_DRAIN_SECONDS + SHUTDOWN_JOBS_TIMEOUT_SECONDS` (25 s por defecto)                                                                                     |
+| **No llegan invitaciones ni notificaciones**                  | Confirma `JOBS_WORKER_ENABLED=true` en al menos un contenedor; busca errores `email.send` o `notification.deliver` e IDs de Resend en logs JSON; revisa el **Registro de envíos** de la iglesia | Verifica `SMTP_HOST`/`SMTP_PORT`/`SMTP_SECURE` o `RESEND_API_KEY` + dominio verificado; en WhatsApp Meta revisa `/churches/whatsapp-settings` por incidentes o plantillas pendientes                                     |
+| **Carga o importación de iglesia falla con HTTP 413/504**     | Revisa primero los logs del proxy inverso (Nginx/Caddy/LB) antes que los de la aplicación                                                                                                       | Sube `client_max_body_size` por encima de `STORAGE_MAX_FILE_SIZE_MB` (o `CHURCH_IMPORT_MAX_FILE_SIZE_MB`), desactiva buffering y ajusta timeouts a `3600s`                                                               |
+
+## Éxito observable [#observable-success]
+
+Tu instalación queda verificada cuando:
+
+- `GET /api/health` responde `200 {"status":"ok"}` y `GET /api/health/ready` responde `200 {"status":"ok","checks":{"database":"ok","storage":"ok"}}` por HTTPS.
+- `GET /api/metrics` devuelve `401` sin token y `200` con `Authorization: Bearer $METRICS_TOKEN`.
+- La primera iglesia figura como **Activa** en `/churches` y el **administrador de la iglesia** invitado recibe su correo de invitación e inicia sesión sin problemas.
+
+## Próximos pasos [#next-steps]
+
+- Entrega la configuración inicial al administrador invitado en [Configuración de la iglesia, ajustes y permisos](/es/docs/administradores-de-iglesia/configuracion-y-permisos).
+- Configura respaldos automáticos y ensaya una restauración aislada en [Actualizaciones, migraciones, respaldos y recuperación ante desastres](/es/docs/administradores-de-instalacion/actualizaciones-y-respaldos).
+- Configura recolección Prometheus, reenvío de logs y controles de seguridad en [Monitoreo, seguridad, control de acceso y mantenimiento](/es/docs/administradores-de-instalacion/monitoreo-seguridad-y-mantenimiento).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Puedo cambiar la dirección pública sin construir una imagen? [#faq-rebuild-url]
+
+Sí. Cambia `NEXT_PUBLIC_APP_URL` y `BETTER_AUTH_URL` en `.env.production` y vuelve a crear los contenedores. La imagen sigue siendo la misma. Si usas Meta Cloud API, vuelve a enviar las plantillas de mensaje para que los botones abran la nueva dirección.
+
+### ¿Necesito Redis o un bróker de mensajería adicional? [#faq-no-redis]
+
+No. Advenia ejecuta `pg-boss` y los límites de tasa atómicos directamente en PostgreSQL, así que PostgreSQL y el almacenamiento privado compatible con S3 son las únicas dependencias con estado.

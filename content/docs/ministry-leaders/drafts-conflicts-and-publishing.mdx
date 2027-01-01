@@ -1,0 +1,159 @@
+---
+pageId: ministry-leaders-drafts-conflicts-publishing
+slug: ministry-leaders/drafts-conflicts-and-publishing
+title: Creating Draft Schedules, resolving Conflicts, and publishing
+description: Build a private Draft Schedule manually or with Auto-fill, resolve overlapping Assignments, Unavailability, and incomplete coverage, clear blockers, and publish one Schedule or a whole month.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Build a workable **Schedule** in private **Draft** mode (manually or using **Auto-fill**), spot and resolve **Conflicts** (overlapping Assignments and Unavailability) and open **Vacancies**, confirm that no publication blockers remain, and publish cleanly so your team can respond.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in as a **Ministry leader** (such as **Rafael Mendes** for **Sound & Media** or **Camila Silva** for **Welcome** at **Hope Central Church**).
+- Your Ministry has active participants and is included in at least one planned future Service (such as **Youth Vespers** or **Sabbath Divine Worship**).
+
+## Permissions [#permissions]
+
+**Ministry leaders** can create, edit, **Auto-fill**, discard, and publish Schedules for the Ministries they lead (Church administrators can do so for any Ministry). While a Schedule is a **Draft**, it stays completely private to the Ministry's leaders and Church administrators—Members cannot see it and receive no notifications until you publish.
+
+## Step-by-step instructions [#steps]
+
+### 1. Open or create a Draft Schedule [#open-draft]
+
+1. Select **Schedules** in the left sidebar and use the `<` / `>` arrows to navigate to the target month (for example, **January 2027**).
+2. Optionally filter by your **Ministry** in the top-right dropdown and select **Filter**.
+3. Look at the status badge next to your Ministry under each planned Service:
+    - **No schedule** — No Draft exists yet; selecting your Ministry starts a fresh **Draft**.
+    - **Draft** — A private Draft already exists (for example, **Youth Vespers · Sound & Media**).
+    - **Published** — Already visible to the Church (with any Conflict badge, such as **1 Conflict**, shown in red).
+4. Select your Ministry name under the Service to open its Schedule editor.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="en"
+    alt="January Schedules for Rafael Mendes with published Ministries, the Youth Vespers Draft and one Conflict."
+    caption="Each Ministry shows its status: Published, Draft or with a Conflict."
+    annotations={[
+        {
+            number: 1,
+            x: 87,
+            y: 11,
+            label: "Notice board, Auto-fill, and Publish month",
+            description: "Print Monthly Schedules, preview month-wide Auto-fill suggestions, or publish every ready Draft in one step.",
+        },
+        {
+            number: 2,
+            x: 91,
+            y: 19,
+            label: "Ministry filter",
+            description: "Narrows the month list to one Ministry before reviewing or publishing.",
+        },
+        {
+            number: 3,
+            x: 23.3,
+            y: 20,
+            label: "Next month",
+            description: "Moves to the following month. Current month brings you back.",
+        },
+    ]}
+/>
+
+### 2. Assign participants manually or preview Auto-fill [#assign-and-autofill]
+
+- **Assigning manually:**
+    1. Inside a Position card (such as **Audio desk** or **Projection**), select **Add person**.
+    2. Review the suggested candidates—Advenia sorts them automatically so **Available people come first, then those already serving in this Ministry**, with clear badges for **Available**, **Unavailable**, or **Serving elsewhere**.
+    3. Use **Find by name** if you need to locate a specific active person in the Church, then select **Add** next to their name.
+    4. To adjust someone's Position inside the Draft, pick a destination in **Move to** and select **Move**, or select **Remove** to take them off the Draft.
+- **Using Schedule Auto-fill (single Schedule or whole month):**
+    1. Select **Auto-fill** on an individual Draft Schedule (or **Auto-fill** at the top right of **Schedules** for the whole month).
+    2. Review **Suggested additions**, any **Same day** warnings, **Unfilled vacancies** (with the exact reason, such as _All qualified people are unavailable_ or _All qualified people are already assigned elsewhere_), and **Skipped** Schedules (already published, started, cancelled, or under review).
+    3. Select **Generate another suggestion** if you want a different rotation, or select **Apply to drafts**.
+    4. Existing manual Assignments and already-published Schedules remain completely untouched when you apply Auto-fill.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedule-draft"
+    locale="en"
+    alt="Draft Schedule editor for Sound & Media on Youth Vespers showing Audio desk (Rafael Mendes) and Projection (Tiago Nunes), Coverage target and Vacancies counters, Move to dropdown, Remove, and Add person buttons."
+    caption="Editing the private Draft Schedule for Sound & Media on Youth Vespers before publishing."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 16,
+            label: "Draft badge",
+            description: "Indicates this Schedule is private to leaders and Church administrators until published.",
+        },
+        {
+            number: 2,
+            x: 25,
+            y: 36,
+            label: "Coverage target and Vacancies",
+            description: "Shows whether every Position meets its Coverage target or still has open Vacancies.",
+        },
+        {
+            number: 3,
+            x: 24,
+            y: 60,
+            label: "Add person",
+            description: "Opens candidate search ordered with available people first, displaying Conflict badges before you assign.",
+        },
+        {
+            number: 4,
+            x: 88,
+            y: 55,
+            label: "Move to and Remove",
+            description: "Reassigns a volunteer to another Position in the same Ministry or removes them from the Draft.",
+        },
+    ]}
+/>
+
+### 3. Review and resolve Conflicts and incomplete coverage [#resolve-conflicts]
+
+Before publishing, inspect three signals inside the Draft:
+
+1. **Overlapping Assignment Conflict:** Example—**Camila Silva** is assigned to both **Welcome** (**Main entrance**) and **Music** (**Praise team**) during the same **Sabbath Divine Worship** (`10:45–12:15`). Advenia flags **Also serving in [Ministry], [Service]** and lists it under **Conflicts to review**. Coordinate with the other Ministry leader (Helena Rocha) and replace Camila in one of the two Ministries, or leave it only if she intentionally covers both.
+2. **Unavailability Conflict:** Example—**Lucas Ferreira** is assigned to **Sound & Media** on **Sabbath Divine Worship (Next Sabbath)** during his declared family-trip Unavailability. Advenia displays **Unavailable: [period]** (and **Unavailable then**). Replace Lucas with an available teammate (such as **Tiago Nunes**) so you do not schedule him while he is out of town.
+3. **Incomplete coverage (Vacancies):** Check **Vacancies: [N]** on each Position card. Add another qualified volunteer to reach **Vacancies: 0**, adjust **Target override** if this Service genuinely needs fewer people, or publish with open vacancies only if you plan to fill them later (open slots appear as **Open** on the Unified Schedule and notice-board PDF).
+
+Remember: **Conflicts warn without blocking publishing.** When Conflicts remain, Advenia asks for explicit confirmation showing how many Assignments have Conflicts before publishing.
+
+### 4. Publish one Schedule or publish the whole month [#publish-schedules]
+
+- **Publish one Draft:** Scroll to the bottom of the Draft editor, check that no publication blocker appears under **This Draft cannot be published yet**, select **Publish Schedule**, and confirm **Publish this Schedule?**.
+- **Publish the whole month at once:** On **Schedules**, select **Publish month** in the top-right corner. It covers only the month you are viewing. Review **Ready to publish** versus **Blocked Drafts** (each blocker explains exactly why a Draft cannot publish yet), then select **Publish [N] Schedules**.
+- **Discard a Draft you no longer need:** Inside a Draft, select **Discard Draft** and confirm **Discard this Draft?** to remove its Assignments and target overrides cleanly.
+
+## Observable success [#observable-success]
+
+- Publishing shows **Schedule published.** (or **[N] Schedules published.**), changes the badge from **Draft** to **Published**, and sets every active Assignment to **Pending** confirmation.
+- Members assigned on that Schedule immediately see it under **Your upcoming Assignments** on **Home**, on **Schedules**, and on the Service's **Unified Schedule**, and Advenia queues their Assignment notifications.
+
+## Common problems and recovery [#common-problems]
+
+- **The "Publish Schedule" button is disabled under "This Draft cannot be published yet":** Check the exact blocker listed:
+    - _Add at least one person before publishing:_ Assign at least one volunteer before publishing.
+    - _A Church administrator needs to resolve the Service's hours first:_ Daylight-saving or time-zone review is pending—ask **Helena Rocha** (Church administrator) to resolve the Service time on **Services**.
+    - _A Church administrator needs to review this Ministry's Positions in the Service plan:_ Ask your **Church administrator** to update the Service plan after a Position change.
+    - _Move or remove Assignments on removed Positions before publishing:_ Use **Move** or **Remove** on every item under **Assignments to resolve**.
+    - _Cancelled Services cannot be published_ or _The Service has already started:_ Cancelled or past Services cannot be published.
+- **Auto-fill left "Unfilled vacancies":** Read the reason next to each unfilled Position (_No qualified people in this Ministry_, _All qualified people are unavailable_, or _All qualified people are already assigned elsewhere_). Check participant Position scopes on the Ministry page or assign a volunteer manually.
+- **Publish month shows "The selected Drafts changed since you opened this preview":** Another leader or Church administrator edited a Draft while your dialog was open. Review the refreshed list before clicking publish again.
+
+## Next steps [#next-steps]
+
+- Track confirmations, replace anyone who declines, and revise published Schedules in [Tracking responses, substitutions, and revising published Schedules](/en/docs/ministry-leaders/tracking-responses-and-revisions).
+- Print the Monthly Schedule or Service notice-board sheet in [Monthly Schedule and notice-board sheets](/en/docs/ministry-leaders/monthly-schedule-and-notice-board).
+
+## Frequently asked questions [#faq]
+
+### Can Members see my Draft while I am still arranging people? [#faq-draft-privacy]
+
+No. Draft Schedules are strictly private to the Ministry's leaders and Church administrators. Members see nothing and receive no notifications until you select **Publish Schedule** or **Publish month**.
+
+### Can I publish a Schedule that still has a Conflict or an open Vacancy? [#faq-publish-warnings]
+
+Yes. Both Conflicts and open Vacancies are warnings rather than hard blockers—Advenia highlights them clearly so you can fix them first or confirm intentionally when circumstances require publishing with an open slot or known overlap.

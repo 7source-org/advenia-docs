@@ -1,0 +1,277 @@
+---
+pageId: developers-integrations-api-basics-and-keys
+slug: desenvolvedores-e-integracoes/conceitos-e-chaves-de-api
+title: Conceitos básicos, chaves de API e primeiras requisições
+description: Entenda os fundamentos da API do Advenia, crie uma chave de API com escopo limitado, envie sua primeira requisição autorizada para ler seu perfil e liste os próximos cultos da igreja.
+release: "0.1.0"
+sourceHash: "d2b0ae904038"
+---
+
+## Objetivo [#goal]
+
+Criar uma **chave de API** pessoal no Advenia, enviar sua primeira requisição autorizada para `GET /api/v1/me` para confirmar quem a chave autentica, descobrir o identificador da sua igreja e listar os próximos **cultos** dessa igreja.
+
+## Fundamentos da API em linguagem simples [#fundamentals]
+
+Uma **API** (Interface de Programação de Aplicações) permite que outro programa converse com a sua **instalação** do Advenia por HTTPS sem precisar clicar em telas do navegador.
+
+- **URL base:** toda requisição começa pelo endereço web da sua instalação (por exemplo, `https://advenia.example.org`). Substitua `https://advenia.example.org` em todos os exemplos abaixo pelo endereço real da sua instalação.
+- **Caminho versionado:** todos os endpoints da aplicação ficam sob `/api/v1/...` (por exemplo, `/api/v1/me` ou `/api/v1/churches/{id}/services`).
+- **Dados em JSON:** requisições e respostas usam JSON (`application/json`). Datas com hora estão em UTC no formato ISO 8601 (como `2026-06-13T12:00:00.000Z`), enquanto datas do calendário da igreja usam `YYYY-MM-DD` no fuso horário configurado da igreja.
+- **Cabeçalho de autenticação:** integrações enviam sua chave de API pessoal no cabeçalho HTTP `x-api-key`. Nunca cole uma chave de API em páginas públicas ou scripts executados no navegador de visitantes.
+
+## Pré-requisitos e permissões [#prerequisites]
+
+- Uma conta ativa na sua instalação do Advenia.
+- Para ler o próprio perfil (`GET /api/v1/me`) e listar suas igrejas (`GET /api/v1/me/church-contexts`), qualquer conta ativa funciona.
+- Para listar os próximos **cultos** de uma igreja (`GET /api/v1/churches/{id}/services`), a pessoa titular da chave de API precisa ter a permissão `church:services` naquela igreja: **administrador da igreja**, **líder de ministério** ou **administrador da instalação**. Um membro comum sem liderança nem função administrativa recebe `403 FORBIDDEN`.
+
+## Passo 1: Criar uma chave de API pessoal [#create-api-key]
+
+Chaves de API só podem ser criadas ou revogadas em uma sessão autenticada no navegador — nunca pela própria API — para que uma chave vazada jamais consiga emitir novas credenciais.
+
+1. Entre na sua instalação do Advenia pela web e abra sua igreja (por exemplo, **Igreja Esperança Central**).
+2. Abra **Chaves de API** no menu (rota `/api-keys`).
+3. Selecione **Nova chave de API**.
+4. Informe um **Nome** claro (de 1 a 50 caracteres), como `Agenda de cultos do site`.
+5. Escolha a **Validade**: **30 dias**, **90 dias**, **1 ano** ou **Sem expiração**. Prefira uma validade limitada (como 90 dias ou 1 ano) e renove periodicamente.
+6. Escolha o **Acesso**:
+    - **Somente leitura** (escopo `read`) — permite apenas requisições `GET` e `HEAD`. Use esta opção sempre que sua integração apenas consultar dados.
+    - **Leitura e escrita** (escopos `read` e `write`) — permite também requisições `POST`, `PATCH`, `PUT` e `DELETE` onde o seu papel tiver permissão.
+7. Selecione **Criar chave**.
+8. Copie o valor completo da chave (iniciado por `sk_`) na janela **Copie sua chave de API**, guarde-o em um cofre de senhas ou variáveis de ambiente e selecione **Concluir**. O Advenia armazena apenas um hash e não exibirá a chave completa novamente.
+
+Defina as variáveis de ambiente no terminal antes de executar os exemplos abaixo:
+
+```bash
+export ADVENIA_URL="https://advenia.example.org"
+export ADVENIA_API_KEY="sk_replace_with_your_key"
+```
+
+## Passo 2: Enviar a primeira requisição autorizada (`GET /api/v1/me`) [#first-request]
+
+Chame `GET /api/v1/me` para confirmar que a URL da instalação e a chave de API funcionam. Uma chave válida retorna HTTP `200 OK` com o perfil da conta, `authenticatedVia: "apiKey"` e os `scopes` da chave (`["read"]` ou `["read", "write"]`).
+
+### cURL [#first-request-curl]
+
+```bash
+curl -sS "$ADVENIA_URL/api/v1/me" \
+  -H "x-api-key: $ADVENIA_API_KEY"
+```
+
+### JavaScript (Node.js 24) [#first-request-js]
+
+```js
+const baseUrl = process.env.ADVENIA_URL;
+const apiKey = process.env.ADVENIA_API_KEY;
+
+const response = await fetch(`${baseUrl}/api/v1/me`, {
+    headers: { "x-api-key": apiKey },
+});
+
+if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${await response.text()}`);
+}
+
+const profile = await response.json();
+console.log({
+    name: profile.name,
+    email: profile.email,
+    authenticatedVia: profile.authenticatedVia,
+    scopes: profile.scopes,
+});
+```
+
+### TypeScript [#first-request-ts]
+
+```ts
+interface CurrentProfile {
+    id: string;
+    name: string;
+    email: string;
+    role: "user" | "admin";
+    personId: string;
+    authenticatedVia: "session" | "apiKey";
+    scopes: Array<"read" | "write">;
+}
+
+async function readProfile(): Promise<CurrentProfile> {
+    const baseUrl = process.env.ADVENIA_URL ?? "";
+    const apiKey = process.env.ADVENIA_API_KEY ?? "";
+
+    const response = await fetch(`${baseUrl}/api/v1/me`, {
+        headers: { "x-api-key": apiKey },
+    });
+
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${await response.text()}`);
+    }
+
+    return (await response.json()) as CurrentProfile;
+}
+
+void readProfile().then((profile) => {
+    console.log(`${profile.name} (${profile.authenticatedVia}, scopes: ${profile.scopes.join(", ")})`);
+});
+```
+
+### Python [#first-request-python]
+
+```python
+import json
+import os
+import urllib.request
+
+base_url = os.environ["ADVENIA_URL"]
+api_key = os.environ["ADVENIA_API_KEY"]
+
+req = urllib.request.Request(
+    f"{base_url}/api/v1/me",
+    headers={"x-api-key": api_key},
+)
+with urllib.request.urlopen(req, timeout=15) as res:
+    profile = json.loads(res.read().decode("utf-8"))
+
+print(profile["name"], profile["authenticatedVia"], profile["scopes"])
+```
+
+### Resultado esperado [#first-request-success]
+
+Você recebe HTTP `200 OK` e um objeto JSON semelhante a:
+
+```json
+{
+    "id": "usr_0195f0c0...",
+    "name": "Daniela Mendes",
+    "email": "daniela.mendes@esperanca.example",
+    "role": "user",
+    "active": true,
+    "emailVerified": true,
+    "personId": "per_0195f0c0...",
+    "authenticatedVia": "apiKey",
+    "scopes": ["read"]
+}
+```
+
+## Passo 3: Descobrir o ID da igreja e listar próximos cultos [#list-services]
+
+Primeiro chame `GET /api/v1/me/church-contexts` para ver as igrejas ativas às quais sua conta está vinculada e copie o UUID (`id`) da igreja desejada. Em seguida, consulte `GET /api/v1/churches/{id}/services` informando `month=YYYY-MM` (e, se quiser, `page` e `pageSize`).
+
+Para listar os próximos cultos, substitua o mês do exemplo pelo mês atual no fuso da igreja. Percorra todas as páginas e mantenha apenas os cultos com `status` igual a `scheduled` cuja data e hora de início (`localDate` e `startTime`) ainda estejam no futuro no fuso do culto. Ordene pelo início e repita para o mês seguinte se necessário.
+
+```bash
+export ADVENIA_CHURCH_ID="00000000-0000-0000-0000-000000000000"
+export ADVENIA_MONTH="2026-06"
+```
+
+### cURL [#list-services-curl]
+
+```bash
+# 1. Descobrir igrejas vinculadas a esta chave de API
+curl -sS "$ADVENIA_URL/api/v1/me/church-contexts" \
+  -H "x-api-key: $ADVENIA_API_KEY"
+
+# 2. Listar cultos de uma igreja e mês específicos (exige church:services)
+curl -sS "$ADVENIA_URL/api/v1/churches/$ADVENIA_CHURCH_ID/services?month=$ADVENIA_MONTH&page=1&pageSize=20" \
+  -H "x-api-key: $ADVENIA_API_KEY"
+```
+
+### JavaScript (Node.js 24) [#list-services-js]
+
+```js
+const baseUrl = process.env.ADVENIA_URL;
+const apiKey = process.env.ADVENIA_API_KEY;
+const churchId = process.env.ADVENIA_CHURCH_ID;
+const month = process.env.ADVENIA_MONTH;
+
+const url = new URL(`/api/v1/churches/${churchId}/services`, baseUrl);
+url.searchParams.set("month", month);
+url.searchParams.set("page", "1");
+url.searchParams.set("pageSize", "20");
+
+const response = await fetch(url, {
+    headers: { "x-api-key": apiKey },
+});
+
+if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${await response.text()}`);
+}
+
+const body = await response.json();
+console.log(`Month ${body.month}: ${body.pagination.total} service(s)`);
+for (const service of body.data) {
+    console.log(`- ${service.localDate} ${service.startTime}-${service.endTime}: ${service.name} (${service.status})`);
+}
+```
+
+### TypeScript [#list-services-ts]
+
+```ts
+interface ServiceItem {
+    id: string;
+    name: string;
+    localDate: string;
+    startTime: string;
+    endTime: string;
+    status: "scheduled" | "cancelled";
+}
+
+interface ServiceMonthResponse {
+    month: string;
+    days: Array<{ localDate: string; count: number; pendingStartCount: number; pendingEndCount: number }>;
+    data: ServiceItem[];
+    pagination: { page: number; pageSize: number; total: number };
+}
+
+async function listServices(churchId: string, month: string): Promise<ServiceMonthResponse> {
+    const baseUrl = process.env.ADVENIA_URL ?? "";
+    const apiKey = process.env.ADVENIA_API_KEY ?? "";
+    const url = new URL(`/api/v1/churches/${churchId}/services`, baseUrl);
+    url.searchParams.set("month", month);
+
+    const response = await fetch(url, { headers: { "x-api-key": apiKey } });
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${await response.text()}`);
+    }
+    return (await response.json()) as ServiceMonthResponse;
+}
+
+void listServices(process.env.ADVENIA_CHURCH_ID ?? "", process.env.ADVENIA_MONTH ?? "2026-06").then((result) => {
+    console.log(`Month ${result.month}: ${result.pagination.total} service(s)`);
+});
+```
+
+### Python [#list-services-python]
+
+```python
+import json
+import os
+import urllib.parse
+import urllib.request
+
+base_url = os.environ["ADVENIA_URL"]
+api_key = os.environ["ADVENIA_API_KEY"]
+church_id = os.environ["ADVENIA_CHURCH_ID"]
+month = os.environ["ADVENIA_MONTH"]
+
+query = urllib.parse.urlencode({"month": month, "page": 1, "pageSize": 20})
+req = urllib.request.Request(
+    f"{base_url}/api/v1/churches/{church_id}/services?{query}",
+    headers={"x-api-key": api_key},
+)
+with urllib.request.urlopen(req, timeout=15) as res:
+    body = json.loads(res.read().decode("utf-8"))
+
+print(f"Month {body['month']}: {body['pagination']['total']} service(s)")
+for service in body["data"]:
+    print(f"- {service['localDate']} {service['startTime']}-{service['endTime']}: {service['name']}")
+```
+
+## Revogando uma chave [#revoke-api-key]
+
+Se uma chave não for mais necessária ou houver suspeita de exposição, abra **Chaves de API** (`/api-keys`), escolha **Revogar** na linha correspondente e confirme **Revogar**. Os sistemas que utilizam aquela chave passam a receber `401 UNAUTHORIZED` imediatamente.
+
+## Próximos passos [#next-steps]
+
+- Entenda permissões, paginação, filtros e códigos de erro em [Autenticação, permissões, paginação, erros e boas práticas](/pt/docs/desenvolvedores-e-integracoes/autenticacao-permissoes-e-erros).
+- Consulte todos os endpoints de cultos na [Referência de cultos e séries recorrentes](/pt/docs/referencia/cultos-e-series-recorrentes).

@@ -1,0 +1,124 @@
+---
+pageId: members-account-access
+slug: members/account-access
+title: Sign in, Invitation access, and password recovery
+description: Accept an Invitation, sign in with your email and password or connected provider, recover a forgotten password, protect your account with two-factor authentication, and resolve lost access.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Sign in reliably to your Church's Advenia **Instance** (such as `advenia.example.org` for **Hope Central Church**), recover a forgotten password on your own, protect your account with two-factor authentication and session controls, and know whom to contact if you lose access.
+
+## Prerequisites [#prerequisites]
+
+- You know your Church's Advenia web address (for example, `advenia.example.org`).
+- You have accepted an **Invitation** from a **Church administrator** (such as Helena Rocha), or you have an active Invitation email ready in your inbox. If you have not accepted an Invitation yet, follow [Joining an existing Church by Invitation](/en/docs/getting-started/join-a-church) first.
+- You can access the email inbox linked to your Advenia Login on a desktop browser.
+
+## Permissions [#permissions]
+
+Any person with an active Login can sign in, reset their own password, turn two-factor authentication on or off, and sign out other devices. Only a **Church administrator** can send a new Church Invitation, and only an **Instance administrator** (such as Daniel Costa) can reactivate a deactivated Login or investigate undelivered system emails.
+
+## Step-by-step instructions [#steps]
+
+### 1. Accept an Invitation to join your Church [#accept-invitation]
+
+1. Open the Invitation email sent by your **Church administrator** (such as Helena Rocha) and select its link.
+2. Confirm the browser address matches your Church's Instance domain (for example, `advenia.example.org`) and the page title shows your exact Church name (**Join Hope Central Church on Advenia**).
+3. Select **Read the Church's privacy notice** if you want to review how your Church handles contact and scheduling details. Accepting records your **Consent** under that notice.
+4. Complete acceptance:
+    - **New to this Instance:** Enter **Choose a password** and **Confirm password**, then select **Accept and sign in**.
+    - **Already have a Login on this Instance:** Select **Sign in to accept**, sign in with your existing email and password, and select **Accept**.
+    - **Someone else is signed in on this browser:** Select **Sign out**, then sign in with your invited email and accept.
+    - For expired, missing, or wrong-Church Invitations, see [Joining an existing Church by Invitation](/en/docs/getting-started/join-a-church).
+
+### 2. Sign in on a desktop browser [#sign-in]
+
+1. Open your Church's Advenia address in your browser (for example, `https://advenia.example.org/sign-in`).
+2. Enter your **Email** and **Password**, then select **Sign in**.
+3. If your Instance administrator enabled external sign-in providers, you may instead select **Continue with Google**, **Continue with Microsoft**, or **Continue with GitHub** under **Or continue with**—as long as that provider uses the exact email address already invited to your Church.
+4. If two-factor authentication is turned on for your account, enter the 6-digit code from your authenticator app on the **Two-factor authentication** screen (or select **Use a backup code instead**), optionally tick **Trust this device for 30 days**, and select **Verify**.
+
+### 3. Recover a forgotten password [#recover-password]
+
+1. On the **Sign in** screen, select **Forgot password?**.
+2. On **Forgot your password?**, type the email address you use for Advenia and select **Send link**. The page changes to **Check your e-mail**.
+3. Open your email inbox and look for the password reset message from your Church's Instance. If it does not arrive, select **Send again**, or **Use another email** if you mistyped the address.
+4. Select the link in the email to open **Choose a new password**.
+5. Type a new password in **New password** and repeat it in **Confirm password**, then select **Save password**.
+6. Return to **Sign in** and enter your email with your new password. Saving a new password signs that account out on every device.
+
+### 4. Change your password, enable two-factor authentication, or sign out other devices [#account-security]
+
+1. Once signed in, open the **User menu** in the bottom-left corner (where Lucas Ferreira sees his name and `lucas.ferreira@example.org`) and select **Settings**.
+2. Scroll down to **Password**, enter your **Current password**, **New password**, and **Confirm new password**, then select **Change password**. Changing your password automatically signs you out of all other devices.
+3. Under **Two-factor authentication**, select **Turn on**, confirm your password, scan the QR code with an authenticator app (or type the manual key under **Can't scan? Enter this key**), enter the 6-digit **Code from the app**, and select **Turn on**. Save the **Backup codes** shown once in a safe place—each code signs you in once if you lose your phone.
+4. Under **Where you're signed in**, review every browser and device with access to your account. Select **Sign out** next to an unrecognized device, or **Sign out all other devices** to keep only the browser you are using right now.
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="en"
+    alt="Hope Central Church Home signed in as Lucas Ferreira, showing the Church name at the top of the sidebar and the User menu at the bottom left."
+    caption="Signed-in Member view at Hope Central Church showing how to verify the active Church and open Settings."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Church name",
+            description:
+                "The Church you are in. With more than one Church on the same Instance, the Church switcher appears in the top bar.",
+        },
+        {
+            number: 2,
+            x: 34,
+            y: 12,
+            label: "Personal greeting",
+            description: "Confirms you are signed in with your own Login.",
+        },
+        {
+            number: 3,
+            x: 9,
+            y: 95,
+            label: "User menu",
+            description: "Opens Settings (password, two-factor authentication, active devices), My history, and Sign out.",
+        },
+    ]}
+/>
+
+## Observable success [#observable-success]
+
+- After signing in, Advenia opens your Church Home (for example, `advenia.example.org/hope-central`) with your name in the **Hello, ...** greeting and in the bottom-left **User menu**.
+- After resetting or changing your password, Advenia shows **Password saved. Sign in with your new password.** or **Password changed**, and your new password signs you in cleanly.
+- After enabling two-factor authentication, its status badge shows **On** under **Settings**.
+
+## Common problems and recovery [#common-problems]
+
+- **Message: "Incorrect email or password":**
+    1. Check for extra spaces, wrong capitalization, or a different email address than the one your Church used for your Invitation.
+    2. If you are unsure of your password, select **Forgot password?** and follow the reset email steps.
+- **You never receive the password reset email:**
+    1. Check spam, junk, and promotions folders for messages from your Church's Instance address.
+    2. Confirm with your **Church administrator** (such as Helena Rocha) which exact email address is registered for you—Advenia displays the same confirmation message even if no account exists for the email you typed, to protect privacy.
+    3. If the email address is right and no messages arrive from the Instance, ask your Church administrator to escalate email delivery to the **Instance administrator** (Daniel Costa).
+- **Message: "This link is invalid or has expired. Request a new one to choose your password." when resetting a password:** Reset links expire after a short window and work only once. Select **Request a new link** on the page and use the newest email.
+- **Message: "There is no account for this e-mail. Ask an administrator for an invitation" when using Google, Microsoft, or GitHub:** Social sign-in only matches an email that already has an account on this Instance. Ask your **Church administrator** to send an Invitation to that email address, or sign in with the email address you originally accepted.
+- **Message: "This account is deactivated. Contact an administrator":** Your Login was deactivated at the Instance level. Contact your **Church administrator** so they can confirm your status with the **Instance administrator**.
+- **Lost phone with two-factor authentication turned on:** Select **Use a backup code instead** on the two-factor screen and enter one of the backup codes you saved when turning it on. If you have no backup codes left, contact your **Instance administrator** (through your Church administrator) for account recovery.
+- **Message: "Confirm your e-mail before signing in — we sent you a new link":** Open the fresh verification link sent to your inbox, confirm your email address, and then sign in again. If you see **This confirmation link has expired**, sign in with your email and password and Advenia sends a new one.
+
+## Next steps [#next-steps]
+
+- Keep your name, phone, language, and notification settings up to date in [Personal details, preferences, and notifications](/en/docs/members/profile-preferences-notifications).
+- Check your upcoming Sabbath Assignments in [View your schedule and respond to Assignments](/en/docs/members/view-schedule).
+
+## Frequently asked questions [#faq]
+
+### Do I need a separate Login for each Church on the same Instance? [#faq-multiple-churches]
+
+No. One Login can be linked to multiple Churches on the same Instance. When a second Church invites your existing email address, choose **Sign in to accept** on the Invitation page and use the **Church switcher** in the top bar to move between Churches.
+
+### Can I respond to an Assignment without signing in? [#faq-response-link]
+
+Yes. Assignment emails and WhatsApp action links include a private **Response link** so you can confirm or decline directly without entering a password. To manage Unavailability, Swaps, Handovers, or preferences, sign in to Advenia.

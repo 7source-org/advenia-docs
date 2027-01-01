@@ -1,0 +1,43 @@
+---
+pageId: reference-index
+slug: reference
+title: Reference
+description: Read-only, release-matched API operations, parameters, data types, responses, errors, and outgoing webhook payloads for Advenia.
+release: "0.1.0"
+---
+
+## What this section covers [#scope]
+
+This section documents Advenia's complete read-only API contract extracted locally from revision `7f1fcc9` (checksum `1471e5eecc3b`)—covering **280 operations** across **21 resource groups** plus **37 signed outgoing webhook events**.
+
+- Copyable **cURL**, **JavaScript**, **TypeScript**, and **Python** examples designed for your own environment.
+- Strictly read-only: this site never asks for your credentials and never executes live API requests from your browser.
+
+## Reference groups [#groups]
+
+- [Health & metrics](/en/docs/reference/health) (3 operations) — Liveness, readiness, and Prometheus metrics endpoints for monitoring an Advenia Instance.
+- [Sign-in & account sessions](/en/docs/reference/authentication) (5 operations) — Sign in, register, complete a second factor, ask for a password reset, and change the password of a login.
+- [Users & current profile](/en/docs/reference/users) (19 operations) — Read or update the current user profile, preferences, sessions, data export, and Instance user accounts.
+- [Instance & WhatsApp providers](/en/docs/reference/instance) (15 operations) — Read Instance metadata, configure EvolutionAPI and Meta Cloud API providers, manage templates, and receive Meta webhooks.
+- [Churches, exports & imports](/en/docs/reference/churches) (46 operations) — List active Church contexts, manage Churches, configure Church WhatsApp settings, and run encrypted `.advenia` exports and imports.
+- [Church home](/en/docs/reference/home) (1 operation) — Read the unified Church Home summary tailored to the caller's role and upcoming participation.
+- [People](/en/docs/reference/people) (13 operations) — Register, list, search, update, export, invite, and remove People in a Church.
+- [Invitations](/en/docs/reference/invitations) (3 operations) — Inspect, accept, or decline a Church Invitation link using its token.
+- [Ministries, leaders & positions](/en/docs/reference/ministries) (24 operations) — Create and organize Ministries, Ministry leaders, serving participants, Positions, and default Ministry catalogs.
+- [Services & recurring series](/en/docs/reference/services) (14 operations) — Read monthly Services, create one-off Services, manage recurring Service series, resolve DST pending times, and cancel or reopen Services.
+- [Schedules & assignments](/en/docs/reference/schedules) (23 operations) — Browse published Schedules, edit Drafts, run auto-fill previews, publish Schedules, confirm or decline Assignments, and generate printable PDFs.
+- [Swaps & handovers](/en/docs/reference/swaps) (7 operations) — List eligible targets, propose Swaps or Handovers, and accept, refuse, or withdraw pending requests.
+- [Unavailability](/en/docs/reference/unavailability) (10 operations) — Declare personal Unavailability windows or manage Church-recorded Unavailability for a Person.
+- [Notifications & delivery log](/en/docs/reference/notifications) (18 operations) — Read in-app notifications, inspect Church email and WhatsApp delivery logs, handle response links, and receive provider delivery webhooks.
+- [Privacy, consent & WhatsApp authorization](/en/docs/reference/privacy) (39 operations) — Manage Church privacy notices, retention previews, Consent requests, self-service consent links, and WhatsApp authorizations.
+- [Reports](/en/docs/reference/reports) (6 operations) — Query participation, workload frequency, Ministry summaries, Schedule coverage, Swaps, and personal Assignment history.
+- [Webhook endpoints & deliveries](/en/docs/reference/webhooks) (8 operations) — Register, update, pause, delete, test, inspect deliveries, and redeliver Church webhook endpoints.
+- [Outgoing webhook payloads](/en/docs/reference/outgoing-webhooks) (37 events) — Complete catalog of all 37 signed Standard Webhooks events sent by Advenia, including headers, JSON envelopes, and data schemas.
+- [Uploads](/en/docs/reference/uploads) (4 operations) — Stream file uploads, read upload metadata, download stored files, and delete uploads.
+- [Audit logs](/en/docs/reference/audit) (2 operations) — Read Instance-level and Church-level chronological audit logs.
+- [Welcome phrases](/en/docs/reference/welcome-phrases) (1 operation) — Read the localized welcome phrases displayed on the Advenia home experience.
+- [Assistant](/en/docs/reference/assistant) (19 operations) — Read conversations, send messages, approve actions, manage tasks and transcribe audio.
+
+## Related guides [#related]
+
+- New to API keys, permissions, or signed webhooks? Start with [Developers and integrations](/en/docs/developers-and-integrations).

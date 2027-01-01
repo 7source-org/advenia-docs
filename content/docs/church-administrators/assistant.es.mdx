@@ -1,0 +1,80 @@
+---
+pageId: church-administrators-assistant
+slug: administradores-de-iglesia/asistente
+title: Definir cómo usa la iglesia el asistente
+description: Elige un nombre, exige confirmación para publicar un turno, registra grupos de WhatsApp y consulta el consumo sin leer conversaciones.
+release: "0.1.0"
+sourceHash: "183fee437766"
+---
+
+## Activa en tu iglesia [#enable]
+
+Cuando el administrador de la instalación active un modelo verificado, entra como administrador de iglesia. Elige la iglesia correcta, abre **Asistente de la iglesia** y marca **Activar en esta iglesia**. Usa Daniel como **Nombre visible** en este ejemplo, agrega saludo y contacto de asistencia humana y pulsa **Guardar cambios**. Recarga y comprueba que Daniel aparezca en **Mi asistente**. Aquí puedes desactivar el acceso de toda la iglesia.
+
+<AnnotatedScreenshot
+    screenId="church-admin-assistant"
+    locale="es"
+    alt="Asistente de la iglesia con Daniel como nombre visible"
+    caption="Daniel está activo en esta iglesia. La base de conocimiento también está activa."
+    annotations={[
+        {
+            number: 1,
+            x: 20,
+            y: 22,
+            label: "Acceso de la iglesia",
+            description: "Revisa la activación en esta iglesia antes de invitar a los miembros.",
+        },
+    ]}
+/>
+
+## Exige confirmación antes de publicar [#policy]
+
+En **Confirmaciones del asistente**, elige cómo se confirma cada acción:
+
+| Opción                               | Qué ocurre                                             |
+| ------------------------------------ | ------------------------------------------------------ |
+| **Hacerlo sin preguntar**            | El asistente actúa de inmediato e informa el resultado |
+| **Confirmar en la conversación**     | La persona aprueba un resumen en el chat o en WhatsApp |
+| **Confirmar en Advenia, con sesión** | La persona abre Advenia y aprueba después de entrar    |
+| **Desactivada**                      | El asistente se niega y la persona usa las pantallas   |
+
+Define cuántos minutos espera una confirmación antes de vencer y pulsa **Guardar confirmaciones**. Confirmar nunca concede un permiso, y algunas acciones siempre se confirman en Advenia. **Restaurar valores predeterminados** devuelve cada acción a la elección de Advenia. Nunca pidas contraseñas en el chat.
+
+Para ensayar, exige confirmación en la conversación para publicar un turno individual. Pide a un líder autorizado que publique un borrador de prueba. Comprueba que siga como borrador hasta que el líder revise y apruebe el resumen. Verifica el turno publicado. Un miembro sin permiso no puede publicar aunque confirme. Si cambia el borrador, revisa la nueva solicitud.
+
+## Conecta WhatsApp [#groups]
+
+Selecciona el proveedor de WhatsApp y mantén activo el procesador de tareas. En Meta, suscríbete a mensajes y envía la plantilla de resultado en cada idioma para aprobación. Para conexiones existentes de EvolutionAPI, vuelve a vincular para recibir `MESSAGES_UPSERT`. Mantén desactivados los medios en base64 en los webhooks.
+
+Los grupos requieren EvolutionAPI. Agrega el número conectado al grupo, pulsa **Buscar grupos del número** y luego **Registrar**. Usa **Restringir** para limitar ministerios y operaciones. Pide a un miembro con acceso que mencione al asistente o le responda. Solo los horarios de servicios y turnos publicados visibles para todos pueden aparecer en el grupo. Las demás respuestas llegan en privado. Pulsa **Desactivar** para silenciarlo.
+
+## Reduce los límites de uso [#limits]
+
+En **Límites y salvaguardas** puedes reducir cuánto usa cada persona el asistente. Los límites cuentan por persona, en todos los canales. Un campo vacío sigue a la instalación, que empieza con:
+
+| Límite                             | Valor inicial                                     |
+| ---------------------------------- | ------------------------------------------------- |
+| Mensajes por minuto                | 20                                                |
+| Transcripciones de voz por minuto  | 5                                                 |
+| Tareas en segundo plano a la vez   | 3                                                 |
+| Mensaje más largo                  | 4000 caracteres                                   |
+| Nota de voz más larga y más grande | 300 segundos y 10 MB                              |
+| Pausa por pedidos ajenos al tema   | 3 pedidos en 10 minutos pausan durante 15 minutos |
+
+El administrador de la instalación puede haber definido otros valores. El campo muestra el actual.
+
+## Revisa retención y costos [#usage]
+
+Reduce la retención de mensajes y resúmenes dentro de los topes de la instalación, que empieza con 30 días para mensajes y 90 para resúmenes. Define tokens y monto mensuales, porcentajes de alerta y suspensión. Rigen los límites más estrictos. Abre uso y costos, elige el periodo y revisa solicitudes, tokens, audio y costos incompletos. La auditoría registra la consulta, el periodo y el formato. Ningún informe muestra conversaciones privadas al administrador.
+
+## Agrega conocimiento de la iglesia si lo deseas [#knowledge]
+
+El asistente también puede citar textos, documentos y páginas web de tu iglesia, como el horario de secretaría. Eliges quién consulta cada fuente y puedes delegar categorías a editores. Consulta [Enseñar al asistente sobre tu iglesia](/es/docs/administradores-de-iglesia/conocimiento-de-la-iglesia).
+
+## Guías relacionadas [#related]
+
+- [Enseñar al asistente sobre tu iglesia](/es/docs/administradores-de-iglesia/conocimiento-de-la-iglesia)
+- [Usar el asistente en WhatsApp](/es/docs/miembros/asistente-en-whatsapp)
+- [Configurar el asistente de Advenia](/es/docs/administradores-de-instalacion/asistente)
+- [Usar el asistente en la web y WhatsApp](/es/docs/miembros/asistente)
+- [Asistente no disponible, solicitud bloqueada o guía ausente](/es/docs/solucion-de-problemas/asistente)

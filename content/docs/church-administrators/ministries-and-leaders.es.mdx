@@ -1,0 +1,115 @@
+---
+pageId: church-administrators-ministries-and-leaders
+slug: administradores-de-iglesia/ministerios-y-lideres
+title: Crear ministerios y nombrar líderes de ministerio
+description: Crea ministerios desde cero o agrega ministerios predeterminados del catálogo, edita o elimina ministerios con seguridad, nombra líderes de ministerio, agrega participantes y entrega el relevo de funciones y turnos.
+release: "0.1.0"
+sourceHash: "6a6716af9e09"
+---
+
+## Objetivo [#goal]
+
+Organizar los **ministerios** de tu iglesia (como **Sonido y Medios**, **Recepción**, **Música** y **Predicación** en la **Iglesia Esperanza Central**), nombrar uno o varios **líderes de ministerio** para cada equipo, agregar a los primeros participantes y saber dónde termina tu configuración y comienza el trabajo de cada líder.
+
+## Prerrequisitos [#prerequisites]
+
+- Iniciaste sesión como **administrador de la iglesia** (como **Helena Rocha**).
+- Quien vayas a nombrar como **líder de ministerio** ya tiene **acceso** activo en tu iglesia (consulta [Registrar personas, enviar invitaciones y gestionar accesos](/es/docs/administradores-de-iglesia/personas-e-invitaciones)).
+
+## Permisos [#permissions]
+
+Solo los **administradores de la iglesia** pueden crear, editar, agregar del catálogo predeterminado o eliminar ministerios. Tanto los **administradores de la iglesia** como los propios **líderes de ministerio** pueden nombrar o quitar líderes de ese ministerio, agregar o quitar participantes, configurar **funciones** y gestionar **turnos**.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Crea un ministerio desde cero o agrega ministerios predeterminados [#create-ministries]
+
+1. Selecciona **Ministerios** en la barra lateral izquierda.
+2. Elige una de las dos opciones en la esquina superior derecha:
+    - **Agregar del catálogo:** Abre **Agregar ministerios predeterminados** con los ocho ministerios habituales de una iglesia local (**Sonido**, **Música**, **Recepción**, **Predicación**, **Limpieza**, **Escuela Sabática**, **Diáconos** y **Diaconisas**), nombrados en el **idioma predeterminado** de tu iglesia. Marca los que usan y selecciona **Agregar ministerios**. Luego cada uno funciona como un ministerio común que puedes renombrar, cambiar de color o eliminar libremente.
+    - **Nuevo ministerio:** Ingresa el **Nombre** (obligatorio, por ejemplo **Sonido y Medios**), una **Descripción (opcional)** y elige **Ícono** y **Color**. Selecciona **Crear ministerio**.
+3. Para renombrar o cambiar color e ícono más adelante, abre el menú `...` de la tarjeta del ministerio y elige **Editar** → **Guardar cambios**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-ministries"
+    locale="es"
+    alt="Página Ministerios de Helena Rocha en la Iglesia Esperanza Central con los botones Agregar del catálogo y Nuevo ministerio, búsqueda y las tarjetas de Música, Predicación, Sonido y Medios y Recepción con sus líderes."
+    caption="Vista general de Ministerios en la Iglesia Esperanza Central mostrando Agregar del catálogo, Nuevo ministerio, acciones de tarjeta y líderes nombrados."
+    annotations={[
+        {
+            number: 1,
+            x: 84,
+            y: 11,
+            label: "Agregar del catálogo",
+            description: "Agrega rápidamente cualquiera de los ocho ministerios predeterminados en el idioma predeterminado de tu iglesia.",
+        },
+        {
+            number: 2,
+            x: 94,
+            y: 11,
+            label: "Nuevo ministerio",
+            description: "Crea un ministerio personalizado con su propio nombre, descripción, color e ícono.",
+        },
+        {
+            number: 3,
+            x: 84,
+            y: 31,
+            label: "Abrir un ministerio",
+            description: "Haz clic en una tarjeta (como Sonido y Medios) para nombrar líderes, agregar personas y revisar funciones.",
+        },
+        {
+            number: 4,
+            x: 43,
+            y: 28,
+            label: "Editar o eliminar ministerio",
+            description:
+                "Usa el menú de tres puntos para renombrar, cambiar el color o eliminar un ministerio sin cultos futuros asociados.",
+        },
+    ]}
+/>
+
+### 2. Nombra líderes de ministerio [#appoint-leaders]
+
+1. Selecciona la tarjeta de un ministerio (por ejemplo, **Sonido y Medios** o **Recepción**) para abrir su página.
+2. En **Líderes**, selecciona **Nombrar líder**.
+3. Escribe el nombre de la persona en **Persona** (por ejemplo, **Rafael Mendes** para **Sonido y Medios** o **Camila Silva** para **Recepción**).
+    - **Importante:** En esta búsqueda aparecen solo personas con **acceso activo** a la iglesia que todavía no lideran este ministerio.
+4. Selecciona a la persona y haz clic en **Nombrar líder**.
+5. Un ministerio puede tener varios líderes a la vez; para quitar a alguien después, haz clic en **Quitar** junto a su nombre (mantiene su acceso a la iglesia; solo termina su liderazgo en este ministerio).
+
+### 3. Agrega participantes y entrega el relevo a los líderes [#add-participants-handoff]
+
+1. Dentro de la misma página del ministerio, ve a **Personas** y selecciona **Agregar persona** para sumar miembros activos de la iglesia (con o sin acceso; por ejemplo, **Lucas Ferreira**, **Sofia Almeida** y **Tiago Nunes** en **Sonido y Medios**, o **Mateus Souza** en **Recepción**).
+2. **Relevo a los líderes de ministerio:** Una vez que el ministerio tiene al menos un **líder de ministerio** (como Rafael Mendes o Camila Silva), esa persona puede configurar **funciones** explícitas (`Consola de sonido`, `Proyección`), definir qué funciones realiza cada participante, escribir la **Nota en las notificaciones** y crear y publicar los **turnos** de su equipo. Compártele la sección [Líderes de ministerio](/es/docs/lideres-de-ministerio).
+
+### 4. Elimina un ministerio con seguridad [#delete-ministry]
+
+1. En **Ministerios**, abre el menú `...` de la tarjeta y selecciona **Eliminar**.
+2. Lee la advertencia (**¿Eliminar el ministerio [Nombre]?**): desaparece para toda la iglesia, su nombre queda libre para otro ministerio y no se puede deshacer desde la pantalla (los reportes pasados conservan el historial con la marca `(Eliminado)`).
+3. Si el ministerio sigue incluido en algún **culto futuro** o **serie semanal**, Advenia bloquea la eliminación con **No se puede eliminar [Nombre]** y muestra la lista afectada: haz clic en **Abrir cultos**, quita el ministerio de esos planes primero y luego elimínalo.
+
+## Cómo confirmar que funcionó [#observable-success]
+
+- Al crear aparece **Ministerio [Nombre] creado** (o **[N] ministerios agregados** desde el catálogo) y aparece su tarjeta en **Ministerios**.
+- Al nombrar un líder aparece **[Nombre] ahora lidera [Ministerio]**, su nombre se muestra en la tarjeta y Advenia habilita para esa persona **Personas** (con contactos de su ministerio), **Cultos** (solo lectura), **Turnos**, **Registro de envíos** y **Reportes**.
+
+## Problemas comunes y solución [#common-problems]
+
+- **La persona que quiero nombrar líder no aparece en "Nombrar líder":** Lee la nota del buscador: _aquí aparecen solo personas con acceso activo a la iglesia que todavía no lideran este ministerio._ Revisa en **Personas** que ya tenga **Tiene acceso** (no solo registro sin acceso ni invitación pendiente o vencida). Envía o reenvía la invitación primero, espera a que acepte y luego nómbrala líder.
+- **Aparece "No se puede eliminar [Ministerio]" al intentar eliminarlo:** El aviso enumera cada **Culto futuro** y **Serie semanal** que aún usa el ministerio. Selecciona **Abrir cultos**, edita esos cultos y series para quitar el ministerio (quitando antes cualquier turno publicado si existe) y vuelve a **Ministerios** para eliminarlo.
+- **Una tarjeta muestra "Todavía sin líder" (y "Atención de la iglesia" advierte de un ministerio sin líder):** Nombra al menos a una persona con acceso activo en **Líderes → Nombrar líder**, o asume el liderazgo temporalmente como administrador de la iglesia.
+
+## Próximos pasos [#next-steps]
+
+- Planifica los cultos y series semanales de tu iglesia en [Planificar cultos, series semanales y generar el turno general](/es/docs/administradores-de-iglesia/cultos-y-turno-general).
+- Comparte la guía inicial con los nuevos líderes: [Responsabilidades del líder de ministerio y participantes](/es/docs/lideres-de-ministerio/responsabilidades-y-participantes).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Nombrar a alguien líder de Sonido y Medios le permite editar los turnos de Recepción? [#faq-ministry-scope]
+
+No. El liderazgo aplica estrictamente a cada ministerio. **Rafael Mendes** solo puede editar turnos, funciones y participantes de **Sonido y Medios**, nunca de **Recepción**, **Música** ni **Predicación**.
+
+### ¿Conviene configurar las funciones ahora o dejarlas a cada líder de ministerio? [#faq-positions-handoff]
+
+Cualquiera de las dos opciones funciona. Cada ministerio comienza con una función implícita **General** (ideal para ministerios sencillos como **Predicación**). Para equipos con varias funciones, como **Sonido y Medios** o **Recepción**, puedes crearlas antes o dejar que el **líder de ministerio** las configure al entrar.

@@ -1,0 +1,31 @@
+---
+pageId: reference-swaps
+slug: reference/swaps
+title: Swaps & handovers
+description: List eligible targets, propose Swaps or Handovers, and accept, refuse, or withdraw pending requests.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Coordinate Assignment replacements between eligible Ministry participants while preserving Conflict and Unavailability rules.
+
+## Authentication and permissions [#authentication]
+
+Requires `church:swaps` in the target Church. Oversight across other people's requests requires `church:swaps-oversight` or `church:swaps-all`.
+
+## Operations [#operations]
+
+- `GET /api/v1/churches/{id}/swaps`
+- `POST /api/v1/churches/{id}/swaps`
+- `GET /api/v1/churches/{id}/swaps/{swapId}`
+- `POST /api/v1/churches/{id}/swaps/{swapId}/accept`
+- `POST /api/v1/churches/{id}/swaps/{swapId}/refuse`
+- `POST /api/v1/churches/{id}/swaps/{swapId}/withdraw`
+- `GET /api/v1/churches/{id}/swaps/options`
+
+<ApiReferenceGroup tag="Swaps" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

@@ -1,0 +1,39 @@
+---
+pageId: reference-services
+slug: referencia/servicios-y-series-recurrentes
+title: Servicios y series recurrentes
+description: Lee servicios mensuales, crea servicios puntuales, gestiona series recurrentes, resuelve horarios pendientes y cancela o reabre servicios.
+release: "0.1.0"
+sourceHash: "2410a73d639f"
+---
+
+## Resumen [#overview]
+
+Consulta servicios fechados por mes (`GET /api/v1/churches/{id}/services`), gestiona series semanales recurrentes y resuelve horarios pendientes por cambio de horario.
+
+## Autenticación y permisos [#authentication]
+
+Leer servicios requiere `church:services` (administradores de la iglesia, líderes de ministerio o administradores de la instalación). Crear, editar, cancelar o eliminar servicios requiere `church:manage-services` (administradores de la iglesia).
+
+## Operaciones [#operations]
+
+- `GET /api/v1/churches/{id}/service-series`
+- `POST /api/v1/churches/{id}/service-series`
+- `GET /api/v1/churches/{id}/service-series/{seriesId}`
+- `PATCH /api/v1/churches/{id}/service-series/{seriesId}`
+- `POST /api/v1/churches/{id}/service-series/{seriesId}/pause`
+- `POST /api/v1/churches/{id}/service-series/{seriesId}/resume`
+- `GET /api/v1/churches/{id}/services`
+- `POST /api/v1/churches/{id}/services`
+- `GET /api/v1/churches/{id}/services/{serviceId}`
+- `PATCH /api/v1/churches/{id}/services/{serviceId}`
+- `DELETE /api/v1/churches/{id}/services/{serviceId}`
+- `POST /api/v1/churches/{id}/services/{serviceId}/cancel`
+- `POST /api/v1/churches/{id}/services/{serviceId}/reopen`
+- `PATCH /api/v1/churches/{id}/services/{serviceId}/time`
+
+<ApiReferenceGroup tag="Services" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

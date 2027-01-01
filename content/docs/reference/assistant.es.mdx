@@ -1,0 +1,44 @@
+---
+pageId: reference-assistant
+slug: referencia/asistente
+title: Asistente
+description: Lee conversaciones, envía mensajes, aprueba acciones, administra tareas y transcribe audio.
+release: "0.1.0"
+sourceHash: fc46e955c27c
+---
+
+## Resumen [#overview]
+
+Prueba las funciones del modelo antes de activar una iglesia. Usa el vínculo de la persona en esa iglesia para conversar y ejecutar tareas.
+
+## Autenticación y permisos [#authentication]
+
+Las solicitudes personales requieren una sesión iniciada. Una clave de API no sustituye la sesión. Las operaciones administrativas verifican el rol en la instalación o la iglesia.
+
+## Operaciones [#operations]
+
+- `GET /api/v1/me/assistant/{id}/confirmations`
+- `GET /api/v1/me/assistant/{id}/confirmations/{confirmationId}`
+- `POST /api/v1/me/assistant/{id}/confirmations/{confirmationId}/approve`
+- `POST /api/v1/me/assistant/{id}/confirmations/{confirmationId}/approve-authenticated`
+- `POST /api/v1/me/assistant/{id}/confirmations/{confirmationId}/reject`
+- `GET /api/v1/me/assistant/{id}/conversations`
+- `POST /api/v1/me/assistant/{id}/conversations`
+- `GET /api/v1/me/assistant/{id}/conversations/{conversationId}`
+- `PATCH /api/v1/me/assistant/{id}/conversations/{conversationId}`
+- `DELETE /api/v1/me/assistant/{id}/conversations/{conversationId}`
+- `GET /api/v1/me/assistant/{id}/conversations/{conversationId}/messages`
+- `POST /api/v1/me/assistant/{id}/conversations/{conversationId}/messages`
+- `PATCH /api/v1/me/assistant/{id}/conversations/{conversationId}/messages/{messageId}`
+- `POST /api/v1/me/assistant/{id}/conversations/{conversationId}/messages/{messageId}/retry`
+- `POST /api/v1/me/assistant/{id}/conversations/{conversationId}/messages/{messageId}/stop`
+- `GET /api/v1/me/assistant/{id}/tasks`
+- `GET /api/v1/me/assistant/{id}/tasks/{taskId}`
+- `POST /api/v1/me/assistant/{id}/tasks/{taskId}`
+- `POST /api/v1/me/assistant/{id}/transcriptions`
+
+<ApiReferenceGroup tag="Assistant" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

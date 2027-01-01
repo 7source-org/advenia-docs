@@ -1,0 +1,44 @@
+---
+pageId: reference-assistant
+slug: referencia/assistente
+title: Assistente
+description: Leia conversas, envie mensagens, aprove ações, gerencie tarefas e transcreva áudio.
+release: "0.1.0"
+sourceHash: fc46e955c27c
+---
+
+## Visão geral [#overview]
+
+Teste os recursos do modelo antes de ativar uma igreja. Use o vínculo da pessoa nessa igreja para conversar e executar tarefas.
+
+## Autenticação e permissões [#authentication]
+
+Pedidos pessoais exigem sessão iniciada. Uma chave de API não substitui a sessão. Operações administrativas verificam o papel na instalação ou na igreja.
+
+## Operações [#operations]
+
+- `GET /api/v1/me/assistant/{id}/confirmations`
+- `GET /api/v1/me/assistant/{id}/confirmations/{confirmationId}`
+- `POST /api/v1/me/assistant/{id}/confirmations/{confirmationId}/approve`
+- `POST /api/v1/me/assistant/{id}/confirmations/{confirmationId}/approve-authenticated`
+- `POST /api/v1/me/assistant/{id}/confirmations/{confirmationId}/reject`
+- `GET /api/v1/me/assistant/{id}/conversations`
+- `POST /api/v1/me/assistant/{id}/conversations`
+- `GET /api/v1/me/assistant/{id}/conversations/{conversationId}`
+- `PATCH /api/v1/me/assistant/{id}/conversations/{conversationId}`
+- `DELETE /api/v1/me/assistant/{id}/conversations/{conversationId}`
+- `GET /api/v1/me/assistant/{id}/conversations/{conversationId}/messages`
+- `POST /api/v1/me/assistant/{id}/conversations/{conversationId}/messages`
+- `PATCH /api/v1/me/assistant/{id}/conversations/{conversationId}/messages/{messageId}`
+- `POST /api/v1/me/assistant/{id}/conversations/{conversationId}/messages/{messageId}/retry`
+- `POST /api/v1/me/assistant/{id}/conversations/{conversationId}/messages/{messageId}/stop`
+- `GET /api/v1/me/assistant/{id}/tasks`
+- `GET /api/v1/me/assistant/{id}/tasks/{taskId}`
+- `POST /api/v1/me/assistant/{id}/tasks/{taskId}`
+- `POST /api/v1/me/assistant/{id}/transcriptions`
+
+<ApiReferenceGroup tag="Assistant" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

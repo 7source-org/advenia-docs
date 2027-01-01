@@ -1,0 +1,84 @@
+---
+pageId: troubleshooting-missing-schedules-names
+slug: troubleshooting/missing-schedules-and-names
+title: Schedules, Assignments, or names are missing
+description: Symptom-first recovery when Saturday's Assignment does not appear, a Ministry is missing from the Unified Schedule, or a person's name prints blank on a notice-board PDF or Report.
+release: "0.1.0"
+---
+
+## Symptom 1: My Saturday Assignment does not appear on Home or Schedules [#missing-assignment]
+
+### Likely causes [#missing-assignment-causes]
+
+- **Wrong Church selected:** You serve in more than one Church on the Instance and currently have the other Church open.
+- **Wrong month or date:** You are viewing a different month on **Schedules**, or the Service already ended (past Assignments move to **History**).
+- **Schedule is still a private Draft:** Your **Ministry leader** is still arranging the Draft and has not clicked **Publish Schedule** yet.
+- **You declined, were replaced, or a Swap/Handover completed:** Once declined or handed over, the Assignment leaves **Your upcoming Assignments**.
+- **Duplicate non-Login person record:** You were scheduled on an older record without a Login instead of your linked Login record.
+
+### Step-by-step recovery [#missing-assignment-recovery]
+
+1. Check the Church name at the top of the left sidebar and confirm it is your Church (for example, **Hope Central Church**).
+2. Open **Schedules**, verify the month heading (`January 2027`), and clear any **Ministry** filter by selecting **All ministries → Filter**.
+3. Click the **Service name** (for example, **Sabbath Divine Worship**) to inspect the **Unified Schedule** and check whether your Ministry appears under **These Ministries have not published**.
+4. Check **Your account → History** if the Service date has already passed, or **Swaps and handovers** if you recently completed a Swap or Handover.
+
+### How to confirm success [#missing-assignment-confirm]
+
+Your Saturday Service appears under **Home → Your upcoming Assignments** and inside your Ministry's card on **Schedules** with your exact Position and response status (**Confirmed** or **Needs response**).
+
+### Who to contact if it persists [#missing-assignment-contact]
+
+- Ask your **Ministry leader** (**Rafael Mendes** for **Sound & Media**, **Camila Silva** for **Welcome**) to confirm the Schedule is **Published** and that your name is assigned on the right date.
+- If the leader sees your name twice on **People** (one with **Login** and one without), ask your **Church administrator** (**Helena Rocha**) to resolve the duplicate record.
+
+---
+
+## Symptom 2: A person's name is blank on a printed notice-board PDF or missing from a Report [#missing-name-pdf-report]
+
+### Likely causes [#missing-name-pdf-report-causes]
+
+- **Awaiting Consent (when Require consent is enabled):** On printable **Notice-board sheets** (Monthly Schedule and Unified Schedule PDFs), Advenia intentionally prints a **blank line** for anyone awaiting a Consent the Church requires (for example, **Mateus Souza** before his Guardian **Carla Souza** consents) so no name is posted publicly without agreement.
+- **Guests excluded in Report filters:** On **Reports**, **Include Guests** is unchecked, hiding Guests such as **Pr. Marcos Oliveira**.
+- **Ministry or period filter scope:** A **Ministry leader** only sees Reports for the Ministries they lead, and a **Period** filter that excludes the Service date will omit those Assignments.
+- **Removed person:** If someone's data was permanently erased (**Remove data**), historical Schedules and Reports show **Removed person** on screen, and printed **Notice-board sheets** show a **blank line**.
+
+### Step-by-step recovery [#missing-name-pdf-report-recovery]
+
+1. Check **People → Consent pending** (as Church administrator) to verify whether the person (or their Guardian) has **Given** Consent. If pending, send or resend the **Consent request** and wait for them to consent before re-downloading the PDF.
+2. On **Reports**, verify **Period** covers the Service date, select **All Ministries** (or the right Ministry), tick **Include Guests** if appropriate, and select **Show Report**.
+3. Confirm the Schedule is **Published**—Reports and notice-board sheets never include private **Drafts**.
+
+### How to confirm success [#missing-name-pdf-report-confirm]
+
+After Consent is recorded as **Given** (or Report filters are adjusted), re-downloading the PDF or clicking **Show Report** displays the person's full name in the expected Position.
+
+### Who to contact if it persists [#missing-name-pdf-report-contact]
+
+- Contact your **Church administrator** (**Helena Rocha**) to check Consent status on **People → [Person] → Privacy** or to review Church-wide Reports across all Ministries.
+
+---
+
+## Symptom 3: A Ministry or Service is missing from Schedules or the Unified Schedule [#missing-ministry-unified]
+
+### Likely causes [#missing-ministry-unified-causes]
+
+- **Not published yet:** The Unified Schedule and notice-board PDFs only display **Published** Ministry Schedules; unpublished Ministries appear under **These Ministries have not published**.
+- **Ministry not added to the Service plan:** A Church administrator created the Service without adding that Ministry under **Ministries and Positions**.
+- **Weekly Service series was paused:** A **Paused** series hides future series occurrences until its **Restart date** or manual **Resume**.
+- **Service was cancelled and reopened:** Reopening a cancelled Service restores its Schedules as **private Drafts** that must be republished.
+
+### Step-by-step recovery [#missing-ministry-unified-recovery]
+
+1. Open the Service's **Unified Schedule** from **Schedules** and check the bottom notice (**These Ministries have not published**).
+2. If the Ministry is listed as unpublished, ask its **Ministry leader** to open the Draft and select **Publish Schedule**.
+3. If the Ministry is missing completely from the Service (or the Service itself is missing from the month), ask your **Church administrator** (**Helena Rocha**) to open **Services**, check whether the weekly series is **Paused**, and edit the Service to add the Ministry under **Ministries and Positions**.
+
+### How to confirm success [#missing-ministry-unified-confirm]
+
+The Service appears in **Services this month**, the Ministry displays **Published** under that Service on **Schedules**, and its card appears side by side on the **Unified Schedule** and downloaded PDF.
+
+### Who to contact if it persists [#missing-ministry-unified-contact]
+
+- Ask the **Ministry leader** to publish any remaining Draft.
+- Ask your **Church administrator** (**Helena Rocha**) to add missing Ministries to the Service plan or resume a paused **Weekly Service series**.

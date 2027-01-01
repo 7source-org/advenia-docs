@@ -1,0 +1,142 @@
+---
+pageId: church-administrators-people-and-invitations
+slug: church-administrators/people-and-invitations
+title: Registering people, Invitations, and managing access
+description: Register people with or without a Login (including minors with Guardians and Guests), send or manage Invitations, grant Church administrator access, and deactivate or permanently remove a person's Link.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Build and maintain your Church's roster on **People**—registering adults, minors with a **Guardian**, and visiting **Guests**, inviting people who need a **Login** to sign in, granting or removing **Church administrator** access, and safely deactivating or permanently removing people who leave.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in as a **Church administrator** (such as **Helena Rocha** at **Hope Central Church**).
+- You have each person's full name and at least one contact method (phone or email)—or, for a minor, their **Guardian's** name and phone or email.
+
+## Permissions [#permissions]
+
+**Church administrators** can register anyone in the Church, view and edit Church-held details (church office, private notes, Guest status, Guardian, Ministries), send/resend/cancel Invitations, promote or remove other Church administrators (a Church always keeps at least one), deactivate/reactivate Links, and permanently erase a person's data (**Remove data**).
+
+Note an important ownership rule: **once a person accepts an Invitation and has a Login, they own their own name, email address, and photo** across the Instance. On their record you will see _Name, e-mail and photo are kept by the person, who signs in to Advenia._ You continue managing what your Church keeps on their **Link** (church office, private notes, Ministries, reminders, Guardian, and status).
+
+## Step-by-step instructions [#steps]
+
+### 1. Register a person (with or without a Login) [#register-person]
+
+Not everyone who serves needs a Login—people without a Login can still be scheduled and confirm or decline Assignments via email or WhatsApp **Response links**.
+
+1. Select **People** in the left sidebar, then select **Register person** in the top-right corner.
+2. Fill in **Full name** and at least one contact method: **Phone (WhatsApp)** (starts with your Church's country prefix; type `+` and the country code for another country) or **E-mail**.
+3. Complete the optional fields that fit the person:
+    - **Birth date (optional):** Useful for ministry records.
+    - **Guest from another church or place:** Check this for visiting speakers or musicians (for example, **Pr. Marcos Oliveira** in **Preaching**) and optionally note **Where they come from**.
+    - **Church office (optional):** Record an informative local post such as _Head Elder_, _Deaconess_, or _Treasurer_.
+    - **Minor:** Check this for youth or children (for example, **Mateus Souza** in **Welcome**), then enter **Guardian's name** and at least **Guardian's phone** or **Guardian's e-mail** (for example, **Carla Souza**, `carla.souza@example.org`). The Guardian holds Consent and is copied on Notifications.
+    - **Serves in (optional):** Assign them to one or more Ministries right away.
+    - **Notes (optional):** Private administrative notes visible only to Church administrators and to the person themselves (never to the Instance administrator).
+    - **Invite to Advenia:** Tick this if you already entered an email address and want to send a Login Invitation immediately upon registration.
+4. Select **Register**.
+    - If two family members share one WhatsApp phone number, Advenia asks _Already with this phone: [names]. A family sharing one WhatsApp?_—confirm with **Register anyway** if intentional.
+
+<AnnotatedScreenshot
+    screenId="church-admin-people"
+    locale="en"
+    alt="People directory for Helena Rocha at Hope Central Church showing Register person button, search input, filter chips (Active, Guests, Login invitation, No Ministry, Inactive, Consent pending, Removal scheduled), Ministry filter dropdown, and canonical members with Ministries and Status badges."
+    caption="People directory at Hope Central Church showing search, status filters, Ministry filter, and role, Login, Guest, and Consent badges."
+    annotations={[
+        {
+            number: 1,
+            x: 93,
+            y: 11,
+            label: "Register person",
+            description:
+                "Opens the registration form for adults, minors with a Guardian, or visiting Guests—with an optional immediate Invitation.",
+        },
+        {
+            number: 2,
+            x: 42,
+            y: 26,
+            label: "Search and status filters",
+            description:
+                "Filter quickly by Active, Guests, Login invitation, No Ministry, Inactive, Consent pending, Removal scheduled, or Ministry.",
+        },
+        {
+            number: 3,
+            x: 84,
+            y: 48,
+            label: "Role, Login, and Consent badges",
+            description: "Shows at a glance who has a Login, who is a Church administrator or Guest, and each person's Consent status.",
+        },
+        {
+            number: 4,
+            x: 26,
+            y: 59,
+            label: "Open any person's details",
+            description:
+                "Click a person's row (such as Mateus Souza or Pr. Marcos Oliveira) to manage Data, Ministries, Unavailability, Privacy, and Access.",
+        },
+    ]}
+/>
+
+### 2. Send, resend, or cancel an Invitation [#manage-invitations]
+
+1. On **People**, select the person's name to open their dialog, then open the **Access** tab.
+2. If the person does not have a Login yet, select **Invite to Advenia**.
+    - To grant administrative permissions as soon as they accept, tick **As Church administrator, applied when they accept**.
+    - Advenia sends an email naming your Church and you; nothing changes until the person accepts, and they may decline.
+3. Track Invitation status using the **Login invitation** filter chip on **People** (`Pending`, `Not sent yet`, `Expired`, or `Declined`):
+    - **Resend invitation:** Emails a fresh link (the old link stops working immediately).
+    - **Cancel invitation:** Invalidates the link; you can invite the person again later.
+    - **After a Church import:** People who had a Login on the previous Instance appear as **Invitation not sent**. Use **Invite everyone who had a login** on **People** (available once an hour; links stay valid for 7 days) or **Send invitation** on an individual person.
+
+### 3. Manage Church administrator access [#manage-administrators]
+
+1. Open the person on **People** and select the **Access** tab.
+2. If they already have an active **Login** in your Church, select **Make Church administrator** (or **Remove Church administrator** to step them back to regular access). Read the question that names the person and confirm.
+3. Remember: a Church **must always have at least one active Church administrator**—Advenia prevents removing the last administrator.
+
+### 4. Deactivate, reactivate, or permanently remove a person [#deactivate-or-remove]
+
+Choose carefully between **Deactivate** (reversible) and **Remove data** (permanent):
+
+- **Deactivate (recommended when someone moves away or pauses serving):**
+    1. Open **People → [Person] → Privacy** and select **Deactivate**.
+    2. Confirm **Deactivate [Name]?**. They stop being scheduled, and their Church administrator role and Ministry leaderships end immediately. Their record, past history, and Ministry ties stay intact.
+    3. To bring them back later, switch the filter on **People** to **Inactive**, open their record's **Privacy** tab, and select **Reactivate** (then grant any needed roles or Ministry leaderships again).
+- **Remove data (permanent erasure—use when someone asks to be forgotten):**
+    1. Open **People → [Person] → Privacy** and select **Remove data**.
+    2. Read what is erased (their record in this Church, Ministries, role, and pending Invitation; if they have a Login, their Login and other Churches remain untouched) and what stays (past Schedules display **Removed person**; audit history keeps no personal data).
+    3. Type the person's exact name and select **Remove for good**. This cannot be undone.
+
+## Observable success [#observable-success]
+
+- Registering displays **[Name] was registered** (or **[Name] was registered and invited**) and adds the person to the **Active** list on **People**.
+- Sending an Invitation displays **Invitation sent to [email]** and shows **Invitation pending** until the person accepts (when the badge changes to **Login**).
+- Promoting a Church administrator displays **[Name] is now a Church administrator** and adds the blue **Church administrator** badge on **People**.
+
+## Common problems and recovery [#common-problems]
+
+- **"Someone else changed this before you saved":** Another administrator saved the same record first. What you wrote is still on the page. Copy anything you need, select **Load the current version** and make your change again.
+- **"Discard the changes?" appears when I close a window:** You have unsaved text. Select **Keep editing** to go back and save, or **Discard** to drop it.
+- **"[Name] (inactive) already uses this e-mail in this Church":** Do not create a duplicate record. Click **Open [Name]** (or switch to the **Inactive** filter on **People**), open their **Privacy** tab, and select **Reactivate**.
+- **I cannot click "Invite to Advenia":** Check two requirements shown on the **Access** tab—the person must have an **E-mail** registered (`Register an e-mail first`) and must be **Active** (`Reactivate this person to invite them`).
+- **I edited a person's email while their Invitation was pending and their link stopped working:** Changing or clearing the email cancels any pending Invitation automatically for security. Open **Access** and send a fresh Invitation to the corrected email address.
+- **I cannot edit a member's name or email address:** Once someone has a **Login**, only they can update their own name, email, or photo in personal **Settings** (so one Church cannot accidentally overwrite their identity in another Church). Ask them to update it in [Profile, preferences, and notifications](/en/docs/members/profile-preferences-notifications).
+
+## Next steps [#next-steps]
+
+- Organize your Church's teams and name leaders in [Creating Ministries and appointing Ministry leaders](/en/docs/church-administrators/ministries-and-leaders).
+- Configure Consent and Privacy notice settings before printing or reporting in [Consent, privacy, reports, and Church export for transfers](/en/docs/church-administrators/privacy-reports-and-export).
+- Helping someone who cannot find their Invitation email? See [Cannot sign in, forgotten password, or missing Invitation](/en/docs/troubleshooting/account-access-and-invitations).
+
+## Frequently asked questions [#faq]
+
+### Can I schedule someone who refuses or does not want a Login? [#faq-no-login]
+
+Yes. Registering a person with a phone or email is enough to add them to Ministries and Schedules. They receive Notifications with a **Response link** to confirm or decline without creating a Login (for example, **Pr. Marcos Oliveira** in **Preaching**).
+
+### What happens if I deactivate someone who is scheduled next Sabbath? [#faq-deactivate-scheduled]
+
+They stop being available for future scheduling, and any Church administrator or Ministry leadership role ends immediately. Review upcoming published Schedules for their Ministries so a leader can replace their open spots if they are no longer serving.

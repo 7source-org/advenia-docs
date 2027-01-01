@@ -1,0 +1,90 @@
+---
+pageId: members-participation-history
+slug: membros/historico-de-participacao
+title: Consultar seu histórico de participação
+description: Revise suas escalações passadas e futuras em todas as igrejas onde você serve, entenda cada situação e totalizador e baixe uma cópia em CSV.
+release: "0.1.0"
+sourceHash: "d33aa7fcd546"
+---
+
+## Objetivo [#goal]
+
+Consultar todas as escalações publicadas registradas no seu login — das mais recentes às mais antigas, em todas as igrejas onde você serve — entender os contadores e selos de situação e baixar uma cópia em CSV para controle pessoal.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está autenticado na instalação do Advenia da sua igreja em um navegador no computador.
+
+## Permissões [#permissions]
+
+Seu histórico de participação (**Meu histórico de escalas**) é pessoal do seu login. Somente você acessa `/history` pela sua conta, reunindo suas escalações em todas as igrejas ativas e desativadas vinculadas ao seu login.
+
+## Passo a passo [#steps]
+
+1. Clique no **Menu do usuário** no canto inferior esquerdo (onde aparecem seu nome e e-mail).
+2. Selecione **Meu histórico**.
+3. Confira os quatro cartões de resumo no topo em **Seus números**:
+    - **Serviu** — Escalações passadas que você confirmou e cumpriu.
+    - **Confirmadas (a realizar)** — Escalações futuras que você já confirmou.
+    - **Pendentes** — Escalações futuras que ainda aguardam sua confirmação.
+    - **Recusadas** — Escalações que você recusou.
+4. Percorra a lista cronológica agrupada por mês (das mais recentes às mais antigas). Cada entrada traz **Culto**, **Data**, **Horário** (incluindo `(dia seguinte)` para cultos que viram a noite e o **Fuso horário** quando aplicável), **Igreja**, **Ministério**, **Função** e **Situação**.
+5. Para guardar uma cópia em planilha no computador, clique em **Baixar CSV** no canto superior direito.
+
+<AnnotatedScreenshot
+    screenId="member-history"
+    locale="pt"
+    alt="Página Meu histórico de escalas de Lucas Ferreira mostrando o botão Baixar CSV, os quatro cartões de contagem (Serviu, Confirmadas a realizar, Pendentes e Recusadas) e a lista cronológica com selos de situação."
+    caption="Meu histórico de escalas exibindo os totalizadores de Lucas Ferreira, o botão Baixar CSV e a lista cronológica."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 10,
+            label: "Baixar CSV",
+            description: "Salva no computador um arquivo CSV pronto para planilha com o seu histórico de escalações.",
+        },
+        {
+            number: 2,
+            x: 50,
+            y: 23,
+            label: "Seus números",
+            description: "Resume de relance quantas escalações você Serviu, tem Confirmadas (a realizar), Pendentes e Recusadas.",
+        },
+        {
+            number: 3,
+            x: 93,
+            y: 37,
+            label: "Selo de situação",
+            description:
+                "Indica se cada registro está como Serviu, Confirmada (a realizar), Pendente, Sem resposta, Recusada ou Cancelada.",
+        },
+    ]}
+/>
+
+### Entendendo cada selo de situação [#status-meanings]
+
+| Situação                    | O que significa                                                 |
+| --------------------------- | --------------------------------------------------------------- |
+| **Serviu**                  | O culto terminou e sua escalação estava confirmada.             |
+| **Confirmada (a realizar)** | Você já confirmou esta escalação futura.                        |
+| **Pendente**                | O culto ainda não terminou e você ainda não respondeu.          |
+| **Sem resposta**            | O culto terminou sem registro de confirmação ou recusa.         |
+| **Recusada**                | Você recusou esta escalação.                                    |
+| **Cancelada**               | O culto foi cancelado depois que a escala havia sido publicada. |
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- **Meu histórico de escalas** abre com seus quatro cartões em **Seus números** e a lista cronológica de escalações entre as suas igrejas.
+- Clicar em **Baixar CSV** baixa um arquivo `.csv` contendo as colunas **Igreja**, **Ministério**, **Culto**, **Data**, **Horário**, **Função**, **Situação** e **Fuso horário**.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **Uma escala recente não aparece em Meu histórico:** Apenas escalas **publicadas** entram no histórico — rascunhos privados não aparecem. Se faltar uma escalação passada ou futura, confirme com seu **líder de ministério** se a escala foi publicada e se você constava naquela data.
+- **Aparece uma igreja marcada como "(Desativada)":** Se uma igreja da instalação foi desativada, suas escalações históricas daquela igreja continuam legíveis em **Meu histórico** com o rótulo **(Desativada)** para preservar seu histórico pessoal.
+- **Você precisa de uma exportação completa de privacidade além das escalações (incluindo trocas, indisponibilidades e comprovante de consentimento):** Abra **Menu do usuário → Configurações → Seus dados** e clique em **Baixar meus dados** (JSON) ou **Imprimir meus dados**, conforme explicado em [Privacidade, consentimento e seus dados](/pt/docs/membros/privacidade-e-consentimento).
+
+## Próximos passos [#next-steps]
+
+- Precisa responder a uma escalação **Pendente**? Acesse [Consultar sua escala e responder às escalações](/pt/docs/membros/consultar-escala).
+- Quer consultar ou baixar todos os dados que suas igrejas guardam sobre você? Leia [Privacidade, consentimento e seus dados](/pt/docs/membros/privacidade-e-consentimento).

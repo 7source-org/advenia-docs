@@ -1,0 +1,57 @@
+---
+pageId: instance-administrators-assistant
+slug: instance-administrators/assistant
+title: Set up the Advenia assistant
+description: Test one local or hosted model, control costs and keep official guides available to Churches.
+release: "0.1.0"
+---
+
+## Save a model before enabling access [#model]
+
+As Instance administrator, apply migrations and open **Instance AI assistant** at `/churches/ai`. Start with one model that supports conversation and tool calling. Leave the assistant disabled while you prepare it.
+
+- **Local** — For Ollama or an OpenAI-compatible server, put the exact trusted base URL (for example `http://ollama:11434/v1`) in `AI_LOCAL_URLS` on every server. Separate URLs with commas, omit trailing slashes and restart the app. Only list endpoints that process locally. Save **Only use local AI** before testing. A missing local capability stays unavailable even with a hosted fallback.
+
+- **Hosted** — Choose the provider and replace `PROVIDER_API_KEY` in the key field with its credential. Keep the key out of chat and screenshots. If you rotate `BETTER_AUTH_SECRET`, enter provider keys again.
+
+Enter alias `central`, the provider's actual model ID in place of `MODEL_ID` and the base URL including `/v1` for a custom endpoint. Choose **Save model**. Saving alone does not activate it.
+
+## Test and activate [#checks]
+
+**Before confirming**, check the price. Synthetic tests can incur provider charges. They send no Church data. Transcription tests five audio formats separately.
+
+1. Select **Conversation**, confirm, then repeat for **Tool calling**. Untested means no evidence yet. If either fails, activation is blocked. Check the model ID, URL, key and tool support. Save corrections and click the check again to retest.
+
+2. Once both pass, choose `central` under **Primary model**, check **Enable assistant** and select **Save settings**. Reload and check the saved selection. Text works without transcription. Test token and charge reporting separately before relying on costs.
+
+3. Under **Models by purpose** keep **The primary model** or choose another verified model for conversation, summaries, complex tasks, transcription and embeddings. Choose the approved **Fallbacks** in the order they should be tried. Review where data may go before adding one.
+
+**Conversation summaries** can also use the primary model as a last resort, even with an empty fallback list. If the summary model is local and the primary is hosted, a failure can send conversation content to the hosted provider. Enable **Only use local AI** to prevent this.
+
+<AnnotatedScreenshot
+    screenId="instance-admin-ai"
+    locale="en"
+    alt="Local model with conversation and tool checks passed"
+    caption="The model is local and passed every check it supports."
+    annotations={[{ number: 1, x: 21, y: 82, label: "Model checks", description: "Check both results before enabling the assistant." }]}
+/>
+
+## Set limits for each Church [#limits]
+
+Set maximum retention days separately for messages and summaries. Choose the reporting currency and use **Add a currency** for each exchange rate, then set monthly token or spending caps. An amount cap needs charges or local estimates for every model in use. Choose alert percentages and whether to suspend new requests at the limit. Church administrators receive alerts and may set tighter limits. History remains readable during suspension.
+
+Under **Limits and safeguards** set the ceilings per person: messages and transcriptions per minute, background tasks, message and voice note size, and the pause after unrelated requests. Churches may only lower the limits.
+
+Open usage and costs for the current month. Compare each Church with separate Instance activity such as model tests. A missing charge makes the total incomplete. Never count it as zero.
+
+## Check official guides [#guides]
+
+Keep the worker running. Guides synchronize on activation, after upgrades and daily. Select **Refresh guides** to retry. Check the last attempt, documented version and section count for each language. This download sends no personal or Church data and uses no model. Official guides work without embeddings.
+
+For optional Church knowledge, install pgvector 0.7+ with `halfvec` in the `public` schema before migrations and verify embeddings. Under **Church knowledge quotas** set the sources, file size, storage and monthly embedding tokens each Church may use. An empty field means no limit. Choosing another embedding model never changes the index in use. Under **Church knowledge index** review the estimate and select **Rebuild the index**. The previous index answers until the switch if its model remains allowed.
+
+## Related guides [#related]
+
+- [Choose how your Church uses the assistant](/en/docs/church-administrators/assistant)
+- [Use the assistant on the web and WhatsApp](/en/docs/members/assistant)
+- [Assistant unavailable, request blocked or guide missing](/en/docs/troubleshooting/assistant)

@@ -1,0 +1,28 @@
+---
+pageId: instance-administrators-index
+slug: administradores-da-instalacao
+title: Administradores da instalação
+description: Guias técnicos diretos para especialistas de TI planejarem, instalarem, protegerem, fazerem backup, atualizarem e operarem uma instalação auto-hospedada do Advenia.
+release: "0.1.0"
+sourceHash: "2292882774a8"
+---
+
+## O que esta seção cobre [#scope]
+
+Esta seção foi escrita diretamente para especialistas de TI — como **Daniel Costa**, que opera a instalação da **Igreja Esperança Central** — responsáveis por avaliar a infraestrutura e manter uma **instalação** auto-hospedada do Advenia para uma ou várias igrejas.
+
+Siga os guias em ordem, do planejamento à operação contínua:
+
+1. [Arquitetura, dimensionamento, hospedagem e responsabilidades](/pt/docs/administradores-da-instalacao/arquitetura-dimensionamento-e-custos) — Compare a arquitetura stateless Next.js + PostgreSQL + S3 privado do Advenia, dimensionamento de servidores, topologias de hospedagem, custos recorrentes e responsabilidades operacionais.
+2. [Instalação](/pt/docs/instalacao) — Siga três receitas testadas de ponta a ponta (desenvolvimento local, servidor Linux em produção com Docker e PostgreSQL + S3 gerenciados), configure HTTPS, e-mail e WhatsApp opcional, valide verificações de saúde, crie a primeira igreja e convide o primeiro administrador da igreja.
+3. [Atualizações, migrações, backups e recuperação de desastres](/pt/docs/administradores-da-instalacao/atualizacoes-e-backups) — Planeje atualizações seguras de versão, execute `prisma migrate deploy`, faça backup conjunto do PostgreSQL e do S3, ensaie restaurações isoladas e diagnostique falhas de migração ou recuperação incompleta.
+4. [Monitoramento, segurança, controle de acesso e manutenção](/pt/docs/administradores-da-instalacao/monitoramento-seguranca-e-manutencao) — Configure `/api/health`, `/api/health/ready`, métricas Prometheus em `/api/metrics`, logs JSON `pino`, rastreamento OpenTelemetry, controle de acesso em `/users` e rotinas automáticas do `pg-boss`.
+5. [Múltiplas igrejas e transferências entre instalações](/pt/docs/administradores-da-instalacao/multiplas-igrejas-e-transferencias) — Opere várias igrejas na mesma instalação e coordene transferências completas entre instalações, incluindo exportação, importação, verificação no destino, recuperação de transferência interrompida e desativação segura da origem.
+
+## Antes de implantar [#before-deploy]
+
+Alinhe orçamento recorrente, responsabilidade pela infraestrutura, custódia de backups e o e-mail do primeiro **administrador da igreja** junto à liderança em [Avaliar a viabilidade com um administrador da instalação](/pt/docs/primeiros-passos/avaliar-viabilidade-com-ti).
+
+## Assistente do Advenia [#assistant]
+
+- [Configurar o assistente do Advenia](/pt/docs/administradores-da-instalacao/assistente)

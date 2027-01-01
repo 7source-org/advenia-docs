@@ -1,0 +1,90 @@
+---
+pageId: members-participation-history
+slug: miembros/historial-de-participacion
+title: Revisar tu historial de participación
+description: Revisa tus asignaciones pasadas y futuras en todas las iglesias donde sirves, comprende cada estado y contador y descarga una copia en CSV.
+release: "0.1.0"
+sourceHash: "d33aa7fcd546"
+---
+
+## Objetivo [#goal]
+
+Revisar todas las asignaciones publicadas registradas en tu cuenta — de las más recientes a las más antiguas, en todas las iglesias donde sirves — comprender tus contadores y etiquetas de estado, y descargar una copia en CSV para tus registros personales.
+
+## Requisitos previos [#prerequisites]
+
+- Iniciaste sesión en la instalación de Advenia de tu iglesia desde un navegador de escritorio.
+
+## Permisos [#permissions]
+
+Tu historial de participación (**Mi historial de asignaciones**) es personal de tu cuenta. Solo tú puedes abrir `/history`, donde aparecen tus asignaciones en todas las iglesias activas y desactivadas vinculadas a tu cuenta.
+
+## Instrucciones paso a paso [#steps]
+
+1. Abre el **Menú del usuario** en la esquina inferior izquierda (con tu nombre y correo electrónico).
+2. Selecciona **Mi historial**.
+3. Revisa las cuatro tarjetas de resumen arriba bajo **Tus números**:
+    - **Sirvió** — Asignaciones pasadas que confirmaste y cumpliste.
+    - **Confirmadas (por realizar)** — Asignaciones futuras que ya confirmaste.
+    - **Pendientes** — Asignaciones futuras que aún esperan tu confirmación.
+    - **Rechazadas** — Asignaciones que rechazaste.
+4. Recorre la lista cronológica agrupada por mes (de la más reciente a la más antigua). Cada registro muestra **Culto**, **Fecha**, **Horario** (incluyendo `(día siguiente)` en cultos nocturnos y la **Zona horaria** cuando corresponde), **Iglesia**, **Ministerio**, **Función** y **Estado**.
+5. Para guardar una copia en hoja de cálculo en tu computadora, selecciona **Descargar CSV** arriba a la derecha.
+
+<AnnotatedScreenshot
+    screenId="member-history"
+    locale="es"
+    alt="Página Mi historial de asignaciones de Lucas Ferreira mostrando el botón Descargar CSV, cuatro tarjetas de conteo (Sirvió, Confirmadas por realizar, Pendientes, Rechazadas) y la lista cronológica con etiquetas de estado."
+    caption="Mi historial de asignaciones con los contadores de Lucas Ferreira, el botón Descargar CSV y la lista cronológica."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 10,
+            label: "Descargar CSV",
+            description: "Guarda en tu computadora un archivo CSV listo para hoja de cálculo con tu historial de asignaciones.",
+        },
+        {
+            number: 2,
+            x: 50,
+            y: 23,
+            label: "Tus números",
+            description: "Resume de un vistazo tus asignaciones en Sirvió, Confirmadas (por realizar), Pendientes y Rechazadas.",
+        },
+        {
+            number: 3,
+            x: 93,
+            y: 37,
+            label: "Etiqueta de estado",
+            description:
+                "Indica si cada entrada figura como Sirvió, Confirmada (por realizar), Pendiente, Sin respuesta, Rechazada o Cancelada.",
+        },
+    ]}
+/>
+
+### Qué significa cada etiqueta de estado [#status-meanings]
+
+| Estado                        | Qué significa                                                    |
+| ----------------------------- | ---------------------------------------------------------------- |
+| **Sirvió**                    | El culto terminó y tu asignación estaba confirmada.              |
+| **Confirmada (por realizar)** | Ya confirmaste esta asignación futura.                           |
+| **Pendiente**                 | El culto aún no termina y todavía no has respondido.             |
+| **Sin respuesta**             | El culto terminó sin una confirmación ni un rechazo registrados. |
+| **Rechazada**                 | Rechazaste esta asignación.                                      |
+| **Cancelada**                 | El culto se canceló después de haberse publicado el turno.       |
+
+## Resultado verificable [#observable-success]
+
+- **Mi historial de asignaciones** se carga con tus cuatro tarjetas en **Tus números** y la lista cronológica de asignaciones entre todas tus iglesias.
+- Seleccionar **Descargar CSV** guarda un archivo `.csv` con las columnas **Iglesia**, **Ministerio**, **Culto**, **Fecha**, **Horario**, **Función**, **Estado** y **Zona horaria**.
+
+## Problemas comunes y recuperación [#common-problems]
+
+- **Un turno reciente no aparece en Mi historial:** Solo los turnos **publicados** aparecen en el historial; los borradores privados no se muestran. Si falta una asignación pasada o futura, confirma con tu **líder de ministerio** que el turno se haya publicado y que figuras en esa fecha.
+- **Ves una iglesia marcada como "(Desactivada)":** Si una iglesia de la instalación fue desactivada, tus asignaciones históricas en esa iglesia siguen siendo legibles en **Mi historial** con la etiqueta **(Desactivada)** para conservar tu historial completo.
+- **Necesitas una exportación completa de privacidad más allá de tus asignaciones (incluidos cambios, indisponibilidades y constancia de consentimiento):** Abre **Menú del usuario → Configuración → Tus datos** y selecciona **Descargar mis datos** (JSON) o **Imprimir mis datos**, tal como se explica en [Privacidad, consentimiento y tus datos](/es/docs/miembros/privacidad-y-consentimiento).
+
+## Próximos pasos [#next-steps]
+
+- ¿Tienes una asignación **Pendiente** por confirmar? Ve a [Consultar tu turno y responder a las asignaciones](/es/docs/miembros/consultar-escala).
+- ¿Quieres revisar o descargar todos los datos que tus iglesias guardan sobre ti? Consulta [Privacidad, consentimiento y tus datos](/es/docs/miembros/privacidad-y-consentimiento).

@@ -1,0 +1,121 @@
+---
+pageId: ministry-leaders-positions-coverage
+slug: lideres-de-ministerio/funcoes-e-cobertura-dos-cultos
+title: Configurar funções e cobertura dos cultos
+description: Configure funções explícitas versus a função implícita Geral, defina Cobertura padrão, consulte o calendário de Cultos da igreja e ajuste Metas personalizadas por escala.
+release: "0.1.0"
+sourceHash: "b73a316a569f"
+---
+
+## Objetivo [#goal]
+
+Definir exatamente as **funções** de que o seu ministério precisa (como **Mesa de som** e **Projeção** em **Som e Mídia**, ou **Entrada principal** e **Acolhida no templo** em **Recepção** na **Igreja Esperança Central**), definir quantos voluntários cada função costuma exigir e entender como o planejamento de cultos e as **Metas personalizadas** por escala funcionam em conjunto.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está autenticado como **líder de ministério** no ministério que vai configurar.
+- Para conferir a cobertura de próximos cultos, um **administrador da igreja** (como **Helena Rocha**) já planejou pelo menos um culto futuro (como **Culto Divino** ou **Culto Jovem de Pôr do Sol**) incluindo o seu ministério.
+
+## Permissões [#permissions]
+
+Como **líder de ministério**, você pode criar, editar e arquivar **Funções** e definir a **Cobertura padrão** de cada função nos ministérios que lidera. Você também consulta o calendário de **Cultos** em modo leitura e define **Meta personalizada** dentro de uma **escala em rascunho** para um culto específico. Somente um **administrador da igreja** cria ou edita cultos, inclui ou remove ministérios do planejamento de um culto ou resolve avisos de **Plano precisa de revisão**.
+
+## Passo a passo [#steps]
+
+### 1. Escolher entre funções explícitas e a função implícita "Geral" [#explicit-vs-general]
+
+- **Função implícita "Geral":** Sempre que um ministério não tiver **nenhuma função explícita ativa** (por exemplo, **Pregação** na Igreja Esperança Central), o Advenia oferece automaticamente uma função implícita **Geral** com cobertura padrão 1, permitindo escalar imediatamente sem configuração extra.
+- **Funções explícitas:** Assim que você cria a primeira função explícita (como **Mesa de som** e **Projeção** em **Som e Mídia**), novos planejamentos de cultos e escalas desse ministério passam a usar suas funções explícitas em vez de **Geral**.
+
+### 2. Criar, editar ou arquivar uma função [#manage-positions]
+
+1. Abra **Ministérios** no menu lateral esquerdo e selecione o seu ministério (por exemplo, **Som e Mídia**).
+2. Role até a tabela **Funções** e clique em **Nova função**.
+3. Digite o **Nome** da função (por exemplo, **Mesa de som** ou **Entrada principal**).
+4. Defina a **Cobertura padrão** com o número de pessoas normalmente necessário (por exemplo, `1` para **Mesa de som** e **Projeção**, ou `2` para **Entrada principal** em Recepção).
+5. Clique em **Criar função**.
+6. Para ajustar depois, clique em **Editar função**, atualize **Nome** ou **Cobertura padrão** e clique em **Salvar alterações**.
+7. Para aposentar uma função que não usa mais, clique em **Arquivar função** e confirme **Arquivar [Nome]?**. Arquivar tira a função dos novos planejamentos e libera o nome para reutilização sem apagar escalas nem histórico antigos.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-ministry"
+    locale="pt"
+    alt="Página do ministério Som e Mídia mostrando a seção Funções com Nova função, Mesa de som (Cobertura padrão 1), Projeção (Cobertura padrão 1) e ações Editar função e Arquivar função."
+    caption="Tabela Funções em Som e Mídia com Cobertura padrão definida para Mesa de som e Projeção."
+    annotations={[
+        {
+            number: 1,
+            x: 62,
+            y: 76,
+            label: "Nova função",
+            description: "Cria uma função explícita com sua própria quantidade de Cobertura padrão.",
+        },
+        {
+            number: 2,
+            x: 33,
+            y: 86,
+            label: "Coluna Cobertura padrão",
+            description: "Define quantas pessoas costumam ser necessárias sempre que este ministério entra em um culto.",
+        },
+        {
+            number: 3,
+            x: 51,
+            y: 86,
+            label: "Editar e Arquivar função",
+            description: "Ajusta nome ou quantidade habitual, ou retira a função de planejamentos futuros.",
+        },
+    ]}
+/>
+
+### 3. Conferir cultos planejados e ajustar a meta de cobertura de um culto específico [#service-coverage]
+
+1. Clique em **Cultos** no menu lateral esquerdo para consultar o calendário mensal e a lista **Cultos do mês** (como a série semanal **Culto Divino** e o culto pontual **Culto Jovem de Pôr do Sol**). Confirme em quais datas seu ministério está incluído.
+2. Para ajustar quantas pessoas seu ministério precisa em **um culto especial** sem alterar a **Cobertura padrão**, abra **Escalas** no menu lateral esquerdo e clique no seu ministério sob aquele culto (por exemplo, **Som e Mídia** em **Culto Jovem de Pôr do Sol**).
+3. Dentro do **Rascunho**, encontre o cartão da função (por exemplo, **Mesa de som**), informe a quantidade em **Meta personalizada** e clique em **Salvar meta**.
+    - O Advenia atualiza na hora a **Meta de cobertura** e recalcula **Vagas** (ou **Acima da meta** se houver mais pessoas escaladas que a meta).
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedule-draft"
+    locale="pt"
+    alt="Rascunho de escala de Som e Mídia no Culto Jovem de Pôr do Sol mostrando cartões Mesa de som e Projeção com Meta de cobertura: 1, Vagas: 0, campo Meta personalizada e botão Salvar meta."
+    caption="Editor de rascunho exibindo Meta de cobertura por função, contagem de Vagas e campo Meta personalizada."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 16,
+            label: "Selo Rascunho",
+            description: "Confirma que você está editando uma escala em rascunho privado antes da publicação.",
+        },
+        {
+            number: 2,
+            x: 25,
+            y: 36,
+            label: "Meta de cobertura e Vagas",
+            description: "Compara quantas pessoas são necessárias com quantas já estão escaladas.",
+        },
+        {
+            number: 3,
+            x: 35,
+            y: 46,
+            label: "Meta personalizada e Salvar meta",
+            description: "Ajusta o número de vagas apenas para este culto sem mudar a Cobertura padrão dos demais cultos.",
+        },
+    ]}
+/>
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- Ao criar uma função, aparece **Função criada** e ela passa a figurar com sua **Cobertura padrão** na tabela **Funções**.
+- Ao salvar uma **Meta personalizada** no rascunho, aparece **Meta de cobertura salva.** e o sistema recalcula imediatamente **Vagas** ou **Acima da meta** no cartão da função.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **Meu ministério não aparece em um culto futuro em Escalas:** Somente um **administrador da igreja** (Helena Rocha) pode incluir ou remover ministérios em um culto ou série semanal. Consulte o calendário de **Cultos** e peça ao administrador da igreja para incluir seu ministério no planejamento daquele culto.
+- **A escala avisa "Um administrador da igreja precisa revisar o planejamento deste culto" (ou "Funções a revisar"):** Você criou a primeira função explícita (substituindo **Geral**) ou arquivou uma função que já fazia parte de um culto planejado. Peça ao **administrador da igreja** (Helena Rocha) para revisar o planejamento em **Cultos**, e mova ou remova eventuais **Escalações a resolver** de funções retiradas antes de publicar.
+- **Alterei a Cobertura padrão de uma função, mas um culto já criado continua com o número antigo:** Pode haver uma meta personalizada na série semanal, no planejamento do culto ou no rascunho da escala. Informe o número desejado em **Meta personalizada** no rascunho ou peça ao **administrador da igreja** para clicar em **Restaurar** no culto ou na série.
+
+## Próximos passos [#next-steps]
+
+- Use suas funções e metas de cobertura para montar uma escala em [Criar escalas em rascunho, resolver conflitos e publicar](/pt/docs/lideres-de-ministerio/rascunhos-conflitos-e-publicacao).
+- Revise quais funções cada voluntário desempenha em [Responsabilidades do líder de ministério e participantes](/pt/docs/lideres-de-ministerio/responsabilidades-e-participantes).

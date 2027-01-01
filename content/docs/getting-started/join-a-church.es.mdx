@@ -1,0 +1,100 @@
+---
+pageId: getting-started-join-church
+slug: primeros-pasos/unirse-a-una-iglesia
+title: Unirse a una iglesia existente por invitación
+description: Abre el correo de invitación de tu iglesia, confirma que estás entrando a la iglesia correcta, define tu contraseña o vincula tu acceso y resuelve invitaciones faltantes o vencidas.
+release: "0.1.0"
+sourceHash: "9b5ac67ec586"
+---
+
+## Objetivo [#goal]
+
+Aceptar una **invitación** enviada por tu iglesia local (como la **Iglesia Esperanza Central** en `advenia.example.org`), ingresar autenticado en la pantalla de Inicio de la iglesia correcta y saber cómo recuperarte si la invitación no llegó, venció o corresponde a otra iglesia.
+
+## Requisitos previos [#prerequisites]
+
+- Tu iglesia ya usa una **instalación** de Advenia y un **administrador de la iglesia** (por ejemplo, Helena Rocha) te registró y envió una **invitación** a tu correo electrónico.
+- Tienes acceso a esa bandeja de correo desde un navegador de escritorio.
+
+## Permisos [#permissions]
+
+No necesitas un acceso previo en Advenia para recibir una invitación. Solo un administrador de la iglesia puede emitir o reenviar una invitación a tu correo electrónico.
+
+## Instrucciones paso a paso [#steps]
+
+{/* passage:id=invitation-link-intro;meaning=join-by-invitation-link:v1 */}
+Abre el enlace de invitación que recibiste por correo de tu iglesia para confirmar que estás ingresando a la iglesia correcta antes de crear tu contraseña.
+{/* /passage */}
+
+1. **Revisa el remitente, la dirección web y el nombre de la iglesia.** Abre el correo de invitación de tu iglesia y selecciona el enlace recibido. Verifica que la dirección del navegador coincida con el dominio de la instalación de tu iglesia (por ejemplo, `advenia.example.org`) y que el encabezado muestre el nombre exacto de tu iglesia — como **Únete a Iglesia Esperanza Central en Advenia** — junto con quién te invitó y la fecha de vencimiento.
+2. **Consulta el aviso de privacidad.** Selecciona **Leer el aviso de privacidad de la iglesia** si deseas revisar cómo maneja la iglesia los datos de contacto y turnos. Como indica la página, al aceptar la invitación das tu **consentimiento** al uso de tus datos según ese aviso de privacidad.
+3. **Completa la aceptación según si tu correo ya tiene o no un acceso en esta instalación:**
+    - **Si eres nuevo en esta instalación de Advenia:** Completa **Elige una contraseña** y **Confirma la contraseña**, y selecciona **Aceptar e iniciar sesión**.
+    - **Si tu correo ya tiene un acceso en esta instalación** (por ejemplo, ya sirves en otra iglesia de la misma instalación): Selecciona **Iniciar sesión para aceptar**, inicia sesión con tu correo y contraseña existentes, revisa el resumen que confirma que tu nombre, foto y contactos se mantienen, y selecciona **Aceptar**.
+    - **Si hay otra cuenta abierta en el navegador:** Selecciona **Cerrar sesión** cuando el sistema lo indique, luego inicia sesión con el correo invitado y selecciona **Aceptar**.
+4. **Confirma que llegaste al Inicio de la iglesia correcta.** Advenia inicia tu sesión automáticamente y abre la dirección de tu iglesia (como `/esperanza-central`).
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="es"
+    alt="Inicio de la Iglesia Esperanza Central mostrando el nombre de la iglesia arriba en la barra lateral, el saludo para Lucas Ferreira y sus próximas asignaciones."
+    caption="Resultado observable tras aceptar una invitación a la Iglesia Esperanza Central."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Nombre de la iglesia",
+            description:
+                "La iglesia en la que estás. Quien sirve en más de una iglesia de la misma instalación también ve el selector de iglesia en la barra superior.",
+        },
+        {
+            number: 2,
+            x: 34,
+            y: 12,
+            label: "Saludo personal",
+            description: "Confirma que iniciaste sesión con tu propio acceso.",
+        },
+        {
+            number: 3,
+            x: 9,
+            y: 95,
+            label: "Menú del usuario",
+            description: "Muestra tu nombre y correo en la esquina inferior izquierda para abrir configuración o cerrar sesión.",
+        },
+    ]}
+/>
+
+## Resultado observable [#observable-success]
+
+Sabes que el ingreso funcionó cuando:
+
+- La dirección del navegador termina con la dirección de tu iglesia (por ejemplo, `advenia.example.org/esperanza-central`).
+- La parte superior de la barra lateral muestra el nombre correcto de tu iglesia (como **Iglesia Esperanza Central**).
+- Tu propio nombre aparece en el saludo **Hola, ...** y en el menú del usuario abajo a la izquierda.
+- Las asignaciones ya publicadas para ti aparecen bajo **Tus próximas asignaciones**.
+
+## Problemas frecuentes y cómo actuar [#common-problems]
+
+- **Nunca recibiste el correo de invitación:**
+    1. Revisa las carpetas de correo no deseado, spam o promociones buscando mensajes del dominio de la instalación de tu iglesia.
+    2. Confirma con el **administrador de la iglesia** (como Helena Rocha) que escribió bien tu correo y que efectivamente envió la invitación (las personas registradas o importadas no reciben enlace hasta que la iglesia lo envía).
+    3. Pide al administrador de la iglesia que reenvíe la invitación. Si no llega ningún correo de la instalación, el administrador de la iglesia escalará el caso al **administrador de la instalación** para revisar la entrega de correo.
+- **La página dice "Esta invitación expiró" o "Este enlace de invitación no es válido":** Los enlaces de invitación vencen en la fecha indicada y solo sirven una vez; además, enviar una nueva invitación cancela los enlaces previos. Pide una nueva invitación al administrador de la iglesia y abre siempre el correo más reciente.
+- **La página muestra el nombre de otra iglesia:** **No** aceptes. Selecciona **Rechazar** (y confirma en el cuadro de diálogo) o cierra la pestaña: al rechazar no se vincula nada a ti. Verifica la dirección exacta de tu iglesia con tu administrador de iglesia y pide la invitación desde la iglesia correcta.
+- **La página indica "Iniciaste sesión como..." con el correo de otra persona:** Un familiar u otra cuenta está abierta en esa computadora. Selecciona **Cerrar sesión** y vuelve a iniciar sesión con tu propio correo invitado para aceptar.
+
+## Próximos pasos [#next-steps]
+
+- Conoce cada área de la pantalla en [Orientación de la interfaz de escritorio](/es/docs/primeros-pasos/interfaz-de-escritorio).
+- ¿Listo para responder al culto del sábado? Ve a [Consultar tu turno](/es/docs/miembros/consultar-escala).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Puedo unirme a mi iglesia sin una invitación? [#faq-no-invitation]
+
+No. Advenia no permite el registro abierto sin autorización en una iglesia. Un administrador de la iglesia te registra y envía una invitación para asegurar que solo ingresen personas autorizadas.
+
+### ¿Qué sucede si solo quiero rechazar la invitación? [#faq-decline]
+
+Selecciona **Rechazar** en la página de invitación y confirma. El enlace deja de funcionar al instante, no se vincula nada a tu acceso y la iglesia puede invitarte más adelante si hace falta.

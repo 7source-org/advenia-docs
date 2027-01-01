@@ -1,0 +1,35 @@
+---
+pageId: reference-unavailability
+slug: referencia/indisponibilidade
+title: Indisponibilidade
+description: Declare janelas pessoais de indisponibilidade ou gerencie registros de indisponibilidade mantidos pela igreja para uma pessoa.
+release: "0.1.0"
+sourceHash: "49960f9fa189"
+---
+
+## Visão geral [#overview]
+
+Gerencie indisponibilidade pessoal entre igrejas (`/api/v1/me/unavailabilities/**`) e registros administrados pela igreja para cada pessoa.
+
+## Autenticação e permissões [#authentication]
+
+Os endpoints pessoais atuam sobre a pessoa autenticada. Endpoints por igreja exigem permissões de administrador da igreja ou liderança de ministério aplicável.
+
+## Operações [#operations]
+
+- `GET /api/v1/churches/{id}/persons/{personId}/unavailabilities`
+- `POST /api/v1/churches/{id}/persons/{personId}/unavailabilities`
+- `GET /api/v1/churches/{id}/persons/{personId}/unavailabilities/{unavailabilityId}`
+- `PATCH /api/v1/churches/{id}/persons/{personId}/unavailabilities/{unavailabilityId}`
+- `DELETE /api/v1/churches/{id}/persons/{personId}/unavailabilities/{unavailabilityId}`
+- `GET /api/v1/me/unavailabilities`
+- `POST /api/v1/me/unavailabilities`
+- `GET /api/v1/me/unavailabilities/{id}`
+- `PATCH /api/v1/me/unavailabilities/{id}`
+- `DELETE /api/v1/me/unavailabilities/{id}`
+
+<ApiReferenceGroup tag="Unavailability" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

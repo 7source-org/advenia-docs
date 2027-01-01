@@ -1,0 +1,64 @@
+---
+pageId: reference-privacy
+slug: referencia/privacidad-y-consentimiento
+title: Privacidad, consentimiento y autorización de WhatsApp
+description: Gestiona avisos de privacidad de la iglesia, vistas previas de retención, solicitudes y enlaces de consentimiento y autorizaciones de WhatsApp.
+release: "0.1.0"
+sourceHash: "0ecf0e87df29"
+---
+
+## Resumen [#overview]
+
+Endpoints completos para borradores y versiones publicadas del aviso de privacidad, gestión de consentimiento (para cuentas y enlaces sin inicio de sesión), vistas previas de retención y autorización de WhatsApp por iglesia.
+
+## Autenticación y permisos [#authentication]
+
+La gestión de avisos de privacidad y vistas previas de retención requiere permiso de administrador de la iglesia. Los endpoints de autoservicio actúan sobre la persona autenticada o el token de gestión de consentimiento.
+
+## Operaciones [#operations]
+
+- `POST /api/v1/churches/{id}/consent-requests`
+- `GET /api/v1/churches/{id}/consent-requests/preview`
+- `POST /api/v1/churches/{id}/consent-requests/resend`
+- `POST /api/v1/churches/{id}/persons/{personId}/consent-link`
+- `POST /api/v1/churches/{id}/persons/{personId}/consent-request`
+- `GET /api/v1/churches/{id}/persons/{personId}/export`
+- `GET /api/v1/churches/{id}/persons/{personId}/whatsapp-authorization`
+- `PUT /api/v1/churches/{id}/persons/{personId}/whatsapp-authorization`
+- `GET /api/v1/churches/{id}/privacy-notice`
+- `GET /api/v1/churches/{id}/privacy-notice/draft`
+- `PUT /api/v1/churches/{id}/privacy-notice/draft`
+- `POST /api/v1/churches/{id}/privacy-notice/draft/pull-ready-text`
+- `POST /api/v1/churches/{id}/privacy-notice/publish`
+- `GET /api/v1/churches/{id}/privacy-notice/versions`
+- `GET /api/v1/churches/{id}/privacy-notice/versions/{number}`
+- `GET /api/v1/churches/{id}/retention-preview`
+- `GET /api/v1/consent-management/{token}`
+- `GET /api/v1/consent-management/{token}/data`
+- `POST /api/v1/consent-management/{token}/remove`
+- `POST /api/v1/consent-management/{token}/revoke`
+- `GET /api/v1/consent-management/{token}/whatsapp-authorization`
+- `PUT /api/v1/consent-management/{token}/whatsapp-authorization`
+- `PUT /api/v1/consent-management/{token}/whatsapp-destinations`
+- `GET /api/v1/consent/{token}`
+- `POST /api/v1/consent/{token}/give`
+- `POST /api/v1/consent/{token}/refuse`
+- `GET /api/v1/consent/{token}/whatsapp-authorization`
+- `PUT /api/v1/consent/{token}/whatsapp-authorization`
+- `GET /api/v1/me/assistant`
+- `GET /api/v1/me/assistant/{id}`
+- `PATCH /api/v1/me/assistant/{id}`
+- `GET /api/v1/me/churches`
+- `GET /api/v1/me/churches/{churchId}`
+- `POST /api/v1/me/churches/{churchId}/consent/give`
+- `POST /api/v1/me/churches/{churchId}/consent/refuse`
+- `POST /api/v1/me/churches/{churchId}/consent/revoke`
+- `POST /api/v1/me/churches/{churchId}/leave`
+- `GET /api/v1/me/churches/{churchId}/whatsapp-authorization`
+- `PUT /api/v1/me/churches/{churchId}/whatsapp-authorization`
+
+<ApiReferenceGroup tag="Privacy" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

@@ -1,0 +1,16 @@
+{
+    "title": "Documentation",
+    "pages": [
+        "index",
+        "getting-started",
+        "members",
+        "ministry-leaders",
+        "church-administrators",
+        "instance-administrators",
+        "developers-integrations",
+        "contributors",
+        "reference",
+        "troubleshooting",
+        "glossary"
+    ]
+}

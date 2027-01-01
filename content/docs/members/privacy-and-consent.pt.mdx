@@ -1,0 +1,115 @@
+---
+pageId: members-privacy-and-consent
+slug: membros/privacidade-e-consentimento
+title: Privacidade, consentimento e seus dados
+description: Leia o aviso de privacidade da igreja, entenda consentimento e permissões de responsáveis por menores, consulte ou exporte seus dados e saiba revogar consentimento, sair de uma igreja ou excluir sua conta.
+release: "0.1.0"
+sourceHash: "4b1d3646636f"
+---
+
+## Objetivo [#goal]
+
+Entender o que a sua igreja guarda sobre você no Advenia, como o **consentimento** funciona para adultos e menores de idade, como consultar ou baixar seus dados pessoais e qual é a diferença entre revogar consentimento, sair de uma igreja e excluir sua conta.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está autenticado na instalação do Advenia da sua igreja, **ou** possui um link privado de **Consentimento** ou **Gerenciar consentimento** enviado pela igreja para você (ou para o **responsável** de um menor).
+
+## Permissões [#permissions]
+
+Cada pessoa adulta controla seu próprio consentimento, exportação de dados, saída de uma igreja e exclusão de conta. No caso de menores de idade (como **Mateus Souza** na Igreja Esperança Central), o **responsável** cadastrado (como **Carla Souza**) controla o consentimento e o destino das mensagens de WhatsApp, enquanto o menor ainda pode consultar seus próprios dados. Somente um **administrador da igreja** (Helena Rocha) publica versões do **Aviso de privacidade** e define o **Contato de proteção de dados**.
+
+## Passo a passo [#steps]
+
+### 1. Ler o aviso de privacidade e o contato de proteção de dados [#privacy-notice]
+
+1. No menu lateral esquerdo, abaixo do nome da sua igreja (como **Igreja Esperança Central**), clique em **Aviso de privacidade**.
+2. Leia a **Versão atual** (com número da versão e data de publicação) para saber quais dados a igreja guarda, por quê e por quanto tempo dados inativos permanecem armazenados.
+3. Consulte o bloco **Contato de proteção de dados** para ver o nome ou função, e-mail e telefone de quem responde dúvidas sobre seus dados. Se quiser compartilhar ou salvar o endereço público, clique em **Abrir a página pública**.
+
+<AnnotatedScreenshot
+    screenId="member-privacy-notice"
+    locale="pt"
+    alt="Tela Aviso de privacidade para Lucas Ferreira na Igreja Esperança Central mostrando o item Aviso de privacidade no menu lateral, a Versão atual (Versão 1), quais dados a igreja guarda e para quê, e o botão Abrir a página pública."
+    caption="Aviso de privacidade publicado na Igreja Esperança Central exibindo versão atual, resumo dos dados e link da página pública."
+    annotations={[
+        {
+            number: 1,
+            x: 10,
+            y: 31,
+            label: "Aviso de privacidade no menu lateral",
+            description: "Disponível para todos os membros vinculados logo abaixo do nome da igreja ativa.",
+        },
+        {
+            number: 2,
+            x: 28,
+            y: 28,
+            label: "Versão atual e data",
+            description: "Mostra o número exato da versão publicada e a data para você saber o que o seu consentimento cobre.",
+        },
+        {
+            number: 3,
+            x: 93,
+            y: 11,
+            label: "Abrir a página pública",
+            description: "Abre a página pública compartilhável do aviso de privacidade da igreja.",
+        },
+    ]}
+/>
+
+### 2. Revisar consentimento e vínculos em Minhas igrejas [#my-churches]
+
+1. Abra o **Menu do usuário** no canto inferior esquerdo e clique em **Configurações**.
+2. Role até o cartão **Seus dados** e abra **Minhas igrejas**.
+3. Veja todas as igrejas que guardam seus dados, incluindo vínculos inativos, com a **Situação** (**Ativo** ou **Inativo**) e o estado de **Consentimento** (**Concedido**, **Pendente**, **Expirado**, **Recusado**, **Revogado** ou **Não solicitado**).
+4. Clique em uma igreja da lista para:
+    - Ler exatamente a versão do aviso com a qual você concordou e o **Aviso de privacidade atual**.
+    - Clicar em **Ver meus dados** para ver tudo o que essa igreja guarda sobre você (identidade, vínculo, ministérios, escalações, trocas e repasses, indisponibilidades, registro de consentimento, notificações dos últimos 90 dias, autorizações de WhatsApp, observações e histórico de atividades).
+    - Clicar em **Baixar (JSON)** ou **Imprimir meus dados** para guardar uma cópia pessoal.
+    - Autorizar ou retirar a autorização de **WhatsApp** caso a igreja utilize a Meta Cloud API.
+
+### 3. Entender consentimento para menores e responsáveis [#minor-consent]
+
+1. Quando um menor de idade (como **Mateus Souza**) é cadastrado na Igreja Esperança Central, o Advenia envia os pedidos de consentimento para o **responsável** (**Carla Souza**).
+2. O responsável abre o link privado de consentimento, marca **Confirmo que sou seu responsável** e escolhe **Consentir** ou **Recusar**.
+3. Pelo link privado **Gerenciar consentimento**, o responsável também escolhe em **Mensagens no WhatsApp** se as notificações vão para o número do menor, para o número do responsável ou para ambos (se os dois números forem iguais, apenas uma mensagem é enviada).
+4. Se o menor entrar no sistema e abrir **Minhas igrejas**, o Advenia exibe **O consentimento fica com seu responsável. Você pode ler seus dados aqui.** Enquanto o consentimento não for concedido, o nome do menor aparece como linha em branco nas folhas impressas do mural e como **Nome indisponível** para membros comuns.
+
+### 4. Diferença entre revogar consentimento, sair da igreja e excluir a conta [#revoke-leave-delete]
+
+| Ação                      | Onde encontrar                                                                                                          | O que acontece na hora                                                                                                                                                                                        |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Revogar consentimento** | **Configurações → Seus dados → Minhas igrejas → [Igreja]** (ou link privado **Gerenciar consentimento**)                | Interrompe o uso dos seus dados pela igreja e deixa seu vínculo **Inativo**. Os dados ficam guardados até a remoção programada pelo prazo de retenção da igreja. Seu login continua ativo nas demais igrejas. |
+| **Sair desta igreja**     | **Configurações → Seus dados → Minhas igrejas → [Igreja]** → **Sair desta igreja** (digite exatamente o nome da igreja) | Apaga permanentemente seu vínculo e tudo o que aquela igreja guarda sobre você. Seu login continua ativo nas outras igrejas em que você serve.                                                                |
+| **Excluir minha conta**   | **Configurações → Seus dados → Excluir conta** → **Excluir minha conta** (digite seu e-mail para confirmar)             | Exclui permanentemente seu login, sessões, chaves de API e tudo o que **todas** as igrejas guardam sobre você. Não pode ser desfeito.                                                                         |
+
+Antes de remover dados ou excluir sua conta, clique em **Baixar meus dados** (JSON) ou **Imprimir meus dados** em **Configurações → Seus dados** se desejar guardar uma cópia pessoal.
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- Ao abrir **Aviso de privacidade**, aparecem a versão publicada pela igreja e o **Contato de proteção de dados**.
+- Ao abrir **Configurações → Seus dados → Minhas igrejas**, aparece seu estado atual de **Consentimento** (como **Concedido**) e os botões de consulta e download funcionam normalmente.
+- Ao baixar seus dados, o navegador salva um arquivo JSON com seu perfil, indisponibilidades e registros por igreja.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **O link de consentimento mostra "Este link não é mais válido" ou "Este link expirou":** Links de consentimento expiram e são substituídos sempre que um novo pedido é enviado ou quando a igreja vem de outra instalação. Peça ao **administrador da igreja** (Helena Rocha) para reenviar o pedido de consentimento.
+- **O Advenia avisa que o aviso de privacidade mudou enquanto a página estava aberta:** Nada foi enviado. Leia a nova versão mostrada na página e responda de novo.
+- **Aparece "Nada publicado ainda" no Aviso de privacidade:** O administrador da igreja ainda não publicou a primeira versão do aviso. Procure o **administrador da igreja** se tiver dúvidas sobre o uso dos seus dados.
+- **Não consigo excluir minha conta porque sou o último administrador ativo de uma igreja:** O Advenia impede a exclusão e indica qual igreja ficaria sem administrador. Nomeie outro **administrador da igreja** primeiro (ou peça ajuda ao **administrador da instalação**) e tente novamente.
+- **Revoguei o consentimento por engano e quero voltar a servir:** Fale com o **administrador da igreja** (Helena Rocha). Ele pode reativar seu vínculo e enviar um novo pedido de consentimento para você consentir novamente.
+
+## Próximos passos [#next-steps]
+
+- Confira suas próximas escalações em [Consultar sua escala e responder às escalações](/pt/docs/membros/consultar-escala).
+- Veja seu histórico completo entre igrejas em [Consultar seu histórico de participação](/pt/docs/membros/historico-de-participacao).
+
+## Perguntas frequentes [#faq]
+
+### Aceitar um convite já conta como dar consentimento? [#faq-invitation-consent]
+
+Sim, quando a igreja solicita consentimento e já publicou o aviso de privacidade. A página do convite traz o link **Ler o aviso de privacidade da igreja** e registra seu consentimento com a versão do aviso, data, idioma e canal (**Convite**) no momento em que você aceita.
+
+### Posso gerenciar meu consentimento sem ter login? [#faq-no-login-consent]
+
+Sim. Pessoas sem login (e responsáveis por menores) recebem um link privado **Gerenciar consentimento** após consentir. Guarde esse link para ver seus dados, baixar o JSON, ajustar o WhatsApp de menores, revogar consentimento ou remover seus dados daquela igreja. Não encaminhe esse link: quem o abrir vê os seus dados.

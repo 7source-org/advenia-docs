@@ -1,0 +1,27 @@
+---
+pageId: reference-audit
+slug: referencia/auditoria
+title: Logs de auditoria
+description: Leia logs cronológicos de auditoria da instalação e de cada igreja.
+release: "0.1.0"
+sourceHash: "9c50c3361dbd"
+---
+
+## Visão geral [#overview]
+
+Consulte registros cronológicos de ações administrativas e relevantes para segurança tanto no nível da instalação quanto dentro de uma igreja específica.
+
+## Autenticação e permissões [#authentication]
+
+`GET /api/v1/audit-logs` exige `audit:read` (administradores da instalação). `GET /api/v1/churches/{id}/audit-logs` exige `church:audit` (administradores da igreja ou da instalação).
+
+## Operações [#operations]
+
+- `GET /api/v1/audit-logs`
+- `GET /api/v1/churches/{id}/audit-logs`
+
+<ApiReferenceGroup tag="Audit" locale="pt" />
+
+## Guias relacionados [#related]
+
+- [Desenvolvedores e integrações](/pt/docs/desenvolvedores-e-integracoes)

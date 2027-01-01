@@ -1,0 +1,77 @@
+---
+pageId: developers-integrations-account-sessions
+slug: developers-and-integrations/account-sessions
+title: Sign in with a person's account
+description: Use the session endpoints to build an app where each person signs in with their own email, password and second factor.
+release: "0.1.0"
+---
+
+Most integrations should use an [API key](/en/docs/developers-and-integrations/api-basics-and-keys). Use a session only when you build an app where **each person signs in as themselves**, such as a mobile app for members. Some actions, such as giving Consent, always require a session.
+
+## Before you start [#prerequisites]
+
+- Ask the person for the address of their Instance and check it with `GET /api/v1/instance`. It needs no credentials and returns the version and the sign-in methods.
+- Keep one cookie jar per Instance. The session is a cookie, not a token in the response body.
+- Never send `x-api-key` to these endpoints. They answer `403 SESSION_REQUIRED`.
+
+## Sign in [#sign-in]
+
+Send the email and password, store every `Set-Cookie`, and read `status`. Send the Instance address in `Origin`. Without it, Advenia can answer `403 UNTRUSTED_APP_ORIGIN`.
+
+```bash
+# Keeps the session in cookies.txt
+curl -sS -c cookies.txt -b cookies.txt \
+  -X POST "$ADVENIA_URL/api/v1/auth/sign-in" \
+  -H "Origin: $ADVENIA_URL" \
+  -H "Content-Type: application/json" \
+  -d "{\"email\": \"$ADVENIA_EMAIL\", \"password\": \"$ADVENIA_PASSWORD\"}"
+```
+
+| `status`               | What to do                                                                              |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| `authenticated`        | The person is signed in. Send the cookies on the next requests.                         |
+| `secondFactorRequired` | Ask for a code and complete the sign-in within 10 minutes.                              |
+| `verificationRequired` | Advenia sent a link by email. Ask the person to open it in a browser and sign in again. |
+
+## Complete the second factor [#second-factor]
+
+Send the pending cookie with a code from the authenticator app (`totp`) or a backup code (`backupCode`):
+
+```json
+{ "method": "totp", "code": "123456", "trustDevice": false }
+```
+
+Post it to `/api/v1/auth/second-factor`. With `trustDevice: true`, keep the extra cookie: the next sign-ins on this device skip the code for 30 days. After too many wrong codes, wait for `Retry-After` (15 minutes) and start a new sign-in.
+
+## Use and end the session [#session]
+
+- **Read** — Call any endpoint with the stored cookies, such as `GET /api/v1/me` or `GET /api/v1/me/reminders`, which lists the Reminders due in the next 7 days.
+- **Change the password** — `POST /api/v1/auth/change-password` ends every session, including this one, and returns new cookies. Store them before the next request.
+- **Reset a forgotten password** — `POST /api/v1/auth/request-password-reset` always answers `204`, even when the account does not exist. The link opens in a browser.
+- **Sign out** — `DELETE /api/v1/me/sessions/current` ends only this session. `DELETE /api/v1/me/sessions` ends the others.
+
+## When it fails [#errors]
+
+| Response                              | What it means                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------ |
+| `401 INVALID_CREDENTIALS`             | The email or the password is wrong. The answer does not say which.             |
+| `401 INVALID_SECOND_FACTOR_CODE`      | The code is wrong or already used. Ask for another.                            |
+| `401 INVALID_SECOND_FACTOR_CHALLENGE` | The challenge expired. Start again with the password.                          |
+| `401 UNAUTHORIZED`                    | The session expired or was ended on another device. Ask the person to sign in. |
+| `403 LOGIN_DISABLED`                  | The Instance administrator deactivated the account.                            |
+| `403 SIGN_UP_DISABLED`                | The Instance accepts new accounts only by Invitation.                          |
+| `403 UNTRUSTED_APP_ORIGIN`            | `Origin` is missing or is not this Instance's address.                         |
+| `429 TOO_MANY_REQUESTS`               | Too many attempts. Wait for `Retry-After`.                                     |
+
+These responses are never replayed, so `Idempotency-Key` has no effect. If you lose a response, sign in again.
+
+## Protect the person [#security]
+
+- Never store the password. Keep the cookies in the device's secure storage and delete them on sign-out.
+- Accept only `https` addresses outside your own computer.
+- Google, Microsoft and GitHub sign-in work only on the web. Offer the browser to people who use them.
+
+## Next steps [#next-steps]
+
+- See every field in [Authentication reference](/en/docs/reference/authentication).
+- Handle errors and pagination with [Authentication, permissions, pagination, errors, and best practices](/en/docs/developers-and-integrations/authentication-permissions-and-errors).

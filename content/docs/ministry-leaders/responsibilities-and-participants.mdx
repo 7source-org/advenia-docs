@@ -1,0 +1,114 @@
+---
+pageId: ministry-leaders-responsibilities-participants
+slug: ministry-leaders/responsibilities-and-participants
+title: Ministry leader responsibilities and participants
+description: Understand Ministry leader permissions, appoint co-leaders, add a Ministry notification note, manage participants and Position scopes, and record Unavailability for people without a Login.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Understand exactly what a **Ministry leader** (such as **Rafael Mendes** leading **Sound & Media** or **Camila Silva** leading **Welcome** at **Hope Central Church**) can see and change, keep your Ministry roster accurate, configure which Positions each participant can serve in, and record Unavailability for teammates who do not have a Login.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in to your Church's Advenia Instance on a desktop web browser.
+- A **Church administrator** (such as **Helena Rocha**) or an existing leader of the Ministry has named you a **Ministry leader** for at least one Ministry.
+
+## Permissions [#permissions]
+
+Ministry leadership always applies **only to the Ministries you lead**. Leading **Sound & Media** gives Rafael Mendes management controls in Sound & Media, never in Welcome or Music.
+
+- **You can:** view Church Home **Ministry attention** for the next 4 weeks, browse the Church **Services** calendar read-only, view the Church **People** list (with contact details for your Ministries' people), register a new person directly into a Ministry you lead, add/remove participants in your Ministries, set each participant's **Positions** scope, name/remove co-leaders or step down, edit the Ministry's **Note for Notifications**, record Church-scoped **Unavailability** for people in your Ministries, manage **Positions** and **Schedules** for your Ministries, view your Ministries' **Swaps and handovers** read-only, inspect your Ministries' **Delivery log** and **Resend** Assignment notifications, open **Reports** for your Ministries, and print **Monthly Schedule** and Service **notice-board** PDFs.
+- **Only a Church administrator can:** create or delete Ministries, create/edit/cancel Services or Service series, send Invitations, edit or deactivate Church-wide people records, read private Church notes, change Church settings or Privacy notices, or print church-wide multi-Ministry monthly packs.
+
+## Step-by-step instructions [#steps]
+
+### 1. Open your Ministry and manage co-leaders and notification notes [#leaders-and-note]
+
+1. Select **Ministries** in the left sidebar. Ministries you lead display a **You lead** badge (for example, **Sound & Media** for Rafael Mendes).
+2. Select your Ministry's name to open its detail page.
+3. Under **Leaders**:
+    - Select **Name leader** to appoint a co-leader from active Church people who already have a Login. A Ministry may have several leaders.
+    - Select **Remove** next to another leader to end their leadership of this Ministry (they keep their access to the Church), or select **Step down** next to your own name if you are handing leadership over.
+4. Under **Note for Notifications**, enter a short reminder (up to 300 characters, such as _"Arrive 30 minutes early."_) and select **Save note**. Advenia includes this note in Assignment notifications and reminders sent for this Ministry, using whatever text is saved at the time each message goes out.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-ministry"
+    locale="en"
+    alt="Sound & Media Ministry detail page for Rafael Mendes showing You lead and You serve badges, Leaders with Name leader and Step down, Note for Notifications, Positions table (Audio desk, Projection) with New Position, and the People section below."
+    caption="Sound & Media Ministry page showing Leaders, Note for Notifications, Positions, and the People roster."
+    annotations={[
+        {
+            number: 1,
+            x: 24,
+            y: 33,
+            label: "Name leader",
+            description: "Appoints an active Church member with a Login as a co-leader of this Ministry.",
+        },
+        {
+            number: 2,
+            x: 34,
+            y: 60,
+            label: "Note for Notifications",
+            description: "Adds a practical instruction (such as Arrive 30 minutes early) to Assignment notifications and reminders.",
+        },
+        {
+            number: 3,
+            x: 62,
+            y: 76,
+            label: "Positions and Default coverage",
+            description: "Add, edit, or archive explicit Positions and set how many people each Position usually needs.",
+        },
+        {
+            number: 4,
+            x: 23,
+            y: 98,
+            label: "People section",
+            description: "Lists active and inactive participants, contacts, and per-person Position scopes.",
+        },
+    ]}
+/>
+
+### 2. Review participants, view contacts, and add or remove people [#manage-participants]
+
+1. Scroll to the **People** section on your Ministry's detail page.
+2. Use the **Active** / **Inactive** filter chips to see who currently serves versus who became inactive in the Church.
+    - As a Ministry leader, you see each participant's name, photo, and **contact details** (email and phone). Regular Church members see only names and photos.
+3. To add someone already registered in the Church (with or without a Login), select **Add person**, search by name, choose the person, and select **Add person**.
+4. If someone serving in your Ministry is not registered in the Church yet, use the registration button from the Ministry or **People** page to register them directly into your Ministry. Then ask a **Church administrator** (Helena Rocha) to send them an **Invitation** if they need a Login to confirm Assignments themselves.
+5. To remove someone from your Ministry, select **Remove** next to their name and confirm **Remove person**. They stay registered in the Church; only their membership in this Ministry ends. Their Positions are lost, so if you add them back later, set their Positions again.
+
+### 3. Set which Positions each participant can serve in [#participant-positions]
+
+1. When your Ministry has explicit Positions (such as **Audio desk** and **Projection** in Sound & Media), select **Positions** next to a participant's name under **People**.
+2. Choose their **Position scope**:
+    - **Any Position** — The person can be scheduled (and suggested by **Auto-fill**) for every active Position in this Ministry.
+    - **Specific Positions** — Tick only the active Positions this person performs (for example, marking Tiago Nunes for **Projection** and **Audio desk**, or limiting a new volunteer to **Projection** while training).
+3. Select **Save Positions**.
+
+### 4. Record Unavailability for participants without a Login [#leader-unavailability]
+
+1. Select **People** in the left sidebar and open a participant from your Ministry (for example, a minor without a Login such as **Mateus Souza**, or a Guest).
+2. Open their **Unavailability** tab and select **Record**.
+3. Enter either **Dates** or **Every week**, **All day** or **From** / **Until** hours, and an optional **Reason**, then select **Save**.
+    - Unavailabilities recorded by the Church apply only in this Church and do not silently decline existing Assignments.
+    - Unavailabilities declared directly by a person with a Login show **Declared by the person** and can only be edited by that person.
+
+## Observable success [#observable-success]
+
+- Adding a participant displays **[Name] now serves in [Ministry]** and lists them under **People** with their contact details and Position scope.
+- Updating Position scopes displays **Positions updated for [Name]**, and **Auto-fill** respects those Position qualifications when generating Drafts.
+- Saving a notification note shows **Note saved**.
+
+## Common problems and recovery [#common-problems]
+
+- **You cannot find someone when clicking "Name leader":** Only active Church people who **already have a Login** and do not yet lead this Ministry appear as leader candidates. If the person has no Login yet, ask a **Church administrator** (Helena Rocha) to send them an **Invitation** first.
+- **You cannot see the "Add person" or "Name leader" button on a Ministry:** Confirm in the Ministry header whether the **You lead** badge appears. You can only manage Ministries you lead (or ask a **Church administrator** to appoint you as leader).
+- **A participant shows "No active Positions":** All explicit Positions previously assigned to that person were archived. Select **Positions** next to their name and choose either **Any Position** or their new active Positions so **Auto-fill** can include them again.
+- **You need to invite a newly registered volunteer or fix a typo in someone's email:** Ministry leaders can register a new person into their Ministry, but only a **Church administrator** (Helena Rocha) can send an **Invitation** or edit another person's Church-wide email address.
+
+## Next steps [#next-steps]
+
+- Configure your Ministry's Positions and Service coverage targets in [Configuring Positions and Service coverage](/en/docs/ministry-leaders/positions-and-service-coverage).
+- Ready to build your first Schedule? Go to [Creating Draft Schedules, resolving Conflicts, and publishing](/en/docs/ministry-leaders/drafts-conflicts-and-publishing).

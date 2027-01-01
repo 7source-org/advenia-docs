@@ -1,0 +1,61 @@
+---
+pageId: contributors-code
+slug: contributors/code
+title: Submit a code change
+description: Set up Advenia locally, test one change and respond to pull request feedback.
+release: "0.1.0"
+---
+
+## Run a local copy [#setup]
+
+You need repository access. Install Git, nvm (a Node.js version manager), Node.js 24 with npm 11 and Docker with Compose. Start Docker. Choose **Fork** in the application repository to create your copy, then **Code → HTTPS** in the copy. Replace `FORK_URL` with the address you copied. Use a fresh folder and local services only. Setup migrates and seeds the database.
+
+```bash
+git clone FORK_URL advenia
+cd advenia
+git switch main
+git switch -c test/phone-fallback
+nvm use
+npm install
+npm run setup
+npm run dev
+```
+
+Open the address printed by the server and sign in with the seed email and `SEED_ADMIN_PASSWORD` from the local `.env`. Keep that file private. If setup stops, check `docker compose ps`, resolve port conflicts and retry.
+
+## Test one change [#tests]
+
+Pages in `src/app` and HTTP routes under `/api/v1` share business rules in `src/features/<feature>/service.ts`. Change the rule there and document endpoints in OpenAPI. Use English for code and commits, semantic theme tokens and all three message files for interface text.
+
+For practice, add this case inside `describe("formatPhone")` in `src/lib/phone.test.ts`. A stored value that cannot be parsed should remain visible.
+
+```ts
+it("preserves the original text when a stored phone cannot be parsed", () => {
+    expect(formatPhone("legacy value", "BR")).toBe("legacy value");
+});
+```
+
+```bash
+npm run test:unit -- src/lib/phone.test.ts
+```
+
+Run the focused Vitest test first. Expect nine passing tests, yours included. Add a `service.db.test.ts` for business rules against PostgreSQL and a Playwright scenario in `tests/e2e/specs/` for interface or API behavior. Stop the development server with Ctrl+C and run the full checks below. If a test fails, read the first difference, reproduce it alone and fix the cause before rerunning. For a CI browser failure download the run’s `playwright` artifact.
+
+```bash
+docker compose up -d
+npm run check
+npm run test:db
+npx playwright install
+npm run test:e2e
+```
+
+## Request review [#review]
+
+Update affected docs and add user-visible changes under `[Unreleased]` in `CHANGELOG.md`. Review `git diff`, stage only intended files and push the branch. On GitHub choose **Compare & pull request** targeting the original `main`. In English, link the issue, explain why and list results. For example, if asked to clarify what “unknown” means, use the explicit legacy value above, rerun tests, push to the same branch and reply with the result. Check that the new commit appears and checks pass. Request another review.
+
+```bash
+git diff
+git add src/lib/phone.test.ts
+git commit -m "test: protect unreadable stored phone values"
+git push -u origin test/phone-fallback
+```

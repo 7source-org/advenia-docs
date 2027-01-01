@@ -1,0 +1,181 @@
+---
+pageId: instance-administrators-upgrades-backups
+slug: administradores-da-instalacao/atualizacoes-e-backups
+title: Atualizações, migrações, backups e recuperação de desastres
+description: Atualize o Advenia com segurança usando migrações de banco de dados, faça backup conjunto de PostgreSQL e S3 privado, ensaie restaurações isoladas e diagnostique falhas de migração ou recuperação incompleta.
+release: "0.1.0"
+sourceHash: "02021f3f5f04"
+---
+
+## Objetivo [#goal]
+
+Manter uma **instalação** auto-hospedada do Advenia atualizada e recuperável seguindo procedimentos ensaiados para atualizações de versão, `prisma migrate deploy`, backups sincronizados de PostgreSQL e S3, ensaios de restauração isolada, recuperação completa de desastres e diagnóstico de migrações com falha ou recuperação incompleta por logs e métricas.
+
+## Pré-requisitos [#prerequisites]
+
+- Uma instalação do Advenia implantada conforme [Instalação](/pt/docs/instalacao).
+- Acesso de shell/contêiner para executar `pg_dump`, `pg_restore`, sincronização S3 (como `aws s3 sync` ou `rclone`) e comandos Docker ou do orquestrador.
+- Um destino de backup fora do servidor com prazo explícito de expiração comunicado aos administradores das igrejas para os avisos de privacidade.
+
+## Permissões [#permissions]
+
+Operações de infraestrutura (backups, restaurações, migrações e atualização de contêineres) são executadas no servidor/orquestrador pelo **administrador da instalação**. Dentro do Advenia, as verificações de interface pós-atualização e pós-restauração exigem uma conta de **administrador da instalação**.
+
+## Atualizando o Advenia e aplicando migrações de banco [#upgrades-and-migrations]
+
+Cada versão do Advenia publica migrações Prisma incrementais em `prisma/migrations/`. Aplique sempre as migrações usando o target `migrate` da nova versão antes de iniciar os novos contêineres da aplicação:
+
+1. **Leia as notas de versão e confira mudanças de ambiente.** Verifique `CHANGELOG.md` e `.env.example` da versão de destino quanto a variáveis novas ou alteradas. Se for trocar o transporte de e-mail (por exemplo, para Resend) ou rotacionar `RESEND_API_KEY`, drene os jobs de e-mail pendentes antes de aplicar a nova configuração.
+2. **Faça um backup pré-atualização verificado.** Execute o backup do PostgreSQL (`pg_dump --format=custom`) e sincronize o bucket S3 privado antes de alterar o banco.
+3. **Baixe as imagens da nova versão.** A do aplicativo e a de migração devem ter o mesmo número:
+
+    ```bash
+    docker pull 7source/advenia:<nova-versao>
+    docker pull 7source/advenia:<nova-versao>-migrate
+    ```
+
+4. **Execute as migrações de banco antes de iniciar a nova imagem:**
+
+    ```bash
+    docker run --rm --env-file .env.production 7source/advenia:<nova-versao>-migrate
+    ```
+
+    No Kubernetes, execute `7source/advenia:<nova-versao>-migrate` como Job pré-deploy ou `initContainer`. O comando padrão da imagem aplica as migrações pendentes.
+
+5. **Substitua os contêineres com encerramento gracioso.** Ao receber `SIGTERM`, o Advenia passa imediatamente a responder HTTP `503 {"status":"shutting-down"}` em `/api/health/ready`, aguarda `SHUTDOWN_DRAIN_SECONDS` (padrão `5` s) para requisições em andamento e até `SHUTDOWN_JOBS_TIMEOUT_SECONDS` (padrão `20` s) para jobs ativos do `pg-boss` antes de encerrar conexões. Mantenha o período de graça do contêiner/pod acima dessa soma (por exemplo, `35s`).
+6. **Valide a saúde pós-atualização e o recálculo de fusos horários:**
+
+    ```bash
+    # Conferir o estado das migrações
+    docker run --rm --env-file .env.production 7source/advenia:<nova-versao>-migrate \
+      node node_modules/prisma/build/index.js migrate status
+
+    # Validar liveness e readiness
+    curl -fsS https://advenia.example.org/api/health
+    curl -fsS https://advenia.example.org/api/health/ready
+    ```
+
+    **Nota sobre atualizações de fuso horário IANA:** Quando uma atualização traz novas regras IANA de fuso horário, o Advenia recalcula automaticamente na inicialização os instantes de cultos futuros em seus fusos cadastrados e sinaliza horários pulados ou repetidos (horário de verão) para confirmação do administrador da igreja.
+
+## Backup do PostgreSQL e do armazenamento S3 privado [#backups]
+
+O Advenia **não possui botão de backup ou restauração dentro da interface** (a exportação `.advenia` existe exclusivamente para transferir uma igreja entre instalações e omite logins, sessões, histórico de envios e segredos de provedores). Faça backup das duas camadas com estado fora da aplicação:
+
+1. **Backup lógico do PostgreSQL (`pg_dump`):**
+
+    ```bash
+    TIMESTAMP=$(date -u +%Y%m%dT%H%M%SZ)
+    pg_dump --format=custom --no-owner --no-privileges \
+      "$DATABASE_URL" \
+      --file "advenia-db-${TIMESTAMP}.dump"
+    ```
+
+    Em implantações com Docker Compose em que o PostgreSQL fica interno:
+
+    ```bash
+    docker compose --env-file .env.production -f compose.prod.yml exec -T postgres \
+      pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" --format=custom --no-owner --no-privileges \
+      > "advenia-db-${TIMESTAMP}.dump"
+    ```
+
+2. **Backup do bucket S3 privado (fotos e uploads):** Sincronize o conteúdo do bucket para um destino criptografado fora do servidor (ou habilite versionamento e replicação entre regiões no provedor S3):
+
+    ```bash
+    aws --endpoint-url "$STORAGE_S3_ENDPOINT" \
+      s3 sync "s3://${STORAGE_S3_BUCKET}" "s3://${BACKUP_BUCKET}/advenia-s3-${TIMESTAMP}"
+    ```
+
+3. **Criptografe, armazene fora do servidor e aplique expiração de backups:**
+    - Criptografe os dumps antes do envio externo e valide os hashes (`sha256sum`).
+    - **Remoção de privacidade e expiração de backups:** Quando uma igreja remove uma pessoa no Advenia, os registros e arquivos são apagados do PostgreSQL e do S3 ativos — **nunca** de backups antigos. Estabeleça uma janela automática de expiração (por exemplo, 30 ou 90 dias) e informe aos administradores das igrejas para constar no aviso de privacidade.
+
+## Ensaiando uma restauração isolada [#isolated-restore]
+
+Nunca descubra um backup corrompido durante um incidente. Ensaie uma restauração completa em um **banco e bucket isolados** sem tocar na produção:
+
+1. **Crie um banco e um bucket temporários isolados:**
+
+    ```bash
+    createdb -h "$RESTORE_DB_HOST" -U "$RESTORE_DB_USER" advenia_restore_test
+    ```
+
+    Crie um bucket S3 de teste isolado (por exemplo, `advenia-restore-test`) e copie os objetos do backup para ele:
+
+    ```bash
+    aws --endpoint-url "$STORAGE_S3_ENDPOINT" \
+      s3 sync "s3://${BACKUP_BUCKET}/advenia-s3-${TIMESTAMP}" "s3://advenia-restore-test"
+    ```
+
+2. **Restaure o dump no banco isolado:**
+
+    ```bash
+    pg_restore --clean --if-exists --no-owner --no-privileges \
+      --dbname "postgresql://${RESTORE_DB_USER}:${RESTORE_DB_PASS}@${RESTORE_DB_HOST}:5432/advenia_restore_test" \
+      "advenia-db-${TIMESTAMP}.dump"
+    ```
+
+3. **Valide o estado das migrações e as contagens principais no banco restaurado:**
+
+    ```bash
+    psql "postgresql://${RESTORE_DB_USER}:${RESTORE_DB_PASS}@${RESTORE_DB_HOST}:5432/advenia_restore_test" -c '
+      SELECT
+        (SELECT count(*) FROM "church" WHERE "deletedAt" IS NULL) AS churches,
+        (SELECT count(*) FROM "user") AS users,
+        (SELECT count(*) FROM "person") AS persons,
+        (SELECT count(*) FROM "service" WHERE "deletedAt" IS NULL) AS services,
+        (SELECT count(*) FROM "_prisma_migrations" WHERE "finished_at" IS NULL) AS failed_migrations;
+    '
+    ```
+
+    Confirme que `failed_migrations` é `0` e que as contagens coincidem com a linha de base de produção.
+
+4. **Suba um contêiner isolado de verificação apontando para o banco e bucket restaurados** (mantenha `JOBS_WORKER_ENABLED=false` durante o teste para nunca disparar e-mails, lembretes ou webhooks duplicados para membros reais):
+
+    ```bash
+    docker run --rm -d --name advenia-restore-verify \
+      --env-file .env.production \
+      -e DATABASE_URL="postgresql://${RESTORE_DB_USER}:${RESTORE_DB_PASS}@${RESTORE_DB_HOST}:5432/advenia_restore_test" \
+      -e STORAGE_S3_BUCKET="advenia-restore-test" \
+      -e JOBS_WORKER_ENABLED=false \
+      -p 127.0.0.1:3099:3000 \
+      7source/advenia:0.1.0
+
+    curl -fsS http://127.0.0.1:3099/api/health/ready
+    # Esperado: {"status":"ok","checks":{"database":"ok","storage":"ok"}}
+    ```
+
+5. **Remova os artefatos do ensaio isolado:** Pare e remova `advenia-restore-verify`, apague o banco `advenia_restore_test` e remova o bucket temporário `advenia-restore-test` após confirmar o teste.
+
+## Recuperação de desastres [#disaster-recovery]
+
+Em caso de perda definitiva do servidor ou do banco principal:
+
+1. **Provisione infraestrutura limpa** seguindo [Instalação](/pt/docs/instalacao) (PostgreSQL 18, bucket S3 privado, proxy reverso/TLS e a mesma versão do Advenia que gerou o backup).
+2. **Restaure PostgreSQL e S3 privado** a partir do último par de backups verificado antes de iniciar o Advenia.
+3. **Recupere os segredos do cofre de contingência** — especialmente `BETTER_AUTH_SECRET`, `DATABASE_URL`, credenciais S3, `METRICS_TOKEN`, credenciais de e-mail (`SMTP_*` ou `RESEND_API_KEY` + `RESEND_WEBHOOK_SECRET`) e segredos OAuth. (Alterar `BETTER_AUTH_SECRET` invalida sessões existentes e segredos selados, exigindo novo login dos usuários.)
+4. **Valide a prontidão primeiro com `JOBS_WORKER_ENABLED=false`** para inspecionar `/api/health/ready`, `/churches` e escalas recentes antes de reativar envios automáticos.
+5. **Aponte o DNS / load balancer e reative `JOBS_WORKER_ENABLED=true`.** Reconfirme os webhooks de entrada (`/api/v1/webhooks/resend` e `/api/v1/webhooks/meta`), conexões EvolutionAPI se usadas e uma notificação de teste no **Histórico de envios** de uma igreja.
+
+## Diagnosticando migrações com falha e recuperação incompleta [#diagnosing-failures]
+
+Combine o status do Prisma, logs JSON `pino`, `/api/health/ready` e `/api/metrics` para identificar a causa raiz rapidamente:
+
+| Sintoma                                                      | Onde inspecionar                                                                                                    | Causa raiz e recuperação                                                                                                                                                                                                                            |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`prisma migrate deploy` falha com `P3009` ou `P3018`**     | `prisma migrate status` e tabela `_prisma_migrations` (`finished_at IS NULL`, coluna `logs`)                        | Uma migração anterior foi interrompida. Restaure o backup pré-atualização do PostgreSQL em um banco limpo, corrija a causa ambiental (disco cheio, permissão, timeout de lock) e reexecute `prisma migrate deploy` sem editar o schema manualmente. |
+| **Aplicação inicia, mas `/api/health/ready` responde `503`** | JSON da resposta (`checks.database` vs `checks.storage`) e logs `pino` (`"msg":"healthcheck failed"`)               | Verifique `check: "database"` (credenciais, TLS, Postgres em recuperação) vs `check: "storage"` (bucket ausente, `STORAGE_S3_FORCE_PATH_STYLE` incorreto, IAM `HeadBucket` negado).                                                                 |
+| **Aumento de erros 5xx em `/api/metrics` após atualização**  | Consulte `http_request_duration_seconds_count{status=~"5.."}` e correlacione o `requestId` nos logs JSON `pino`     | Inspecione o erro/código registrado para esse `requestId`; confirme que as migrações concluíram no banco exato de `DATABASE_URL` e que todas as réplicas usam a mesma tag de imagem.                                                                |
+| **Fotos de perfil quebradas ou 404 após restauração**        | Logs da aplicação com `NoSuchKey` no S3 e contagem de objetos no bucket vs chaves de foto em `person` no PostgreSQL | Recuperação incompleta: o PostgreSQL foi restaurado sem os objetos S3 correspondentes (ou de um horário mais recente que o S3). Sincronize o snapshot S3 correspondente em `STORAGE_S3_BUCKET`.                                                     |
+| **Jobs duplicados ou travados após recuperação**             | Logs `pino` com `job failed` / `job worker started` e contagem de estados em `pgboss.job` no PostgreSQL             | Confirme que apenas os contêineres previstos têm `JOBS_WORKER_ENABLED=true`, confira `DATABASE_STATEMENT_TIMEOUT_MS` e inspecione jobs com erro nas tabelas `pgboss`.                                                                               |
+
+## Sucesso observável [#observable-success]
+
+Sua rotina de atualização e recuperação está verificada quando:
+
+- `prisma migrate status` indica que o esquema do banco está atualizado sem migrações pendentes ou com falha.
+- Um ensaio de restauração isolada conclui com `0` migrações falhas, contagens idênticas, `200 {"status":"ok","checks":{"database":"ok","storage":"ok"}}` no contêiner isolado e zero notificações enviadas indevidamente.
+
+## Próximos passos [#next-steps]
+
+- Configure monitoramento contínuo, coleta Prometheus, logs e manutenção periódica em [Monitoramento, segurança, controle de acesso e manutenção](/pt/docs/administradores-da-instalacao/monitoramento-seguranca-e-manutencao).
+- Coordene a movimentação segura de uma igreja entre instalações em [Múltiplas igrejas e transferências entre instalações](/pt/docs/administradores-da-instalacao/multiplas-igrejas-e-transferencias).

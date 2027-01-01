@@ -1,0 +1,32 @@
+---
+pageId: reference-swaps
+slug: referencia/intercambios-y-relevos
+title: Cambios y traspasos
+description: Lista personas elegibles, propone cambios o traspasos y acepta, rechaza o retira solicitudes pendientes.
+release: "0.1.0"
+sourceHash: "5ebd2a877489"
+---
+
+## Resumen [#overview]
+
+Coordina reemplazos de asignaciones entre participantes elegibles del ministerio respetando las reglas de conflictos e indisponibilidad.
+
+## Autenticación y permisos [#authentication]
+
+Requiere `church:swaps` en la iglesia destino. La supervisión de solicitudes ajenas requiere `church:swaps-oversight` o `church:swaps-all`.
+
+## Operaciones [#operations]
+
+- `GET /api/v1/churches/{id}/swaps`
+- `POST /api/v1/churches/{id}/swaps`
+- `GET /api/v1/churches/{id}/swaps/{swapId}`
+- `POST /api/v1/churches/{id}/swaps/{swapId}/accept`
+- `POST /api/v1/churches/{id}/swaps/{swapId}/refuse`
+- `POST /api/v1/churches/{id}/swaps/{swapId}/withdraw`
+- `GET /api/v1/churches/{id}/swaps/options`
+
+<ApiReferenceGroup tag="Swaps" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

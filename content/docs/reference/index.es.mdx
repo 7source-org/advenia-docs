@@ -1,0 +1,44 @@
+---
+pageId: reference-index
+slug: referencia
+title: Referencia
+description: Operaciones de la API de solo lectura por versión verificada, parámetros, tipos de datos, respuestas, errores y payloads de webhooks salientes de Advenia.
+release: "0.1.0"
+sourceHash: b417632b99e3
+---
+
+## Qué cubre esta sección [#scope]
+
+Esta sección documenta el contrato completo y de solo lectura de la API de Advenia extraído localmente de la revisión `7f1fcc9` (checksum `1471e5eecc3b`): cubre **280 operaciones** en **21 grupos de recursos** más **37 eventos firmados de webhooks salientes**.
+
+- Ejemplos copiables en **cURL**, **JavaScript**, **TypeScript** y **Python** listos para tu propio entorno.
+- Estrictamente de solo lectura: este sitio nunca solicita tus credenciales ni ejecuta solicitudes reales desde el navegador.
+
+## Grupos de referencia [#groups]
+
+- [Salud y métricas](/es/docs/referencia/salud-y-metricas) (3 operaciones) — Endpoints de liveness, readiness y métricas Prometheus para monitorear una instalación de Advenia.
+- [Inicio de sesión y sesiones](/es/docs/referencia/autenticacion) (5 operaciones) — Inicia sesión, crea una cuenta, completa el segundo factor, solicita restablecer la contraseña y cámbiala.
+- [Usuarios y perfil actual](/es/docs/referencia/usuarios-y-perfil) (19 operaciones) — Lee o actualiza el perfil actual, preferencias, sesiones, exportación de datos y cuentas de la instalación.
+- [Instalación y proveedores WhatsApp](/es/docs/referencia/instalacion-y-whatsapp) (15 operaciones) — Lee metadatos de la instalación, configura EvolutionAPI y Meta Cloud API, gestiona plantillas y recibe webhooks de Meta.
+- [Iglesias, exportaciones e importaciones](/es/docs/referencia/iglesias-exportaciones-e-importaciones) (46 operaciones) — Lista contextos de iglesia activos, gestiona iglesias, configura WhatsApp por iglesia y ejecuta exportaciones e importaciones `.advenia`.
+- [Inicio de la iglesia](/es/docs/referencia/inicio-de-iglesia) (1 operación) — Lee el resumen unificado del inicio de la iglesia adaptado al rol y a la próxima participación.
+- [Personas](/es/docs/referencia/personas) (13 operaciones) — Registra, lista, busca, actualiza, exporta, invita y elimina personas en una iglesia.
+- [Invitaciones](/es/docs/referencia/invitaciones) (3 operaciones) — Consulta, acepta o rechaza un enlace de invitación de iglesia usando su token.
+- [Ministerios, líderes y posiciones](/es/docs/referencia/ministerios-lideres-y-posiciones) (24 operaciones) — Crea y organiza ministerios, líderes de ministerio, participantes, posiciones y el catálogo predeterminado de ministerios.
+- [Servicios y series recurrentes](/es/docs/referencia/servicios-y-series-recurrentes) (14 operaciones) — Lee servicios mensuales, crea servicios puntuales, gestiona series recurrentes, resuelve horarios pendientes y cancela o reabre servicios.
+- [Turnos y asignaciones](/es/docs/referencia/turnos-y-asignaciones) (23 operaciones) — Consulta turnos publicados, edita borradores, previsualiza autocompletado, publica turnos, confirma o rechaza asignaciones y genera PDFs imprimibles.
+- [Cambios y traspasos](/es/docs/referencia/intercambios-y-relevos) (7 operaciones) — Lista personas elegibles, propone cambios o traspasos y acepta, rechaza o retira solicitudes pendientes.
+- [Indisponibilidad](/es/docs/referencia/indisponibilidad) (10 operaciones) — Declara períodos personales de indisponibilidad o gestiona registros de indisponibilidad guardados por la iglesia para una persona.
+- [Notificaciones y registro de envíos](/es/docs/referencia/notificaciones-y-registro-de-envios) (18 operaciones) — Lee notificaciones internas, consulta el historial de envíos de correo y WhatsApp de la iglesia, enlaces de respuesta y webhooks de proveedores.
+- [Privacidad, consentimiento y autorización de WhatsApp](/es/docs/referencia/privacidad-y-consentimiento) (39 operaciones) — Gestiona avisos de privacidad de la iglesia, vistas previas de retención, solicitudes y enlaces de consentimiento y autorizaciones de WhatsApp.
+- [Reportes](/es/docs/referencia/reportes) (6 operaciones) — Consulta reportes de participación, frecuencia de carga, resúmenes de ministerios, cobertura de turnos, intercambios e historial personal.
+- [Endpoints y entregas de webhook](/es/docs/referencia/endpoints-de-webhook) (8 operaciones) — Registra, actualiza, pausa, elimina, prueba, inspecciona entregas y reenvía eventos de los endpoints webhook de la iglesia.
+- [Payloads de webhooks salientes](/es/docs/referencia/webhooks-salientes) (37 eventos) — Catálogo completo de los 37 eventos firmados bajo Standard Webhooks enviados por Advenia, con encabezados, sobres JSON y esquemas de datos.
+- [Archivos subidos](/es/docs/referencia/archivos-subidos) (4 operaciones) — Sube archivos en streaming, lee metadatos de carga, descarga archivos almacenados y elimina cargas.
+- [Registros de auditoría](/es/docs/referencia/auditoria) (2 operaciones) — Lee los registros cronológicos de auditoría a nivel de instalación y de iglesia.
+- [Frases de bienvenida](/es/docs/referencia/frases-de-bienvenida) (1 operación) — Lee las frases de bienvenida localizadas mostradas en la experiencia inicial de Advenia.
+- [Asistente](/es/docs/referencia/asistente) (19 operaciones) — Lee conversaciones, envía mensajes, aprueba acciones, administra tareas y transcribe audio.
+
+## Guías relacionadas [#related]
+
+- ¿Empiezas con claves de API, permisos o webhooks firmados? Comienza en [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones).

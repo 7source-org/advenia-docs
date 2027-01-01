@@ -1,0 +1,116 @@
+---
+pageId: ministry-leaders-tracking-revisions
+slug: lideres-de-ministerio/seguir-respuestas-y-revisiones
+title: Seguir respuestas, sustituciones y revisar turnos publicados
+description: Sigue confirmaciones pendientes en Inicio y Turnos, reenvía notificaciones fallidas, reemplaza a quien rechaza, monitorea cambios y traspasos y revisa turnos publicados con seguridad.
+release: "0.1.0"
+sourceHash: "d6575021499c"
+---
+
+## Objetivo [#goal]
+
+Mantener al día los turnos publicados antes de que llegue el sábado — detectando respuestas vencidas y rechazos en **Inicio**, reemplazando a quien rechaza (como **Beatriz Lima** en **Recepción** en **Iglesia Esperanza Central**), siguiendo **cambios** y **traspasos** entre colegas, revisando un turno publicado con seguridad y confirmando que cada cambio es visible para el equipo.
+
+## Requisitos previos [#prerequisites]
+
+- Iniciaste sesión como **líder de ministerio** con al menos un turno futuro en estado **Publicado**.
+
+## Permisos [#permissions]
+
+Como **líder de ministerio**, puedes seguir respuestas, **Reenviar** notificaciones de asignación (desde el turno o desde **Registro de envíos**), agregar, mover o quitar asignaciones en un turno publicado, quitar un turno publicado y leer **Cambios y traspasos** de los ministerios que lideras (`Mis ministerios`, solo lectura). Los cambios en turnos publicados están permitidos hasta que comienza el culto.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Seguir respuestas pendientes desde Inicio y Turnos [#track-responses]
+
+1. Abre **Inicio** en la barra lateral izquierda y revisa **Pendientes de los ministerios** bajo **Ministerios que lideras**. Advenia resume las próximas 4 semanas de cultos y destaca cada acción necesaria:
+    - **Sin programación** / **Borrador** — Cultos aún sin publicar (`Crear programación` / `Abrir borrador`).
+    - **Vacante** — Lugares abiertos por debajo de la meta.
+    - **Rechazó** — Un voluntario rechazó y necesita reemplazo (`Reemplazar`).
+    - **Plazo vencido** / **Pendiente** — Voluntarios que aún no confirmaron antes del plazo fijado por la iglesia.
+    - **Conflicto** — Asignación superpuesta o indisponibilidad activa.
+    - **Sin notificación** — Asignación cuya notificación aún no pudo enviarse.
+    - **En espera de consentimiento** — Persona cuyo consentimiento sigue pendiente.
+2. Selecciona **Abrir programación** (o abre **Turnos** en la barra lateral y haz clic en tu ministerio bajo el culto) para revisar cada función y el estado exacto (**Confirmada**, **Pendiente**, **Vencida** o **Rechazada**).
+3. Si alguien aparece como **No notificado** o indica que no recibió el correo, abre **Registro de envíos** en la barra lateral (filtrado a las asignaciones de tus ministerios) o pulsa **Reenviar** junto a su nombre en el turno publicado. Si su correo tenía un error, pide primero a un **administrador de la iglesia** (Helena Rocha) que lo corrija antes de pulsar **Reenviar**.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="es"
+    alt="Vista general de Turnos para Rafael Mendes mostrando turnos publicados de Culto Divino, borrador de Culto Joven de Puesta de Sol, etiqueta 1 conflicto en el Próximo sábado y Registro de envíos y Cambios y traspasos en la barra lateral."
+    caption="Seguimiento de turnos publicados, alertas de conflicto, Registro de envíos y Cambios y traspasos desde la barra lateral del líder de ministerio."
+    annotations={[
+        {
+            number: 1,
+            x: 9,
+            y: 28,
+            label: "Cambios y traspasos",
+            description: "Revisa solicitudes pendientes y completadas entre colegas de los ministerios que lideras.",
+        },
+        {
+            number: 2,
+            x: 9,
+            y: 38,
+            label: "Registro de envíos",
+            description: "Verifica si los correos o mensajes de WhatsApp de asignación se entregaron y reenvía si hace falta.",
+        },
+        {
+            number: 3,
+            x: 95,
+            y: 35,
+            label: "Estado Publicado",
+            description: "Haz clic en cualquier ministerio publicado para ver respuestas Confirmada, Pendiente, Vencida o Rechazada.",
+        },
+        {
+            number: 4,
+            x: 89,
+            y: 77,
+            label: "Etiqueta de conflicto",
+            description: "Resalta turnos publicados que todavía tienen una superposición o indisponibilidad por revisar.",
+        },
+    ]}
+/>
+
+### 2. Reemplazar a alguien que rechaza (ejemplo de Recepción con Beatriz Lima) [#replace-declined]
+
+1. Cuando un voluntario rechaza (por ejemplo, **Beatriz Lima** rechaza **Entrada principal** en **Recepción** para **Culto Divino**), Advenia avisa de inmediato a los líderes del ministerio, marca a Beatriz como **Rechazada** y abre **1 vacante** en **Entrada principal**.
+2. Abre el turno publicado desde **Inicio → Reemplazar** o desde **Turnos**.
+3. En la tarjeta de la función con **Vacantes: 1**, selecciona **Agregar persona**.
+4. Elige un reemplazo disponible (por ejemplo, **Tiago Nunes**, comprobando que no muestre **No disponible** ni **Asignado en otro lugar**) y selecciona **Agregar**.
+5. Advenia agrega al reemplazo de inmediato como **Pendiente**, encola su notificación de asignación y devuelve **Vacantes** a `0`. El registro rechazado de Beatriz se conserva en el historial y queda fuera del equipo activo.
+
+### 3. Monitorear cambios y traspasos de colegas [#monitor-swaps]
+
+1. Selecciona **Cambios y traspasos** en la barra lateral izquierda.
+2. Cambia **Alcance de la vista** a **Mis ministerios** (y, si deseas, elige un ministerio en **Filtrar por ministerio**).
+3. Consulta solicitudes en **Pendientes** o **Historial** — incluido el campo opcional **Motivo** — marcadas como **Solo lectura (liderazgo)**.
+    - Los colegas resuelven cambios y traspasos directamente sin aprobación previa del líder; al aceptarse un pedido, Advenia actualiza automáticamente el turno publicado y te envía **Cambio completado en tu ministerio** (o **Traspaso completado en tu ministerio**).
+
+### 4. Revisar un turno publicado con seguridad y confirmar visibilidad [#revise-published]
+
+Antes de que empiece el culto puedes modificar un turno publicado directamente sin despublicarlo:
+
+1. **Agregar una persona:** Selecciona **Agregar persona** en cualquier función y agrégala. Solo la persona nueva recibe notificación de asignación.
+2. **Mover una persona a otra función:** Elige la nueva función en **Mover a** y selecciona **Mover**. **Mover a alguien conserva su respuesta actual** (Confirmada sigue Confirmada) y le envía una notificación de cambio.
+3. **Quitar una persona:** Selecciona **Quitar** y confirma **¿Quitar a [nombre]?**. Recibe aviso de remoción y cualquier cambio o traspaso pendiente sobre esa asignación se anula automáticamente.
+4. **Quitar completamente un turno publicado:** Si tu ministerio no servirá en ese culto (o antes de que un administrador de la iglesia quite tu ministerio del plan del culto), selecciona **Quitar turno** y confirma **¿Quitar este turno publicado?**. El turno deja de mostrarse a la iglesia y sus asignaciones dejan de estar vigentes.
+5. **Confirmar la visibilidad de los cambios:** Vuelve a **Turnos** y haz clic en el **nombre del culto** (por ejemplo, **Culto Divino**) para abrir el **Turno general**, verificando que el reemplazo o el movimiento de función ya aparezca exactamente como lo verán los miembros y el PDF del tablero.
+
+## Resultado verificable [#observable-success]
+
+- Al agregar un reemplazo aparece **Se asignó a la persona.** y **Vacantes** vuelve a `0`.
+- Al mover a alguien aparece **Se movió la asignación.** manteniendo intacto su estado de confirmación.
+- Al abrir el **Turno general** del culto se ve el equipo actualizado al instante, y el **Registro de envíos** muestra la notificación encolada o enviada a los voluntarios afectados.
+
+## Problemas comunes y recuperación [#common-problems]
+
+- **Un culto fue cancelado y luego reabierto por un administrador de la iglesia:** Al cancelarse un culto, los turnos publicados siguen visibles con **Este culto se canceló. Las respuestas están cerradas.**. Si el administrador reabre el culto, Advenia recupera esos turnos como **borradores privados**: ábrelos, revisa las asignaciones y pulsa **Publicar turno** de nuevo para que las personas conservadas vuelvan a confirmar.
+- **Un administrador de la iglesia cambió la fecha o los horarios del culto:** Los turnos publicados siguen publicados con las mismas personas, y quienes estaban en **Pendiente** o **Confirmada** reciben una nueva solicitud para confirmar bajo el nuevo horario. (Solo cambiar el nombre del culto mantiene las respuestas intactas.)
+- **Un voluntario comenta que abrió un correo anterior y vio un aviso de cambio:** Cuando un turno publicado se edita o republica, Advenia avisa a quienes abren enlaces antiguos (**Esta programación cambió después de que se envió tu correo**) para que verifiquen los datos vigentes antes de responder.
+- **No puedes agregar, mover ni quitar asignaciones en un turno publicado:** Comprueba si el **culto ya comenzó** o fue **cancelado**, o si abriste un ministerio que no lideras. Los cultos pasados y cancelados son de solo lectura para resguardar el historial.
+- **Las notificaciones muestran "Falló" en el Registro de envíos:** Confirma con un **administrador de la iglesia** (Helena Rocha) si el correo o la autorización de WhatsApp del voluntario es válida; si la falla indica indisponibilidad del proveedor de correo o WhatsApp, el administrador de la iglesia escalará el caso al **administrador de la instalación** (Daniel Costa).
+
+## Próximos pasos [#next-steps]
+
+- Revisa la equidad de carga en tu equipo en [Reportes de participación y distribución de carga](/es/docs/lideres-de-ministerio/reportes-y-distribucion-de-carga).
+- Descarga hojas actualizadas después de tus cambios en [Turno mensual y hojas para el tablero de avisos](/es/docs/lideres-de-ministerio/turno-mensual-y-tablero).

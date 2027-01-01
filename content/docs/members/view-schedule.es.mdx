@@ -1,0 +1,123 @@
+---
+pageId: members-view-schedule
+slug: miembros/consultar-escala
+title: Consultar tu turno y responder a las asignaciones
+description: Encuentra tu asignación publicada para el sábado en Inicio o Turnos, confirma o rechaza en Advenia o desde un enlace de respuesta, verifica tu respuesta guardada y resuelve asignaciones faltantes.
+release: "0.1.0"
+sourceHash: "3827d4cd383f"
+---
+
+## Objetivo [#goal]
+
+Encontrar tu asignación para el próximo sábado en la iglesia (como **Lucas Ferreira** revisando el **Culto Divino** en **Sonido y Medios** en **Iglesia Esperanza Central**), confirmar o rechazar para que tu líder de ministerio sepa si cuentas con disponibilidad, comprobar que tu respuesta quedó registrada e identificar por qué podría faltar una asignación esperada.
+
+## Requisitos previos [#prerequisites]
+
+- Estás vinculado a tu iglesia con una cuenta activa (o recibiste un **enlace de respuesta** privado por correo de asignación o mensaje de WhatsApp).
+- El líder de tu ministerio (como **Rafael Mendes** en Sonido y Medios) ya **publicó** el turno para ese culto. Los borradores privados no son visibles para los miembros.
+
+## Permisos [#permissions]
+
+Cualquier miembro activo puede ver turnos publicados en su iglesia, abrir el **Turno general** de un culto y confirmar o rechazar sus propias asignaciones futuras publicadas hasta que termine el culto (salvo que el culto se haya cancelado o su horario esté en revisión de zona horaria). Los miembros no pueden editar turnos ni ver borradores sin publicar.
+
+## Encontrar la asignación del sábado [#sabbath-assignment]
+
+1. Inicia sesión en Advenia y comprueba que la parte superior de la barra lateral muestre tu iglesia (por ejemplo, **Iglesia Esperanza Central**).
+2. En **Inicio**, mira la lista **Tus próximas asignaciones**. Cada tarjeta muestra el nombre del culto, fecha, horario local, ministerio, función (como **Sonido y Medios · Proyección** o **Sonido y Medios · Consola de sonido**), la etiqueta actual (**Espera respuesta** o **Confirmada**) y cualquier aviso personal de conflicto (como **No estás disponible en ese horario** o **También estás asignado en ...**).
+3. Para recorrer el mes completo o ver quién más sirve contigo, selecciona **Turnos** en la barra lateral izquierda (o **Ver turnos** en Inicio).
+    - Usa las flechas de mes (`<` / `>`) para ir al mes correcto y usa el filtro **Ministerio** si deseas enfocarte en un ministerio específico.
+    - Selecciona el **nombre del ministerio** debajo de un culto para abrir el turno publicado de ese ministerio.
+    - Selecciona el **nombre del culto** (por ejemplo, **Culto Divino**) para abrir el **Turno general**, donde aparecen todos los ministerios publicados lado a lado (sin mostrar cómo respondió cada persona).
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="es"
+    alt="Inicio de Iglesia Esperanza Central para Lucas Ferreira mostrando Tus próximas asignaciones, etiquetas Confirmada y Espera respuesta, botones Confirmar y Rechazar, aviso personal de indisponibilidad y el Próximo culto debajo."
+    caption="Cómo consultar tus asignaciones del sábado y responder directamente desde el Inicio de la iglesia."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Nombre de la iglesia",
+            description:
+                "La iglesia en la que estás. Quien sirve en más de una iglesia de la misma instalación también ve el selector de iglesia en la barra superior.",
+        },
+        {
+            number: 2,
+            x: 42,
+            y: 27,
+            label: "Etiqueta de respuesta registrada",
+            description: "Muestra Confirmada, Espera respuesta o Rechazada junto al nombre del culto.",
+        },
+        {
+            number: 3,
+            x: 86,
+            y: 43,
+            label: "Botones Confirmar y Rechazar",
+            description: "Registran tu respuesta directamente desde Inicio sin abrir otra pantalla.",
+        },
+        {
+            number: 4,
+            x: 43,
+            y: 51,
+            label: "Aviso personal de conflicto",
+            description:
+                "Te advierte (por ejemplo, No estás disponible en ese horario) si una asignación coincide con tu indisponibilidad.",
+        },
+    ]}
+/>
+
+## Confirmar o rechazar tu respuesta [#confirm-response]
+
+### Opción A: Responder dentro de Advenia [#respond-in-app]
+
+1. En **Inicio**, dentro de **Tus próximas asignaciones** (o dentro del turno publicado en **Turnos**), ubica la asignación marcada como **Espera respuesta**.
+2. Si puedes servir, selecciona **Confirmar**. Advenia muestra **Asignación confirmada.** y cambia la etiqueta junto al culto a **Confirmada**.
+3. Si no puedes servir, selecciona **Rechazar**, lee el cuadro de confirmación (**¿Rechazar esta asignación?**) y pulsa **Rechazar** nuevamente.
+    - Al rechazar, tu lugar queda vacante de inmediato y se avisa a los líderes de tu ministerio para buscar cobertura.
+    - Si ya habías confirmado antes y tus planes cambiaron, todavía puedes seleccionar **Rechazar** (o coordinar primero un reemplazo en [Cambiar o traspasar una asignación](/es/docs/miembros/intercambio-de-turno)).
+
+### Opción B: Responder desde el enlace de correo o WhatsApp (sin iniciar sesión) [#respond-via-link]
+
+1. Abre tu correo de asignación y haz clic en el **enlace de respuesta**, o abre el botón de tu mensaje de WhatsApp y elige **Responder por [Ministerio y función]**.
+2. Revisa **Cuándo**, **Culto**, **Ministerio y función** y **Tu respuesta**.
+    - Si aparece **Esta programación cambió después de que se envió tu correo. Revisa los detalles antes de responder.**, verifica la fecha, horario o función actualizados antes de responder.
+    - Si el plazo de confirmación ya venció, Advenia indica la fecha del plazo y te permite responder hasta que termine el culto.
+3. Selecciona **Confirmar** (Advenia muestra **¡Gracias! Tu asignación está confirmada**) o **Rechazar** y confirma en el diálogo (**Rechazaste esta asignación**).
+    - Si el turno cambia mientras la página está abierta, no se envía nada. Advenia muestra qué cambió. Revísalo y responde de nuevo.
+
+## Resultado verificable [#observable-success]
+
+Confirmas que tu respuesta quedó guardada cuando:
+
+- **En Advenia:** Aparece el aviso **Asignación confirmada.** (o **Asignación rechazada.**), la etiqueta de la tarjeta cambia a **Confirmada** (y el contador superior derecho, como **1 asignación por confirmar**, disminuye) o la asignación rechazada sale de tu lista activa.
+- **Desde el enlace de respuesta:** La página actualiza **Tu respuesta:** a **Confirmada** o **Rechazada** junto al mensaje de confirmación. Si luego inicias sesión, **Inicio** y **Turnos** muestran exactamente el mismo estado.
+
+## Qué revisar cuando falta una asignación [#common-problems]
+
+Si esperabas servir el sábado pero no ves ninguna asignación en **Inicio** ni en **Turnos**, revisa estas causas en orden:
+
+1. **Iglesia incorrecta seleccionada:** Revisa el nombre de la iglesia arriba en la barra lateral. Si sirves en más de una iglesia en la misma instalación, usa el **selector de iglesia** de la barra superior para cambiar a la iglesia correcta (como **Iglesia Esperanza Central**).
+2. **Mes o fecha incorrectos:** Abre **Turnos**, comprueba el mes mostrado (usa `<` / `>` para llegar al mes correcto) y verifica la fecha exacta del sábado.
+3. **Filtro de ministerio activo:** En **Turnos**, revisa el selector **Ministerio** arriba a la derecha, vuelve a **Todos los ministerios** y pulsa **Filtrar**.
+4. **El turno sigue en Borrador (no publicado):** Los líderes preparan sus turnos en **Borrador** privado (como el borrador de Rafael Mendes para el **Culto Joven de Puesta de Sol**). Los miembros solo ven un turno después de su publicación. Confirma con tu **líder de ministerio** si el turno ya fue publicado.
+5. **Culto cancelado, asignación rechazada o vínculo inactivo:** Revisa **Menú del usuario → Mi historial** para ver si la asignación figura como **Rechazada** o **Cancelada**. Si tu vínculo quedó inactivo (por ejemplo, tras revocar el consentimiento), habla con el **administrador de la iglesia** (Helena Rocha).
+
+- **Los botones de respuesta no están disponibles y aparece "Los horarios de este culto están en revisión":** Una regla de zona horaria o cambio de hora afectó la hora local del culto. Las respuestas quedan en pausa hasta que un **administrador de la iglesia** confirme el horario.
+- **El enlace de respuesta muestra "Este enlace no es válido" o "Esta asignación ya no aplica":** Busca un correo más reciente o inicia sesión en Advenia para verificar si la asignación fue quitada, reemplazada o si el culto se canceló.
+
+## Próximos pasos [#next-steps]
+
+- ¿Vas a viajar? Avisa con anticipación a tus líderes en [Registrar vacaciones e indisponibilidad](/es/docs/miembros/indisponibilidad).
+- ¿Necesitas cambiar tu fecha o traspasar tu lugar a un colega? Ve a [Cambiar o traspasar una asignación](/es/docs/miembros/intercambio-de-turno).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Qué hago si rechacé por error y al final sí puedo servir? [#faq-declined-by-mistake]
+
+Rechazar libera tu lugar de inmediato para que el liderazgo cubra el ministerio. No puedes volver a confirmar una asignación rechazada por tu cuenta: comunícate con tu **líder de ministerio** (como Rafael Mendes) y pídele que te vuelva a asignar a esa función.
+
+### ¿Otros miembros ven si confirmé o rechacé? [#faq-response-privacy]
+
+En el **Turno general** de un culto y en las **hojas impresas del tablero**, todos ven quién está asignado y qué lugares siguen vacantes, nunca el estado individual de respuesta. En la tarjeta **Próximo culto** de **Inicio** aparecen íconos simples de confirmación o espera junto a los nombres activos, mientras que las asignaciones rechazadas salen del equipo activo y el seguimiento completo de respuestas queda reservado a los líderes de tu ministerio y los administradores de la iglesia.

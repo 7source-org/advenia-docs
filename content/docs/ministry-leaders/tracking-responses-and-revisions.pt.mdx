@@ -1,0 +1,116 @@
+---
+pageId: ministry-leaders-tracking-revisions
+slug: lideres-de-ministerio/acompanhar-respostas-e-revisoes
+title: Acompanhar respostas, substituições e revisar escalas publicadas
+description: Acompanhe confirmações pendentes no Início da igreja e em Escalas, reenvie notificações com falha, substitua quem recusa, acompanhe trocas e repasses e revise escalas publicadas com segurança.
+release: "0.1.0"
+sourceHash: "d6575021499c"
+---
+
+## Objetivo [#goal]
+
+Acompanhar suas escalas publicadas até a chegada do sábado — identificando respostas vencidas e recusas no **Início**, substituindo quem recusa (como **Beatriz Lima** em **Recepção** na **Igreja Esperança Central**), monitorando **trocas** e **repasses** entre colegas, revisando uma escala publicada com segurança e confirmando que cada alteração ficou visível para a equipe.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está autenticado como **líder de ministério** com pelo menos uma escala futura **Publicada**.
+
+## Permissões [#permissions]
+
+Como **líder de ministério**, você pode acompanhar respostas, **Reenviar** notificações de escalação (pela escala ou pelo **Registro de envios**), adicionar, mover ou remover escalações em uma escala publicada, remover uma escala publicada e consultar **Trocas e repasses** dos ministérios que lidera (`Meus ministérios`, somente leitura). Alterações em escalas publicadas são permitidas até o início do culto.
+
+## Passo a passo [#steps]
+
+### 1. Acompanhar respostas pendentes no Início e em Escalas [#track-responses]
+
+1. Abra **Início** no menu lateral esquerdo e confira **Pendências dos ministérios** em **Ministérios que você lidera**. O Advenia resume as próximas 4 semanas de cultos e destaca tudo o que precisa de ação:
+    - **Sem escala** / **Rascunho** — Cultos ainda não publicados (`Criar escala` / `Abrir rascunho`).
+    - **Vaga** — Vagas ainda abaixo da meta de cobertura.
+    - **Recusou** — Voluntário recusou e precisa de substituição (`Substituir`).
+    - **Prazo vencido** / **Pendente** — Voluntários que ainda não confirmaram até o prazo definido pela igreja.
+    - **Conflito** — Sobreposição ou indisponibilidade ativa na escala.
+    - **Sem notificação** — Escalação cuja notificação ainda não pôde ser enviada.
+    - **Aguardando consentimento** — Pessoa cujo consentimento ainda está pendente.
+2. Clique em **Abrir escala** (ou abra **Escalas** no menu lateral esquerdo e clique no seu ministério sob o culto) para conferir cada função e a situação exata (**Confirmada**, **Pendente**, **Em atraso** ou **Recusada**).
+3. Se alguém aparecer como **Não notificado** ou disser que não recebeu o e-mail, abra **Registro de envios** no menu lateral (filtrado para as escalações dos seus ministérios) ou clique em **Reenviar** ao lado do nome na escala publicada. Se houver erro de digitação no e-mail da pessoa, peça a um **administrador da igreja** (Helena Rocha) para corrigir o e-mail antes de clicar em **Reenviar**.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="pt"
+    alt="Visão geral de Escalas para Rafael Mendes mostrando escalas publicadas do Culto Divino, rascunho do Culto Jovem de Pôr do Sol, selo 1 conflito no Próximo sábado e os itens Registro de envios e Trocas e repasses no menu lateral."
+    caption="Acompanhando escalas publicadas, alertas de conflito, Registro de envios e Trocas e repasses pelo menu do líder de ministério."
+    annotations={[
+        {
+            number: 1,
+            x: 9,
+            y: 28,
+            label: "Trocas e repasses",
+            description: "Consulte pedidos pendentes e concluídos entre colegas nos ministérios que você lidera.",
+        },
+        {
+            number: 2,
+            x: 9,
+            y: 38,
+            label: "Registro de envios",
+            description: "Verifique se os e-mails ou mensagens de WhatsApp das escalações foram entregues e reenvie se necessário.",
+        },
+        {
+            number: 3,
+            x: 95,
+            y: 35,
+            label: "Situação Publicada",
+            description: "Clique em qualquer ministério publicado para ver quem está Confirmada, Pendente, Em atraso ou Recusada.",
+        },
+        {
+            number: 4,
+            x: 89,
+            y: 77,
+            label: "Selo de conflito",
+            description: "Sinaliza escalas publicadas que ainda possuem sobreposição ou indisponibilidade para revisão.",
+        },
+    ]}
+/>
+
+### 2. Substituir alguém que recusou (exemplo de Recepção com Beatriz Lima) [#replace-declined]
+
+1. Quando um voluntário recusa (por exemplo, **Beatriz Lima** recusa **Entrada principal** em **Recepção** no **Culto Divino**), o Advenia avisa imediatamente os líderes do ministério, marca o registro de Beatriz como **Recusada** e abre **1 vaga** em **Entrada principal**.
+2. Abra a escala publicada por **Início → Substituir** ou por **Escalas**.
+3. No cartão da função com **Vagas: 1**, clique em **Adicionar pessoa**.
+4. Selecione um substituto disponível (por exemplo, **Tiago Nunes**, verificando que não aparece selo de **Indisponível** nem **Escalado em outro lugar**) e clique em **Adicionar**.
+5. O Advenia adiciona o substituto imediatamente como **Pendente**, coloca a notificação na fila e zera **Vagas** para `0`. O registro recusado de Beatriz permanece no histórico e fora da escala ativa.
+
+### 3. Acompanhar trocas e repasses dos colegas [#monitor-swaps]
+
+1. Clique em **Trocas e repasses** no menu lateral esquerdo.
+2. Mude **Escopo da visualização** para **Meus ministérios** (e, se quiser, selecione um ministério em **Filtrar por ministério**).
+3. Consulte pedidos **Pendentes** ou no **Histórico** — incluindo o campo **Motivo** opcional — identificados como **Somente leitura (liderança)**.
+    - Os colegas concluem trocas e repasses diretamente sem depender de aprovação do líder; quando um pedido é aceito, o Advenia atualiza a escala publicada automaticamente e envia a notificação **Troca concluída no seu ministério** (ou **Repasse concluído no seu ministério**).
+
+### 4. Revisar uma escala publicada com segurança e confirmar visibilidade [#revise-published]
+
+Antes do início do culto, você pode ajustar uma escala publicada diretamente sem despublicá-la:
+
+1. **Adicionar pessoa:** Clique em **Adicionar pessoa** em qualquer função e inclua o voluntário. Apenas a pessoa recém-escalada recebe uma nova notificação.
+2. **Mover pessoa para outra função:** Selecione a nova função em **Mover para** e clique em **Mover**. **Mover alguém mantém a resposta já registrada** (quem já estava Confirmada continua Confirmada) e envia uma notificação da mudança.
+3. **Remover pessoa:** Clique em **Remover** e confirme **Remover [nome]?**. A pessoa recebe aviso da remoção e qualquer troca/repasse pendente ligado àquela escalação é anulado automaticamente.
+4. **Remover completamente uma escala publicada:** Se o ministério não vai mais servir naquele culto (ou antes de um administrador da igreja remover o ministério do planejamento do culto), clique em **Remover escala** e confirme **Remover esta escala publicada?**. A escala deixa de aparecer para a igreja e suas escalações deixam de valer.
+5. **Confirmar visibilidade das alterações:** Volte a **Escalas** e clique no **nome do culto** (por exemplo, **Culto Divino**) para abrir a **Escala geral**, confirmando que o substituto ou a mudança de função já aparecem exatamente como os membros e o PDF do mural verão.
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- Ao adicionar um substituto, aparece **Pessoa escalada.** e **Vagas** volta a `0`.
+- Ao mover alguém, aparece **Escalação movida.** preservando o estado de confirmação existente.
+- Ao abrir a **Escala geral** do culto, a lista atualizada aparece imediatamente, e o **Registro de envios** mostra a notificação enviada ou na fila para os voluntários afetados.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **Um culto foi cancelado e depois reaberto pelo administrador da igreja:** Ao cancelar um culto, as escalas publicadas continuam visíveis com o aviso **Este culto foi cancelado. As respostas estão encerradas.**. Se o administrador reabrir o culto, o Advenia recupera essas escalas como **rascunhos privados** — abra, revise a equipe e clique novamente em **Publicar escala** para que os participantes mantidos confirmem outra vez.
+- **Um administrador da igreja mudou a data ou os horários do culto:** As escalas publicadas continuam publicadas com as mesmas pessoas, e quem estava **Pendente** ou **Confirmada** é convidado a responder novamente com o novo horário. (Apenas renomear o culto mantém as respostas existentes intactas.)
+- **Um voluntário diz que tentou responder por um e-mail antigo e viu aviso de alteração:** Sempre que uma escala publicada é alterada ou republicada, o Advenia avisa quem abre links antigos (**Esta escala mudou depois que o seu e-mail foi enviado**) para conferir os detalhes atuais antes de responder.
+- **Não consigo adicionar, mover ou remover pessoas em uma escala publicada:** Verifique se o **culto já começou** ou foi **cancelado**, ou se você abriu um ministério que não lidera. Cultos passados e cancelados ficam somente para leitura para preservar o histórico.
+- **Notificações aparecem como "Falhou" no Registro de envios:** Confira com um **administrador da igreja** (Helena Rocha) se o e-mail ou a autorização de WhatsApp do voluntário está válida; se a falha indicar provedor de e-mail ou WhatsApp indisponível, o administrador da igreja acionará o **administrador da instalação** (Daniel Costa).
+
+## Próximos passos [#next-steps]
+
+- Compare a distribuição de carga entre os voluntários em [Relatórios de participação e distribuição de carga](/pt/docs/lideres-de-ministerio/relatorios-e-distribuicao-de-carga).
+- Baixe novas folhas atualizadas após revisões em [Escala mensal e folhas para o mural da igreja](/pt/docs/lideres-de-ministerio/escala-mensal-e-mural).

@@ -1,0 +1,138 @@
+---
+pageId: church-administrators-privacy-reports-export
+slug: church-administrators/privacy-reports-and-export
+title: Consent, privacy, reports, and Church export for transfers
+description: Configure Data protection contact, publish versioned Privacy notices, manage Consent and retention before reporting or printing, review all four Church reports, and generate an encrypted Church export to coordinate a transfer with the Instance administrator.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Respect every person's privacy before reporting or printing—setting your **Data protection contact**, publishing your Church's **Privacy notice**, managing **Consent** and **Retention period**, reviewing all four Church-wide **Reports**, and generating an encrypted `.advenia` **Church export** when coordinating a move to another Instance with the **Instance administrator**.
+
+## Prerequisites [#prerequisites]
+
+- You are signed in as a **Church administrator** (such as **Helena Rocha** at **Hope Central Church**).
+- You know who answers privacy questions for your local Church (a person such as **Helena Rocha** or a role such as _Church secretary_).
+
+## Permissions [#permissions]
+
+Only **Church administrators** can configure the **Data protection contact**, **Require consent**, and **Retention period**, publish **Privacy notice** versions, request Consent, view Church-wide **Reports** across every Ministry (including deleted ones), and create or download a **Church export**.
+
+Important privacy safeguard: **not even the Instance administrator can create or download a Church export** (because it contains everyone's private notes and minors' data), nor can anyone in the Church give **Consent** on a person's behalf—only the person themselves or a minor's **Guardian** can grant, refuse, or revoke Consent.
+
+## Step-by-step instructions [#steps]
+
+### 1. Set Data protection contact and publish your Privacy notice [#privacy-notice]
+
+1. On **Church settings** (**General** tab), scroll to **Privacy → Data protection contact** (or follow the two-step **Set up your church's privacy** card on **Home**).
+2. Enter **Name or role** (for example, **Helena Rocha** or _Church secretary_), **E-mail**, and optional **Phone**, then select **Save contact**. Changes appear beside the public Privacy notice immediately.
+3. Select **Privacy notice** in the left sidebar. Advenia provides a **Draft** prefilled with a ready text tailored to your Church name and retention period.
+4. Review and adjust the text in your Church's **Default language** (required), and optionally fill in translations on the other language tabs.
+    - When a newer ready template is released, you can click **Pull the ready text** (save your draft first; existing translations stay intact).
+5. Select **Publish version 1** (for later updates, **What changed** is required: summarize it in 1–2 lines, because people see it before they answer a new Consent request). Once published, a version never changes—every future edit becomes a new numbered version so you always know which exact version each person agreed to. You can inspect the public URL anytime via **Open the public page**.
+
+### 2. Configure Require consent, Retention period, and manage Consent [#consent-and-whatsapp]
+
+1. On **Church settings** (**General** tab → **Privacy**):
+    - **Require consent:** Turn on after publishing your Privacy notice if your Church asks new people for Consent automatically (turning this on sends no requests to existing people). Select **Save consent setting**.
+    - **Retention period:** Choose how many months inactive **Links** are kept before automatic **Removal** (or **Never**). Select **Preview removal** to see how many inactive people would be scheduled and from what date, then select **Save retention period**. If the new period differs from your published Privacy notice, Advenia displays a banner—click **Review the draft** and publish a new Privacy notice version so both match.
+2. Manage individual or bulk **Consent requests** on **People**:
+    - Filter by **Consent pending** to see who still shows **Not requested**, **Pending**, or **Expired** (for example, **Mateus Souza**, whose Guardian is **Carla Souza**).
+    - Open a person's **Privacy** tab and select **Request consent** (emails the person, or the **Guardian** for a minor), **Resend**, or **Copy link** (to share privately via another channel; Advenia records the copy in the audit log).
+    - For multiple people at once, use **Send to all pending** or **Resend pending requests** (once an hour for expired or post-import links). Advenia first shows how many people will receive a message. Check the number and select **Send requests**.
+    - If your Church uses **Meta Cloud API** for WhatsApp, use the person's **Privacy** tab to inspect **WhatsApp authorization** (when **Require consent** is on, the person or Guardian authorizes through Advenia; when off, you may record an offline authorization with date and source).
+3. **Check Consent before reporting or printing:**
+    - On **notice-board PDFs** (Unified Schedule and Monthly Schedule), an open vacancy, a person who is **Awaiting consent** when **Require consent** is enabled (such as **Mateus Souza** before **Carla Souza** consents), or a **Removed person** each prints as a **blank line** so no unconsented or erased name appears on paper.
+    - On **Reports**, Church administrators and Ministry leaders see names clearly marked **Awaiting consent** (while Instance administrators never see awaiting-Consent names).
+
+### 3. Review Church-wide Reports [#reports]
+
+1. Select **Reports** in the left sidebar. As a Church administrator, you see all four read-only reports across **All Ministries** (including deleted Ministries marked `(Deleted)`):
+    - **Schedules per period:** Every Service with its Ministries, Positions, and who serves, in notice-board layout.
+    - **Participation per Person:** Counts of **Served**, **Confirmed (upcoming)**, **Pending/No response**, and **Declined** Assignments per person.
+    - **Frequency per Ministry:** Places **Filled**, **Vacant**, and **Over target**, plus **Confirmation rate** and **Decline rate** by Ministry and Position.
+    - **Swap history:** Every Swap or Handover request in the period with outcomes and optional reasons.
+2. Choose **Period** presets (**This month**, **Next month**, **This quarter**, **This year**, or a custom range up to one year), filter by **Ministries**, toggle **Include Guests** (for example, to include or exclude **Pr. Marcos Oliveira**), and select **Show Report**.
+3. Export any report with **Download PDF**, **Download CSV**, or **Download XLSX** (reports are computed on demand and never saved on the server).
+
+### 4. Generate a Church export and coordinate a transfer [#church-export]
+
+Use **Church export** only to move your Church to another Advenia Instance—it is **not** a backup and not a single-person data export (for a single person's data request, open **People → [Person] → Privacy** instead):
+
+1. Open **Church settings** in the left sidebar and select the **Export** tab.
+2. **Step 1 — Read:** Review **Before you go on**, **What goes into the file** (Church settings, Data protection contact, everyone's records and Links, Ministries, Positions, Services, Series, Schedules, Assignments, Swaps/Handovers, Church-recorded Unavailabilities, Consent records, WhatsApp authorizations, all Privacy notice versions, Login/Invitation flags, and Church audit log), and **What never leaves this Instance** (passwords, 2FA, sessions, self-declared personal Unavailabilities, WhatsApp provider settings, webhooks, API keys, Notifications, Delivery log, already-sent email/WhatsApp links, and erased data of removed people). Tick **I have read and understood what is and is not exported** and click **Continue**.
+3. **Step 2 — Password:** Enter and repeat an **Export password** (keep it separate from the `.advenia` file—**Advenia never stores this password and cannot recover it**), then select **Generate export**.
+4. **Step 3 — Follow:** You can keep working while the export generates; Advenia notifies you in the app and by email (**Church export ready**) when finished. Select **Download the file** before the expiry date shown under **Exports of this Church** (after expiry, the file is erased automatically).
+5. **Coordinate the transfer with the Instance administrators:**
+    - Send the `.advenia` file and its password through separate secure channels to the **destination Instance administrator**, who imports it under **Churches → Create Church → Import from another Instance** (all-or-nothing; the Church arrives **Deactivated · imported** so no notifications go out prematurely).
+    - Once the destination Instance administrator activates the imported Church (**Activate and invite administrators**), verify your Ministries, Services, Schedules, and Privacy notice on the new Instance, send Login Invitations (**People → Invite everyone who had a login**), and re-set WhatsApp, webhooks, and API keys.
+    - Only **after** confirming the destination Church is live and verified, ask the **source Instance administrator** (Daniel Costa) to deactivate or delete the old Church so two copies are never used at once, and erase your downloaded `.advenia` file.
+
+<AnnotatedScreenshot
+    screenId="church-admin-export"
+    locale="en"
+    alt="Church settings Export tab for Helena Rocha at Hope Central Church showing the Export tab active, 3-step Read/Password/Follow progress bar, Before you go on security warning, and side-by-side lists of What goes into the file and What never leaves this Instance."
+    caption="Church export wizard on Church settings → Export clearly listing what is included and excluded before setting an export password."
+    annotations={[
+        {
+            number: 1,
+            x: 32,
+            y: 20,
+            label: "Export tab",
+            description: "Available exclusively to Church administrators for moving a Church to another Advenia Instance.",
+        },
+        {
+            number: 2,
+            x: 38,
+            y: 33,
+            label: "Three-step Read, Password, and Follow wizard",
+            description:
+                "Guides you through reviewing scope, choosing an unrecoverable encryption password, and tracking download readiness.",
+        },
+        {
+            number: 3,
+            x: 44,
+            y: 45,
+            label: "Security and scope warning",
+            description: "Reminds you the encrypted .advenia file holds personal and minors' data and must be erased after the move.",
+        },
+        {
+            number: 4,
+            x: 48,
+            y: 66,
+            label: "Included vs. excluded data",
+            description:
+                "Lists every record carried to the new Instance alongside logins, Delivery log, and integrations that stay behind.",
+        },
+    ]}
+/>
+
+## Observable success [#observable-success]
+
+- Publishing displays **Version 1 published** (and lists every version under **Published versions** on **Privacy notice**).
+- Once a person or Guardian accepts a Consent request, their status badge on **People** changes to **Given** (with proof showing date, version, language, who gave it, and channel), and their name prints normally on notice-board PDFs.
+- Generating a Church export reaches **The export is ready** with a working **Download the file** button and an entry recorded in **Exports of this Church**.
+
+## Common problems and recovery [#common-problems]
+
+- **I cannot publish Version 1 of the Privacy notice ("Set the data protection contact before publishing"):** Click **Set it in the church settings**, save your **Data protection contact**, and return to **Privacy notice** to publish.
+- **A banner says "Your published privacy notice says [X] months: publish a new version":** You changed **Retention period** on **Church settings** so it no longer matches the published Privacy notice text. Click **Review the draft**, update the text (or **Pull the ready text**), and publish the next numbered version.
+- **Someone's name is blank on the printed notice-board PDF or missing from a Report:** Check **People** for **Consent pending** (for example, **Mateus Souza** waiting on **Carla Souza**), verify **Include Guests** if looking for a Guest (such as **Pr. Marcos Oliveira**), and confirm the **Period** and **Ministries** filters match published Schedules.
+- **A person refused or revoked Consent:** Their Link is automatically deactivated so they stop being scheduled, and their data stays until the Retention period removes it (or until they request erasure). Respect their decision—never mark Consent on anyone's behalf.
+- **The Church export expired or I lost the export password:** Advenia cannot recover export passwords and erases expired files automatically. Open **Church settings → Export**, select **Generate a new export**, and choose a fresh password stored securely apart from the file.
+
+## Next steps [#next-steps]
+
+- Walk through every role handoff from Church setup to printing the notice board in [Organizing your Church's first Sabbath](/en/docs/getting-started/first-sabbath).
+- Review every product term (including **Consent**, **Guardian**, **Retention period**, and **Church export**) in the [Glossary](/en/docs/glossary).
+
+## Frequently asked questions [#faq]
+
+### Does exporting our Church stop our current Church from working? [#faq-export-keeps-working]
+
+No. Your current Church keeps working normally after export so you can test the imported copy on the destination Instance safely. Ask the source **Instance administrator** to deactivate or delete the old Church only after confirming the new Instance is live.
+
+### Why didn't turning on "Require consent" email everyone already in our Church? [#faq-require-consent-existing]
+
+By design, turning on **Require consent** applies automatically only to **newly registered people** so you do not accidentally send a large wave of emails before you are ready. When you are ready to ask existing people, open **People** and use **Send to all pending** (or request individually).

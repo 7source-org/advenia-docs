@@ -1,0 +1,250 @@
+---
+pageId: getting-started-first-sabbath
+slug: getting-started/first-sabbath
+title: Organizing your Church's first Sabbath
+description: End-to-end cross-role tutorial following Hope Central Church from Church setup, Ministries, Invitations, and Sabbath planning through Schedule publication, member responses, replacing a decline, and printing the notice-board sheet.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Walk through one complete **Sabbath Divine Worship** from start to finish at **Hope Central Church** (`advenia.example.org`), seeing exactly what each role does, where one person's responsibility ends, who takes over next, and how the finished **Notice-board sheet** reaches the church wall.
+
+## Prerequisites [#prerequisites]
+
+- Your **Instance administrator** (**Daniel Costa**) has deployed Advenia, created **Hope Central Church**, and invited **Helena Rocha** as the first **Church administrator**.
+- Each participant uses a desktop web browser (members without a Login can still confirm or decline via email or WhatsApp **Response links**).
+
+## Cast and role handoffs at a glance [#handoff-overview]
+
+| Stage | Active role              | Example person                                          | What gets done                                                                                           | Next handoff                                                                |
+| ----- | ------------------------ | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 1     | **Church administrator** | **Helena Rocha**                                        | Verifies Church settings, Privacy notice, Ministries, People, Invitations, and leaders                   | Ready to plan Services                                                      |
+| 2     | **Church administrator** | **Helena Rocha**                                        | Plans the weekly **Sabbath Divine Worship** series with all four participating Ministries                | Planned Sabbath Service appears on leaders' **Schedules**                   |
+| 3     | **Ministry leaders**     | **Rafael Mendes** & **Camila Silva**                    | Configure Positions, build Drafts, resolve Conflicts, and publish Schedules                              | Published Assignments appear on Members' **Home** and trigger Notifications |
+| 4     | **Members**              | **Lucas Ferreira**, **Sofia Almeida**, **Beatriz Lima** | Confirm or decline Saturday's Assignments                                                                | Beatriz's decline opens 1 vacancy and notifies Camila Silva                 |
+| 5     | **Ministry leader**      | **Camila Silva**                                        | Replaces Beatriz Lima with **Tiago Nunes** on the published Welcome Schedule                             | All four Ministries are published and covered                               |
+| 6     | **Church administrator** | **Helena Rocha**                                        | Reviews the **Unified Schedule**, checks Consent status, and downloads the A4 **Notice-board sheet** PDF | Printed sheet goes up on the church notice board                            |
+
+## Step-by-step tutorial [#steps]
+
+### Handoff 0 → 1: Instance administrator to Church administrator [#handoff-instance-to-church]
+
+**Daniel Costa** (Instance administrator) has already created **Hope Central Church** and sent Helena Rocha her first Invitation. Once Helena accepts her Invitation, Daniel steps back to infrastructure maintenance—day-to-day Church configuration belongs to **Helena Rocha**.
+
+### Stage 1 (Church administrator — Helena Rocha): Set up Church, Ministries, People, Invitations, and leaders [#stage-church-setup]
+
+1. **Verify Church settings and Privacy notice:** Helena opens **Church settings**, confirms **Name** (`Hope Central Church`), **Country** (`Brazil`), **Time zone** (`America/Sao_Paulo`), **Default language**, **Confirmation deadline** (`2` days before the Service), and **Reminders** (`3` and `1` days before). She saves herself as **Data protection contact** and publishes **Version 1** on **Privacy notice**.
+    - Full guide: [Church settings, preferences, and permissions](/en/docs/church-administrators/setup-and-permissions) and [Consent, privacy, reports, and Church export](/en/docs/church-administrators/privacy-reports-and-export).
+2. **Create Ministries:** Helena opens **Ministries** and creates **Sound & Media**, **Welcome**, **Music**, and **Preaching** (using **Add from catalog** or **New Ministry**).
+3. **Register People and send Invitations:** On **People**, Helena registers everyone who will serve:
+    - Active volunteers with Login Invitations: **Rafael Mendes**, **Camila Silva**, **Lucas Ferreira**, **Sofia Almeida**, **Tiago Nunes**, and **Beatriz Lima**.
+    - A minor without Login: **Mateus Souza** (marking **Minor** with **Guardian** **Carla Souza**, `carla.souza@example.org`, so Carla handles Consent and receives notification copies).
+    - A visiting Guest without Login: **Pr. Marcos Oliveira** (marking **Guest** for **Preaching**).
+    - Full guide: [Registering people, Invitations, and managing access](/en/docs/church-administrators/people-and-invitations).
+4. **Appoint Ministry leaders and add participants:** Once Rafael Mendes and Camila Silva accept their Invitations, Helena opens **Ministries**, names **Rafael Mendes** as leader of **Sound & Media** and **Camila Silva** as leader of **Welcome** (keeping **Music** and **Preaching** under her own leadership), and adds each volunteer to their Ministries.
+    - Full guide: [Creating Ministries and appointing Ministry leaders](/en/docs/church-administrators/ministries-and-leaders).
+
+<AnnotatedScreenshot
+    screenId="church-admin-settings"
+    locale="en"
+    alt="Church settings page for Helena Rocha at Hope Central Church showing General, WhatsApp, and Export tabs, Name, Country, Time zone, Default language, Save settings, and Confirmation deadline set to 2 days before the Service."
+    caption="Stage 1: Helena Rocha confirms Hope Central Church's details, time zone, confirmation deadline, and privacy defaults."
+    annotations={[
+        {
+            number: 1,
+            x: 34,
+            y: 44,
+            label: "Church details and time zone",
+            description: "Accurate Name, Country, Time zone, and Default language keep every Sabbath Service and Reminder aligned.",
+        },
+        {
+            number: 2,
+            x: 35,
+            y: 89,
+            label: "Confirmation deadline",
+            description: "Setting 2 days before the Service gives leaders time before Sabbath to replace anyone who declines.",
+        },
+    ]}
+/>
+
+### Stage 2 (Church administrator — Helena Rocha): Plan the Sabbath Service [#stage-plan-sabbath]
+
+1. Helena opens **Services** and scrolls to **Weekly Service series → New weekly series**.
+2. She creates **Sabbath Divine Worship** (`Saturday, 10:45–12:15`), adds all four participating Ministries (**Sound & Media**, **Welcome**, **Music**, and **Preaching**), checks each Position's coverage target, and clicks **Create series**.
+3. For next Friday's special evening program, she also clicks **New Service** to create the one-time **Youth Vespers** (`Friday, 19:30–21:00`) with **Sound & Media** and **Music**.
+    - Full guide: [Planning Services, weekly series, and the Unified Schedule](/en/docs/church-administrators/services-and-unified-schedule).
+
+<AnnotatedScreenshot
+    screenId="church-admin-services"
+    locale="en"
+    alt="Services calendar for Helena Rocha showing Sabbath Divine Worship, Youth Vespers, and Sabbath Divine Worship (Next Sabbath) with participating Ministries and Position coverage targets."
+    caption="Stage 2: Helena Rocha plans Sabbath Divine Worship with Music, Preaching, Sound & Media, and Welcome."
+    annotations={[
+        {
+            number: 1,
+            x: 95,
+            y: 28,
+            label: "Planned Sabbath dates",
+            description: "The calendar highlights every Saturday Service and special program at a glance.",
+        },
+        {
+            number: 2,
+            x: 49,
+            y: 79,
+            label: "Ministries and Positions",
+            description: "Listing participating Ministries automatically hands each team its Sabbath Service on Schedules.",
+        },
+    ]}
+/>
+
+### Handoff 1 → 2: Church administrator to Ministry leaders [#handoff-church-to-leaders]
+
+Helena's planning work for this Sabbath is done. As soon as **Sabbath Divine Worship** is saved with **Sound & Media**, **Welcome**, **Music**, and **Preaching**, each Ministry automatically appears on **Schedules** for its appointed **Ministry leaders** (**Rafael Mendes**, **Camila Silva**, and **Helena Rocha**).
+
+### Stage 3 (Ministry leaders — Rafael Mendes & Camila Silva): Build Drafts, resolve Conflicts, and publish [#stage-publish-schedules]
+
+1. **Configure Positions:** Rafael confirms **Audio desk** (`Default coverage: 1`) and **Projection** (`Default coverage: 1`) in **Sound & Media**; Camila confirms **Main entrance** (`2`) and **Sanctuary ushers** (`1`) in **Welcome**.
+    - Full guide: [Configuring Positions and Service coverage](/en/docs/ministry-leaders/positions-and-service-coverage).
+2. **Build private Drafts and check Conflicts:**
+    - On **Schedules**, Rafael opens **Sound & Media** under **Sabbath Divine Worship**, assigns **Sofia Almeida** (`Audio desk`) and **Lucas Ferreira** (`Projection`), and verifies zero Conflicts and `Vacancies: 0`. (On **Next Sabbath**, Advenia flags Lucas Ferreira's declared family-trip **Unavailability** so Rafael sees the warning before publishing.)
+    - Camila opens **Welcome**, assigns **Camila Silva** and **Beatriz Lima** (`Main entrance`) plus **Mateus Souza** (`Sanctuary ushers`), and spots the overlapping-Assignment Conflict warning showing Camila is also scheduled in **Music** (`Praise team`) at the same time—she coordinates with Helena so both Ministries know how to handle it.
+3. **Publish:** Each leader selects **Publish Schedule** (or **Publish month** on **Schedules**) and confirms **Publish this Schedule?**.
+    - Full guide: [Creating Draft Schedules, resolving Conflicts, and publishing](/en/docs/ministry-leaders/drafts-conflicts-and-publishing).
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedule-draft"
+    locale="en"
+    alt="Draft Schedule editor for Rafael Mendes showing Sound & Media Positions, Coverage target, Vacancies, Add person, Move to, and Remove controls."
+    caption="Stage 3: Ministry leaders build and review private Drafts, check Coverage targets and Conflicts, and publish when ready."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 16,
+            label: "Private Draft until published",
+            description: "Members see nothing until the Ministry leader explicitly publishes the Schedule.",
+        },
+        {
+            number: 2,
+            x: 25,
+            y: 36,
+            label: "Coverage target and Vacancies",
+            description: "Confirms every Position is covered before publishing.",
+        },
+        {
+            number: 3,
+            x: 24,
+            y: 60,
+            label: "Add person with availability order",
+            description: "Lists available volunteers first and warns of overlapping Assignments or Unavailability.",
+        },
+    ]}
+/>
+
+### Handoff 2 → 3: Ministry leaders to Members [#handoff-leaders-to-members]
+
+Publishing moves the Schedules out of private **Draft** status. Every assigned volunteer immediately sees their Saturday **Assignment** on **Home → Your upcoming Assignments** and receives an Assignment **Notification** by email (and WhatsApp, if enabled) with a direct **Response link**.
+
+### Stage 4 (Members — Lucas Ferreira, Sofia Almeida, Beatriz Lima): Confirm or decline [#stage-member-responses]
+
+1. **Lucas Ferreira** and **Sofia Almeida** open **Home** (or click the **Response link** in their email) and select **Confirm** on their **Sound & Media** Assignments—each card updates immediately to **Confirmed**.
+2. **Beatriz Lima** confirms **Music · Piano**, then realizes she cannot also greet at the door during the same Service—she selects **Decline** on **Welcome · Main entrance** and confirms **Decline this Assignment?**.
+    - Full guide: [Finding Saturday's Schedule and responding](/en/docs/members/view-schedule).
+    - (If a confirmed member later needs to trade dates with a teammate or pass a slot directly, they use [Swap or hand over an Assignment](/en/docs/members/swap-schedule).)
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="en"
+    alt="Church Home for Lucas Ferreira at Hope Central Church showing Your upcoming Assignments with Confirmed and Needs response cards, Confirm and Decline buttons, and Next Service below."
+    caption="Stage 4: Members review Saturday's Assignments right on Church Home and confirm or decline in one click."
+    annotations={[
+        {
+            number: 1,
+            x: 42,
+            y: 27,
+            label: "Recorded confirmation status",
+            description: "Changes from Needs response to Confirmed as soon as the member responds.",
+        },
+        {
+            number: 2,
+            x: 86,
+            y: 43,
+            label: "Confirm and Decline actions",
+            description: "Confirming locks in participation; declining frees the vacancy and alerts the Ministry leader.",
+        },
+    ]}
+/>
+
+### Handoff 3 → 4: Member decline back to Ministry leader [#handoff-decline-to-leader]
+
+As soon as **Beatriz Lima** declines **Welcome · Main entrance**, Advenia frees her Position immediately (`Vacancies: 1`), notifies **Camila Silva**, and surfaces a **Declined → Replace** action under **Home → Ministry attention**.
+
+### Stage 5 (Ministry leader — Camila Silva): Replace the member who declined [#stage-replace-declined]
+
+1. **Camila Silva** opens **Welcome** for **Sabbath Divine Worship** directly from **Home → Replace** (or **Schedules**).
+2. Under **Main entrance** (`Vacancies: 1`), she selects **Add person**, uses **Find by name** to pick an available active Church member with no Conflict badge (**Tiago Nunes**, who normally serves in **Sound & Media** and is free during this Service), and clicks **Add**.
+3. Advenia records **Tiago Nunes** as **Pending**, queues his Assignment Notification immediately, and returns **Vacancies** to `0`.
+    - Full guide: [Tracking responses, substitutions, and revising published Schedules](/en/docs/ministry-leaders/tracking-responses-and-revisions).
+
+### Handoff 4 → 5: Ministry leaders to Church administrator [#handoff-leaders-to-church]
+
+Once all four Ministries (**Sound & Media**, **Welcome**, **Music**, and **Preaching**) are published and covered—and Camila has replaced Beatriz's decline—the final notice-board preparation returns to **Helena Rocha** (Church administrator).
+
+### Stage 6 (Church administrator — Helena Rocha): Prepare and print the notice-board sheet [#stage-notice-board]
+
+1. Helena opens **Schedules** and clicks the **Sabbath Divine Worship** Service title to open the **Unified Schedule**.
+2. She verifies all four Ministry cards appear side by side with no **These Ministries have not published** banner and checks that **Main entrance** is covered.
+3. She remembers **Consent privacy**: because **Mateus Souza** (`Sanctuary ushers`) is awaiting Guardian **Carla Souza's** Consent if Consent is required, his line prints blank on paper until Carla confirms—so Helena checks **People → Consent pending** before printing.
+4. Under **Notice board**, Helena selects **Download PDF** to download the A4 **Notice-board sheet** (names only, never confirmation statuses) and pins it on the church notice board before Sabbath!
+    - Full guide: [Planning Services, weekly series, and the Unified Schedule](/en/docs/church-administrators/services-and-unified-schedule#unified-schedule) and [Monthly Schedule and notice-board sheets](/en/docs/ministry-leaders/monthly-schedule-and-notice-board).
+
+<AnnotatedScreenshot
+    screenId="church-admin-unified-schedule"
+    locale="en"
+    alt="Unified Schedule for Sabbath Divine Worship showing Music, Preaching, Sound & Media, and Welcome side by side with the Notice board Download PDF button at the top."
+    caption="Stage 6: Helena Rocha reviews the Unified Schedule across all four Ministries and downloads the printable A4 Notice-board sheet."
+    annotations={[
+        {
+            number: 1,
+            x: 93,
+            y: 30,
+            label: "Download PDF for the Notice board",
+            description: "Produces a clean A4 sheet showing names by Ministry and Position, never personal response states.",
+        },
+        {
+            number: 2,
+            x: 38,
+            y: 50,
+            label: "All published Ministries together",
+            description: "Confirms Music, Preaching, Sound & Media, and Welcome are all published for Sabbath Divine Worship.",
+        },
+        {
+            number: 3,
+            x: 68,
+            y: 75,
+            label: "Verify Open slots before printing",
+            description: "Spotting Open here prompts coordinating with Camila Silva so Tiago Nunes appears on the final printout.",
+        },
+    ]}
+/>
+
+## Observable success [#observable-success]
+
+Your Church's first Sabbath workflow is complete when:
+
+- **Sabbath Divine Worship** shows **Published** for every participating Ministry on **Schedules**.
+- Confirmed teammates show **Confirmed** on their Schedules, Beatriz Lima's decline has been replaced by **Tiago Nunes**, and `Vacancies: 0` across all Positions.
+- **Delivery log** shows outgoing Assignment Notifications as **Sent** (or **Accepted by Resend** / **Delivered to mail server**).
+- The downloaded A4 **Unified Schedule** PDF lists all four Ministries cleanly with names only, ready for the church notice board.
+
+## Common problems and recovery [#common-problems]
+
+- **A Ministry leader cannot see Sabbath Divine Worship on Schedules:** Check **Services → Edit** as Church administrator to verify that Ministry was added under **Ministries and Positions**.
+- **A Member says they cannot see their Saturday Assignment:** Confirm the Ministry leader clicked **Publish Schedule** (Drafts stay hidden from Members) and verify the Member selected the right Church in the top bar switcher. See [Schedules, Assignments, or names are missing](/en/docs/troubleshooting/missing-schedules-and-names).
+- **A volunteer did not receive their email or WhatsApp Notification:** Inspect **Delivery log** to separate personal notification preferences from provider failures requiring **Daniel Costa** (Instance administrator). See [Email or WhatsApp messages are not arriving](/en/docs/troubleshooting/missing-notifications-and-messages).
+
+## Next steps [#next-steps]
+
+- Explore your role's full section: [Members](/en/docs/members), [Ministry leaders](/en/docs/ministry-leaders), or [Church administrators](/en/docs/church-administrators).
+- Keep [Troubleshooting](/en/docs/troubleshooting) and the [Glossary](/en/docs/glossary) handy as your congregation adopts Advenia week by week.

@@ -1,0 +1,139 @@
+---
+pageId: church-administrators-privacy-reports-export
+slug: administradores-da-igreja/privacidade-relatorios-e-exportacao
+title: Consentimento, privacidade, relatórios e exportação da igreja
+description: Configure o contato de proteção de dados, publique versões do aviso de privacidade, gerencie consentimento e retenção antes de imprimir ou gerar relatórios, revise os quatro relatórios e gere a exportação criptografada da igreja para transferência.
+release: "0.1.0"
+sourceHash: "bc0f51534247"
+---
+
+## Objetivo [#goal]
+
+Respeitar a privacidade de cada pessoa antes de gerar relatórios ou imprimir escalas — definindo o **contato de proteção de dados**, publicando o **aviso de privacidade** da igreja, gerenciando **consentimento** e **prazo de retenção**, revisando os quatro **relatórios** da igreja e gerando uma **exportação da igreja** (`.advenia`) criptografada ao coordenar uma mudança de instalação com o **administrador da instalação**.
+
+## Pré-requisitos [#prerequisites]
+
+- Você entrou como **administrador da igreja** (como **Helena Rocha** na **Igreja Esperança Central**).
+- Você sabe quem responde pelas dúvidas sobre dados pessoais na igreja local (uma pessoa como **Helena Rocha** ou uma função como _Secretaria da igreja_).
+
+## Permissões [#permissions]
+
+Apenas **administradores da igreja** podem configurar o **contato de proteção de dados**, **Solicitar consentimento** e **Prazo de retenção**, publicar versões do **Aviso de privacidade**, enviar pedidos de consentimento, consultar os **Relatórios** de todos os ministérios (inclusive excluídos) e gerar ou baixar uma **exportação da igreja**.
+
+Salvaguarda importante de privacidade: **nem mesmo o administrador da instalação pode gerar ou baixar uma exportação da igreja** (pois ela inclui observações reservadas e dados de menores), e ninguém na igreja pode dar **consentimento** no lugar de outra pessoa — apenas a própria pessoa ou o **responsável** de um menor pode conceder, recusar ou revogar o consentimento.
+
+## Passo a passo [#steps]
+
+### 1. Defina o contato de proteção de dados e publique o Aviso de privacidade [#privacy-notice]
+
+1. Em **Configurações da igreja** (aba **Geral**), role até **Privacidade → Contato de proteção de dados** (ou siga o cartão de dois passos **Configure a privacidade da sua igreja** em **Início**).
+2. Informe **Nome ou função** (por exemplo, **Helena Rocha** ou _Secretaria da igreja_), **E-mail** e **Telefone (opcional)** e clique em **Salvar contato**. A alteração aparece imediatamente ao lado do aviso público.
+3. Selecione **Aviso de privacidade** na barra lateral esquerda. O Advenia traz um **Rascunho** já preenchido com um texto pronto adaptado ao nome e ao prazo de retenção da sua igreja.
+4. Revise e ajuste o texto no **idioma padrão** da igreja (obrigatório) e, se desejar, preencha traduções nas demais abas de idioma.
+    - Quando houver uma versão nova do texto pronto, você pode clicar em **Trazer o texto pronto** (salve o rascunho antes; as traduções são mantidas).
+5. Clique em **Publicar a versão 1** (em atualizações futuras, **O que mudou** é obrigatório: resuma em 1 ou 2 linhas, porque as pessoas leem isso antes de responder a um novo pedido de consentimento). Depois de publicada, uma versão nunca muda — qualquer ajuste vira uma nova versão numerada para que você sempre saiba exatamente com qual texto cada pessoa concordou. Você pode conferir o endereço público em **Abrir a página pública**.
+
+### 2. Configure Solicitar consentimento, Prazo de retenção e gerencie o Consentimento [#consent-and-whatsapp]
+
+1. Em **Configurações da igreja** (aba **Geral** → **Privacidade**):
+    - **Solicitar consentimento:** Ative após publicar o aviso de privacidade se quiser pedir consentimento automaticamente a novas pessoas (ativar não envia pedidos a quem já está cadastrado). Clique em **Salvar configuração de consentimento**.
+    - **Prazo de retenção:** Escolha por quantos meses **vínculos** inativos ficam guardados antes da **remoção** automática (ou **Nunca**). Clique em **Prever remoção** para ver quantas pessoas inativas teriam remoção agendada e a partir de qual data, e depois clique em **Salvar prazo de retenção**. Se o novo prazo diferir do aviso publicado, o Advenia mostra um alerta — clique em **Revisar o rascunho** e publique uma nova versão do aviso para manter tudo coerente.
+2. Gerencie **pedidos de consentimento** individuais ou em lote em **Pessoas**:
+    - Use o filtro **Consentimento pendente** para ver quem está como **Não solicitado**, **Pendente** ou **Expirado** (por exemplo, **Mateus Souza**, cujo responsável é **Carla Souza**).
+    - Abra a aba **Privacidade** da pessoa e selecione **Pedir consentimento** (envia e-mail à pessoa ou ao **responsável** do menor), **Reenviar** ou **Copiar link** (para enviar por outro canal privado; o Advenia registra a cópia na auditoria).
+    - Para várias pessoas de uma vez, use **Enviar a todos os pendentes** ou **Reenviar pedidos pendentes** (uma vez por hora para links expirados ou após importação). O Advenia mostra antes quantas pessoas vão receber a mensagem. Confira o número e clique em **Enviar pedidos**.
+    - Se a igreja usa **Meta Cloud API** para WhatsApp, use a aba **Privacidade** da pessoa para consultar **Autorização do WhatsApp** (com **Solicitar consentimento** ativo, a pessoa ou responsável autoriza pelo Advenia; desligado, você pode registrar uma autorização obtida fora da tela com data e origem).
+3. **Verifique o consentimento antes de imprimir ou gerar relatórios:**
+    - Nas **folhas do mural em PDF** (Escala geral e Escala do mês), uma vaga em aberto, uma pessoa **Aguardando consentimento** quando **Solicitar consentimento** está ativado (como **Mateus Souza** antes de **Carla Souza** consentir) ou uma **Pessoa removida** sai como uma **linha em branco**, evitando expor nomes sem consentimento ou removidos no papel.
+    - Nos **Relatórios**, administradores da igreja e líderes de ministério veem os nomes marcados claramente como **Aguardando consentimento** (enquanto administradores da instalação nunca veem nomes de quem aguarda consentimento).
+
+### 3. Revise os Relatórios de toda a igreja [#reports]
+
+1. Selecione **Relatórios** na barra lateral esquerda. Como administrador da igreja, você acessa os quatro relatórios somente leitura em **Todos os ministérios** (incluindo ministérios excluídos marcados como `(Excluído)`):
+    - **Escalas por período:** Cada culto com seus ministérios, funções e quem serve, no formato do mural da igreja.
+    - **Participação por pessoa:** Contagem de escalações que cada pessoa **Serviu**, **Confirmadas (a realizar)**, **Pendentes/Sem resposta** e **Recusadas**.
+    - **Frequência por ministério:** Vagas **Preenchidas**, **Em aberto** e **Acima da meta**, além da **Taxa de confirmação** e **Taxa de recusa** por ministério e função.
+    - **Histórico de trocas:** Todos os pedidos de troca e repasse do período, com desfechos e motivos opcionais.
+2. Escolha atalhos de **Período** (**Este mês**, **Próximo mês**, **Este trimestre**, **Este ano** ou intervalo personalizado de até um ano), filtre por **Ministérios**, marque ou desmarque **Incluir convidados** (por exemplo, **Pr. Marcos Oliveira**) e clique em **Ver relatório**.
+3. Baixe qualquer relatório em **Baixar PDF**, **Baixar CSV** ou **Baixar XLSX** (os relatórios são calculados na hora e nunca salvos no servidor).
+
+### 4. Gere uma Exportação da igreja e coordene a transferência [#church-export]
+
+Use a **Exportação da igreja** apenas para levar sua igreja a outra instalação do Advenia — ela **não é** um backup nem a exportação dos dados de uma única pessoa (para atender ao pedido de dados de uma pessoa, abra **Pessoas → [Pessoa] → Privacidade**):
+
+1. Abra **Configurações da igreja** na barra lateral esquerda e clique na aba **Exportação**.
+2. **Etapa 1 — Leitura:** Leia **Antes de continuar**, **O que vai no arquivo** (configurações da igreja, contato de proteção de dados, cadastros e vínculos, ministérios, funções, cultos, séries, escalas, escalações, trocas/repasses, indisponibilidades registradas pela igreja, registros de consentimento, autorizações de WhatsApp, todas as versões do aviso de privacidade, quem tinha acesso/convite pendente e auditoria da igreja) e **O que nunca sai desta instalação** (senhas, 2FA, sessões, indisponibilidades declaradas pela própria pessoa, configurações de WhatsApp, webhooks, chaves de API, notificações, registro de envios, links já enviados e dados de pessoas removidas). Marque **Li e entendi o que é e o que não é exportado** e clique em **Continuar**.
+3. **Etapa 2 — Senha:** Digite e repita a **Senha da exportação** (guarde-a separada do arquivo `.advenia` — **o Advenia nunca guarda esta senha e não consegue recuperá-la**) e clique em **Gerar exportação**.
+4. **Etapa 3 — Acompanhamento:** Você pode continuar trabalhando enquanto o arquivo é gerado; o Advenia avisa no app e por e-mail (**Exportação da igreja pronta**) quando terminar. Clique em **Baixar o arquivo** antes da data limite exibida em **Exportações desta igreja** (depois do vencimento, o arquivo é apagado automaticamente).
+5. **Coordene a transferência com os administradores da instalação:**
+    - Envie o arquivo `.advenia` e a senha por canais seguros separados ao **administrador da instalação de destino**, que fará a importação em **Igrejas → Criar igreja → Importar de outra instalação** (tudo ou nada; a igreja chega **Desativada · importada**, sem notificar ninguém antes da hora).
+    - Depois que o administrador da instalação de destino ativar a igreja importada (**Ativar e convidar os administradores**), confira ministérios, cultos, escalas e o aviso de privacidade na nova instalação, envie os convites (**Pessoas → Convidar todos os que tinham acesso**) e configure novamente WhatsApp, webhooks e chaves de API.
+    - Somente **depois** de confirmar que a igreja de destino está funcionando bem, peça ao **administrador da instalação de origem** (Daniel Costa) para desativar ou excluir a cópia antiga, evitando duas cópias em uso, e apague o arquivo `.advenia` baixado.
+
+<AnnotatedScreenshot
+    screenId="church-admin-export"
+    locale="pt"
+    alt="Aba Exportação em Configurações da igreja de Helena Rocha na Igreja Esperança Central mostrando a aba Exportação ativa, barra de 3 etapas Leitura/Senha/Acompanhamento, aviso Antes de continuar e listas lado a lado de O que vai no arquivo e O que nunca sai desta instalação."
+    caption="Assistente de Exportação da igreja em Configurações da igreja → Exportação detalhando o que entra e o que não sai antes de definir a senha."
+    annotations={[
+        {
+            number: 1,
+            x: 32,
+            y: 20,
+            label: "Aba Exportação",
+            description: "Disponível exclusivamente para administradores da igreja levarem a igreja a outra instalação do Advenia.",
+        },
+        {
+            number: 2,
+            x: 38,
+            y: 33,
+            label: "Assistente em 3 etapas: Leitura, Senha e Acompanhamento",
+            description: "Conduz pela revisão de escopo, criação de senha irrecuperável e acompanhamento até o download.",
+        },
+        {
+            number: 3,
+            x: 44,
+            y: 45,
+            label: "Aviso de segurança e finalidade",
+            description:
+                "Lembra que o arquivo .advenia criptografado contém dados pessoais e de menores e deve ser apagado após a mudança.",
+        },
+        {
+            number: 4,
+            x: 48,
+            y: 66,
+            label: "O que vai vs. o que nunca sai",
+            description:
+                "Lista cada registro levado à nova instalação junto com logins, registro de envios e integrações que permanecem na origem.",
+        },
+    ]}
+/>
+
+## Como confirmar que deu certo [#observable-success]
+
+- Ao publicar o aviso, aparece **Versão 1 publicada** (e todas as versões ficam em **Versões publicadas** em **Aviso de privacidade**).
+- Quando a pessoa ou responsável aceita o pedido de consentimento, o selo em **Pessoas** muda para **Concedido** (com comprovante de data, versão, idioma, quem concedeu e canal), e o nome passa a ser impresso normalmente nas folhas do mural.
+- Ao gerar uma exportação, o estado muda para **A exportação está pronta** com o botão **Baixar o arquivo** ativo e registro listado em **Exportações desta igreja**.
+
+## Problemas comuns e como resolver [#common-problems]
+
+- **Não consigo publicar a versão 1 do Aviso de privacidade ("Defina o contato de proteção de dados antes de publicar"):** Clique em **Definir nas configurações da igreja**, salve o **Contato de proteção de dados** e volte a **Aviso de privacidade** para publicar.
+- **Aparece um alerta "Seu aviso de privacidade publicado informa [X] meses: publique uma nova versão":** Você alterou o **Prazo de retenção** em **Configurações da igreja** e ele deixou de bater com o texto publicado. Clique em **Revisar o rascunho**, atualize o texto (ou use **Trazer o texto pronto**) e publique a próxima versão numerada.
+- **Um nome saiu em branco no PDF do mural ou faltou em um relatório:** Verifique em **Pessoas** se a pessoa está em **Consentimento pendente** (como **Mateus Souza** aguardando **Carla Souza**), marque **Incluir convidados** se procura um convidado (como **Pr. Marcos Oliveira**) e confira se os filtros de **Período** e **Ministérios** correspondem a escalas publicadas.
+- **Alguém recusou ou revogou o consentimento:** O vínculo é desativado automaticamente para que a pessoa pare de ser escalada, e os dados ficam guardados até o prazo de retenção removê-los (ou até pedido de remoção). Respeite a escolha — nunca registre consentimento em nome de outra pessoa.
+- **A exportação expirou ou esqueci a senha da exportação:** O Advenia não consegue recuperar senhas de exportação e apaga arquivos vencidos automaticamente. Abra **Configurações da igreja → Exportação**, clique em **Gerar nova exportação** e crie uma nova senha guardada separada do arquivo.
+
+## Próximos passos [#next-steps]
+
+- Acompanhe cada passagem de bastão entre papéis, da configuração inicial até a impressão do mural, em [Organizando o primeiro sábado da sua igreja](/pt/docs/primeiros-passos/primeiro-sabado).
+- Consulte todos os termos do produto (incluindo **Consentimento**, **Responsável**, **Prazo de retenção** e **Exportação da igreja**) no [Glossário](/pt/docs/glossario).
+
+## Perguntas frequentes [#faq]
+
+### Exportar a igreja interrompe o funcionamento da igreja atual? [#faq-export-keeps-working]
+
+Não. A igreja atual continua funcionando normalmente após a exportação para que você possa validar a cópia importada na nova instalação com tranquilidade. Peça ao **administrador da instalação** de origem para desativar ou excluir a cópia antiga apenas depois de confirmar que a nova está no ar.
+
+### Por que ativar "Solicitar consentimento" não enviou e-mails para quem já estava cadastrado? [#faq-require-consent-existing]
+
+Por segurança, ativar **Solicitar consentimento** vale automaticamente apenas para **novas pessoas cadastradas**, evitando disparar dezenas de mensagens sem aviso prévio. Quando estiver pronto para solicitar aos cadastros existentes, abra **Pessoas** e clique em **Enviar a todos os pendentes** (ou envie individualmente).

@@ -1,0 +1,127 @@
+---
+pageId: members-swap-schedule
+slug: membros/troca-de-escala
+title: Troca de escala
+description: Compare troca e repasse com exemplos separados da Igreja Esperança Central, envie ou responda pedidos diretamente com colegas e saiba agir quando não houver substituto disponível.
+release: "0.1.0"
+sourceHash: "23056750e081"
+---
+
+## Objetivo [#goal]
+
+Combinar uma substituição direta com um colega do seu ministério quando seus planos mudam — sabendo exatamente quando escolher **troca** ou **repasse** — acompanhar pedidos pendentes, responder a pedidos de colegas e saber o que fazer quando não há ninguém disponível para substituir você.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está autenticado na instalação do Advenia da sua igreja e tem uma escalação futura publicada e ativa (não recusada, culto não cancelado, culto ainda não iniciado e sem horário em revisão de fuso).
+- Existe ao menos outra pessoa ativa elegível no mesmo ministério.
+
+## Permissões [#permissions]
+
+Qualquer membro ativo pode propor, retirar, aceitar ou recusar **trocas** e **repasses** envolvendo suas próprias escalações elegíveis dentro do mesmo ministério. **Não é preciso aprovação do líder:** assim que seu colega aceita, o Advenia atualiza a escala automaticamente, marca as escalações resultantes como **Confirmada** e notifica os líderes do ministério.
+
+## Quando pedir uma troca de escala [#when-to-swap]
+
+Peça uma **troca** ou um **repasse** assim que perceber que não poderá servir em uma data publicada — sempre antes de o culto começar — para manter a cobertura completa sem abrir vaga vazia. Quando você precisa trocar sua escala com outro voluntário do mesmo ministério, abra **Trocas e repasses** no menu lateral esquerdo (ou use a ação **Trocar** / **Repassar** na sua escalação).
+
+## Diferença entre troca e repasse [#swap-vs-handover]
+
+| Característica                          | Troca                                                                                                                                                                                      | Repasse                                                                                                                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **O que acontece**                      | Dois colegas já escalados no mesmo ministério **alternam as datas** (e escalações).                                                                                                        | Você **transfere sua escalação** para um colega elegível do mesmo ministério **sem pedir nada em troca**.                                                                       |
+| **Quem fica escalado depois**           | Os dois colegas continuam escalados — cada um na data do outro, ambos como **Confirmada**.                                                                                                 | Seu colega assume sua escalação (como **Confirmada**) e você **deixa esta escalação**.                                                                                          |
+| **Exemplo na Igreja Esperança Central** | **Lucas Ferreira** (Projeção no **Culto Divino**) troca de data com **Sofia Almeida** (Projeção no **Próximo sábado**), para acompanhar o batismo do sobrinho e servir no sábado seguinte. | **Lucas Ferreira** (Mesa de som no **Próximo sábado**) repassa sua escala para **Tiago Nunes** (que serve em Som e Mídia e não está nessa função) porque viajará com a família. |
+
+<AnnotatedScreenshot
+    screenId="member-swaps"
+    locale="pt"
+    alt="Tela Trocas e repasses de Lucas Ferreira na Igreja Esperança Central mostrando seu repasse pendente para Tiago Nunes e sua troca pendente com Sofia Almeida à esquerda, e a prévia Antes e depois, Motivo, Linha do tempo e botão Retirar pedido à direita."
+    caption="Tela Trocas e repasses de Lucas Ferreira exibindo um repasse pendente para Tiago Nunes e uma troca pendente com Sofia Almeida."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 30,
+            label: "Pedido de repasse (Lucas → Tiago)",
+            description: "Transfere a escalação de Mesa de som do próximo sábado de Lucas para Tiago Nunes sem troca de data.",
+        },
+        {
+            number: 2,
+            x: 35,
+            y: 40,
+            label: "Pedido de troca (Lucas → Sofia)",
+            description: "Alterna a data de Projeção de Lucas no Culto Divino com a data de Projeção de Sofia Almeida no próximo sábado.",
+        },
+        {
+            number: 3,
+            x: 71,
+            y: 43,
+            label: "Resumo Antes e depois",
+            description: "Mostra com clareza quem deixa a escalação e quem fica com status Confirmada se o pedido for aceito.",
+        },
+        {
+            number: 4,
+            x: 58,
+            y: 79.5,
+            label: "Retirar pedido",
+            description: "Cancela um pedido pendente enviado por você antes da resposta do colega, mantendo sua escalação original.",
+        },
+    ]}
+/>
+
+## Passo a passo [#steps]
+
+### Exemplo 1: Pedir uma troca (Lucas troca datas com Sofia) [#request-swap]
+
+1. Clique em **Trocas e repasses** no menu lateral esquerdo e selecione **Novo pedido**.
+2. Em **1. Sua escalação**, escolha a escalação que você quer trocar (por exemplo, **Culto Divino · Som e Mídia · Projeção**).
+3. Em **2. O que você deseja fazer?**, selecione **Troca**.
+4. Em **3. Escolha a escalação do colega**, clique no colega e na data com quem deseja trocar (por exemplo, **Sofia Almeida · Culto Divino (Próximo sábado) · Projeção**).
+    - Se a nova data gerar algum conflito pessoal para você, o Advenia exibe o selo **Conflito seu** somente para você — você ainda decide se deseja prosseguir.
+5. Confira o painel **Prévia** (**Antes e depois**) à direita para ter certeza de que Sofia assume sua data e você assume a dela.
+6. Se ajudar, escreva um **Motivo (opcional)** breve (por exemplo, _"Trocando as datas de projeção para acompanhar o batismo do meu sobrinho."_). Observe o aviso abaixo do campo: o motivo fica visível para seu colega, os líderes do ministério e os administradores da igreja, e nunca é enviado por e-mail.
+7. Clique em **Enviar pedido**.
+
+### Exemplo 2: Pedir um repasse (Lucas passa a escala para Tiago) [#request-handover]
+
+1. Abra **Trocas e repasses** e clique em **Novo pedido**.
+2. Em **1. Sua escalação**, selecione a escala que precisa ser coberta (por exemplo, **Culto Divino (Próximo sábado) · Som e Mídia · Mesa de som**).
+3. Em **2. O que você deseja fazer?**, selecione **Repasse**.
+4. Em **3. Escolha um colega deste ministério**, escolha um integrante elegível (por exemplo, **Tiago Nunes**).
+5. Confira o painel **Prévia** (**Antes e depois**) para confirmar que **Tiago Nunes** ficará como **Confirmada** e **Lucas Ferreira** aparecerá como **Deixa esta escalação**.
+6. Adicione um **Motivo (opcional)** (como _"Vou viajar com a família neste sábado; você pode assumir a mesa de som?"_) e clique em **Enviar pedido**.
+
+### Responder ou retirar um pedido [#respond-to-request]
+
+- **Quando um colega envia um pedido para você:** Abra o **Início** (em **Trocas e repasses aguardando sua resposta**) ou **Trocas e repasses** (filtro **Pendentes**). Revise o painel **Antes e depois** e eventuais alertas em **Seus conflitos neste culto**, depois clique em **Aceitar troca** / **Aceitar repasse**, ou clique em **Recusar** e confirme **Recusar este pedido?**.
+- **Se você enviou um pedido e mudou de ideia:** Abra o pedido pendente no **Início** ou em **Trocas e repasses**, clique em **Retirar pedido** e confirme **Retirar este pedido?**. Sua escalação original permanece inalterada.
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- Ao enviar o pedido, aparece **Pedido enviado.**, o cartão da sua escalação no **Início** recebe o selo **Troca pendente** ou **Repasse pendente** e o pedido aparece em **Pendentes** em **Trocas e repasses**.
+- Ao aceitar o pedido, aparece **Pedido aceito. A escala foi atualizada.**, o pedido vai para **Histórico** como **Aceito**, **Escalas** e **Início** passam a mostrar a nova escalação como **Confirmada** e o líder do ministério recebe o aviso **Troca concluída no seu ministério** (ou **Repasse concluído no seu ministério**).
+
+## Quando não há substituto disponível e problemas comuns [#common-problems]
+
+- **O Advenia exibe "Ninguém neste ministério tem uma escalação que você possa trocar por esta" ou "Mais ninguém neste ministério pode assumir esta escalação" (ou o colega recusa):**
+    1. Tente primeiro a outra opção, se aplicável (por exemplo, se não houver datas para troca, confira **Repasse** para ver quem está livre naquele sábado).
+    2. Se nenhum colega puder assumir, clique em **Retirar pedido** em qualquer solicitação aberta sem resposta e **Recuse** sua escalação no **Início** ou em **Escalas** o quanto antes.
+    3. Avise seu **líder de ministério** (como **Rafael Mendes** em Som e Mídia) que não houve substituto disponível entre os colegas, para que ele escale outra pessoa ou ajuste a cobertura.
+    4. Depois, confira em **Escalas** (ou na **Escala geral** do culto) quem ficou escalado na sua função para verificar que o culto está coberto.
+- **Não consigo iniciar um pedido para uma escalação:** O Advenia bloqueia novos pedidos quando a escalação já tem um pedido **Pendente**, foi **recusada**, o culto foi **cancelado** ou **já começou**, ou o horário está **em revisão de fuso**.
+- **Um pedido pendente ficou como "Anulado":** O Advenia anula automaticamente pedidos sem resposta se uma escalação envolvida for removida, movida ou recusada, se o culto começar, for cancelado ou remarcado, se a escala ou o ministério for removido ou se um participante perder a elegibilidade ativa (por exemplo, desativação, saída do ministério ou recusa/revogação de consentimento). Leia o motivo exibido no painel de detalhes e abra **Escalas** para conferir sua situação atual.
+
+## Próximos passos [#next-steps]
+
+- Planeje viagens futuras com antecedência em [Registrar férias e indisponibilidade](/pt/docs/membros/indisponibilidade).
+- Acompanhe todas as suas escalações passadas e futuras em [Consultar seu histórico de participação](/pt/docs/membros/historico-de-participacao).
+
+## Perguntas frequentes [#faq]
+
+### O líder de ministério precisa aprovar uma troca ou um repasse? [#faq-no-approval]
+
+Não. Trocas e repasses são resolvidos diretamente entre colegas elegíveis do mesmo ministério. Assim que o colega aceita, a escala é atualizada automaticamente e o líder de ministério recebe uma notificação para ficar ciente.
+
+### Posso enviar dois pedidos ao mesmo tempo para a mesma escalação? [#faq-one-pending]
+
+Não. Cada escalação aceita apenas um pedido **Pendente** por vez. Se um colega ainda não respondeu e você quiser perguntar para outra pessoa, clique primeiro em **Retirar pedido** e depois crie um novo pedido.

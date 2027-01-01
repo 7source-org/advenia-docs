@@ -1,0 +1,135 @@
+---
+pageId: church-administrators-deadlines-reminders-delivery
+slug: administradores-de-iglesia/plazos-recordatorios-y-envios
+title: Plazos de confirmación, recordatorios y envíos por correo y WhatsApp
+description: Configura plazos de confirmación y recordatorios antes de los cultos, conecta el WhatsApp de la iglesia, rastrea envíos en el registro de envíos y distingue preferencias personales de fallos de servicio que requieren al administrador de la instalación.
+release: "0.1.0"
+sourceHash: "dab964cd4fa5"
+---
+
+## Objetivo [#goal]
+
+Establecer expectativas claras con **Plazos de confirmación** y **Recordatorios**, conectar el canal de WhatsApp de tu iglesia cuando esté habilitado en la instalación, rastrear correos y mensajes de WhatsApp en el **Registro de envíos** y distinguir con claridad las preferencias personales de notificación de los fallos del proveedor que requieren al **administrador de la instalación**.
+
+## Prerrequisitos [#prerequisites]
+
+- Iniciaste sesión como **administrador de la iglesia** (como **Helena Rocha** en la **Iglesia Esperanza Central**).
+- El envío de correo está configurado en la instalación por el **administrador de la instalación** (Daniel Costa); para WhatsApp, el administrador de la instalación debe haber habilitado **EvolutionAPI** o **Meta Cloud API** para las iglesias.
+
+## Permisos [#permissions]
+
+Solo los **administradores de la iglesia** pueden modificar **Plazo de confirmación**, **Recordatorios** y la configuración de **WhatsApp** de la iglesia, y consultar el **Registro de envíos** completo (todos los tipos de notificación de todos los ministerios). Tanto los **administradores de la iglesia** como los **líderes de ministerio** (en sus propios ministerios) pueden hacer clic en **Reenviar** en notificaciones de asignación. Solo el **administrador de la instalación** configura credenciales SMTP/Resend, URL/clave de EvolutionAPI o credenciales y plantillas de Meta Cloud API.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Configura el Plazo de confirmación [#confirmation-deadline]
+
+1. Abre **Configuración de la iglesia** en la barra lateral izquierda (pestaña **General**) y desplázate hasta **Plazo de confirmación**.
+2. Marca **Establecer un plazo de confirmación para los turnos publicados**.
+3. Ingresa **Días antes del culto** (un número entero de `1` a `365`; por ejemplo, `2` días calendario antes del culto del sábado para confirmar hasta la medianoche del jueves).
+4. Selecciona **Guardar plazo**.
+    - El plazo vence siempre a la **medianoche de la fecha local resultante en la zona horaria del culto**.
+    - Cambiar o desactivar esta opción mantiene intactos los plazos ya anunciados en turnos publicados.
+    - Cuando hay un plazo activo, Advenia envía además un **Recordatorio de plazo** el día previo al vencimiento a quienes aún no respondieron y mantienen los recordatorios activos.
+
+### 2. Configura los Recordatorios automáticos [#reminders]
+
+1. Desplázate hasta **Recordatorios**, justo debajo de **Plazo de confirmación** en **Configuración de la iglesia**.
+2. Ingresa hasta **tres números distintos** de `1` a `30` días antes de cada culto (por ejemplo, **Recordatorio 1:** `3` días antes y **Recordatorio 2:** `1` día antes). Deja los tres campos vacíos para dejar **Sin recordatorios**.
+3. Selecciona **Guardar recordatorios**.
+    - Advenia envía cada recordatorio a la **hora local del culto** a las personas asignadas que no rechazaron y no desactivaron recordatorios.
+    - Los cambios aplican solo a recordatorios aún no enviados.
+
+### 3. Configura el WhatsApp de la iglesia (opcional) [#whatsapp-settings]
+
+1. En **Configuración de la iglesia**, abre la pestaña **WhatsApp**.
+2. En **Proveedor**, elige entre las opciones habilitadas por el **administrador de la instalación** (o déjalo **Desactivado**):
+    - **EvolutionAPI:** Selecciona **Conectar WhatsApp**, abre **Dispositivos vinculados** en el WhatsApp del teléfono de la iglesia y escanea el código QR (**Actualizar código QR** si vence). El estado cambia de **Esperando conexión** a **Conectado**. Si se desconecta luego, **Atención de la iglesia** en **Inicio** te avisa con **Reconectar WhatsApp**.
+    - **Meta Cloud API:** Usa el número comercial oficial aprobado en la instalación (`Número remitente`). Con Meta Cloud API, cada persona (o el **responsable** de un menor) debe otorgar **Autorización de WhatsApp** para su número antes de recibir mensajes (consulta [Consentimiento, privacidad, reportes y exportación](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion#consent-and-whatsapp)).
+3. Selecciona **Guardar cambios**.
+
+### 4. Rastrea envíos de correo y WhatsApp en el Registro de envíos [#delivery-log]
+
+1. Selecciona **Registro de envíos** en la barra lateral izquierda. Advenia conserva los registros durante **90 días** antes de eliminarlos automáticamente.
+2. Filtra por **Desde**, **Hasta**, **Todos los estados** y **Todos los ministerios** y selecciona **Aplicar**.
+3. Revisa cada fila en **Cuándo**, **Destinatario** (incluyendo **Responsable de [Nombre]** para menores o **Persona eliminada** para registros borrados), **Tipo** (`Asignaciones`, `Recordatorio`, `Recordatorio de plazo`, `Rechazos`, `Solicitud de cambio o traspaso`, `Solicitud de consentimiento`, `Cambio en el aviso de privacidad`, `Exportación de la iglesia lista`), **Canal** (`Correo`, `En la app`, `WhatsApp`), **Estado** y **Asignaciones**:
+    - **Enviando / Enviado / Aceptado por el proveedor / Aceptado por Resend / Entregado al servidor de correo:** El envío está en curso o fue aceptado/entregado.
+    - **Falló / Falló la entrega / Desconocido:** Lee el motivo exacto mostrado en la fila.
+4. Si un correo de asignación falló por un error de escritura, corrige el contacto en **Personas** primero (o pide a quien tiene acceso que lo corrija en su configuración personal), luego selecciona **Reenviar** en el Registro de envíos (o en el turno publicado) y confirma **¿Reenviar esta notificación?**.
+
+<AnnotatedScreenshot
+    screenId="church-admin-delivery-log"
+    locale="es"
+    alt="Página Registro de envíos de Helena Rocha en la Iglesia Esperanza Central mostrando filtros Desde, Hasta, Todos los estados y Todos los ministerios y filas con Cuándo, Destinatario, Tipo, Canal (Correo y En la app), Estado (Enviado) y Asignaciones."
+    caption="Registro de envíos en la Iglesia Esperanza Central con historial de 90 días filtrable por rango de fechas, estado y ministerio."
+    annotations={[
+        {
+            number: 1,
+            x: 45,
+            y: 25,
+            label: "Filtros de fechas, estado y ministerio",
+            description: "Filtra los últimos 90 días por fechas, estado de entrega (como Falló) o ministerio específico.",
+        },
+        {
+            number: 2,
+            x: 52,
+            y: 37,
+            label: "Tipo de notificación",
+            description:
+                "Distingue Asignaciones, Recordatorios, Recordatorios de plazo, Cambios/Traspasos, Consentimiento y Aviso de privacidad.",
+        },
+        {
+            number: 3,
+            x: 65,
+            y: 37,
+            label: "Canal",
+            description: "Muestra filas separadas para Correo, En la app y WhatsApp para ver exactamente qué canal funcionó o falló.",
+        },
+        {
+            number: 4,
+            x: 71,
+            y: 37,
+            label: "Estado de entrega",
+            description:
+                "Indica Enviando, Enviado, Aceptado por Resend, Entregado al servidor de correo, Falló, Falló la entrega o Desconocido con sus motivos.",
+        },
+    ]}
+/>
+
+### 5. Distingue preferencias personales de fallos en la instalación [#diagnose-missing-messages]
+
+Cuando alguien diga _"No recibí el mensaje de mi turno"_, revisa en este orden:
+
+| Qué observas                                                                                                                                                                                                                                                                                                                   | Causa probable                                                                                                                                                                                                                                                                                                                                                                              | Quién lo resuelve                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No hay fila en **Registro de envíos** para ese canal (o solo existe **En la app**)                                                                                                                                                                                                                                             | La persona desactivó **Notificaciones por correo electrónico**, **Notificaciones por WhatsApp** o **Recibe recordatorios** (en su **Configuración** personal, mediante el **enlace para detener recordatorios** o **Desactivar mensajes por WhatsApp**), no tiene correo/teléfono en **Personas**, falta su **Autorización de WhatsApp** (Meta Cloud API) o el turno sigue en **Borrador**. | **Tú o la persona:** Verifica su contacto en **Personas** (incluida la opción **Recibe recordatorios** para personas sin acceso), confirma que el turno esté **Publicado** o guíala a reactivar canales en su **Configuración** personal. |
+| La fila muestra **Falló** con _El destinatario o la conexión de WhatsApp ya no cumple los requisitos de envío_                                                                                                                                                                                                                 | Teléfono faltante/cambiado, autorización de WhatsApp retirada o número de WhatsApp de la iglesia desconectado.                                                                                                                                                                                                                                                                              | **Administrador de la iglesia (tú):** Revisa teléfono/autorización en **Personas** y **Configuración de la iglesia → WhatsApp** (vuelve a escanear el QR si se desconectó EvolutionAPI).                                                  |
+| La fila muestra **Falló** con _Resend no está disponible temporalmente_, _Resend rechazó el envío_, _El proveedor de WhatsApp no estaba disponible_, _EvolutionAPI no pudo configurar las actualizaciones de entrega_ o cualquier error de _plantilla de Meta_ (`no está aprobada`, `pausada`, `Marketing`, `nueva dirección`) | Fallo de infraestructura, servicio de correo, servidor EvolutionAPI o credenciales/plantillas de Meta Cloud API en la instalación.                                                                                                                                                                                                                                                          | **Administrador de la instalación (Daniel Costa):** Comparte la fecha, el canal y el motivo exacto del **Registro de envíos** para que restaure el proveedor de la instalación.                                                           |
+
+## Cómo confirmar que funcionó [#observable-success]
+
+- Guardar el plazo muestra **Plazo de confirmación guardado**; guardar recordatorios muestra **Recordatorios guardados**.
+- Publicar un turno genera filas visibles en **Registro de envíos** con **Enviado**, **Aceptado por Resend** o **Entregado al servidor de correo** en los canales activos.
+- Seleccionar **Reenviar** tras corregir un correo muestra **Reenviada con [N] asignación(es)** y agrega una nueva fila al **Registro de envíos**.
+
+## Problemas comunes y solución [#common-problems]
+
+- **Una persona sin acceso pide dejar de recibir recordatorios:** Abre **Personas → [Persona] → Editar**, desactiva **Recibe recordatorios** y guarda (o indícale el enlace para detener recordatorios que viene en cada recordatorio). Los mensajes esenciales de asignación siguen llegando.
+- **No salieron los recordatorios aunque están guardados:** Confirma que el turno esté **Publicado** (los borradores nunca envían recordatorios), que la persona no haya **Rechazado** y que no haya desactivado los recordatorios.
+- **La pestaña WhatsApp muestra "No disponible":** Con Meta Cloud API, Meta rechazó las credenciales o la cuenta comercial; con EvolutionAPI, el servidor no responde. Contacta al **administrador de la instalación** (Daniel Costa) para restablecer el proveedor.
+- **Un voluntario hizo clic por error en "Desactivar mensajes por WhatsApp":** Si tiene acceso, puede reactivar **Notificaciones por WhatsApp** en su **Configuración** personal (y volver a autorizar su número en Meta Cloud API). Si no tiene acceso, revisa sus pestañas **Privacidad** / **Datos** en **Personas** para ayudarle a restaurar la autorización.
+
+## Próximos pasos [#next-steps]
+
+- Administra el aviso de privacidad, solicitudes de consentimiento, reportes y exportación de la iglesia en [Consentimiento, privacidad, reportes y exportación de la iglesia](/es/docs/administradores-de-iglesia/privacidad-reportes-y-exportacion).
+- ¿Buscas una lista de diagnóstico por síntoma para mensajes perdidos? Consulta [No llegan los mensajes por correo o WhatsApp](/es/docs/solucion-de-problemas/mensajes-y-notificaciones-faltantes).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Aparecen las invitaciones o los correos de restablecimiento de contraseña en el Registro de envíos? [#faq-invitations-not-in-log]
+
+No. El **Registro de envíos** registra **notificaciones** de la iglesia (asignaciones, recordatorios, cambios/traspasos, solicitudes de consentimiento, cambios en el aviso de privacidad, exportación lista y desconexión de WhatsApp). Las **invitaciones** y la recuperación de contraseña son mensajes de acceso: revisa las invitaciones con el filtro **Invitación de login** en **Personas**.
+
+### ¿Durante cuánto tiempo guarda Advenia el Registro de envíos? [#faq-retention-90-days]
+
+Advenia conserva las entradas del **Registro de envíos** durante **90 días** y elimina automáticamente las más antiguas. Tampoco se incluyen en la **exportación de la iglesia**.

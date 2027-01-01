@@ -1,0 +1,112 @@
+---
+pageId: members-unavailability
+slug: miembros/indisponibilidad
+title: Registrar vacaciones e indisponibilidad
+description: Declara días sueltos, rangos de vacaciones o compromisos semanales recurrentes para que los líderes de ministerio sepan cuándo no puedes servir antes de asignarte, y gestiona asignaciones ya publicadas con claridad.
+release: "0.1.0"
+sourceHash: "76c66656dd71"
+---
+
+## Objetivo [#goal]
+
+Registrar vacaciones, viajes o compromisos semanales recurrentes (como **Lucas Ferreira** registrando su viaje familiar o **Beatriz Lima** registrando sus clases los miércoles por la noche) para que todos los líderes de ministerio sepan cuándo no puedes servir al armar los turnos.
+
+## Requisitos previos [#prerequisites]
+
+- Iniciaste sesión en la instalación de Advenia de tu iglesia desde un navegador de escritorio.
+
+## Permisos [#permissions]
+
+Puedes declarar, editar y eliminar tus propias indisponibilidades en cualquier momento. Las indisponibilidades declaradas por ti valen en **todas** las iglesias donde sirves dentro de esta instalación (**Vale en todas tus iglesias**), y solo tú puedes editarlas o eliminarlas. Si un **líder de ministerio** o un **administrador de la iglesia** registró una indisponibilidad específica para ti (etiquetada como **Registrada por [Iglesia]**), vale solo en esa iglesia y aún puedes cambiarla o eliminarla desde **Configuración**.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Abrir "Cuándo no puedo servir" en Configuración [#open-unavailability]
+
+1. Abre el **Menú del usuario** en la esquina inferior izquierda y selecciona **Configuración**.
+2. Desplázate justo debajo de la tarjeta **Perfil** hasta la sección **Cuándo no puedo servir**.
+3. Selecciona **+ Agregar** para abrir la ventana **¿Cuándo no puedes servir?**.
+
+<AnnotatedScreenshot
+    screenId="member-settings"
+    locale="es"
+    alt="Página Configuración de Lucas Ferreira mostrando la sección Cuándo no puedo servir abajo con el botón + Agregar, su registro de sábado 9 de enero Todo el día por viaje familiar y los botones Editar y Eliminar."
+    caption="La sección Cuándo no puedo servir dentro de Configuración mostrando la indisponibilidad por viaje familiar de Lucas Ferreira."
+    annotations={[
+        {
+            number: 1,
+            x: 94,
+            y: 86,
+            label: "Botón + Agregar",
+            description: "Abre el formulario para declarar un día único, un rango de vacaciones o una indisponibilidad semanal.",
+        },
+        {
+            number: 2,
+            x: 56,
+            y: 94,
+            label: "Indisponibilidad registrada y alcance",
+            description:
+                "Muestra la fecha o regla semanal, el horario (Todo el día o franja horaria), la etiqueta de alcance y el motivo opcional.",
+        },
+        {
+            number: 3,
+            x: 91,
+            y: 95,
+            label: "Controles Editar y Eliminar",
+            description: "Permiten ajustar fechas o borrar la indisponibilidad cuando tus planes cambien.",
+        },
+    ]}
+/>
+
+### 2. Registrar un día suelto o un rango de vacaciones (viaje de Lucas) [#date-range]
+
+1. En **Repetición**, deja seleccionada la opción **Fechas**.
+2. Ingresa el **Primer día** de tu ausencia.
+3. Para un viaje o vacaciones de varios días, completa **Último día (opcional)**. Para un solo día (como un sábado concreto), deja **Último día (opcional)** vacío.
+4. Deja marcado **Todo el día** si no puedes servir a ninguna hora en esas fechas, o desmarca **Todo el día** y define **Desde** y **Hasta**.
+5. Si deseas, agrega un **Motivo (opcional)** breve (por ejemplo, **Viaje familiar** o simplemente **Motivo personal**). Justo debajo del campo, Advenia indica qué iglesias podrán mostrar ese motivo a sus líderes y administradores.
+6. Selecciona **Guardar**.
+
+### 3. Registrar un compromiso semanal recurrente (clases de Beatriz) [#recurring-weekly]
+
+1. Selecciona **+ Agregar** en **Cuándo no puedo servir**.
+2. En **Repetición**, elige **Cada semana**.
+3. Selecciona el **Día de la semana** (por ejemplo, **Miércoles** para las clases nocturnas de Beatriz Lima).
+4. Si el compromiso termina en una fecha conocida (como fin de semestre), completa **Hasta (opcional)**; si no, déjalo vacío para que siga vigente hasta que lo elimines.
+5. Deja **Todo el día** o desmárcalo y completa **Desde** y **Hasta** (por ejemplo, solo en horario nocturno).
+6. Escribe un **Motivo (opcional)** (como **Clases los miércoles por la noche**) y selecciona **Guardar**.
+
+### 4. Gestionar de inmediato asignaciones publicadas que coinciden [#overlapping-assignments]
+
+1. Si ya tienes asignaciones publicadas en el período que acabas de bloquear, Advenia abre automáticamente **Tienes asignaciones en estos horarios** al guardar.
+2. Revisa cada culto mostrado (con iglesia, ministerio, función y si figura como **Esperando tu respuesta** o **Confirmada**).
+3. Deja marcadas las asignaciones en las que no podrás servir y selecciona **Rechazar [N]** para avisar a los líderes al instante — o desmarca las que todavía cumplirás (o pulsa **Mantener todas** si planeas pedir primero un cambio o traspaso).
+    - Si eliges **Mantener todas**, Advenia muestra igual el aviso **No estás disponible en ese horario** en esa asignación y notifica a los líderes para evitar sorpresas.
+
+## Resultado verificable [#observable-success]
+
+- Advenia muestra **Indisponibilidad guardada** y el nuevo registro aparece de inmediato en **Cuándo no puedo servir** con las fechas o regla semanal, horario y etiqueta de alcance.
+- Las indisponibilidades por fechas desaparecen automáticamente una vez pasadas, manteniendo limpia tu lista.
+- Cuando un líder de ministerio arme un turno para esas fechas, Advenia te marcará como **No disponible** antes de agregarte.
+
+## Problemas comunes y recuperación [#common-problems]
+
+- **Igual quedaste asignado en una fecha que marcaste como no disponible:** La indisponibilidad advierte al líder sin bloquear por completo la asignación — o el turno ya estaba publicado antes de que registraras tu ausencia. Revisa tu asignación en **Inicio**, verifica si puedes coordinar un reemplazo en [Cambiar o traspasar una asignación](/es/docs/miembros/intercambio-de-turno), o elige **Rechazar** y avisa a tu líder de ministerio.
+- **Quieres bloquear solo una iglesia y no todas donde sirves:** La indisponibilidad declarada por ti aplica a todas las iglesias de tu cuenta porque no puedes estar en dos sitios a la vez. Si el impedimento aplica solo a una iglesia, pide al **líder de ministerio** o al **administrador de la iglesia** que registre una indisponibilidad específica de esa iglesia (**Registrada por [Iglesia]**).
+- **Tus planes cambiaron y ya puedes servir:** Abre **Configuración → Cuándo no puedo servir**, selecciona **Editar** para acortar las fechas o **Eliminar** y confirma **¿Eliminar esta indisponibilidad?**. Eliminar la indisponibilidad no te vuelve a agregar automáticamente a un turno: avisa a tu líder de ministerio que volviste a estar disponible.
+- **No tienes cuenta de inicio de sesión (o gestionas a un menor sin acceso):** Pide a tu **líder de ministerio** o al **administrador de la iglesia** (Helena Rocha) que registre la indisponibilidad directamente en el registro de la iglesia.
+
+## Próximos pasos [#next-steps]
+
+- ¿Ya tienes una asignación en una fecha que no podrás cubrir? Aprende a cambiarla o traspasarla en [Cambiar o traspasar una asignación](/es/docs/miembros/intercambio-de-turno).
+- Consulta tus próximas asignaciones del sábado en [Consultar tu turno y responder a las asignaciones](/es/docs/miembros/consultar-escala).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Estoy obligado a explicar por qué no estoy disponible? [#faq-reason-optional]
+
+No. El campo **Motivo (opcional)** es totalmente opcional: como aclara el formulario, _"motivo personal"_ o dejarlo vacío basta. Solo los líderes de tus ministerios (o de los turnos donde apareces) y los administradores de la iglesia ven ese motivo; los demás miembros y el administrador de la instalación nunca lo ven.
+
+### ¿Registrar una indisponibilidad rechaza automáticamente mis asignaciones existentes? [#faq-auto-decline]
+
+No. Guardar una indisponibilidad nunca cancela tus asignaciones sin confirmación. En cambio, si existen asignaciones publicadas en ese mismo período, Advenia abre **Tienes asignaciones en estos horarios** para que tú elijas cuáles rechazar y cuáles mantener.

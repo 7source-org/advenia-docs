@@ -1,0 +1,26 @@
+---
+pageId: reference-home
+slug: referencia/inicio-de-iglesia
+title: Inicio de la iglesia
+description: Lee el resumen unificado del inicio de la iglesia adaptado al rol y a la próxima participación.
+release: "0.1.0"
+sourceHash: f3a8dd5f047d
+---
+
+## Resumen [#overview]
+
+Devuelve las próximas asignaciones, respuestas pendientes y avisos operativos acordes al rol de quien llama dentro de la iglesia.
+
+## Autenticación y permisos [#authentication]
+
+Requiere `church:view` en la iglesia destino. Las secciones de atención operativa aparecen para administradores de la iglesia y líderes de ministerio (`church:home-operations`).
+
+## Operaciones [#operations]
+
+- `GET /api/v1/churches/{id}/home`
+
+<ApiReferenceGroup tag="Home" locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

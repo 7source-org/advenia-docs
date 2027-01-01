@@ -1,0 +1,84 @@
+---
+pageId: troubleshooting-account-access-invitations
+slug: troubleshooting/account-access-and-invitations
+title: Cannot sign in, forgotten password, or missing Invitation
+description: Symptom-first recovery for forgotten passwords, expired reset links, missing or expired Invitations, and landing in the wrong Church.
+release: "0.1.0"
+---
+
+## Symptom 1: I forgot my password or my password-reset link expired [#forgotten-password]
+
+### Likely causes [#forgotten-password-causes]
+
+- Your saved password does not match the Login created for your email address.
+- You opened an older reset link after it expired or after requesting a newer one.
+- You never accepted a Church **Invitation** yet, so no Login exists for that email address on this Instance (Advenia has no public sign-up—you only create a Login through an Invitation).
+
+### Step-by-step recovery [#forgotten-password-recovery]
+
+1. Open your Church's Advenia address (for example, `advenia.example.org`) and select **Forgot password** on the sign-in screen.
+2. Enter the exact **Email** address linked to your Login and select **Send link**.
+3. On **Check your e-mail**, look for the reset email in your inbox and spam/junk folder. Advenia always shows _If an account exists for [email], a link is on its way_ to protect account privacy. Select **Send again** if nothing arrives.
+4. Open the newest link, type a **New password** and **Confirm password**, and select **Save password**.
+5. If you see **This link is invalid or has expired**, select **Request a new link** and use the newest email immediately.
+
+### How to confirm success [#forgotten-password-confirm]
+
+Advenia displays **Password saved. Sign in with your new password.**, and signing in opens your Church's **Home** screen showing your name in the bottom-left corner.
+
+### Who to contact if it persists [#forgotten-password-contact]
+
+- If no reset email arrives after 10 minutes and checking spam, ask your **Church administrator** (for example, **Helena Rocha**) to check on **People** whether your record shows the **Login** badge and confirm which email address is registered.
+- If your Login exists with the right email and no password-reset emails are arriving for anyone, your Church administrator should escalate to the **Instance administrator** (**Daniel Costa**) to inspect Instance email delivery.
+
+---
+
+## Symptom 2: I never received my Invitation email, or my Invitation link says it is invalid/expired [#missing-invitation]
+
+### Likely causes [#missing-invitation-causes]
+
+- The Church registered your name without ticking **Invite to Advenia** (remember: people without a Login can still be scheduled and respond via email/WhatsApp links).
+- There was a typo in your email address on **People**, or a Church administrator edited your email while the Invitation was pending (which cancels the old link automatically).
+- The Invitation email landed in spam/promotions, expired (links expire after 7 days), or was cancelled or superseded by a newer **Resend invitation**.
+- Your Church was recently imported from another Instance and your Invitation is still **Not sent yet**.
+
+### Step-by-step recovery [#missing-invitation-recovery]
+
+1. Search your email inbox and spam/junk folder for your Church name (for example, **Hope Central Church**) or **Advenia**.
+2. Confirm you are opening the **most recent** Invitation email if more than one was sent.
+3. Ask your **Church administrator** (**Helena Rocha**) to open **People**, filter by **Login invitation**, open your record's **Access** tab, verify your email address, and select **Invite to Advenia**, **Send invitation**, or **Resend invitation**.
+4. Open the fresh Invitation link on your computer, check the Church name and Privacy notice, and complete sign-in or password setup (see [Joining an existing Church by Invitation](/en/docs/getting-started/join-a-church)).
+
+### How to confirm success [#missing-invitation-confirm]
+
+After accepting the Invitation, your Church's **Home** screen opens, and your badge on **People** changes from **Invitation pending** to **Login**.
+
+### Who to contact if it persists [#missing-invitation-contact]
+
+- Contact your **Church administrator** (**Helena Rocha**) first to verify your email address and resend the Invitation.
+- If **Resend invitation** succeeds on screen but no email reaches your inbox (or other invitees report the same problem), your Church administrator should contact the **Instance administrator** (**Daniel Costa**) to check Instance SMTP/Resend configuration.
+
+---
+
+## Symptom 3: I signed in and see the wrong Church—or no Church at all [#wrong-church]
+
+### Likely causes [#wrong-church-causes]
+
+- You belong to more than one Church on the same Instance and opened the other Church last time.
+- You opened a bookmark pointing to an old Church web address (slug) after an Instance administrator changed it (old addresses are not redirected).
+- Your **Link** in this Church was deactivated, or the Church itself was temporarily deactivated on the Instance.
+
+### Step-by-step recovery [#wrong-church-recovery]
+
+1. Click the **Church switcher** in the top bar, which appears when you have more than one Church (or open **Your account → Settings → Churches**) and check whether your target Church (such as **Hope Central Church**) appears under **Your Churches**.
+2. If you belong to multiple Churches, select the target Church in the switcher.
+3. If the Church does not appear at all, confirm the exact web address with your **Church administrator** (for example, `advenia.example.org/hope-central`).
+
+### How to confirm success [#wrong-church-confirm]
+
+The top of the left sidebar displays your Church's exact name (**Hope Central Church**), and **Home** shows your Church's upcoming Services and Assignments.
+
+### Who to contact if it persists [#wrong-church-contact]
+
+- Ask your **Church administrator** (**Helena Rocha**) to check **People** (including the **Inactive** filter) to confirm your **Link** is active and tied to your Login email.
+- If no one in your Church can reach the Church's address, contact your **Instance administrator** (**Daniel Costa**) to confirm the Church's current slug and active status.

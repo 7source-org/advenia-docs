@@ -1,0 +1,85 @@
+---
+pageId: troubleshooting-missing-controls-permissions
+slug: troubleshooting/missing-controls-and-permissions
+title: Expected menu items, buttons, or contacts are missing
+description: Symptom-first recovery when sidebar links (People, Services, Church settings), edit buttons, member contacts, or Publish Schedule are unavailable.
+release: "0.1.0"
+---
+
+## Symptom 1: People, Services, Church settings, Delivery log, or Reports do not appear in my sidebar [#missing-menus]
+
+### Likely causes [#missing-menus-causes]
+
+- **Wrong Church selected:** You belong to more than one Church on the Instance and currently have a Church open where you are a regular Member instead of a Ministry leader or Church administrator.
+- **Role not granted yet:** You have a **Church office** recorded (such as _Elder_ or _Deaconess_), which is informative only and grants no permissions, or your Church administrator has not yet named you a **Ministry leader** or **Church administrator**.
+- **Link was deactivated and reactivated:** Deactivating a **Link** ends Church administrator and Ministry leader roles automatically; reactivating brings the record back without previous roles.
+
+### Step-by-step recovery [#missing-menus-recovery]
+
+1. Check the Church name at the top of the left sidebar. If you belong to multiple Churches, switch to the intended Church (for example, **Hope Central Church**).
+2. Compare what you see with [User roles](/en/docs/getting-started/user-roles):
+    - **Member (Lucas Ferreira):** Sees **Home**, **Schedules**, **Swaps and handovers**, **Ministries**, and **Privacy notice**.
+    - **Ministry leader (Rafael Mendes):** Also sees **People**, **Services** (read-only), **Delivery log**, and **Reports**.
+    - **Church administrator (Helena Rocha):** Also sees **Church settings**, **Church audit log**, and **Church webhooks**, plus edit controls across the Church.
+3. Ask the appropriate administrator to grant your missing role (or re-grant it after reactivation).
+
+### How to confirm success [#missing-menus-confirm]
+
+After refreshing the page in the right Church, the expected sidebar links (**People**, **Services**, **Church settings**, **Delivery log**, or **Reports**) appear immediately and open without a 404 or read-only banner.
+
+### Who to contact if it persists [#missing-menus-contact]
+
+- For **Ministry leader** access, ask your **Church administrator** (**Helena Rocha**) or an existing co-leader of that Ministry to open **Ministries → [Ministry] → Leaders → Name leader**.
+- For **Church administrator** access, ask an existing **Church administrator** to open **People → [Your name] → Access → Make Church administrator**. If the Church has no active Church administrator, the **Instance administrator** (**Daniel Costa**) must first name himself Church administrator of that Church before promoting you.
+
+---
+
+## Symptom 2: I can see a Ministry or People list, but I cannot edit Schedules or see someone's phone/email [#read-only-ministry]
+
+### Likely causes [#read-only-ministry-causes]
+
+- **Different Ministry:** Leading **Sound & Media** (**Rafael Mendes**) grants editing and contact visibility only inside **Sound & Media**—never inside **Welcome**, **Music**, or **Preaching**.
+- **Read-only Instance administrator view:** An **Instance administrator** (**Daniel Costa**) sees every Church read-only unless explicitly named a **Church administrator** of that Church.
+- **Service already started or cancelled:** Published Schedules on past or cancelled Services become read-only to preserve historical accuracy.
+
+### Step-by-step recovery [#read-only-ministry-recovery]
+
+1. On **Ministries**, confirm the card shows **You lead** (or ask a Church administrator to check **Leaders**).
+2. On **People**, remember the helper text for leaders: _You see the contacts of the people in the Ministries you lead only._ If you need to contact someone from another Ministry, coordinate with their Ministry leader or a Church administrator.
+3. On **Schedules**, check whether the Service date/time is in the past or marked **Cancelled**.
+
+### How to confirm success [#read-only-ministry-confirm]
+
+Inside a Ministry you lead and on a future active Service, **Add person**, **Move**, **Remove**, and **Publish Schedule** buttons are visible and enabled.
+
+### Who to contact if it persists [#read-only-ministry-contact]
+
+- Contact your **Church administrator** (**Helena Rocha**) if you should be named leader of that Ministry or if a cancelled Service needs to be reopened (**Services → Reopen Service**).
+
+---
+
+## Symptom 3: "Publish Schedule" is disabled under "This Draft cannot be published yet" [#publish-blocked]
+
+### Likely causes [#publish-blocked-causes]
+
+Advenia disables **Publish Schedule** only for hard blockers (Conflicts and open Vacancies are warnings and do not block publishing):
+
+- **No Assignments yet:** _Add at least one person before publishing._
+- **Service time pending review:** _A Church administrator needs to resolve the Service's hours first._
+- **Service plan needs review:** _A Church administrator needs to review this Ministry's Positions in the Service plan._
+- **Unresolved Assignments on a removed Position:** _Move or remove Assignments on removed Positions before publishing._
+- **Past or cancelled Service:** _The Service has already started_ or _Cancelled Services cannot be published_.
+
+### Step-by-step recovery [#publish-blocked-recovery]
+
+1. Read the exact bullet(s) listed under **This Draft cannot be published yet** at the bottom of the Draft editor.
+2. If it says **Add at least one person** or **Move or remove Assignments on removed Positions**, fix those directly in the Draft editor.
+3. If it mentions **Service's hours** or **Positions in the Service plan**, notify your **Church administrator** (**Helena Rocha**) so she can click **Resolve time** or **Edit** on **Services**.
+
+### How to confirm success [#publish-blocked-confirm]
+
+Reloading the Draft clears the **This Draft cannot be published yet** box and enables **Publish Schedule** (which changes the badge to **Published** once confirmed).
+
+### Who to contact if it persists [#publish-blocked-contact]
+
+- Contact your **Church administrator** (**Helena Rocha**) for any Service time-zone review, Service plan review, or cancelled Service reopening.

@@ -1,0 +1,66 @@
+---
+pageId: getting-started-feasibility
+slug: primeros-pasos/evaluar-viabilidad-con-ti
+title: Evaluar la viabilidad con un administrador de instalación
+description: Acuerda con un futuro administrador de instalación el hospedaje, los costos operativos, los respaldos y las responsabilidades, incluido qué hacer si falta apoyo técnico.
+release: "0.1.0"
+sourceHash: "fcdc3582ce88"
+---
+
+## Objetivo [#goal]
+
+Realizar una evaluación conjunta entre el liderazgo de la iglesia (como Helena Rocha en la Iglesia Esperanza Central) y un futuro **administrador de la instalación** (como Daniel Costa) para decidir con seguridad si avanzan a la instalación o identificar con claridad qué falta resolver.
+
+## Requisitos previos [#prerequisites]
+
+- El liderazgo de la iglesia revisó el [Recorrido del producto](/es/docs/primeros-pasos/recorrido-del-producto) y [Costos de software y hospedaje](/es/docs/primeros-pasos/costos-y-hospedaje).
+- Tienen al menos una persona con experiencia en TI dispuesta a evaluar una instalación autohospedada (o desean saber qué organizar antes de buscar ese apoyo).
+
+## Permisos [#permissions]
+
+No se requiere cuenta de Advenia. Esta guía coordina dos roles antes de instalar: el liderazgo local de la iglesia y el futuro **administrador de la instalación**.
+
+## Pasos para la evaluación conjunta [#steps]
+
+1. **Comparte los requisitos con tu especialista de TI.** Envía el enlace de esta guía o de la sección `#getting-started` de la página principal de Advenia para que tu contacto técnico revise en el mismo idioma qué exige el autohospedaje.
+2. **Define quién operará la instalación.** Acuerden quién asume la responsabilidad continua de:
+    - Preparar y actualizar el servidor, la base de datos PostgreSQL, el almacenamiento privado compatible con S3 y el dominio con HTTPS (por ejemplo, `advenia.example.org`).
+    - Configurar el envío de correo electrónico (SMTP o Resend) para que invitaciones, restablecimientos de contraseña y notificaciones lleguen de forma confiable.
+    - Mantener respaldos automáticos, probar restauraciones y ejecutar actualizaciones.
+    - Designar a una segunda persona de confianza con acceso de recuperación en caso de ausencia del operador principal.
+3. **Acuerda los costos de hospedaje y mensajería.** Confirma si la iglesia local, un distrito compartido o un patrocinador cubrirá los costos recurrentes de infraestructura, renovación de dominio, correo y WhatsApp opcional.
+4. **Define la administración de la iglesia.** Nombra al menos un **administrador de la iglesia** inicial (por ejemplo, Helena Rocha), quien recibirá la primera invitación tras la instalación, publicará el aviso de privacidad, creará los ministerios e invitará a los líderes.
+5. **Pasa la verificación técnica al administrador de la instalación.** Con presupuesto y responsabilidades acordados, el administrador de la instalación continúa directamente en la guía de [Instalación](/es/docs/instalacion) para validar el despliegue, crear la iglesia y enviar la invitación al primer administrador de la iglesia.
+
+## Resultado observable [#observable-success]
+
+Tu iglesia está lista para avanzar cuando las cuatro decisiones quedan claras y acordadas:
+
+- **Administrador de la instalación definido:** quién instala, respalda y mantiene la instalación (junto con un contacto de respaldo).
+- **Infraestructura y presupuesto aprobados:** servidor, PostgreSQL, almacenamiento, dominio, proveedor de correo y eventual plan de WhatsApp.
+- **Primer administrador de la iglesia definido:** quién tomará la configuración de la iglesia una vez en línea.
+- **Siguiente paso confirmado:** el administrador de la instalación abre [Instalación](/es/docs/instalacion) y programa la prueba de despliegue.
+
+## Problemas frecuentes y cómo actuar [#common-problems]
+
+- **Nuestra iglesia todavía no tiene un especialista de TI:** No contrates un servidor sin un operador responsable. En su lugar:
+    1. Pregunta a iglesias adventistas cercanas o a tu distrito pastoral si alguien ya mantiene una instalación compartida de Advenia: una sola instalación puede atender varias iglesias manteniendo sus datos totalmente aislados.
+    2. Busca un miembro, estudiante o voluntario de confianza con experiencia en Linux/Docker que pueda revisar [Instalación](/es/docs/instalacion) antes de comprometerse.
+    3. Espera para anunciar Advenia a los líderes de ministerio hasta que el hospedaje y el mantenimiento continuo tengan un responsable confirmado.
+- **Tenemos un voluntario técnico, pero aún no hay presupuesto de hospedaje:** Evalúa compartir una instalación modesta entre varias iglesias del distrito, comienza solo con correo electrónico (dejando WhatsApp opcional para después) y revisa alternativas accesibles con tesorería antes de desplegar.
+- **Solo una persona conoce las contraseñas del servidor:** Antes de invitar miembros, resguarda las credenciales de dominio, hospedaje y respaldos en un repositorio de recuperación controlado por la iglesia para no perder acceso si un voluntario se traslada.
+
+## Próximos pasos [#next-steps]
+
+- **Administrador de la instalación:** Continúa directamente en [Instalación](/es/docs/instalacion).
+- **Administrador de la iglesia en espera de la instalación:** Revisa [Roles de usuario](/es/docs/primeros-pasos/roles-de-usuario) y [Orientación de la interfaz de escritorio](/es/docs/primeros-pasos/interfaz-de-escritorio) para preparar la puesta en marcha.
+
+## Preguntas frecuentes [#faq]
+
+### ¿Un administrador de la instalación también puede ser administrador de la iglesia? [#faq-dual-role]
+
+Sí, en una iglesia pequeña una misma persona puede cumplir ambas funciones, aunque separarlas (como hacen Daniel Costa y Helena Rocha en la Iglesia Esperanza Central) mantiene claras las tareas de infraestructura y la coordinación de ministerios.
+
+### ¿Qué pasa si más adelante necesitamos mudar nuestra iglesia a otra instalación? [#faq-move-instance]
+
+Un administrador de la iglesia puede generar una **exportación de la iglesia** protegida con contraseña, y el administrador de la instalación destino puede importarla y verificarla antes de desactivar el origen.

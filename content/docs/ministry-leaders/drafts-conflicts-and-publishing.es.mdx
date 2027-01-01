@@ -1,0 +1,161 @@
+---
+pageId: ministry-leaders-drafts-conflicts-publishing
+slug: lideres-de-ministerio/borradores-conflictos-y-publicacion
+title: Crear turnos en borrador, resolver conflictos y publicar
+description: Prepara un turno en borrador privado manualmente o con Autocompletar, resuelve asignaciones superpuestas, indisponibilidades y cobertura incompleta, elimina bloqueos y publica un turno o todo el mes.
+release: "0.1.0"
+sourceHash: "73bc7357879b"
+---
+
+## Objetivo [#goal]
+
+Armar un **turno** viable en modo **Borrador** privado (manualmente o usando **Autocompletar**), detectar y resolver **conflictos** (asignaciones superpuestas e indisponibilidades) y **vacantes** abiertas, comprobar que no existan bloqueos y publicar limpiamente para que tu equipo responda.
+
+## Requisitos previos [#prerequisites]
+
+- Iniciaste sesión como **líder de ministerio** (como **Rafael Mendes** en **Sonido y Medios** o **Camila Silva** en **Recepción** en **Iglesia Esperanza Central**).
+- Tu ministerio cuenta con participantes activos y forma parte de al menos un culto futuro planificado (como **Culto Joven de Puesta de Sol** o **Culto Divino**).
+
+## Permisos [#permissions]
+
+Los **líderes de ministerio** pueden crear, editar, usar **Autocompletar**, descartar y publicar turnos de los ministerios que lideran (los administradores de la iglesia pueden hacerlo en cualquier ministerio). Mientras un turno está en **Borrador**, permanece completamente privado para los líderes del ministerio y los administradores de la iglesia: los miembros no lo ven ni reciben notificaciones hasta que lo publiques.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Abrir o crear un turno en borrador [#open-draft]
+
+1. Selecciona **Turnos** en la barra lateral izquierda y usa las flechas `<` / `>` para ir al mes deseado (por ejemplo, **Enero de 2027**).
+2. Si lo prefieres, filtra por tu **Ministerio** arriba a la derecha y selecciona **Filtrar**.
+3. Revisa la etiqueta junto a tu ministerio en cada culto planificado:
+    - **Sin turnos** — Todavía no hay borrador; al hacer clic en tu ministerio se abre un nuevo **Borrador**.
+    - **Borrador** — Ya existe un borrador privado en preparación (por ejemplo, **Culto Joven de Puesta de Sol · Sonido y Medios**).
+    - **Publicado** — Ya visible para la iglesia (con eventuales alertas de conflicto, como **1 conflicto**, resaltadas en rojo).
+4. Haz clic en el nombre de tu ministerio debajo del culto para abrir el editor del turno.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="es"
+    alt="Turnos de enero de Rafael Mendes con ministerios publicados, el borrador del Culto Joven de Puesta de Sol y un conflicto."
+    caption="Cada ministerio muestra su estado: Publicado, Borrador o con conflicto."
+    annotations={[
+        {
+            number: 1,
+            x: 87,
+            y: 11,
+            label: "Tablero de avisos, Autocompletar y Publicar mes",
+            description:
+                "Imprime turnos mensuales, previsualiza sugerencias automáticas del mes o publica todos los borradores listos en un paso.",
+        },
+        {
+            number: 2,
+            x: 91,
+            y: 19,
+            label: "Filtro de Ministerio",
+            description: "Enfoca la lista del mes en un ministerio específico antes de revisar o publicar.",
+        },
+        {
+            number: 3,
+            x: 23.3,
+            y: 20,
+            label: "Mes siguiente",
+            description: "Avanza al mes siguiente. Mes actual te trae de vuelta.",
+        },
+    ]}
+/>
+
+### 2. Asignar participantes manualmente o previsualizar Autocompletar [#assign-and-autofill]
+
+- **Asignando manualmente:**
+    1. Dentro de la tarjeta de una función (como **Consola de sonido** o **Proyección**), selecciona **Agregar persona**.
+    2. Revisa las sugerencias: Advenia las ordena automáticamente para que **primero aparezcan las personas disponibles y luego quienes ya sirven en este ministerio**, mostrando etiquetas de **Disponible**, **No disponible** o **Asignado en otro lugar**.
+    3. Usa **Buscar por nombre** si necesitas encontrar a una persona activa específica de la iglesia y selecciona **Agregar**.
+    4. Para cambiar a alguien de función dentro del borrador, elige el destino en **Mover a** y selecciona **Mover**, o selecciona **Quitar** para retirarlo del borrador.
+- **Usando Autocompletar (un turno o todo el mes):**
+    1. Selecciona **Autocompletar** dentro de un borrador (o **Autocompletar** arriba a la derecha en **Turnos** para todo el mes).
+    2. Revisa **Asignaciones sugeridas**, posibles avisos de **Mismo día**, **Vacantes sin cubrir** (con el motivo exacto, como _Todas las personas calificadas no están disponibles_ o _ya están asignadas en otro culto_) y turnos **Omitidos** (ya publicados, iniciados, cancelados o en revisión).
+    3. Selecciona **Generar otra sugerencia** si prefieres otra rotación, o **Aplicar a los borradores**.
+    4. Las asignaciones manuales ya guardadas y los turnos publicados nunca se alteran al aplicar la sugerencia.
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedule-draft"
+    locale="es"
+    alt="Editor de borrador de Sonido y Medios en Culto Joven de Puesta de Sol mostrando Consola de sonido (Rafael Mendes) y Proyección (Tiago Nunes), Meta de cobertura y Vacantes, selector Mover a, Quitar y botones Agregar persona."
+    caption="Editando el borrador privado de Sonido y Medios para el Culto Joven de Puesta de Sol antes de publicarlo."
+    annotations={[
+        {
+            number: 1,
+            x: 35,
+            y: 16,
+            label: "Etiqueta Borrador",
+            description: "Indica que este turno es privado para líderes y administradores de la iglesia hasta publicarse.",
+        },
+        {
+            number: 2,
+            x: 25,
+            y: 36,
+            label: "Meta de cobertura y Vacantes",
+            description: "Muestra si cada función ya cumplió su Meta de cobertura o aún tiene Vacantes abiertas.",
+        },
+        {
+            number: 3,
+            x: 24,
+            y: 60,
+            label: "Agregar persona",
+            description: "Abre la búsqueda ordenando primero a quienes están disponibles y mostrando avisos de conflicto antes de asignar.",
+        },
+        {
+            number: 4,
+            x: 88,
+            y: 55,
+            label: "Mover a y Quitar",
+            description: "Reubica a un voluntario en otra función del mismo ministerio o lo quita del borrador.",
+        },
+    ]}
+/>
+
+### 3. Revisar y resolver conflictos y cobertura incompleta [#resolve-conflicts]
+
+Antes de publicar, comprueba tres señales dentro del borrador:
+
+1. **Conflicto de asignación superpuesta:** Ejemplo — **Camila Silva** está asignada a la vez en **Recepción** (**Entrada principal**) y en **Música** (**Alabanza**) durante el mismo **Culto Divino** (`10:45–12:15`). Advenia marca **También está asignado en [Ministerio], [Culto]** y lo enumera en **Conflictos para revisar**. Coordina con el otro líder (Helena Rocha) y reemplaza a Camila en uno de los ministerios, o déjalo solo si realmente cubrirá ambos.
+2. **Conflicto de indisponibilidad:** Ejemplo — **Lucas Ferreira** está asignado en **Sonido y Medios** en **Culto Divino (Próximo sábado)** durante su viaje familiar declarado. Advenia muestra **Indisponible: [período]** (y **No disponible en ese horario**). Reemplaza a Lucas por un compañero disponible (como **Tiago Nunes**) para no asignarlo durante su viaje.
+3. **Cobertura incompleta (Vacantes):** Revisa **Vacantes: [N]** en cada tarjeta. Agrega otro voluntario calificado hasta llegar a **Vacantes: 0**, ajusta **Meta personalizada** si ese culto realmente requiere menos personas, o publica con vacantes solo si planeas cubrirlas luego (aparecerán como **Vacante** en el Turno general y en el PDF del tablero).
+
+Recuerda: **los conflictos advierten sin impedir la publicación.** Si quedan conflictos, Advenia pide una confirmación explícita indicando cuántas asignaciones tienen conflictos antes de publicar.
+
+### 4. Publicar un turno o publicar todo el mes [#publish-schedules]
+
+- **Publicar un borrador:** Baja hasta el final del borrador, verifica que no aparezcan bloqueos en **Este borrador todavía no se puede publicar**, selecciona **Publicar turno** y confirma **¿Publicar este turno?**.
+- **Publicar todo el mes a la vez:** En **Turnos**, selecciona **Publicar mes** arriba a la derecha. Solo abarca el mes que estás viendo. Revisa **Listos para publicar** frente a **Borradores bloqueados** (cada bloqueo indica exactamente qué falta) y selecciona **Publicar [N] turnos**.
+- **Descartar un borrador que ya no necesitas:** Dentro del borrador, selecciona **Descartar borrador** y confirma **¿Descartar este borrador?** para eliminar sus asignaciones y metas personalizadas.
+
+## Resultado verificable [#observable-success]
+
+- Al publicar aparece **Se publicó el turno.** (o **Se publicaron [N] turnos.**), la etiqueta cambia de **Borrador** a **Publicado** y cada asignación activa queda **Pendiente** de confirmación.
+- Los miembros asignados ven el turno de inmediato en **Tus próximas asignaciones** en **Inicio**, en **Turnos** y en el **Turno general** del culto, y Advenia encola sus notificaciones de asignación.
+
+## Problemas comunes y recuperación [#common-problems]
+
+- **El botón "Publicar turno" está deshabilitado bajo "Este borrador todavía no se puede publicar":** Revisa el motivo indicado:
+    - _Agrega al menos a una persona antes de publicar:_ Asigna al menos a un voluntario antes de publicar.
+    - _Un administrador de la iglesia debe resolver primero los horarios del culto:_ Hay una revisión de zona horaria o cambio de hora pendiente; pide a **Helena Rocha** (administradora de la iglesia) que confirme el horario en **Cultos**.
+    - _Un administrador de la iglesia debe revisar las funciones de este ministerio en la planificación del culto:_ Pide al **administrador de la iglesia** que actualice el plan tras un cambio de funciones.
+    - _Mueve o quita las asignaciones de las funciones quitadas antes de publicar:_ Usa **Mover** o **Quitar** en cada fila bajo **Asignaciones por resolver**.
+    - _No se pueden publicar cultos cancelados_ o _El culto ya comenzó:_ Los cultos cancelados o ya iniciados no pueden publicarse.
+- **Autocompletar dejó "Vacantes sin cubrir":** Lee la causa junto a cada función (_No hay personas calificadas en este ministerio_, _Todas las personas calificadas no están disponibles_ o _ya están asignadas en otro culto_). Revisa el alcance de funciones en la página del ministerio o asigna manualmente.
+- **Publicar mes muestra "Los borradores seleccionados cambiaron desde que abriste esta vista previa":** Otro líder o administrador editó un borrador mientras el cuadro estaba abierto. Revisa la lista actualizada antes de confirmar nuevamente.
+
+## Próximos pasos [#next-steps]
+
+- Sigue confirmaciones, reemplaza a quien rechace y revisa turnos publicados en [Seguir respuestas, sustituciones y revisar turnos publicados](/es/docs/lideres-de-ministerio/seguir-respuestas-y-revisiones).
+- Imprime el turno mensual o la hoja del tablero en [Turno mensual y hojas para el tablero de avisos](/es/docs/lideres-de-ministerio/turno-mensual-y-tablero).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Los miembros pueden ver mi borrador mientras todavía armo el turno? [#faq-draft-privacy]
+
+No. Los turnos en borrador son estrictamente privados para los líderes del ministerio y los administradores de la iglesia. Los miembros no ven nada ni reciben notificaciones hasta que seleccionas **Publicar turno** o **Publicar mes**.
+
+### ¿Puedo publicar un turno que todavía tiene un conflicto o una vacante abierta? [#faq-publish-warnings]
+
+Sí. Tanto los conflictos como las vacantes abiertas son advertencias y no bloqueos rígidos: Advenia los resalta con claridad para que los resuelvas primero o confirmes conscientemente si necesitas publicar con una vacante abierta o una superposición conocida.

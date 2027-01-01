@@ -1,0 +1,62 @@
+---
+pageId: getting-started-costs
+slug: getting-started/costs-and-hosting
+title: Software and hosting costs
+description: Understand what is free in Advenia and which hosting, domain, email, or WhatsApp costs a Church or organization should plan for.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Distinguish between the free, open-source Advenia software and the infrastructure or external service costs involved in running a self-hosted **Instance**, so your Church can budget transparently before deciding to adopt.
+
+## Prerequisites [#prerequisites]
+
+- Read the [Product tour](/en/docs/getting-started/product-tour) so you know what Advenia manages.
+- Know roughly how many Churches will share the planned Instance (one local Church or several Churches in a district).
+
+## Permissions [#permissions]
+
+No account is required. This guide is written for pastors, elders, treasurers, Church boards, and prospective Instance administrators.
+
+## How to separate free software from operating costs [#steps]
+
+1. **Confirm what costs nothing (Advenia software).** Advenia is free and open-source software by 7Source under the Apache License 2.0 (with separate brand and Bible quotation notices). There are **no license fees**, **no per-person fees**, **no per-Ministry fees**, and **no per-Church fees**.
+2. **Identify the required hosting components.** Because Advenia is self-hosted, your Church or hosting organization runs its own **Instance** on infrastructure it controls. Plan for:
+    - **Application server:** a Linux virtual machine or container host capable of running Node.js / Docker.
+    - **PostgreSQL database:** either on the same server or on a managed database service.
+    - **Private file storage (S3-compatible):** for uploaded photos and Church assets.
+    - **Domain name and HTTPS certificate:** your Church's chosen web address (for example, `advenia.example.org`), with automatic TLS certificates.
+3. **Check external messaging services.**
+    - **Email delivery (required for Invitations, password recovery, and email Notifications):** an SMTP server or transactional email provider (such as Resend). Many small Churches fit within low-cost or starter tiers depending on message volume.
+    - **WhatsApp delivery (optional):** if your Church enables WhatsApp Notifications, review the pricing and policies of the configured WhatsApp provider (for example, Meta Cloud API conversation charges or your chosen provider's hosting cost).
+4. **Confirm data protection and ongoing care responsibilities.** Whoever operates the Instance (your local Church, a volunteer IT specialist, or a shared district organization) is responsible for server updates, database backups, privacy notices, Consent records, and keeping the domain and email active.
+
+## Observable success [#observable-success]
+
+You have a clear budget summary ready for Church leadership that lists:
+
+- **Software cost:** zero (open source, no per-member or per-Ministry subscription).
+- **Recurring infrastructure cost:** estimated monthly or annual cost for server, database, storage, domain, email, and optional WhatsApp.
+- **Operator ownership:** who pays for the infrastructure and who maintains backups and updates.
+
+## Common problems and recovery [#common-problems]
+
+- **Assuming "free software" means zero monthly expenses:** The software itself has no fee, but keeping a web address, server, and email service online usually carries a modest recurring hosting bill—unless a volunteer or partner organization donates existing infrastructure. Review the options together in [Assessing feasibility with an Instance administrator](/en/docs/getting-started/assessing-feasibility).
+- **Uncertainty about sharing costs across multiple Churches:** One Instance can serve multiple Churches with isolated data. A district or group of nearby Churches can share one hosting bill while each Church keeps its own Church administrators, Ministries, and Privacy notice.
+- **Budgeting for WhatsApp before testing email:** WhatsApp is optional. Start with email delivery first to keep costs and setup simpler, then add WhatsApp only when your Church is ready to configure and fund it.
+
+## Next steps [#next-steps]
+
+- Prepare your leadership conversation with [Presenting Advenia to Church leadership](/en/docs/getting-started/presenting-to-leadership).
+- Have your IT specialist review technical sizing and setup in [Installation](/en/docs/installation).
+
+## Frequently asked questions [#faq]
+
+### Does 7Source charge anything if our Church grows or adds more Ministries? [#faq-growth]
+
+No. You can add as many People, Ministries, Services, Schedules, or Churches as your own server resources comfortably handle without paying any per-user or per-Ministry fee.
+
+### Who owns our Church's data? [#faq-data-ownership]
+
+Your Church and hosting organization keep full control of the database and files on your own Instance. Advenia also includes a password-protected **Church export** if a Church ever needs to move to a different Instance.

@@ -1,0 +1,211 @@
+---
+pageId: developers-integrations-auth-permissions-errors
+slug: desarrolladores-e-integraciones/autenticacion-permisos-y-errores
+title: Autenticación, permisos, paginación, errores y buenas prácticas
+description: Comprende cómo interactúan los alcances de clave de API y los roles por iglesia, cómo funcionan filtros y paginación, cómo distinguir errores de acceso de listas vacías y prácticas de versionado.
+release: "0.1.0"
+sourceHash: "bbcf006e6e4b"
+---
+
+## Autenticación y alcances de la clave de API [#authentication]
+
+Cada endpoint de `/api/v1` acepta una clave de API personal en el encabezado `x-api-key`. (Las aplicaciones en las que cada persona inicia sesión usan una cookie de sesión. Consulta [Iniciar sesión con la cuenta de una persona](/es/docs/desarrolladores-e-integraciones/sesiones-de-cuenta).)
+
+Dos controles independientes rigen cada solicitud:
+
+1. **Alcance de la clave de API (`read` vs. `write`):**
+    - Las solicitudes `GET` y `HEAD` requieren el alcance `read`.
+    - Las solicitudes `POST`, `PATCH`, `PUT` y `DELETE` requieren el alcance `write`. La excepción es `POST .../search`, que no cambia nada y acepta `read`.
+    - Llamar a un endpoint de escritura con una clave de **Solo lectura** falla con HTTP `403` y código `INSUFFICIENT_SCOPE`.
+2. **Rol de la persona titular, evaluado iglesia por iglesia:**
+    - Una clave de API nunca otorga más permisos que los de la persona que la creó.
+    - Si la persona titular es **administrador de la iglesia** en Iglesia Esperanza Central y miembro común en otra iglesia, la misma clave puede administrar la primera mientras queda limitada a permisos de miembro en la segunda.
+    - Si la persona es desactivada o eliminada de una iglesia, o cambia de rol, la clave de API refleja ese cambio de inmediato.
+
+## Filtros, ordenamiento y paginación [#pagination-and-filters]
+
+Los endpoints de listado siguen una convención predecible:
+
+- **Parámetros de paginación:** `page` (predeterminado `1`) y `pageSize` (predeterminado `20`, máximo `100`).
+- **Ordenamiento:** los endpoints que admiten orden aceptan `sort=<campo>:asc` o `sort=<campo>:desc`, limitado a los campos permitidos en la [Referencia](/es/docs/referencia).
+- **Filtros:** los filtros específicos usan parámetros de consulta como `month=YYYY-MM` en `/services`, o `status=failed` en entregas de webhook.
+- **Búsqueda por nombre:** los nombres nunca van en la dirección, donde los registros podrían guardarlos. Envía `POST` a la ruta `/search` del listado, con los mismos filtros y `search` en el cuerpo JSON, por ejemplo `POST /api/v1/churches/{id}/persons/search` con `{"search": "Lucas"}`. Un parámetro `search` en la dirección responde `400 SEARCH_IN_ADDRESS`.
+- **Sobre de respuesta:** las respuestas paginadas estándar devuelven:
+
+```json
+{
+    "data": [],
+    "pagination": {
+        "page": 1,
+        "pageSize": 20,
+        "total": 0
+    }
+}
+```
+
+Algunos endpoints de calendario enriquecen el mismo sobre con campos adicionales; por ejemplo, `GET /api/v1/churches/{id}/services` añade `month` y `days` junto a `data` y `pagination`.
+
+## Respuestas y sobre de error [#responses-and-errors]
+
+Todas las respuestas de error en `/api/v1` usan el mismo sobre JSON (los mensajes están siempre en inglés; inspecciona `error.code` de forma programática):
+
+```json
+{
+    "error": {
+        "code": "FORBIDDEN",
+        "message": "Access denied",
+        "requestId": "req_0195f0c0..."
+    }
+}
+```
+
+| Estado HTTP | Valores comunes de `error.code`                                                   | Significado y acción recomendada                                                                                                                              |
+| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`       | `VALIDATION_ERROR`, `BAD_REQUEST`, `SEARCH_IN_ADDRESS`, `WEBHOOK_URL_NOT_ALLOWED` | Corrige parámetros, consulta o cuerpo inválidos (`error.details` describe los errores por campo).                                                             |
+| `401`       | `UNAUTHORIZED`                                                                    | `x-api-key` ausente, inválido, vencido o revocado. Detén los reintentos y reemplaza la clave.                                                                 |
+| `403`       | `FORBIDDEN`, `INSUFFICIENT_SCOPE`, `SESSION_REQUIRED`                             | Clave válida, pero falta permiso en la iglesia/instalación, la clave es de `Solo lectura` en una escritura o la acción exige sesión interactiva de navegador. |
+| `404`       | `CHURCH_NOT_FOUND`, `NOT_FOUND`                                                   | El recurso no existe, o la persona titular no está vinculada a esa iglesia (Advenia oculta la existencia de iglesias fuera de tu alcance).                    |
+| `409`       | `CONFLICT`, `EMAIL_TAKEN`                                                         | Conflicto de estado (por ejemplo, un servicio que ya comenzó o una `Idempotency-Key` cuya primera solicitud sigue en curso).                                  |
+| `412`       | `STALE_RESOURCE`                                                                  | El `ETag` enviado en `If-Match` quedó desactualizado porque otra persona actualizó el recurso antes. Vuelve a leer antes de reintentar.                       |
+| `413`       | `FILE_TOO_LARGE`                                                                  | El archivo subido o el cuerpo de la solicitud supera el límite de tamaño de la instalación (`STORAGE_MAX_FILE_SIZE_MB` o `CHURCH_IMPORT_MAX_FILE_SIZE_MB`).   |
+| `422`       | `IDEMPOTENCY_KEY_REUSED`                                                          | La `Idempotency-Key` ya se usó con otra solicitud. Genera una clave nueva para cada operación.                                                                |
+| `429`       | `TOO_MANY_REQUESTS`                                                               | Límite de solicitudes alcanzado. Espera los segundos indicados en el encabezado `Retry-After` antes de reintentar.                                            |
+| `500`       | `INTERNAL_ERROR`                                                                  | Error inesperado del servidor. Reintenta con backoff y registra `error.requestId` al contactar al administrador de la instalación.                            |
+
+## Distinguir credenciales inválidas, permisos insuficientes y una lista vacía válida de servicios [#distinguishing-outcomes]
+
+Al listar servicios (`GET /api/v1/churches/{id}/services?month=YYYY-MM`), nunca trates de igual manera todas las respuestas sin servicios. Revisa primero el estado HTTP, luego `error.code` en caso de error y `data.length` solo cuando obtengas `200 OK`:
+
+1. **Credenciales inválidas o revocadas -> HTTP `401` (`UNAUTHORIZED`):** la clave de API fue rechazada antes de evaluar permisos de iglesia.
+2. **Permisos insuficientes -> HTTP `403` (`FORBIDDEN`):** la clave es válida y la persona pertenece a la iglesia, pero es miembro común sin el permiso `church:services`. (Si la persona no pertenece a esa iglesia, Advenia devuelve `404 CHURCH_NOT_FOUND`.)
+3. **Lista vacía válida de servicios -> HTTP `200 OK` con `data: []` y `pagination.total: 0`:** la autenticación y la autorización tuvieron éxito; simplemente no hay servicios programados en el mes consultado.
+
+### cURL [#distinguishing-curl]
+
+```bash
+# Muestra el código HTTP junto con el cuerpo de respuesta
+curl -sS -w "\nHTTP %{http_code}\n" \
+  "$ADVENIA_URL/api/v1/churches/$ADVENIA_CHURCH_ID/services?month=2030-01" \
+  -H "x-api-key: $ADVENIA_API_KEY"
+```
+
+### JavaScript (Node.js 24) [#distinguishing-js]
+
+```js
+export async function classifyServicesCall(baseUrl, churchId, month, apiKey) {
+    const response = await fetch(`${baseUrl}/api/v1/churches/${churchId}/services?month=${month}`, {
+        headers: { "x-api-key": apiKey },
+    });
+    const body = await response.json();
+
+    if (response.status === 401) {
+        return { outcome: "invalid_credentials", code: body.error?.code };
+    }
+    if (response.status === 403) {
+        return { outcome: "insufficient_permissions", code: body.error?.code };
+    }
+    if (response.status === 404 && body.error?.code === "CHURCH_NOT_FOUND") {
+        return { outcome: "church_out_of_reach", code: body.error.code };
+    }
+    if (!response.ok) {
+        return { outcome: "unexpected_error", status: response.status, code: body.error?.code };
+    }
+    if (body.data.length === 0) {
+        return { outcome: "valid_empty_list", month: body.month, total: body.pagination.total };
+    }
+    return { outcome: "services_loaded", month: body.month, total: body.pagination.total };
+}
+```
+
+### TypeScript [#distinguishing-ts]
+
+```ts
+type ServicesOutcome =
+    | { outcome: "invalid_credentials"; code: string }
+    | { outcome: "insufficient_permissions"; code: string }
+    | { outcome: "church_out_of_reach"; code: string }
+    | { outcome: "valid_empty_list"; month: string; total: number }
+    | { outcome: "services_loaded"; month: string; total: number };
+
+export async function fetchServicesSafely(baseUrl: string, churchId: string, month: string, apiKey: string): Promise<ServicesOutcome> {
+    const response = await fetch(`${baseUrl}/api/v1/churches/${churchId}/services?month=${month}`, {
+        headers: { "x-api-key": apiKey },
+    });
+
+    if (response.status === 401) {
+        const err = (await response.json()) as { error: { code: string } };
+        return { outcome: "invalid_credentials", code: err.error.code };
+    }
+    if (response.status === 403) {
+        const err = (await response.json()) as { error: { code: string } };
+        return { outcome: "insufficient_permissions", code: err.error.code };
+    }
+    if (response.status === 404) {
+        const err = (await response.json()) as { error: { code: string } };
+        return { outcome: "church_out_of_reach", code: err.error.code };
+    }
+    if (!response.ok) {
+        throw new Error(`Unexpected HTTP ${response.status}: ${await response.text()}`);
+    }
+
+    const body = (await response.json()) as {
+        month: string;
+        data: unknown[];
+        pagination: { total: number };
+    };
+    return body.data.length === 0
+        ? { outcome: "valid_empty_list", month: body.month, total: body.pagination.total }
+        : { outcome: "services_loaded", month: body.month, total: body.pagination.total };
+}
+```
+
+### Python [#distinguishing-python]
+
+```python
+import json
+import urllib.error
+import urllib.request
+
+
+def classify_services_call(base_url: str, church_id: str, month: str, api_key: str) -> dict:
+    req = urllib.request.Request(
+        f"{base_url}/api/v1/churches/{church_id}/services?month={month}",
+        headers={"x-api-key": api_key},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as res:
+            body = json.loads(res.read().decode("utf-8"))
+            if len(body["data"]) == 0:
+                return {"outcome": "valid_empty_list", "month": body["month"], "total": body["pagination"]["total"]}
+            return {"outcome": "services_loaded", "month": body["month"], "total": body["pagination"]["total"]}
+    except urllib.error.HTTPError as exc:
+        body = json.loads(exc.read().decode("utf-8"))
+        code = body.get("error", {}).get("code", "UNKNOWN")
+        if exc.code == 401:
+            return {"outcome": "invalid_credentials", "code": code}
+        if exc.code == 403:
+            return {"outcome": "insufficient_permissions", "code": code}
+        if exc.code == 404:
+            return {"outcome": "church_out_of_reach", "code": code}
+        raise
+```
+
+## Versionado de la API [#versioning]
+
+- Todos los endpoints de la aplicación están versionados explícitamente bajo `/api/v1`.
+- Los campos adicionales en respuestas JSON no rompen compatibilidad: ignora propiedades desconocidas al analizar respuestas para que las actualizaciones de Advenia funcionen sin interrupciones.
+- Cada guía y página de [Referencia](/es/docs/referencia) muestra la versión verificada de Advenia y la revisión/checksum del contrato OpenAPI para alinear tu cliente con la versión de tu instalación.
+
+## Buenas prácticas de integración [#best-practices]
+
+- **Usa mínimo privilegio:** crea una clave de **Solo lectura** siempre que solo consultes datos y evita usar una cuenta de administrador de la instalación para integraciones rutinarias de una sola iglesia.
+- **Protege tus secretos:** guarda los valores de `x-api-key` en variables de entorno o un gestor de secretos, nunca en control de versiones ni en código entregado al navegador.
+- **Envía `Idempotency-Key` en escrituras:** al reintentar llamadas `POST` o `PATCH` tras un tiempo de espera agotado, incluye un encabezado `Idempotency-Key` único para que Advenia devuelva la respuesta original sin duplicar registros. Usa una clave nueva para cada operación.
+- **Envía `If-Match` en actualizaciones:** devuelve en `If-Match` el `ETag` obtenido en `GET` para que las ediciones simultáneas fallen de forma segura con `412 STALE_RESOURCE` en lugar de sobrescribir cambios ajenos.
+- **Respeta `Retry-After` en `429`:** espera la duración devuelta antes de reintentar solicitudes limitadas por tasa.
+- **Respeta la privacidad y la eliminación:** evita almacenar datos personales innecesarios y borra datos en caché siempre que una iglesia emita `person.removed`.
+
+## Próximos pasos [#next-steps]
+
+- Suscríbete a cambios en tiempo real de la iglesia en [Webhooks de la iglesia y verificación de firmas](/es/docs/desarrolladores-e-integraciones/webhooks-de-la-iglesia).
+- Inspecciona las 280 operaciones publicadas en [Referencia](/es/docs/referencia).

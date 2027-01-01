@@ -1,0 +1,125 @@
+---
+pageId: members-account-access
+slug: membros/acesso-e-senha
+title: Entrar, acesso por convite e recuperação de senha
+description: Aceite um convite, entre com e-mail e senha ou provedor conectado, recupere uma senha esquecida, proteja sua conta com verificação em duas etapas e resolva perda de acesso.
+release: "0.1.0"
+sourceHash: "db203591c8d7"
+---
+
+## Objetivo [#goal]
+
+Entrar com segurança na **instalação** do Advenia da sua igreja (como `advenia.example.org` para a **Igreja Esperança Central**), recuperar uma senha esquecida por conta própria, proteger sua conta com verificação em duas etapas e controle de dispositivos e saber quem procurar se perder o acesso.
+
+## Pré-requisitos [#prerequisites]
+
+- Você conhece o endereço web do Advenia da sua igreja (por exemplo, `advenia.example.org`).
+- Você já aceitou um **convite** enviado por um **administrador da igreja** (como Helena Rocha) ou está com o e-mail de convite ativo na caixa de entrada. Se ainda não aceitou o convite, siga primeiro [Entrar em uma igreja existente por convite](/pt/docs/primeiros-passos/entrar-em-uma-igreja).
+- Você tem acesso à caixa de e-mail vinculada ao seu login do Advenia em um navegador no computador.
+
+## Permissões [#permissions]
+
+Qualquer pessoa com um login ativo pode entrar, redefinir a própria senha, ativar ou desativar a verificação em duas etapas e desconectar outros dispositivos. Somente um **administrador da igreja** pode enviar um novo convite para a igreja, e somente um **administrador da instalação** (como Daniel Costa) pode reativar um login desativado ou investigar falhas no envio de e-mails do sistema.
+
+## Passo a passo [#steps]
+
+### 1. Aceitar um convite para entrar na sua igreja [#accept-invitation]
+
+1. Abra o e-mail de convite enviado pelo **administrador da igreja** (como Helena Rocha) e clique no link recebido.
+2. Confirme se o endereço no navegador corresponde ao domínio da instalação da sua igreja (por exemplo, `advenia.example.org`) e se o título exibe exatamente o nome da sua igreja (**Entre na Igreja Esperança Central pelo Advenia**).
+3. Clique em **Ler o aviso de privacidade da igreja** se quiser conferir como a igreja trata dados de contato e escalas. Aceitar registra seu **consentimento** conforme esse aviso.
+4. Conclua o aceite:
+    - **Novo nessa instalação:** Preencha **Escolha uma senha** e **Confirme a senha** e clique em **Aceitar e entrar**.
+    - **Já possui login nessa instalação:** Clique em **Entrar para aceitar**, informe seu e-mail e senha já existentes e clique em **Aceitar**.
+    - **Outra pessoa está conectada neste navegador:** Clique em **Sair**, depois entre com o e-mail convidado e aceite.
+    - Para convites expirados, ausentes ou da igreja errada, consulte [Entrar em uma igreja existente por convite](/pt/docs/primeiros-passos/entrar-em-uma-igreja).
+
+### 2. Entrar no navegador do computador [#sign-in]
+
+1. Abra o endereço do Advenia da sua igreja no navegador (por exemplo, `https://advenia.example.org/sign-in`).
+2. Informe seu **E-mail** e sua **Senha** e clique em **Entrar**.
+3. Se o administrador da instalação tiver ativado provedores externos, você também pode clicar em **Continuar com Google**, **Continuar com Microsoft** ou **Continuar com GitHub** abaixo de **Ou continue com** — desde que essa conta use exatamente o mesmo e-mail convidado pela sua igreja.
+4. Se a verificação em duas etapas estiver ativada na sua conta, digite o código de 6 dígitos do app autenticador na tela **Verificação em duas etapas** (ou clique em **Usar um código de backup**), marque opcionalmente **Confiar neste dispositivo por 30 dias** e clique em **Verificar**.
+
+### 3. Recuperar uma senha esquecida [#recover-password]
+
+1. Na tela **Entrar**, clique em **Esqueceu a senha?**.
+2. Em **Esqueceu sua senha?**, digite o e-mail usado no Advenia e clique em **Enviar link**. A página muda para **Verifique seu e-mail**.
+3. Abra sua caixa de entrada e procure o e-mail de redefinição enviado pela instalação da sua igreja. Se ele não chegar, clique em **Enviar de novo**, ou em **Usar outro e-mail** se digitou o endereço errado.
+4. Clique no link recebido para abrir **Escolha uma nova senha**.
+5. Preencha **Nova senha** e **Confirme a senha** e clique em **Salvar senha**.
+6. Volte para **Entrar** e acesse com seu e-mail e a nova senha. Salvar uma nova senha desconecta esse login de todos os dispositivos.
+
+### 4. Trocar senha, ativar verificação em duas etapas ou desconectar dispositivos [#account-security]
+
+1. Depois de entrar, abra o **Menu do usuário** no canto inferior esquerdo (onde Lucas Ferreira vê seu nome e `lucas.ferreira@example.org`) e selecione **Configurações**.
+2. Role até **Senha**, preencha **Senha atual**, **Nova senha** e **Confirme a nova senha** e clique em **Trocar senha**. Ao trocar a senha, o Advenia desconecta você automaticamente dos outros dispositivos.
+3. Em **Verificação em duas etapas**, clique em **Ativar**, confirme sua senha, escaneie o QR code com um app autenticador (ou digite a chave manual em **Não consegue escanear? Digite esta chave**), digite o **Código do app** de 6 dígitos e clique em **Ativar**. Guarde os **Códigos de backup** exibidos uma única vez em local seguro — cada código permite entrar uma vez se você perder o celular.
+4. Em **Onde você está conectado**, revise todos os navegadores e dispositivos com acesso à sua conta. Clique em **Desconectar** em qualquer aparelho que você não reconheça, ou em **Desconectar todos os outros dispositivos** para manter apenas o navegador atual.
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="pt"
+    alt="Tela inicial da Igreja Esperança Central com Lucas Ferreira autenticado, mostrando o nome da igreja no topo da barra lateral e o menu do usuário no canto inferior esquerdo."
+    caption="Visão do membro autenticado na Igreja Esperança Central mostrando como confirmar a igreja ativa e abrir Configurações."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Nome da igreja",
+            description:
+                "A igreja em que você está. Quem serve em mais de uma igreja na mesma instalação também vê o seletor de igreja na barra superior.",
+        },
+        {
+            number: 2,
+            x: 34,
+            y: 12,
+            label: "Saudação pessoal",
+            description: "Confirma que você entrou com o seu próprio login.",
+        },
+        {
+            number: 3,
+            x: 9,
+            y: 95,
+            label: "Menu do usuário",
+            description: "Abre Configurações (senha, verificação em duas etapas, dispositivos conectados), Meu histórico e Sair.",
+        },
+    ]}
+/>
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- Ao entrar, o Advenia abre a tela inicial da sua igreja (por exemplo, `advenia.example.org/esperanca-central`) com seu nome na saudação **Olá, ...** e no **Menu do usuário** no canto inferior esquerdo.
+- Ao redefinir ou trocar a senha, aparece **Senha salva. Entre com a nova senha.** ou **Senha alterada**, e a nova senha funciona normalmente no login.
+- Ao ativar a verificação em duas etapas, o selo muda para **Ativada** em **Configurações**.
+
+## Problemas comuns e como agir [#common-problems]
+
+- **Mensagem "E-mail ou senha incorretos":**
+    1. Confira se não há espaços extras, erro de digitação ou um e-mail diferente daquele usado no seu convite.
+    2. Se não tiver certeza da senha, clique em **Esqueceu a senha?** e siga os passos de redefinição por e-mail.
+- **O e-mail de redefinição de senha não chega:**
+    1. Verifique spam, lixo eletrônico e promoções procurando mensagens do endereço da instalação da sua igreja.
+    2. Confirme com o **administrador da igreja** (como Helena Rocha) qual e-mail exato está cadastrado para você — por privacidade, o Advenia exibe a mesma mensagem de confirmação mesmo quando não existe conta para o endereço digitado.
+    3. Se o e-mail estiver correto e nenhuma mensagem da instalação chegar, peça ao administrador da igreja para acionar o **administrador da instalação** (Daniel Costa) e verificar o envio de e-mails.
+- **Mensagem "Este link é inválido ou expirou. Peça um novo para escolher sua senha." ao redefinir a senha:** Links de redefinição expiram rapidamente e valem apenas uma vez. Clique em **Pedir um novo link** e use sempre o e-mail mais recente.
+- **Mensagem "Não existe conta para este e-mail. Peça um convite a um administrador" ao usar Google, Microsoft ou GitHub:** O login social só funciona para um e-mail que já possui conta nesta instalação. Peça ao **administrador da igreja** um convite para esse endereço ou entre com o e-mail em que você aceitou o convite original.
+- **Mensagem "Esta conta está desativada. Fale com um administrador":** Seu login foi desativado no nível da instalação. Fale com o **administrador da igreja** para alinhar a situação com o **administrador da instalação**.
+- **Perdeu o celular com a verificação em duas etapas ativada:** Clique em **Usar um código de backup** na tela de verificação e digite um dos códigos guardados na ativação. Se não tiver mais códigos de backup, peça ao **administrador da igreja** que acione o **administrador da instalação** para recuperar o acesso.
+- **Mensagem "Confirme seu e-mail antes de entrar — enviamos um novo link":** Abra o novo link de confirmação enviado à sua caixa de entrada, confirme o e-mail e tente entrar novamente. Se aparecer **Este link de confirmação expirou**, entre com seu e-mail e senha e o Advenia envia um novo.
+
+## Próximos passos [#next-steps]
+
+- Mantenha nome, telefone, idioma e notificações atualizados em [Dados pessoais, preferências e notificações](/pt/docs/membros/perfil-preferencias-e-notificacoes).
+- Confira suas próximas escalações de sábado em [Consultar sua escala e responder às escalações](/pt/docs/membros/consultar-escala).
+
+## Perguntas frequentes [#faq]
+
+### Preciso de um login separado para cada igreja na mesma instalação? [#faq-multiple-churches]
+
+Não. Um único login pode estar vinculado a várias igrejas na mesma instalação. Quando outra igreja convidar o seu e-mail já existente, clique em **Entrar para aceitar** na página do convite e use o **seletor de igreja** na barra superior para alternar entre elas.
+
+### Posso responder a uma escalação sem fazer login? [#faq-response-link]
+
+Sim. Os e-mails de escalação e os links de ação do WhatsApp trazem um **link de resposta** privado para confirmar ou recusar direto, sem digitar senha. Para registrar indisponibilidades, pedir trocas ou repasses ou mudar preferências, entre no Advenia.

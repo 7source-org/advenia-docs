@@ -1,0 +1,731 @@
+{
+    "releaseRevision": "7f1fcc96cbf10f93fcabc3629d52612dba3a84b2",
+    "churchSlug": "esperanca-central",
+    "viewport": {
+        "width": 1440,
+        "height": 900
+    },
+    "capturedAt": "2026-12-31T01:59:55.793Z",
+    "captures": [
+        {
+            "screenId": "member-church-home",
+            "persona": "member",
+            "locale": "en",
+            "route": "/hope-central",
+            "filePath": "member-church-home/en.png",
+            "sha256": "17eb0c10620e2d619b992b02df2f67e6d21f38f19afdc6c49cd6bfa94fb53530",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-assistant",
+            "persona": "member",
+            "locale": "en",
+            "route": "/settings/assistant",
+            "filePath": "member-assistant/en.png",
+            "sha256": "b698d9d8c1b8ab3930d804008c740ee8177e32b768947363bfedbc38fc53ad11",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-chat",
+            "persona": "member",
+            "locale": "en",
+            "route": "/hope-central/chat",
+            "filePath": "member-chat/en.png",
+            "sha256": "e0922f274f539e982d7859c67d9137dea6d96171ae9003dd99358e889c36edd5",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-settings",
+            "persona": "member",
+            "locale": "en",
+            "route": "/settings",
+            "filePath": "member-settings/en.png",
+            "sha256": "04e618abc1d393e3dafb579b80fae50328c705f91d61266a9f1a89a745141a0c",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-privacy-notice",
+            "persona": "member",
+            "locale": "en",
+            "route": "/hope-central/privacy-notice",
+            "filePath": "member-privacy-notice/en.png",
+            "sha256": "7dc05b580f94a4964882ca637d0e853e18b33f691f6b90635e67064524bee722",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-swaps",
+            "persona": "member",
+            "locale": "en",
+            "route": "/hope-central/swaps",
+            "filePath": "member-swaps/en.png",
+            "sha256": "9bc994611cfec1e94d701c387db669ddf07ee90a8443bc43cffe271b8a1b259c",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-history",
+            "persona": "member",
+            "locale": "en",
+            "route": "/history",
+            "filePath": "member-history/en.png",
+            "sha256": "dbf25409fdeafbf81c2e8a9c02bb5f38f80f2547cf8b78717138cda38452eb85",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-schedules",
+            "persona": "ministryLeader",
+            "locale": "en",
+            "route": "/hope-central/schedules",
+            "filePath": "ministry-leader-schedules/en.png",
+            "sha256": "bbb5ad144625fe7a8d5abd0b6b0f62abff7aea19d90a6db54c27b5fcb3a5a018",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-ministry",
+            "persona": "ministryLeader",
+            "locale": "en",
+            "route": "/hope-central/ministries/01a2c9d1-4907-7718-9fb6-bbb3c5d476db",
+            "filePath": "ministry-leader-ministry/en.png",
+            "sha256": "3061f1562859ce692e0f74b7819252d1033a2ba2a09b69f89d674df4ae09a96e",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-schedule-draft",
+            "persona": "ministryLeader",
+            "locale": "en",
+            "route": "/hope-central/schedules/01a2c9d1-50c5-7064-b104-c2ef4d917831/01a2c9d1-4907-7718-9fb6-bbb3c5d476db",
+            "filePath": "ministry-leader-schedule-draft/en.png",
+            "sha256": "a5b150411820594128e2116d3165c3b5b1a1d416d7a7395d182d0fa67ae6cee8",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-reports",
+            "persona": "ministryLeader",
+            "locale": "en",
+            "route": "/hope-central/reports/participation",
+            "filePath": "ministry-leader-reports/en.png",
+            "sha256": "ad629c0690ce6b4a3f0ef8c6e51789b73c0f3903a1fd06f902cd6fde958f8a5d",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-services",
+            "persona": "churchAdministrator",
+            "locale": "en",
+            "route": "/hope-central/services",
+            "filePath": "church-admin-services/en.png",
+            "sha256": "7f01843315d37ef556cb8d5f14e49c4415114ea77b2c16240d0eb8c813b45ca4",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-knowledge",
+            "persona": "churchAdministrator",
+            "locale": "en",
+            "route": "/hope-central/knowledge",
+            "filePath": "church-admin-knowledge/en.png",
+            "sha256": "a0f70e9eb6bec69c63961a4bf6b53beb2a1cbe1fa9fb148d26149cc797f790ab",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-assistant",
+            "persona": "churchAdministrator",
+            "locale": "en",
+            "route": "/hope-central/assistant",
+            "filePath": "church-admin-assistant/en.png",
+            "sha256": "f507bd05121275179ee3a93b9de4996144b7df8cd9e1d3bba60c1d253e5ccd8f",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-settings",
+            "persona": "churchAdministrator",
+            "locale": "en",
+            "route": "/hope-central/settings",
+            "filePath": "church-admin-settings/en.png",
+            "sha256": "47ad22daceedb854bbc584ea8d53db4181f0a6fb0a5f214482c94d11d5cc5f22",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-people",
+            "persona": "churchAdministrator",
+            "locale": "en",
+            "route": "/hope-central/people",
+            "filePath": "church-admin-people/en.png",
+            "sha256": "4a4dd7e6c392cdd887dddf10067355dfe417c14b42f900f1663556893f85c680",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-ministries",
+            "persona": "churchAdministrator",
+            "locale": "en",
+            "route": "/hope-central/ministries",
+            "filePath": "church-admin-ministries/en.png",
+            "sha256": "6218ea654b013445405cdd54ae4adf96cb4cf2b35a810eaef9d68352e2e7c766",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-unified-schedule",
+            "persona": "churchAdministrator",
+            "locale": "en",
+            "route": "/hope-central/schedules/01a2c9d1-502d-732f-bd29-cbc0e3a3e330",
+            "filePath": "church-admin-unified-schedule/en.png",
+            "sha256": "2882b597d5d57f9d98a9b5b9c116cf2205c6853149ff540e6e10b7ac98984b97",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-delivery-log",
+            "persona": "churchAdministrator",
+            "locale": "en",
+            "route": "/hope-central/delivery-log",
+            "filePath": "church-admin-delivery-log/en.png",
+            "sha256": "152e1d8fc56c6d99821b8e498b836cdf53bac05b2e31418756ef751fbb4ea104",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-export",
+            "persona": "churchAdministrator",
+            "locale": "en",
+            "route": "/hope-central/settings",
+            "filePath": "church-admin-export/en.png",
+            "sha256": "8bd7217876f08a7eb2313a1238eeb053c9f526febaf469dbe9aa3ee524dfa162",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-churches",
+            "persona": "instanceAdministrator",
+            "locale": "en",
+            "route": "/churches",
+            "filePath": "instance-admin-churches/en.png",
+            "sha256": "10c7e44d0982281c5589b594a8bc05c1d2a935b103a537573c6566d81ef41266",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-ai",
+            "persona": "instanceAdministrator",
+            "locale": "en",
+            "route": "/churches/ai",
+            "filePath": "instance-admin-ai/en.png",
+            "sha256": "18514d07dc9c750e85f87091cf86fc373bfba8a6039cbeacaae4f15ec051cbe7",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-whatsapp-settings",
+            "persona": "instanceAdministrator",
+            "locale": "en",
+            "route": "/churches/whatsapp-settings",
+            "filePath": "instance-admin-whatsapp-settings/en.png",
+            "sha256": "e05aca661943690c5fae8c561ae29c554d259abbb86a653eed80926c5c241b12",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-users",
+            "persona": "instanceAdministrator",
+            "locale": "en",
+            "route": "/users",
+            "filePath": "instance-admin-users/en.png",
+            "sha256": "ad51af3b0ae6a18bea3f5fc4d5f6270175f53cc628d42273c8b5a84a02ac9e6a",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-church-home",
+            "persona": "member",
+            "locale": "pt-BR",
+            "route": "/esperanca-central",
+            "filePath": "member-church-home/pt-BR.png",
+            "sha256": "6d503e3e5d0c64cb7c9e5e19dfb7ad3d4c9ed46a474ce36730b174fe38b0b41b",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-assistant",
+            "persona": "member",
+            "locale": "pt-BR",
+            "route": "/settings/assistant",
+            "filePath": "member-assistant/pt-BR.png",
+            "sha256": "9d9546b4850e89a12e7b4a8614607bde392a6b98a065f8cdf67967a9d5cc04ad",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-chat",
+            "persona": "member",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/chat",
+            "filePath": "member-chat/pt-BR.png",
+            "sha256": "fb9e3e8832d329dea1ed03bb5ac6f8275973a325e9c89c221907d28552be68dc",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-settings",
+            "persona": "member",
+            "locale": "pt-BR",
+            "route": "/settings",
+            "filePath": "member-settings/pt-BR.png",
+            "sha256": "698871114562713f4514554df87e3449cd088aa2a5d84e3e0b6f5210e65bb43d",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-privacy-notice",
+            "persona": "member",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/privacy-notice",
+            "filePath": "member-privacy-notice/pt-BR.png",
+            "sha256": "3c4cb28e4528a59429a9564f2bcb553e72e9ee1e1fd902212f26a2ab97daaa1a",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-swaps",
+            "persona": "member",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/swaps",
+            "filePath": "member-swaps/pt-BR.png",
+            "sha256": "578764eee0b6505a338fd4b12ee58a160a0247898fd983f4fb68cb8ce27a682d",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-history",
+            "persona": "member",
+            "locale": "pt-BR",
+            "route": "/history",
+            "filePath": "member-history/pt-BR.png",
+            "sha256": "db32d3a9bfb2be2edd1489fee0e89496436c2a6ad43b807c8c156aadecf4ff7b",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-schedules",
+            "persona": "ministryLeader",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/schedules",
+            "filePath": "ministry-leader-schedules/pt-BR.png",
+            "sha256": "4ae19cde091d3c8c9ef372efc6f53abc59f73688ecb59da79164a4be3fc04e8c",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-ministry",
+            "persona": "ministryLeader",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/ministries/01a2c9d1-fde9-7647-9d03-efc1d3894e26",
+            "filePath": "ministry-leader-ministry/pt-BR.png",
+            "sha256": "514bb9198fb91a06d2312f3d1e9c7814fd99fd09990630aa3332ba0f8d2f709c",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-schedule-draft",
+            "persona": "ministryLeader",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/schedules/01a2c9d2-05e2-762a-abdd-9e0515fb097c/01a2c9d1-fde9-7647-9d03-efc1d3894e26",
+            "filePath": "ministry-leader-schedule-draft/pt-BR.png",
+            "sha256": "39d4ed88c38f003a4a99eeedb73f40d846eb81a300e525e1458a006e87b02f71",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-reports",
+            "persona": "ministryLeader",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/reports/participation",
+            "filePath": "ministry-leader-reports/pt-BR.png",
+            "sha256": "3607e85e2daeae1596fef83f8a367e6f05304e9293c92e3e21920ef47fe7da54",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-services",
+            "persona": "churchAdministrator",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/services",
+            "filePath": "church-admin-services/pt-BR.png",
+            "sha256": "904398ffe48647e9ea4ded0810f36b0ace5280a00e643e795cb80e829fd85435",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-knowledge",
+            "persona": "churchAdministrator",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/knowledge",
+            "filePath": "church-admin-knowledge/pt-BR.png",
+            "sha256": "d14955f735cf396edf2cf7fd0d6556c3c91666504382a4b094dd9686c17a5e91",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-assistant",
+            "persona": "churchAdministrator",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/assistant",
+            "filePath": "church-admin-assistant/pt-BR.png",
+            "sha256": "a6a2ed57706422d09fb5af4ae970cf5c5b61aeac12d4957fc25f47b367f7c38c",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-settings",
+            "persona": "churchAdministrator",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/settings",
+            "filePath": "church-admin-settings/pt-BR.png",
+            "sha256": "98ce4c5513d00663780bbbbc81acadf0a1c3705c0e0f1f1cfd1fa8890d30f55d",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-people",
+            "persona": "churchAdministrator",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/people",
+            "filePath": "church-admin-people/pt-BR.png",
+            "sha256": "f7a4b926cf2876769272732cfae72710f16271816b00b203f9f63b9743da0400",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-ministries",
+            "persona": "churchAdministrator",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/ministries",
+            "filePath": "church-admin-ministries/pt-BR.png",
+            "sha256": "b9478b88cb6affdb0427883ab7686792f828fbabf0029b3a2a885a8602a79e11",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-unified-schedule",
+            "persona": "churchAdministrator",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/schedules/01a2c9d2-0574-72fa-a0d2-9e3f6549ce25",
+            "filePath": "church-admin-unified-schedule/pt-BR.png",
+            "sha256": "e9d09a1b860a8615a629fa75b28f9f96a5885b76bc5b6bd59fe18e827c74f191",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-delivery-log",
+            "persona": "churchAdministrator",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/delivery-log",
+            "filePath": "church-admin-delivery-log/pt-BR.png",
+            "sha256": "5b45734588b0a7bbb8abc1fd24640419d75b524ef428e71c0f606344d39ecb0d",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-export",
+            "persona": "churchAdministrator",
+            "locale": "pt-BR",
+            "route": "/esperanca-central/settings",
+            "filePath": "church-admin-export/pt-BR.png",
+            "sha256": "7ba7fd0169d5ffbe05231c174d3b79d4b5c1480e4b9346a75244acbebffd677f",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-churches",
+            "persona": "instanceAdministrator",
+            "locale": "pt-BR",
+            "route": "/churches",
+            "filePath": "instance-admin-churches/pt-BR.png",
+            "sha256": "f176377eb48ab07efa5df700e64e0a6570c52fca7f31e18fab236bfa770e3421",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-ai",
+            "persona": "instanceAdministrator",
+            "locale": "pt-BR",
+            "route": "/churches/ai",
+            "filePath": "instance-admin-ai/pt-BR.png",
+            "sha256": "0933d69486e6a0d419176ef3eb111610d0279f0b723717f146a32377710d9266",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-whatsapp-settings",
+            "persona": "instanceAdministrator",
+            "locale": "pt-BR",
+            "route": "/churches/whatsapp-settings",
+            "filePath": "instance-admin-whatsapp-settings/pt-BR.png",
+            "sha256": "1ffae3b5b89368384ccfb13b70c8bc8850ce44dc3cae7e888d890daa186196d4",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-users",
+            "persona": "instanceAdministrator",
+            "locale": "pt-BR",
+            "route": "/users",
+            "filePath": "instance-admin-users/pt-BR.png",
+            "sha256": "03b5e1025b7644623b02b8d0966cc167a15094a67325d40abc5a3e3b1b2b7baf",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-church-home",
+            "persona": "member",
+            "locale": "es-419",
+            "route": "/esperanza-central",
+            "filePath": "member-church-home/es-419.png",
+            "sha256": "aa1c480182c9f6662f97e3844dce80939f0829932250a5b140b4a3ffa616105e",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-assistant",
+            "persona": "member",
+            "locale": "es-419",
+            "route": "/settings/assistant",
+            "filePath": "member-assistant/es-419.png",
+            "sha256": "23d5a268115a83b70f98a84daebdf23b9e1f773b70854520ea307c58e9a9dd46",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-chat",
+            "persona": "member",
+            "locale": "es-419",
+            "route": "/esperanza-central/chat",
+            "filePath": "member-chat/es-419.png",
+            "sha256": "273e136bc28832d6d97d4257f8b01170fa1905578db4388fd5118c39ca9103ef",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-settings",
+            "persona": "member",
+            "locale": "es-419",
+            "route": "/settings",
+            "filePath": "member-settings/es-419.png",
+            "sha256": "c1dbee90fb5a78f286760aac19e93f82b4c6bc6d648f1c8a0b496eb7690794a7",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-privacy-notice",
+            "persona": "member",
+            "locale": "es-419",
+            "route": "/esperanza-central/privacy-notice",
+            "filePath": "member-privacy-notice/es-419.png",
+            "sha256": "fc1d24d3b42f0e9f8b5b297a1221d01daab434e2887044a6b4c6285048597813",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-swaps",
+            "persona": "member",
+            "locale": "es-419",
+            "route": "/esperanza-central/swaps",
+            "filePath": "member-swaps/es-419.png",
+            "sha256": "a1c233ce2144fa1953cc32aa15f3ccf54678410ca78f0c05375ec3cd1bb87ad4",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "member-history",
+            "persona": "member",
+            "locale": "es-419",
+            "route": "/history",
+            "filePath": "member-history/es-419.png",
+            "sha256": "4f0798f1b0a227f98d25f8799bd0b7430a6cd00cfae5b59e74ede09c6fd31987",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-schedules",
+            "persona": "ministryLeader",
+            "locale": "es-419",
+            "route": "/esperanza-central/schedules",
+            "filePath": "ministry-leader-schedules/es-419.png",
+            "sha256": "7d69a705fa2b5e9f1576d6be572a87d161ddb4a56a39f7a3ef639e29fd14d1cf",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-ministry",
+            "persona": "ministryLeader",
+            "locale": "es-419",
+            "route": "/esperanza-central/ministries/01a2c9d2-b799-7309-9e4f-3d849c5a0bae",
+            "filePath": "ministry-leader-ministry/es-419.png",
+            "sha256": "284534af4ade30f57fb5eff2b478e0e4637815d0dc6e6c58dc4ce0424961e02c",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-schedule-draft",
+            "persona": "ministryLeader",
+            "locale": "es-419",
+            "route": "/esperanza-central/schedules/01a2c9d2-bef7-767d-bfd9-94b82a506842/01a2c9d2-b799-7309-9e4f-3d849c5a0bae",
+            "filePath": "ministry-leader-schedule-draft/es-419.png",
+            "sha256": "4c934f86e9b45764de45b92c23825b2aa90b52fbe8c4946f1b65ba5c12bd227c",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "ministry-leader-reports",
+            "persona": "ministryLeader",
+            "locale": "es-419",
+            "route": "/esperanza-central/reports/participation",
+            "filePath": "ministry-leader-reports/es-419.png",
+            "sha256": "49873a65edd5885f69638103e728fa8ec4e44e390de1aed237376571f10cfd35",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-services",
+            "persona": "churchAdministrator",
+            "locale": "es-419",
+            "route": "/esperanza-central/services",
+            "filePath": "church-admin-services/es-419.png",
+            "sha256": "40fda1b0674963b0d8af0c6d1f5a06606cac5e309ad56ee5652c33f67c7dd7aa",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-knowledge",
+            "persona": "churchAdministrator",
+            "locale": "es-419",
+            "route": "/esperanza-central/knowledge",
+            "filePath": "church-admin-knowledge/es-419.png",
+            "sha256": "df3524a4f60490690ffcb6b4998f99570a4bf5fa6dd57ec060d03b0629b7e678",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-assistant",
+            "persona": "churchAdministrator",
+            "locale": "es-419",
+            "route": "/esperanza-central/assistant",
+            "filePath": "church-admin-assistant/es-419.png",
+            "sha256": "de3193a414684bf32e4bd0b148df756070c1d81a36f6fd9828d940efbfcaf645",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-settings",
+            "persona": "churchAdministrator",
+            "locale": "es-419",
+            "route": "/esperanza-central/settings",
+            "filePath": "church-admin-settings/es-419.png",
+            "sha256": "03baa3803233b668139f4009fd7e0d37480b3e67a5847bfd0a807e46c5f06506",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-people",
+            "persona": "churchAdministrator",
+            "locale": "es-419",
+            "route": "/esperanza-central/people",
+            "filePath": "church-admin-people/es-419.png",
+            "sha256": "12d1f3ec05d65d62eef336c81a27abd01151cea4b08efaa8f2923929e340498d",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-ministries",
+            "persona": "churchAdministrator",
+            "locale": "es-419",
+            "route": "/esperanza-central/ministries",
+            "filePath": "church-admin-ministries/es-419.png",
+            "sha256": "b073f43c2840cae0f0776cfae542a892d0fd83c0ef4b6fcd130927e2cf2c12ea",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-unified-schedule",
+            "persona": "churchAdministrator",
+            "locale": "es-419",
+            "route": "/esperanza-central/schedules/01a2c9d2-be68-76df-b0f8-21319b45a186",
+            "filePath": "church-admin-unified-schedule/es-419.png",
+            "sha256": "3d2d882d090d4961a33af54a59cf53b1a77bb14ea2318d66960c8b079538120a",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-delivery-log",
+            "persona": "churchAdministrator",
+            "locale": "es-419",
+            "route": "/esperanza-central/delivery-log",
+            "filePath": "church-admin-delivery-log/es-419.png",
+            "sha256": "a6f97ccea31e6174f5e73a5a83bf58accd757b0a54ee2ce0ac05648f21562c58",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "church-admin-export",
+            "persona": "churchAdministrator",
+            "locale": "es-419",
+            "route": "/esperanza-central/settings",
+            "filePath": "church-admin-export/es-419.png",
+            "sha256": "1b9ca13085e3e86d65568e08bd671cb4286e54908d05c5e9e8fc58cb930cd61d",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-churches",
+            "persona": "instanceAdministrator",
+            "locale": "es-419",
+            "route": "/churches",
+            "filePath": "instance-admin-churches/es-419.png",
+            "sha256": "4710fedc5d25d598590a88b43a3040cccf49e33e3436916ebf89e5bb172f4108",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-ai",
+            "persona": "instanceAdministrator",
+            "locale": "es-419",
+            "route": "/churches/ai",
+            "filePath": "instance-admin-ai/es-419.png",
+            "sha256": "8b38c9ea49b86b438f05d30efa541c4c56c34e707a178a15e4db3fe8de0072b4",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-whatsapp-settings",
+            "persona": "instanceAdministrator",
+            "locale": "es-419",
+            "route": "/churches/whatsapp-settings",
+            "filePath": "instance-admin-whatsapp-settings/es-419.png",
+            "sha256": "0c9de1c109a543aa74a0b35f80824cbe5954acdc3e02a569061790f5776171bd",
+            "verified": true,
+            "errors": []
+        },
+        {
+            "screenId": "instance-admin-users",
+            "persona": "instanceAdministrator",
+            "locale": "es-419",
+            "route": "/users",
+            "filePath": "instance-admin-users/es-419.png",
+            "sha256": "6a63faa96ca8b16c9d066dd929cab48afb6b96ab8493433d90f2544a3e7d8464",
+            "verified": true,
+            "errors": []
+        }
+    ]
+}

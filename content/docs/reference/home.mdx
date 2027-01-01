@@ -1,0 +1,25 @@
+---
+pageId: reference-home
+slug: reference/home
+title: Church home
+description: "Read the unified Church Home summary tailored to the caller's role and upcoming participation."
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Returns the caller's upcoming Assignments, pending responses, and role-appropriate operational attention items for a Church.
+
+## Authentication and permissions [#authentication]
+
+Requires `church:view` in the target Church. Operational attention sections appear for Church administrators and Ministry leaders (`church:home-operations`).
+
+## Operations [#operations]
+
+- `GET /api/v1/churches/{id}/home`
+
+<ApiReferenceGroup tag="Home" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

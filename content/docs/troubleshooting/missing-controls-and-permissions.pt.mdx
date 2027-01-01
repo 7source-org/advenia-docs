@@ -1,0 +1,86 @@
+---
+pageId: troubleshooting-missing-controls-permissions
+slug: solucao-de-problemas/controles-e-permissoes-indisponiveis
+title: Menus, botões ou contatos esperados não aparecem
+description: Recuperação orientada por sintoma quando links da barra lateral (Pessoas, Cultos, Configurações da igreja), botões de edição, contatos de membros ou Publicar escala estão indisponíveis.
+release: "0.1.0"
+sourceHash: "8b277d945c95"
+---
+
+## Sintoma 1: Pessoas, Cultos, Configurações da igreja, Registro de envios ou Relatórios não aparecem no menu lateral [#missing-menus]
+
+### Causas prováveis [#missing-menus-causes]
+
+- **Igreja errada selecionada:** Você participa de mais de uma igreja na instalação e abriu uma igreja onde atua apenas como membro comum, e não como líder de ministério ou administrador da igreja.
+- **Papel ainda não concedido:** Você tem um **Cargo na igreja** registrado (como _Ancião_ ou _Diaconisa_), que é apenas informativo e não concede permissões, ou o administrador da igreja ainda não nomeou você **líder de ministério** ou **administrador da igreja**.
+- **Vínculo desativado e reativado:** Desativar um **vínculo** encerra automaticamente papéis de administrador da igreja e lideranças de ministério; ao reativar, o cadastro volta sem os papéis antigos.
+
+### Passo a passo de recuperação [#missing-menus-recovery]
+
+1. Confira o nome da igreja no topo da barra lateral esquerda. Se você pertence a várias igrejas, troque para a igreja correta (por exemplo, **Igreja Esperança Central**).
+2. Compare o que você vê com [Papéis de usuário](/pt/docs/primeiros-passos/papeis-de-usuario):
+    - **Membro (Lucas Ferreira):** Vê **Início**, **Escalas**, **Trocas e repasses**, **Ministérios** e **Aviso de privacidade**.
+    - **Líder de ministério (Rafael Mendes):** Vê também **Pessoas**, **Cultos** (somente leitura), **Registro de envios** e **Relatórios**.
+    - **Administrador da igreja (Helena Rocha):** Vê também **Configurações da igreja**, **Auditoria da igreja** e **Webhooks da igreja**, além dos controles de edição em toda a igreja.
+3. Peça ao administrador responsável para conceder o papel faltante (ou concedê-lo novamente após uma reativação).
+
+### Como confirmar que deu certo [#missing-menus-confirm]
+
+Ao recarregar a página na igreja correta, os links esperados (**Pessoas**, **Cultos**, **Configurações da igreja**, **Registro de envios** ou **Relatórios**) aparecem imediatamente e abrem sem aviso de somente leitura.
+
+### Quem procurar se o problema continuar [#missing-menus-contact]
+
+- Para acesso de **líder de ministério**, peça ao **administrador da igreja** (**Helena Rocha**) ou a outro líder daquele ministério para abrir **Ministérios → [Ministério] → Líderes → Nomear líder**.
+- Para acesso de **administrador da igreja**, peça a um **administrador da igreja** existente para abrir **Pessoas → [Seu nome] → Acesso → Tornar administrador da Igreja**. Se a igreja estiver sem administrador ativo, o **administrador da instalação** (**Daniel Costa**) precisa primeiro nomear a si mesmo administrador da igreja antes de promover você.
+
+---
+
+## Sintoma 2: Vejo um ministério ou a lista de Pessoas, mas não consigo editar escalas nem ver telefone/e-mail [#read-only-ministry]
+
+### Causas prováveis [#read-only-ministry-causes]
+
+- **Outro ministério:** Liderar **Som e Mídia** (**Rafael Mendes**) dá edição e visualização de contatos apenas em **Som e Mídia** — nunca em **Recepção**, **Música** ou **Pregação**.
+- **Visão somente leitura do administrador da instalação:** O **administrador da instalação** (**Daniel Costa**) vê todas as igrejas em modo somente leitura, salvo se for nomeado **administrador da igreja**.
+- **Culto já iniciado ou cancelado:** Escalas publicadas de cultos passados ou cancelados ficam somente leitura para preservar o histórico.
+
+### Passo a passo de recuperação [#read-only-ministry-recovery]
+
+1. Em **Ministérios**, confira se o cartão mostra **Você lidera** (ou peça a um administrador da igreja para conferir **Líderes**).
+2. Em **Pessoas**, lembre o aviso para líderes: _Você vê só os contatos das pessoas dos ministérios que lidera._ Para falar com alguém de outro ministério, combine com o líder daquele ministério ou com um administrador da igreja.
+3. Em **Escalas**, verifique se a data/hora do culto já passou ou se aparece marcado como **Cancelado**.
+
+### Como confirmar que deu certo [#read-only-ministry-confirm]
+
+Em um ministério que você lidera e em um culto futuro ativo, os botões **Adicionar pessoa**, **Mover**, **Remover** e **Publicar escala** ficam visíveis e habilitados.
+
+### Quem procurar se o problema continuar [#read-only-ministry-contact]
+
+- Procure o **administrador da igreja** (**Helena Rocha**) se você deve ser nomeado líder daquele ministério ou se um culto cancelado precisa ser reaberto (**Cultos → Reabrir culto**).
+
+---
+
+## Sintoma 3: "Publicar escala" está desabilitado com "Este rascunho ainda não pode ser publicado" [#publish-blocked]
+
+### Causas prováveis [#publish-blocked-causes]
+
+O Advenia desabilita **Publicar escala** apenas diante de bloqueios reais (conflitos e vagas em aberto são avisos e não impedem a publicação):
+
+- **Nenhuma pessoa escalada:** _Adicione ao menos uma pessoa antes de publicar._
+- **Horário do culto em revisão:** _Um administrador da igreja precisa resolver os horários do culto antes._
+- **Planejamento precisa de revisão:** _Um administrador da igreja precisa revisar as funções deste ministério no planejamento do culto._
+- **Escalações em funções removidas:** _Mova ou remova as escalações das funções removidas antes de publicar._
+- **Culto passado ou cancelado:** _O culto já começou_ ou _Cultos cancelados não podem ser publicados_.
+
+### Passo a passo de recuperação [#publish-blocked-recovery]
+
+1. Leia exatamente os itens listados em **Este rascunho ainda não pode ser publicado**, na parte inferior do editor de rascunho.
+2. Se indicar **Adicione ao menos uma pessoa** ou **Mova ou remova as escalações das funções removidas**, ajuste diretamente no editor.
+3. Se mencionar **horários do culto** ou **funções deste ministério no planejamento do culto**, avise o **administrador da igreja** (**Helena Rocha**) para clicar em **Resolver horário** ou **Editar** em **Cultos**.
+
+### Como confirmar que deu certo [#publish-blocked-confirm]
+
+Ao recarregar o rascunho, o quadro **Este rascunho ainda não pode ser publicado** desaparece e o botão **Publicar escala** fica ativo (mudando o selo para **Publicada** após confirmar).
+
+### Quem procurar se o problema continuar [#publish-blocked-contact]
+
+- Procure o **administrador da igreja** (**Helena Rocha**) para revisão de fuso horário, revisão do planejamento do culto ou reabertura de culto cancelado.

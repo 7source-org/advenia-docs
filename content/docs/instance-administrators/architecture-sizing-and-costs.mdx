@@ -1,0 +1,113 @@
+---
+pageId: instance-administrators-architecture-sizing
+slug: instance-administrators/architecture-sizing-and-costs
+title: Architecture, sizing, hosting options, and responsibilities
+description: Evaluate Advenia's self-hosted architecture, server sizing, hosting topologies, recurring operating costs, and Instance administrator responsibilities before deploying.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Evaluate the architecture, infrastructure requirements, sizing, hosting models, operating costs, and operational responsibilities of a self-hosted Advenia **Instance** so you can recommend a realistic plan to Church leadership before provisioning servers.
+
+## Prerequisites [#prerequisites]
+
+- You have Linux, Docker, PostgreSQL, DNS/TLS, and backup administration experience.
+- Church leadership has reviewed [Software and hosting costs](/en/docs/getting-started/costs-and-hosting) and [Assessing feasibility with an Instance administrator](/en/docs/getting-started/assessing-feasibility).
+- You know approximately how many Churches and active people the Instance will serve initially.
+
+## Permissions [#permissions]
+
+No Advenia account is required for planning. Once deployed, the **Instance administrator** manages Churches, Instance-level Users, WhatsApp providers, and Instance audit logs, while each local **Church administrator** manages their own Church's people, Ministries, Services, Schedules, Consent, and Church exports.
+
+## System architecture [#system-architecture]
+
+Advenia is an **API-first monolith** designed to stay simple to self-host on a single server while scaling cleanly to managed databases, private object storage, and multiple container replicas when needed:
+
+| Component              | Technology in `0.1.0`                                                               | Role and operational notes                                                                                                                                          |
+| ---------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web & API application  | Next.js 16 (`output: standalone`), React 19, Node.js 24                             | Serves UI, Server Actions, Better Auth (`/api/auth/*`), versioned REST API (`/api/v1/*`), health probes, and Prometheus metrics from one stateless image            |
+| Database & job queue   | PostgreSQL 18 (Prisma 7) + `pg-boss` + `rate-limiter-flexible`                      | Single source of truth for all Churches, sessions, audit logs, atomic rate limits, and durable background job queues—no Redis or external broker needed             |
+| Private object storage | S3-compatible bucket via `@aws-sdk/client-s3`                                       | Stores profile photos, temporary uploads, and short-lived `.advenia` export/import files; bucket must remain **private** because every file streams through the app |
+| Outbound email         | SMTP (`nodemailer`) or Resend HTTP API + webhook                                    | Required for Invitations, password recovery, Consent requests, and email Notifications; supports delivery tracking via `/api/v1/webhooks/resend`                    |
+| WhatsApp (optional)    | Self-hosted EvolutionAPI or Meta Cloud API                                          | Configured per Instance on `/churches/whatsapp-settings` and enabled per Church; email-only deployments require zero WhatsApp infrastructure                        |
+| Reverse proxy & TLS    | Caddy, Nginx, Traefik, or cloud load balancer                                       | Terminates HTTPS, forwards `X-Forwarded-For` / `X-Forwarded-Proto`, and allows large streaming uploads during Church imports                                        |
+| Observability          | `pino` JSON logs, `/api/health`, `/api/health/ready`, `/api/metrics`, optional OTLP | Logs omit personal data by design; `/api/metrics` exposes Prometheus metrics (Bearer-protected via `METRICS_TOKEN`); optional OpenTelemetry traces via OTLP HTTP    |
+
+### Built-in background worker vs. split replicas [#worker-architecture]
+
+Advenia runs its `pg-boss` worker inside the application process by default (`JOBS_WORKER_ENABLED=true`). That worker processes outbound emails, Notifications (respecting the `NOTIFICATION_QUIET_WINDOW_SECONDS=600` quiet window), reminders, signed webhooks, retention cleanup, daily housekeeping, and Church export/import jobs.
+
+- **Single-server deployment:** Keep `JOBS_WORKER_ENABLED=true` on your single application container.
+- **Multi-replica or Kubernetes deployment:** Run web replicas with `JOBS_WORKER_ENABLED=false` and run a dedicated worker deployment using the exact same container image with `JOBS_WORKER_ENABLED=true`.
+
+## Infrastructure requirements and sizing [#sizing]
+
+Because PostgreSQL handles both application data and `pg-boss` queues, predictable disk I/O and sufficient memory for PostgreSQL matter more than high CPU counts. Traffic is typically bursty—peaking when Ministry leaders publish Schedules, when reminders go out before Sabbath, and during Sabbath morning confirmations.
+
+| Deployment profile                  | Churches / Active people | Application container       | PostgreSQL                                  | Object storage (private S3) | `DATABASE_POOL_MAX` | Notes                                                                                     |
+| ----------------------------------- | ------------------------ | --------------------------- | ------------------------------------------- | --------------------------- | ------------------- | ----------------------------------------------------------------------------------------- |
+| **Small** (single local Church)     | 1 Church · up to 300     | 1 vCPU · 1 GB RAM           | 1 vCPU · 1 GB RAM · 20 GB SSD               | 5–10 GB                     | `10`                | Fits comfortably on a single 2 vCPU / 2–4 GB RAM Linux VPS running Docker Compose         |
+| **Medium** (large Church or group)  | 1–5 Churches · 300–1,500 | 2 vCPU · 2 GB RAM           | 2 vCPU · 2–4 GB RAM · 50 GB SSD             | 20–50 GB                    | `10–15`             | Single 4 vCPU / 8 GB RAM VPS, or VPS app + managed PostgreSQL and managed S3              |
+| **District** (multi-Church sharing) | 5–25+ Churches · 1,500+  | 2× (2 vCPU · 2 GB) + worker | Managed 2–4 vCPU · 4–8 GB RAM · 100+ GB SSD | 50–200 GB                   | `10` per replica    | Keep `replicas × DATABASE_POOL_MAX` safely below PostgreSQL `max_connections` (e.g., 100) |
+
+### Storage and upload limits to plan for [#storage-sizing]
+
+- **Regular file uploads:** Controlled by `STORAGE_MAX_FILE_SIZE_MB` (default `25` MB). Uploads stream directly to S3 so application memory does not grow linearly with file size.
+- **Church transfer imports:** Controlled by `CHURCH_IMPORT_MAX_FILE_SIZE_MB` (default `1024` MB, hard cap `2047` MB). Your reverse proxy body limit must stay above `STORAGE_MAX_FILE_SIZE_MB` at all times, and temporarily above `CHURCH_IMPORT_MAX_FILE_SIZE_MB` whenever importing a Church.
+- **Backup storage:** Provision off-server backup capacity for at least 3–5× your PostgreSQL dump size plus S3 bucket replication or snapshots, with a defined expiration window.
+
+## Comparing hosting options [#hosting-options]
+
+| Hosting topology                                 | Best fit for                                          | Operational effort | Key trade-offs                                                                                                                                                      |
+| ------------------------------------------------ | ----------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Single Linux VPS with Docker Compose**      | Single Church or small group with budget discipline   | Moderate           | Lowest monthly cost; one server runs Advenia, PostgreSQL 18, SeaweedFS/MinIO, and Caddy/Nginx. You own OS patches, DB backups, and disk monitoring.                 |
+| **2. App container + managed PostgreSQL and S3** | Churches or districts wanting simpler backup/failover | Low–Moderate       | Managed automated PostgreSQL snapshots, point-in-time recovery, and durable S3 (AWS S3, Cloudflare R2, Backblaze B2, DigitalOcean Spaces) remove most storage risk. |
+| **3. Container platform / Kubernetes**           | Institutional IT teams operating multiple districts   | Higher             | Native zero-downtime rolling updates (`migrate` initContainer/Job, `/api/health/ready`, `SIGTERM` drain, separate web/worker replicas), highest base cost.          |
+
+## Operating cost estimates [#operating-costs]
+
+Advenia software is licensed under **Apache License 2.0** with **zero license, per-person, per-Ministry, or per-Church fees**. Recurring monthly costs come solely from infrastructure and external delivery services (illustrative USD ranges—verify current pricing with your local providers):
+
+| Cost item                         | Small single-VPS setup          | Managed DB + S3 setup | District multi-Church setup | Notes                                                                                                     |
+| --------------------------------- | ------------------------------- | --------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Compute (Linux VPS / containers)  | $6–$15 / month                  | $6–$15 / month        | $25–$60 / month             | 2 vCPU / 2–4 GB RAM VPS is sufficient for a small Church                                                  |
+| PostgreSQL                        | Included on VPS                 | $15–$25 / month       | $30–$80 / month             | Managed PostgreSQL includes automated backups and TLS                                                     |
+| Private S3 object storage         | Included on VPS                 | $0–$5 / month         | $2–$15 / month              | Low volume for profile photos and temporary exports                                                       |
+| Off-server backups                | $1–$5 / month                   | Included / $1–$5      | $5–$20 / month              | Essential for single-VPS deployments (encrypted `pg_dump` + S3 sync to separate storage)                  |
+| Domain & TLS                      | ~$1–$2 / month ($12–$20/yr)     | ~$1–$2 / month        | ~$1–$2 / month              | Automatic Let's Encrypt TLS via Caddy or Certbot is free                                                  |
+| Transactional email (SMTP/Resend) | $0–$10 / month                  | $0–$10 / month        | $10–$30 / month             | Small Churches often fit free or entry tiers; verify sending domain (SPF, DKIM, DMARC)                    |
+| WhatsApp (optional)               | $0 (email only) or provider fee | $0 or provider fee    | Provider fee                | Meta Cloud API bills Utility conversations per country; EvolutionAPI requires a small extra container/VPS |
+| **Estimated monthly total**       | **~$8–$32 / month**             | **~$22–$57 / month**  | **~$72–$207 / month**       | Multiple Churches sharing one Instance divide infrastructure cost proportionally                          |
+
+## Instance administrator responsibilities [#responsibilities]
+
+Before advising Church leadership to adopt Advenia, confirm you (and ideally a named backup operator) can commit to five ongoing responsibilities:
+
+1. **Infrastructure, TLS, and uptime:** Provision and patch the Linux host or managed services, keep DNS and HTTPS certificates active, and monitor `/api/health/ready`, disk usage, and container restarts.
+2. **Backups, retention expiration, and restore testing:** Take automated off-server backups of **both** PostgreSQL and the private S3 bucket, rehearse isolated restores periodically, and enforce a backup expiration policy (when a Church removes a person, Advenia erases their database rows and bucket files, **not** historical backups—inform Church administrators of your backup retention window so they can state it in their Privacy notice).
+3. **Upgrades and migrations:** Review release notes, back up before upgrading, run the `migrate` image (`prisma migrate deploy`) before starting new app containers, and verify `/api/health/ready` afterwards.
+4. **Email and optional WhatsApp transport health:** Keep domain authentication (SPF/DKIM/DMARC), SMTP/Resend credentials, webhook endpoints, and optional WhatsApp provider configuration healthy.
+5. **Respecting Church privacy boundaries:** Advenia intentionally separates Instance administration from local Church governance:
+    - Application logs carry **no personal data** (keep reverse-proxy logs free of personal identifiers as well).
+    - Instance administrators **cannot** create or download a Church export (only a signed-in Church administrator can) and **never** see names of people who are **Awaiting consent** in Church reports.
+    - Store infrastructure credentials and recovery keys in a Church-controlled vault so the Church is never locked out if a volunteer moves away.
+
+## Observable success [#observable-success]
+
+You are ready to begin installation when you have presented Church leadership with:
+
+- A chosen hosting topology (single VPS with Docker, managed PostgreSQL + S3, or container platform) sized for the expected number of Churches and people.
+- A written recurring monthly/annual cost estimate covering compute, database, storage, off-server backups, domain, email, and optional WhatsApp.
+- Confirmed primary and contingency Instance administrators plus the email address of the first **Church administrator**.
+
+## Common problems and recovery [#common-problems]
+
+- **Sizing for average traffic instead of Sabbath peaks:** Schedule publication and reminders create short bursts of email/WhatsApp jobs and logins. Give PostgreSQL at least 1 GB RAM (2–4 GB for medium Instances) and avoid saturating `max_connections` (`replicas × DATABASE_POOL_MAX < max_connections`).
+- **Forgetting that S3 storage holds stateful files:** Backing up PostgreSQL without backing up the private S3 bucket leaves broken profile photos after a restore. Always pair database backups with S3 bucket backups.
+- **Confusing Church export with Instance backup:** Per Advenia's architecture, a `.advenia` Church export exists solely to move a Church to another Instance—it excludes logins, sessions, delivery logs, and provider secrets. Always back up PostgreSQL and S3 directly at the infrastructure layer.
+
+## Next steps [#next-steps]
+
+- Follow one of the three tested recipes in [Installation](/en/docs/installation) to deploy Advenia, verify health, and invite the first Church administrator.
+- Review ongoing operations in [Upgrades, migrations, backups, and disaster recovery](/en/docs/instance-administrators/upgrades-and-backups) and [Monitoring, security, access control, and routine maintenance](/en/docs/instance-administrators/monitoring-security-and-maintenance).

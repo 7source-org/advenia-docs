@@ -1,0 +1,125 @@
+---
+pageId: church-administrators-setup-and-permissions
+slug: administradores-de-iglesia/configuracion-y-permisos
+title: Configuración, preferencias y permisos de la iglesia
+description: Configura el nombre, país, zona horaria e idioma predeterminado de la iglesia, entiende los permisos y límites del administrador de la iglesia y diagnostica acciones faltantes por iglesia seleccionada y rol asignado.
+release: "0.1.0"
+sourceHash: "fc40e0053bea"
+---
+
+## Objetivo [#goal]
+
+Verificar los datos principales y valores regionales de tu iglesia (nombre, país, zona horaria e idioma predeterminado), entender qué pueden y qué no pueden hacer los **administradores de la iglesia** frente a **líderes de ministerio** y **administradores de la instalación**, y diagnosticar rápidamente por qué falta un menú o botón esperado.
+
+## Prerrequisitos [#prerequisites]
+
+- El **administrador de la instalación** (como **Daniel Costa** en `advenia.example.org`) creó tu iglesia y te invitó como primer **administrador de la iglesia**.
+- Aceptaste tu [invitación](/es/docs/primeros-pasos/unirse-a-una-iglesia) e iniciaste sesión en una computadora (como **Helena Rocha** en la **Iglesia Esperanza Central**).
+
+## Permisos [#permissions]
+
+Solo un **administrador de la iglesia** con un **vínculo** activo en la iglesia seleccionada puede modificar **Configuración de la iglesia**, registrar o invitar personas en toda la iglesia, crear o eliminar ministerios, planificar cultos, publicar el **Aviso de privacidad**, configurar WhatsApp y generar una **exportación de la iglesia**.
+
+Ten presentes dos límites intencionales:
+
+- **Administrador de la instalación (Daniel Costa):** Crea, desactiva, importa y elimina iglesias, cambia la dirección web (slug) de una iglesia y configura los proveedores de correo y WhatsApp de la instalación. Dentro de una iglesia tiene acceso de solo lectura salvo que sea nombrado administrador de esa iglesia, y **nunca** ve notas privadas sobre personas, motivos de indisponibilidad, motivos de cambios ni exportaciones de la iglesia.
+- **Líder de ministerio (Rafael Mendes, Camila Silva):** Gestiona funciones, participantes, borradores, turnos publicados y reportes **solo de los ministerios que lidera**. Liderar un ministerio nunca da acceso a otros ministerios, a la planificación de **Cultos** ni a **Configuración de la iglesia**.
+- **Cargo en la iglesia (por ejemplo, Anciana o Diaconisa):** Es solo informativo y nunca otorga permisos en Advenia.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Confirma que estás en la iglesia correcta [#check-active-church]
+
+1. Mira la parte superior de la barra lateral izquierda (encima de **Inicio**). Comprueba que muestre el nombre de tu iglesia (por ejemplo, **Iglesia Esperanza Central**).
+2. Si sirves en más de una iglesia en la misma instalación, haz clic en el selector de iglesia de la barra superior y elige la iglesia que vas a administrar.
+3. Confirma que aparezcan los enlaces administrativos en la barra lateral izquierda: **Personas**, **Cultos**, **Turnos**, **Ministerios**, **Aviso de privacidad**, **Configuración de la iglesia**, **Registro de envíos**, **Reportes**, **Auditoría de la iglesia** y **Webhooks de la iglesia**.
+
+### 2. Revisa y guarda los datos y preferencias regionales de la iglesia [#church-details]
+
+1. Selecciona **Configuración de la iglesia** en la barra lateral izquierda. La página se abre en la pestaña **General** (junto a **WhatsApp** y **Exportación**).
+2. En **Configuración**, revisa cuatro campos:
+    - **Nombre:** El nombre de la iglesia local que se muestra en todas las pantallas, notificaciones y hojas del tablero de avisos (por ejemplo, **Iglesia Esperanza Central**).
+    - **País:** Define el prefijo telefónico predeterminado al registrar personas y orienta los valores predeterminados de privacidad (por ejemplo, **Brasil**).
+    - **Zona horaria:** Define la hora local para cada culto, plazo de confirmación y recordatorio (por ejemplo, **America/Sao_Paulo**). Elegir la zona exacta evita desfases de una hora en cambios de horario de verano.
+    - **Idioma predeterminado:** El idioma usado para personas de tu iglesia que aún no eligieron un idioma personal y para los **ministerios predeterminados** agregados del catálogo (por ejemplo, **Español (Latinoamérica)**, **English** o **Português (Brasil)**).
+3. Selecciona **Guardar configuración** para aplicar los cambios.
+
+<AnnotatedScreenshot
+    screenId="church-admin-settings"
+    locale="es"
+    alt="Página Configuración de la iglesia de Helena Rocha en la Iglesia Esperanza Central mostrando las pestañas General, WhatsApp y Exportación, los campos Nombre, País, Zona horaria e Idioma predeterminado, el botón Guardar configuración y la tarjeta Plazo de confirmación."
+    caption="Configuración de la iglesia en la Iglesia Esperanza Central con las pestañas General, WhatsApp y Exportación junto a los datos principales y el plazo de confirmación."
+    annotations={[
+        {
+            number: 1,
+            x: 27,
+            y: 20,
+            label: "Pestañas General, WhatsApp y Exportación",
+            description:
+                "Cambia entre preferencias principales de la iglesia, conexión de WhatsApp y exportación para trasladar la iglesia.",
+        },
+        {
+            number: 2,
+            x: 34,
+            y: 44,
+            label: "Datos y valores regionales de la iglesia",
+            description:
+                "Nombre, País, Zona horaria e Idioma predeterminado rigen horarios de cultos, prefijos telefónicos e idioma base de mensajes.",
+        },
+        {
+            number: 3,
+            x: 24,
+            y: 73,
+            label: "Guardar configuración",
+            description: "Guarda de inmediato los cambios en el nombre, país, zona horaria o idioma predeterminado de la iglesia.",
+        },
+        {
+            number: 4,
+            x: 35,
+            y: 89,
+            label: "Plazo de confirmación (y Recordatorios/Privacidad abajo)",
+            description:
+                "Desplázate en la pestaña General para configurar plazos, recordatorios, contacto de protección de datos, consentimiento y retención.",
+        },
+    ]}
+/>
+
+### 3. Revisa "Atención de la iglesia" en Inicio [#church-attention]
+
+1. Selecciona **Inicio** en la barra lateral izquierda cada vez que entres.
+2. Revisa la tarjeta **Atención de la iglesia**, que agrupa pendientes exclusivos de los administradores de la iglesia:
+    - **Cultos que necesitan revisión de zona horaria** (`Ver todos los cultos`) — Aparece si una regla de zona horaria u horario de verano omite o repite la hora de un culto.
+    - **Ministerios sin líder activo** (`Ver todos los ministerios`) — Te avisa para nombrar un líder de ministerio.
+    - **Personas activas esperando consentimiento** (`Ver personas`) — Facilita dar seguimiento a solicitudes de consentimiento pendientes.
+    - **WhatsApp desconectado** (`Reconectar WhatsApp`) — Alerta si se desconectó el número de WhatsApp de la iglesia.
+3. Debajo de **Atención de la iglesia**, también ves **Pendientes de los ministerios** dividido en **Ministerios que lideras** (por ejemplo, Helena Rocha lidera **Música** y **Predicación**) y **Otros ministerios de la iglesia**, para detectar borradores sin publicar o rechazos sin reemplazo en toda la iglesia.
+
+## Cómo confirmar que funcionó [#observable-success]
+
+- Al guardar los datos de la iglesia aparece **Configuración guardada** y se refleja de inmediato el nombre, país, zona horaria o idioma predeterminado actualizado en **Configuración de la iglesia** y en los nuevos **Cultos**.
+- Cuando no hay pendientes generales atrasados, **Atención de la iglesia** en **Inicio** muestra **Todo al día en la administración de la iglesia.**
+
+## Problemas comunes y solución [#common-problems]
+
+- **No veo Configuración de la iglesia, Personas ni Cultos en la barra lateral izquierda:**
+    1. Revisa el nombre de la iglesia arriba en la barra lateral izquierda: es posible que hayas abierto otra iglesia donde eres miembro y no administrador de la iglesia.
+    2. Confirma que aceptaste tu invitación **con el rol de administrador de la iglesia**, o pide a otro administrador de la iglesia que abra **Personas → [Tu nombre] → Acceso** y seleccione **Hacer administrador de la Iglesia**. (Si la iglesia no tiene ningún administrador activo, el **administrador de la instalación**, Daniel Costa, debe nombrarse primero administrador de esa iglesia antes de promoverte.)
+    3. Comprueba que tu vínculo en esa iglesia no esté desactivado. Desactivar un **vínculo** termina automáticamente el rol de administrador de la iglesia y los liderazgos de ministerio; al reactivar, es necesario volver a otorgar el rol.
+- **Configuración de la iglesia abre en solo lectura con "Solo los administradores de esta iglesia pueden cambiar esta configuración":** Iniciaste sesión como **administrador de la instalación** consultando la iglesia en solo lectura. Pide a un administrador de la iglesia que haga el cambio, o nómbrate administrador si la iglesia no tiene ninguno activo.
+- **Quiero cambiar la dirección web de la iglesia (por ejemplo, `/esperanza-central`):** Solo un **administrador de la instalación** puede cambiar la dirección de una iglesia, y **los enlaces y marcadores antiguos no se redirigen**; coordínalo con Daniel Costa y comparte la nueva dirección con todos.
+
+## Próximos pasos [#next-steps]
+
+- Registra a tu congregación y envía invitaciones en [Registrar personas, enviar invitaciones y gestionar accesos](/es/docs/administradores-de-iglesia/personas-e-invitaciones).
+- Crea los ministerios y nombra líderes en [Crear ministerios y nombrar líderes de ministerio](/es/docs/administradores-de-iglesia/ministerios-y-lideres).
+- ¿Buscas una referencia rápida de roles y términos? Consulta [Roles de usuario](/es/docs/primeros-pasos/roles-de-usuario) y el [Glosario](/es/docs/glosario).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Cambiar el Idioma predeterminado de la iglesia cambia la pantalla para todos? [#faq-default-language]
+
+No. Quienes ya eligieron su propio idioma en la configuración personal mantienen su preferencia. El **Idioma predeterminado** se aplica a quienes no eligieron idioma personal, a notificaciones enviadas a personas sin acceso y a los **ministerios predeterminados** agregados del catálogo.
+
+### ¿Puede nuestra iglesia tener más de un administrador de la iglesia? [#faq-multiple-admins]
+
+Sí, y es muy recomendable contar con al menos dos (por ejemplo, un anciano y la secretaría de la iglesia) para que la iglesia nunca quede bloqueada si una persona viaja o deja el cargo. Advenia siempre exige al menos un administrador de la iglesia activo.

@@ -1,0 +1,29 @@
+---
+pageId: reference-authentication
+slug: reference/authentication
+title: Sign-in & account sessions
+description: Sign in, register, complete a second factor, ask for a password reset, and change the password of a login.
+release: "0.1.0"
+---
+
+## Overview [#overview]
+
+Endpoints an application uses to sign a person in with their own account. They answer with session cookies. An integration that runs without a person should use a personal API key instead.
+
+## Authentication and permissions [#authentication]
+
+These endpoints accept no API key (`SESSION_REQUIRED`). Keep every `Set-Cookie` you receive, and send `expo-origin: advenia://` only from the native app. Check or end the session in **Users & current profile**.
+
+## Operations [#operations]
+
+- `POST /api/v1/auth/change-password`
+- `POST /api/v1/auth/request-password-reset`
+- `POST /api/v1/auth/second-factor`
+- `POST /api/v1/auth/sign-in`
+- `POST /api/v1/auth/sign-up`
+
+<ApiReferenceGroup tag="Authentication" locale="en" />
+
+## Related guides [#related]
+
+- [Developers and integrations](/en/docs/developers-and-integrations)

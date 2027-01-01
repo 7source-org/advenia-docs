@@ -1,0 +1,89 @@
+---
+pageId: troubleshooting-missing-notifications-messages
+slug: solucao-de-problemas/mensagens-e-notificacoes-ausentes
+title: Mensagens por e-mail ou WhatsApp não estão chegando
+description: Recuperação orientada por sintoma para e-mails de escalação, lembretes ou notificações pelo WhatsApp ausentes, separando preferências pessoais de falhas de provedor na instalação.
+release: "0.1.0"
+sourceHash: "92b9c86d6439"
+---
+
+## Sintoma 1: Não recebi notificação por e-mail nem lembrete da minha escala [#missing-email]
+
+### Causas prováveis [#missing-email-causes]
+
+- A escala ainda está em **Rascunho** privado e não foi publicada.
+- Você desligou **Notificações por e-mail** ou **Lembretes** em **Configurações** pessoais, ou clicou antes em um **link para parar lembretes** (que desliga lembretes mantendo avisos essenciais de escalação).
+- Há um erro de digitação no seu e-mail em **Pessoas** (ou nas **Configurações** do seu login), ou o e-mail caiu em spam/promoções.
+- O serviço de e-mail da **instalação** (SMTP ou Resend) retornou uma falha de entrega.
+
+### Passo a passo de recuperação [#missing-email-recovery]
+
+1. Verifique a pasta de spam/lixo eletrônico e pesquise pelo nome da igreja (como **Igreja Esperança Central**).
+2. Se você tem login, abra **Sua conta → Configurações** (veja [Perfil, preferências e notificações](/pt/docs/membros/perfil-preferencias-e-notificacoes)) e confirme:
+    - Seu **E-mail** está digitado corretamente.
+    - **Notificações por e-mail** e **Lembretes** estão ligados.
+3. Peça ao seu **líder de ministério** (**Rafael Mendes** ou **Camila Silva**) ou ao **administrador da igreja** (**Helena Rocha**) para checar dois pontos:
+    - Em **Escalas**, confirmar se a situação da escala é **Publicada** (e não **Rascunho**).
+    - No **Registro de envios**, verificar se existe uma linha de **E-mail** para o seu nome e ler a situação (**Enviado**, **Aceito pelo Resend**, **Entregue ao servidor de e-mail** ou **Falhou** com o motivo exato).
+4. Se o e-mail tinha um erro (para quem não tem login, Helena corrige em **Pessoas → Editar**), clique em **Reenviar** ao lado da escalação na escala publicada ou no **Registro de envios**.
+
+### Como confirmar que deu certo [#missing-email-confirm]
+
+O **Registro de envios** registra uma nova linha de **E-mail** com **Enviado**, **Aceito pelo Resend** ou **Entregue ao servidor de e-mail**, e o e-mail chega à sua caixa com os links funcionais de **Confirmar** / **Recusar**.
+
+### Quem procurar se o problema continuar [#missing-email-contact]
+
+- Procure primeiro o **administrador da igreja** (**Helena Rocha**) para consultar o **Registro de envios** e conferir seu cadastro.
+- Se o **Registro de envios** mostrar _O Resend está temporariamente indisponível_ ou _O Resend recusou o envio_ (ou se os e-mails falharem em toda a igreja), o administrador da igreja deve acionar o **administrador da instalação** (**Daniel Costa**) para restabelecer o envio de e-mail.
+
+---
+
+## Sintoma 2: Não estou recebendo mensagens de WhatsApp sobre minhas escalações [#missing-whatsapp]
+
+### Causas prováveis [#missing-whatsapp-causes]
+
+- A igreja está com o WhatsApp **Desligado**, ou a **instalação** não habilitou nenhum provedor de WhatsApp.
+- Seu cadastro não tem **Telefone (WhatsApp)**, você desligou **Notificações pelo WhatsApp** em **Configurações** pessoais ou clicou em **Desativar mensagens pelo WhatsApp** em uma mensagem anterior.
+- A igreja usa **Meta Cloud API** e o seu número (ou o do **responsável** de um menor) ainda não tem **autorização do WhatsApp** ativa para esta igreja.
+- Na **EvolutionAPI**, o celular da igreja desconectou (**WhatsApp desconectado** na tela Início).
+- Na **Meta Cloud API**, a Meta pausou/rejeitou um modelo, classificou-o como Marketing ou recusou as credenciais da instalação (**Indisponível**).
+
+### Passo a passo de recuperação [#missing-whatsapp-recovery]
+
+1. Se você tem login, abra **Sua conta → Configurações** e verifique seu número de telefone (com DDI) e se **Notificações pelo WhatsApp** está ativado.
+2. Se a igreja usa **Meta Cloud API**, confirme se você (ou, para um menor como **Mateus Souza**, a responsável **Carla Souza**) concedeu **Autorização do WhatsApp** para aquele número exato.
+3. Como **administrador da igreja** (**Helena Rocha**):
+    - Abra **Configurações da igreja → WhatsApp** e confirme se a situação é **Conectado** (se a **EvolutionAPI** desconectou, clique em **Reconectar WhatsApp** e escaneie o código QR em **Aparelhos conectados** no celular da igreja).
+    - Abra o **Registro de envios**, filtre por **Falhou** e leia o motivo exato ao lado da linha **WhatsApp**.
+
+### Como confirmar que deu certo [#missing-whatsapp-confirm]
+
+**Configurações da igreja → WhatsApp** mostra **Conectado**, o cadastro mostra o telefone autorizado (na Meta Cloud API) e a próxima publicação ou **Reenviar** registra uma linha **WhatsApp** como **Enviado** ou **Aceito pelo provedor** no **Registro de envios**.
+
+### Quem procurar se o problema continuar [#missing-whatsapp-contact]
+
+- Procure o **administrador da igreja** (**Helena Rocha**) para conferir seu telefone, a **Autorização do WhatsApp** e se o celular da igreja precisa reconectar o QR.
+- Se o **Registro de envios** indicar _O provedor de WhatsApp estava indisponível_, _O EvolutionAPI não conseguiu configurar as atualizações de entrega_ ou qualquer erro de _modelo da Meta_ (`não está aprovado`, `pausado`, `Marketing`, `novo endereço`), ou se **Configurações da igreja → WhatsApp** mostrar **Indisponível**, o administrador da igreja deve acionar o **administrador da instalação** (**Daniel Costa**).
+
+---
+
+## Sintoma 3: O responsável de um menor não está recebendo cópia das notificações [#missing-guardian-copy]
+
+### Causas prováveis [#missing-guardian-copy-causes]
+
+- A pessoa não foi marcada como **Menor de idade** com um **Responsável** em **Pessoas**, ou o e-mail/telefone do responsável está ausente ou digitado errado.
+- Na Meta Cloud API, o telefone do responsável não possui **Autorização do WhatsApp**.
+
+### Passo a passo de recuperação [#missing-guardian-copy-recovery]
+
+1. Como **administrador da igreja** (**Helena Rocha**), abra **Pessoas → [Nome do menor]** (por exemplo, **Mateus Souza**) e clique em **Editar**.
+2. Confirme se **Menor de idade** está marcado e revise **Nome do responsável** (**Carla Souza**), **E-mail do responsável** e **Telefone do responsável**. Salve qualquer correção.
+3. Verifique no **Registro de envios** as linhas endereçadas a **Responsável por [Nome do menor]**.
+
+### Como confirmar que deu certo [#missing-guardian-copy-confirm]
+
+O **Registro de envios** mostra linhas para **Responsável por Mateus Souza** com situação **Enviado** (ou **Entregue ao servidor de e-mail**) sempre que Mateus recebe escalação, lembrete ou pedido de consentimento.
+
+### Quem procurar se o problema continuar [#missing-guardian-copy-contact]
+
+- Peça ao **administrador da igreja** (**Helena Rocha**) para revisar os dados do responsável em **Pessoas** e consultar o **Registro de envios**; falhas de provedor devem ser encaminhadas ao **administrador da instalação** (**Daniel Costa**).

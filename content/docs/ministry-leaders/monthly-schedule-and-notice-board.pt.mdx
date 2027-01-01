@@ -1,0 +1,112 @@
+---
+pageId: ministry-leaders-monthly-notice-board
+slug: lideres-de-ministerio/escala-mensal-e-mural
+title: Escala mensal e folhas para o mural da igreja
+description: Gere PDFs A4 da Escala do mês dos seus ministérios e folhas do Mural da igreja a partir da Escala geral, revise avisos de não publicados e resolva nomes ausentes ou em branco.
+release: "0.1.0"
+sourceHash: "76bc0d150c87"
+---
+
+## Objetivo [#goal]
+
+Gerar PDFs A4 limpos e prontos para impressão para fixar no mural da igreja ou compartilhar com a equipe — tanto a **Escala do mês** do seu ministério (todos os cultos publicados do mês juntos) quanto a folha do **Mural da igreja** de um culto específico (todos os ministérios publicados daquele sábado) — e saber identificar por que um nome ou culto pode não aparecer ou sair como linha em branco.
+
+## Pré-requisitos [#prerequisites]
+
+- Você está autenticado como **líder de ministério** em pelo menos um ministério.
+- Existe pelo menos uma escala **Publicada** para o culto ou mês que você deseja imprimir. **Rascunhos** privados nunca entram nas folhas do mural.
+
+## Permissões [#permissions]
+
+- **Líderes de ministério** podem baixar o PDF da **Escala do mês** de qualquer ministério que lideram (em **Escalas → Mural da igreja**) e a folha do **Mural da igreja** de qualquer culto com escalas publicadas (pela **Escala geral** do culto).
+- **Administradores da igreja** (como **Helena Rocha**) contam adicionalmente com opções para toda a igreja (**Todos os ministérios** e **Todos os cultos do mês**) em **Escalas → Mural da igreja**.
+- **Membros** comuns e o **administrador da instalação** podem ler a **Escala geral** na tela, mas não veem os botões **Baixar PDF** do mural.
+
+## Passo a passo [#steps]
+
+### 1. Gerar o PDF da Escala do mês do seu ministério [#monthly-schedule-pdf]
+
+1. Clique em **Escalas** no menu lateral esquerdo e use as setas `<` / `>` para escolher o mês desejado (por exemplo, **Janeiro de 2027**).
+2. Clique em **Mural da igreja** no canto superior direito de **Escalas** para abrir **Mural da igreja: [Mês]**.
+3. Se você lidera mais de um ministério, escolha qual ministério deseja imprimir na **Escala do mês**.
+4. Leia os avisos exibidos antes de baixar:
+    - **Estes cultos não têm escala publicada e não estarão na folha:** Lista os cultos do mês em que seu ministério ainda está em **Rascunho** ou **Sem escala**. Publique esses rascunhos primeiro se quiser incluí-los.
+    - **O horário destes cultos está em revisão: será impresso o horário anunciado:** Avisa caso algum culto ainda aguarde revisão de fuso horário pelo administrador da igreja.
+5. Clique em **Baixar PDF** para salvar o PDF A4 da **Escala do mês** (gerado no idioma padrão da igreja, com data e hora em **Gerada em [data] às [hora]**, exibindo nomes escalados e vagas **Em aberto**, sem expor quem confirmou ou recusou).
+
+<AnnotatedScreenshot
+    screenId="ministry-leader-schedules"
+    locale="pt"
+    alt="Página Escalas para Rafael Mendes mostrando o botão Mural da igreja no topo direito ao lado de Gerar escalas e Publicar mês, o seletor de mês Janeiro de 2027 e os nomes clicáveis dos cultos como Culto Divino para abrir a Escala geral."
+    caption="Abrindo o diálogo da Escala do mês pelo botão Mural da igreja, ou clicando no nome de um culto para abrir sua Escala geral e baixar a folha do culto."
+    annotations={[
+        {
+            number: 1,
+            x: 80,
+            y: 11,
+            label: "Botão Mural da igreja",
+            description: "Abre a janela para baixar o PDF da Escala do mês para o mês selecionado e seus ministérios.",
+        },
+        {
+            number: 2,
+            x: 27,
+            y: 20,
+            label: "Seletor de mês",
+            description: "Navegue até o mês correto antes de gerar o PDF da Escala do mês.",
+        },
+        {
+            number: 3,
+            x: 27,
+            y: 27,
+            label: "Nome do culto (link da Escala geral)",
+            description: "Abre a Escala geral lado a lado do Culto Divino, onde líderes baixam a folha do mural daquele culto.",
+        },
+    ]}
+/>
+
+### 2. Preparar a folha do mural de um único culto (Escala geral) [#service-notice-board]
+
+1. Em **Escalas** (ou em **Próximo culto → Ver escalas** no **Início**), clique no **nome do culto** (por exemplo, **Culto Divino**).
+2. Revise na tela a **Escala geral**, que apresenta todos os ministérios publicados daquele culto lado a lado com nomes escalados e vagas **Em aberto**.
+3. Localize o painel **Mural da igreja** na página:
+    - Confira **Estes ministérios ainda não publicaram e não estarão na folha:** para saber se outro líder ainda precisa publicar antes de imprimir para o mural.
+    - Confira eventuais avisos de horário em revisão.
+4. Clique em **Baixar PDF** para salvar a folha A4 do culto (`[Culto] - [Data].pdf`) e imprimi-la para o mural da igreja.
+
+### 3. Quando passar para um administrador da igreja [#church-admin-handoff]
+
+Se a igreja quiser um único pacote PDF reunindo **Todos os ministérios** ou **Todos os cultos do mês** da igreja inteira, alinhe com um **administrador da igreja** (como **Helena Rocha**), que possui permissão para impressão mensal geral.
+
+## Sinais observáveis de sucesso [#observable-success]
+
+- Clicar em **Baixar PDF** salva um PDF A4 formatado com o rodapé **Gerada em [data] às [hora]** no idioma padrão da igreja.
+- Cada função publicada mostra os voluntários escalados e eventuais vagas **Em aberto**, sem expor respostas individuais nem motivos de troca.
+
+## Como diagnosticar nomes ausentes ou em branco nas folhas impressas [#common-problems]
+
+Se o nome de um voluntário ou um culto inteiro não aparecer na **Escala do mês** ou na folha do **Mural da igreja**, verifique estas quatro causas em ordem:
+
+1. **Consentimento ainda pendente (linha em branco no PDF):** Por privacidade, sempre que uma pessoa está **Aguardando consentimento** (por exemplo, o menor **Mateus Souza** em **Recepção** enquanto a responsável **Carla Souza** ainda não concedeu consentimento), o Advenia imprime intencionalmente uma **linha em branco** no PDF do mural em vez do nome (e exibe **Nome indisponível** na tela para membros comuns). Peça a um **administrador da igreja** (Helena Rocha) para conferir ou reenviar o pedido de consentimento.
+2. **Escala ainda está em Rascunho privado (não publicada):** Rascunhos (como **Culto Jovem de Pôr do Sol · Som e Mídia**) nunca entram em PDFs do mural e aparecem listados em **ainda não publicaram**. Abra o rascunho, clique em **Publicar escala** e gere um novo PDF.
+3. **Mês ou data errados:** Confira o mês selecionado em **Escalas** (`<` / `>`) antes de clicar em **Mural da igreja**. Se não houver nada publicado no mês, o Advenia exibe **Nada foi publicado para este mês ainda, então não há o que imprimir.**.
+4. **Escopo de ministério ou regras de visibilidade:**
+    - A janela de **Escala do mês** de um líder mostra apenas os ministérios que ele lidera. Para imprimir a escala mensal de outro ministério ou um pacote da igreja toda, fale com o líder daquele ministério ou com um **administrador da igreja** (Helena Rocha).
+    - Escalações **Recusadas** saem imediatamente da escala ativa e aparecem como vagas **Em aberto** até você escalar um substituto.
+    - Pessoas **removidas** aparecem como **Pessoa removida** em dados históricos.
+
+- **Mensagem "Muitas folhas em um minuto: espere um minuto e tente de novo":** O Advenia permite até 20 folhas de mural por minuto por usuário. Espere um minuto e clique novamente em **Baixar PDF**.
+
+## Próximos passos [#next-steps]
+
+- Precisa preencher uma vaga **Em aberto** que apareceu na folha? Siga [Acompanhar respostas, substituições e revisar escalas publicadas](/pt/docs/lideres-de-ministerio/acompanhar-respostas-e-revisoes).
+- Quer comparar participação e cobertura antes de imprimir o próximo mês? Leia [Relatórios de participação e distribuição de carga](/pt/docs/lideres-de-ministerio/relatorios-e-distribuicao-de-carga).
+
+## Perguntas frequentes [#faq]
+
+### Por que a folha impressa do mural não mostra quem confirmou ou quem ainda está pendente? [#faq-no-responses-on-sheet]
+
+As folhas do mural são feitas para ficar expostas no prédio da igreja. Para proteger a privacidade das pessoas e manter a folha limpa, o Advenia mostra apenas quem está escalado e quais vagas estão **Em aberto**, nunca respostas individuais nem motivos de indisponibilidade ou troca.
+
+### Em qual idioma o PDF impresso é gerado? [#faq-pdf-language]
+
+Os PDFs do mural e da Escala do mês são sempre gerados no **idioma padrão da igreja** (configurado pelo administrador da igreja), mesmo que você navegue pessoalmente no Advenia em outro idioma.

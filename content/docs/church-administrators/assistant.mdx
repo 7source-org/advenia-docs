@@ -1,0 +1,73 @@
+---
+pageId: church-administrators-assistant
+slug: church-administrators/assistant
+title: Choose how your Church uses the assistant
+description: Set a name, require approval before publishing a Schedule, register WhatsApp groups and review usage without reading conversations.
+release: "0.1.0"
+---
+
+## Enable your Church [#enable]
+
+After the Instance administrator activates a verified model, sign in as Church administrator. Select the right Church, open **Church assistant** and check **Enable for this Church**. Set **Display name** to Daniel for this example, add a greeting and human support contact, then **Save changes**. Reload and check that Daniel appears under **My assistant**. You can turn off access here for the whole Church.
+
+<AnnotatedScreenshot
+    screenId="church-admin-assistant"
+    locale="en"
+    alt="Church assistant settings with Daniel as the display name"
+    caption="Daniel is enabled for this Church. Church knowledge is on as well."
+    annotations={[
+        { number: 1, x: 20, y: 22, label: "Church access", description: "Check the switch for this Church before inviting members." },
+    ]}
+/>
+
+## Require confirmation before publishing [#policy]
+
+Under **Assistant confirmations** choose how each action is confirmed:
+
+| Option                            | What happens                                                  |
+| --------------------------------- | ------------------------------------------------------------- |
+| **Do it without asking**          | The assistant acts at once and reports the result             |
+| **Confirm in the conversation**   | The person approves a summary in the chat or on WhatsApp      |
+| **Confirm in Advenia, signed in** | The person opens Advenia and approves while signed in         |
+| **Turned off**                    | The assistant refuses and the person uses the screens instead |
+
+Set how many minutes a confirmation waits before it expires and select **Save confirmations**. Confirming never grants a permission, and some actions are always confirmed in Advenia. **Restore defaults** returns every action to Advenia's own choice. Never ask anyone to send passwords in chat.
+
+For a rehearsal, set publishing a single Schedule to confirmation in conversation. Ask an authorized Ministry leader to publish a test Draft. Check it stays a Draft until the leader reviews and approves the summary. Verify the published Schedule. A member without publishing rights cannot publish even with confirmation. If the Draft changes, review the replacement request.
+
+## Connect WhatsApp [#groups]
+
+Select a WhatsApp provider and keep the worker running. With Meta, subscribe to messages and submit the result template in each language for approval. For an existing EvolutionAPI connection, pair again for `MESSAGES_UPSERT`. Keep base64 media in webhooks off.
+
+Groups require EvolutionAPI. Add the connected number to the group, select **Find the number's groups** and then **Register**. Use **Restrict** to limit Ministries and operations. Ask an eligible member to mention the assistant or reply to it. Only Service times and published Schedules everyone may see can appear in the group. Other answers go privately. Select **Disable** to silence it.
+
+## Lower the usage limits [#limits]
+
+Under **Limits and safeguards** you can lower how much one person uses the assistant. The limits count per person on every channel. An empty field follows the Instance, which starts with:
+
+| Limit                           | Starting value                                |
+| ------------------------------- | --------------------------------------------- |
+| Messages per minute             | 20                                            |
+| Voice transcriptions per minute | 5                                             |
+| Background tasks at once        | 3                                             |
+| Longest message                 | 4,000 characters                              |
+| Longest and largest voice note  | 300 seconds and 10 MB                         |
+| Pause after unrelated requests  | 3 requests in 10 minutes pause for 15 minutes |
+
+Your Instance administrator may have set other values. The field shows the current one.
+
+## Review retention and costs [#usage]
+
+Shorten message and summary retention within Instance limits. The Instance starts with 30 days for messages and 90 for summaries. Set monthly tokens, amount, alert percentages and suspension. The stricter limits apply. Open usage and costs, select a period and check requests, tokens, audio and incomplete costs. The audit log records the report request, period and format. Neither report gives administrators a transcript of private conversations.
+
+## Add optional Church knowledge [#knowledge]
+
+The assistant can also cite your Church's own texts, documents and web pages, such as the office hours. You choose who may read each one and can delegate categories to editors. See [Teach the assistant about your Church](/en/docs/church-administrators/church-knowledge).
+
+## Related guides [#related]
+
+- [Teach the assistant about your Church](/en/docs/church-administrators/church-knowledge)
+- [Use the assistant on WhatsApp](/en/docs/members/assistant-on-whatsapp)
+- [Set up the Advenia assistant](/en/docs/instance-administrators/assistant)
+- [Use the assistant on the web and WhatsApp](/en/docs/members/assistant)
+- [Assistant unavailable, request blocked or guide missing](/en/docs/troubleshooting/assistant)

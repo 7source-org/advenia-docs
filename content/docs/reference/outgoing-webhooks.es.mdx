@@ -1,0 +1,63 @@
+---
+pageId: reference-outgoing-webhooks
+slug: referencia/webhooks-salientes
+title: Payloads de webhooks salientes
+description: Catálogo completo de los 37 eventos firmados bajo Standard Webhooks enviados por Advenia, con encabezados, sobres JSON y esquemas de datos.
+release: "0.1.0"
+sourceHash: bfe536afefef
+---
+
+## Resumen [#overview]
+
+Todos los eventos salientes entregados por Advenia a los endpoints webhook suscritos de una iglesia, reconciliados directamente contra `WEBHOOK_EVENTS` y `webhook.test` en la versión verificada. Todas las entregas usan encabezados Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature`).
+
+## Autenticación y permisos [#authentication]
+
+Verifica `webhook-signature` (`v1,<base64 HMAC-SHA256>`) sobre el cuerpo sin procesar usando el secreto `whsec_...` del endpoint antes de confiar en el payload y responde `2xx` en hasta 10 segundos.
+
+## Eventos de webhook salientes [#webhooks]
+
+- `POST` `church.updated`
+- `POST` `church.deactivated`
+- `POST` `church.reactivated`
+- `POST` `church.administrator_added`
+- `POST` `church.administrator_removed`
+- `POST` `person.created`
+- `POST` `person.updated`
+- `POST` `person.deactivated`
+- `POST` `person.reactivated`
+- `POST` `person.removed`
+- `POST` `position.created`
+- `POST` `position.updated`
+- `POST` `position.archived`
+- `POST` `service-series.created`
+- `POST` `service-series.updated`
+- `POST` `service-series.paused`
+- `POST` `service-series.resumed`
+- `POST` `service.created`
+- `POST` `service.updated`
+- `POST` `service.cancelled`
+- `POST` `service.reopened`
+- `POST` `service.deleted`
+- `POST` `service.time_resolved`
+- `POST` `schedule.published`
+- `POST` `schedule.rescheduled`
+- `POST` `schedule.removed`
+- `POST` `assignment.added`
+- `POST` `assignment.moved`
+- `POST` `assignment.removed`
+- `POST` `ministry.created`
+- `POST` `ministry.updated`
+- `POST` `ministry.deleted`
+- `POST` `ministry.leader_added`
+- `POST` `ministry.leader_removed`
+- `POST` `ministry.person_added`
+- `POST` `ministry.person_removed`
+- `POST` `webhook.test`
+
+<ApiReferenceWebhooks locale="es" />
+
+## Guías relacionadas [#related]
+
+- [Webhooks de la iglesia y verificación de firmas](/es/docs/desarrolladores-e-integraciones/webhooks-de-la-iglesia)
+- [Desarrolladores e integraciones](/es/docs/desarrolladores-e-integraciones)

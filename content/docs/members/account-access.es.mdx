@@ -1,0 +1,125 @@
+---
+pageId: members-account-access
+slug: miembros/acceso-y-contrasena
+title: Iniciar sesión, acceso por invitación y recuperación de contraseña
+description: Acepta una invitación, inicia sesión con correo y contraseña o proveedor conectado, recupera una contraseña olvidada, protege tu cuenta con verificación en dos pasos y resuelve pérdidas de acceso.
+release: "0.1.0"
+sourceHash: "db203591c8d7"
+---
+
+## Objetivo [#goal]
+
+Iniciar sesión sin contratiempos en la **instalación** de Advenia de tu iglesia (como `advenia.example.org` para **Iglesia Esperanza Central**), recuperar una contraseña olvidada por tu cuenta, proteger tu cuenta con verificación en dos pasos y control de sesiones, y saber a quién contactar si pierdes el acceso.
+
+## Requisitos previos [#prerequisites]
+
+- Conoces la dirección web de Advenia de tu iglesia (por ejemplo, `advenia.example.org`).
+- Ya aceptaste una **invitación** enviada por un **administrador de la iglesia** (como Helena Rocha), o tienes un correo de invitación vigente en tu bandeja de entrada. Si aún no aceptaste una invitación, sigue primero [Unirse a una iglesia existente por invitación](/es/docs/primeros-pasos/unirse-a-una-iglesia).
+- Tienes acceso a la bandeja de correo vinculada a tu acceso en Advenia desde un navegador de escritorio.
+
+## Permisos [#permissions]
+
+Cualquier persona con acceso activo puede iniciar sesión, restablecer su propia contraseña, activar o desactivar la verificación en dos pasos y cerrar sesión en otros dispositivos. Solo un **administrador de la iglesia** puede enviar una nueva invitación de iglesia, y solo un **administrador de la instalación** (como Daniel Costa) puede reactivar una cuenta desactivada o revisar fallas en los correos del sistema.
+
+## Instrucciones paso a paso [#steps]
+
+### 1. Aceptar una invitación para unirte a tu iglesia [#accept-invitation]
+
+1. Abre el correo de invitación enviado por tu **administrador de la iglesia** (como Helena Rocha) y haz clic en su enlace.
+2. Verifica que la dirección del navegador coincida con el dominio de la instalación de tu iglesia (por ejemplo, `advenia.example.org`) y que el título muestre exactamente el nombre de tu iglesia (**Únete a Iglesia Esperanza Central en Advenia**).
+3. Selecciona **Leer el aviso de privacidad de la iglesia** si deseas revisar cómo maneja la iglesia los datos de contacto y turnos. Aceptar registra tu **consentimiento** bajo ese aviso.
+4. Completa la aceptación:
+    - **Nuevo en esta instalación:** Completa **Elige una contraseña** y **Confirma la contraseña**, luego selecciona **Aceptar e iniciar sesión**.
+    - **Ya tienes una cuenta en esta instalación:** Selecciona **Iniciar sesión para aceptar**, ingresa con tu correo y contraseña existentes y pulsa **Aceptar**.
+    - **Otra persona tiene sesión abierta en este navegador:** Selecciona **Cerrar sesión**, luego inicia sesión con tu correo invitado y acepta.
+    - Para invitaciones vencidas, faltantes o de la iglesia equivocada, consulta [Unirse a una iglesia existente por invitación](/es/docs/primeros-pasos/unirse-a-una-iglesia).
+
+### 2. Iniciar sesión en el navegador de escritorio [#sign-in]
+
+1. Abre la dirección de Advenia de tu iglesia en tu navegador (por ejemplo, `https://advenia.example.org/sign-in`).
+2. Ingresa tu **Correo electrónico** y tu **Contraseña**, y selecciona **Iniciar sesión**.
+3. Si el administrador de la instalación habilitó proveedores externos, puedes elegir **Continuar con Google**, **Continuar con Microsoft** o **Continuar con GitHub** debajo de **O continúa con**, siempre que ese proveedor use exactamente el mismo correo invitado por tu iglesia.
+4. Si tienes activa la verificación en dos pasos, escribe el código de 6 dígitos de tu app de autenticación en la pantalla **Verificación en dos pasos** (o selecciona **Usar un código de respaldo**), marca opcionalmente **Confiar en este dispositivo por 30 días** y selecciona **Verificar**.
+
+### 3. Recuperar una contraseña olvidada [#recover-password]
+
+1. En la pantalla **Iniciar sesión**, selecciona **¿Olvidaste tu contraseña?**.
+2. En **¿Olvidaste tu contraseña?**, escribe el correo que usas en Advenia y selecciona **Enviar enlace**. La página cambia a **Revisa tu correo**.
+3. Abre tu correo y busca el mensaje de restablecimiento enviado por la instalación de tu iglesia. Si no llega, selecciona **Enviar de nuevo**, o **Usar otro correo** si escribiste mal la dirección.
+4. Haz clic en el enlace del correo para abrir **Elige una nueva contraseña**.
+5. Escribe la **Nueva contraseña**, repítela en **Confirma la contraseña** y selecciona **Guardar contraseña**.
+6. Vuelve a **Iniciar sesión** e ingresa con tu correo y tu nueva contraseña. Guardar una nueva contraseña cierra la sesión de ese acceso en todos los dispositivos.
+
+### 4. Cambiar tu contraseña, activar la verificación en dos pasos o cerrar otras sesiones [#account-security]
+
+1. Una vez dentro, abre el **Menú del usuario** en la esquina inferior izquierda (donde Lucas Ferreira ve su nombre y `lucas.ferreira@example.org`) y selecciona **Configuración**.
+2. Desplázate hasta **Contraseña**, completa **Contraseña actual**, **Nueva contraseña** y **Confirma la nueva contraseña**, y selecciona **Cambiar contraseña**. Al cambiarla, se cerrará tu sesión en tus otros dispositivos.
+3. En **Verificación en dos pasos**, selecciona **Activar**, confirma tu contraseña, escanea el código QR con una app de autenticación (o escribe la clave manual en **¿No puedes escanear? Ingresa esta clave**), ingresa el **Código de la app** de 6 dígitos y selecciona **Activar**. Guarda los **Códigos de respaldo** que se muestran una sola vez en un lugar seguro: cada uno permite iniciar sesión una vez si pierdes el teléfono.
+4. En **Dónde iniciaste sesión**, revisa cada navegador y dispositivo con acceso a tu cuenta. Selecciona **Cerrar sesión** junto a un dispositivo que no reconozcas, o **Cerrar sesión en todos los demás dispositivos** para mantener solo el navegador actual.
+
+<AnnotatedScreenshot
+    screenId="member-church-home"
+    locale="es"
+    alt="Inicio de Iglesia Esperanza Central con Lucas Ferreira conectado, mostrando el nombre de la iglesia arriba en la barra lateral y el menú del usuario en la esquina inferior izquierda."
+    caption="Vista de miembro conectado en Iglesia Esperanza Central mostrando cómo confirmar la iglesia activa y abrir Configuración."
+    annotations={[
+        {
+            number: 1,
+            x: 13,
+            y: 10,
+            label: "Nombre de la iglesia",
+            description:
+                "La iglesia en la que estás. Quien sirve en más de una iglesia de la misma instalación también ve el selector de iglesia en la barra superior.",
+        },
+        {
+            number: 2,
+            x: 34,
+            y: 12,
+            label: "Saludo personal",
+            description: "Confirma que iniciaste sesión con tu propia cuenta.",
+        },
+        {
+            number: 3,
+            x: 9,
+            y: 95,
+            label: "Menú del usuario",
+            description: "Abre Configuración (contraseña, verificación en dos pasos, dispositivos activos), Mi historial y Cerrar sesión.",
+        },
+    ]}
+/>
+
+## Resultado verificable [#observable-success]
+
+- Al iniciar sesión, Advenia abre el Inicio de tu iglesia (por ejemplo, `advenia.example.org/esperanza-central`) con tu nombre en el saludo **Hola, ...** y en el **Menú del usuario** abajo a la izquierda.
+- Al restablecer o cambiar la contraseña, Advenia muestra **Contraseña guardada. Inicia sesión con tu nueva contraseña.** o **Contraseña cambiada**, y tu nueva contraseña inicia sesión sin errores.
+- Al activar la verificación en dos pasos, su etiqueta cambia a **Activada** dentro de **Configuración**.
+
+## Problemas comunes y recuperación [#common-problems]
+
+- **Mensaje "Correo electrónico o contraseña incorrectos":**
+    1. Revisa si hay espacios adicionales, errores de escritura o un correo distinto del que tu iglesia usó en la invitación.
+    2. Si no recuerdas la contraseña, selecciona **¿Olvidaste tu contraseña?** y sigue los pasos del correo de restablecimiento.
+- **No llega el correo para restablecer la contraseña:**
+    1. Revisa correo no deseado, spam y promociones buscando mensajes de la dirección de la instalación de tu iglesia.
+    2. Confirma con tu **administrador de la iglesia** (como Helena Rocha) qué correo exacto está registrado para ti: por privacidad, Advenia muestra el mismo mensaje incluso si no existe una cuenta con ese correo.
+    3. Si el correo es correcto y no llega ningún mensaje de la instalación, pide al administrador de la iglesia que escale el envío de correos al **administrador de la instalación** (Daniel Costa).
+- **Mensaje "Este enlace no es válido o ya venció. Pide uno nuevo para elegir tu contraseña." al restablecer la contraseña:** Los enlaces vencen rápido y sirven una sola vez. Selecciona **Pedir un nuevo enlace** y usa siempre el correo más reciente.
+- **Mensaje "No hay una cuenta para este correo. Pide una invitación a un administrador" al usar Google, Microsoft o GitHub:** El acceso social solo coincide con un correo que ya tenga cuenta en esta instalación. Pide una invitación al **administrador de la iglesia** o inicia sesión con el correo con el que aceptaste la invitación original.
+- **Mensaje "Esta cuenta está desactivada. Contacta a un administrador":** Tu acceso fue desactivado a nivel de la instalación. Comunícate con el **administrador de la iglesia** para verificar tu estado con el **administrador de la instalación**.
+- **Perdiste el teléfono con la verificación en dos pasos activa:** Selecciona **Usar un código de respaldo** e ingresa uno de los códigos guardados al activarla. Si ya no tienes códigos de respaldo, pide al **administrador de la iglesia** que contacte al **administrador de la instalación** para recuperar tu acceso.
+- **Mensaje "Confirma tu correo antes de iniciar sesión: te enviamos un nuevo enlace":** Abre el enlace nuevo en tu bandeja de entrada, confirma tu dirección y vuelve a iniciar sesión. Si aparece **Este enlace de confirmación venció**, inicia sesión con tu correo y contraseña y Advenia te envía uno nuevo.
+
+## Próximos pasos [#next-steps]
+
+- Mantén actualizados tu nombre, teléfono, idioma y notificaciones en [Datos personales, preferencias y notificaciones](/es/docs/miembros/perfil-preferencias-y-notificaciones).
+- Consulta tus próximas asignaciones del sábado en [Consultar tu turno y responder a las asignaciones](/es/docs/miembros/consultar-escala).
+
+## Preguntas frecuentes [#faq]
+
+### ¿Necesito una cuenta separada para cada iglesia en la misma instalación? [#faq-multiple-churches]
+
+No. Una sola cuenta puede estar vinculada a varias iglesias en la misma instalación. Cuando una segunda iglesia invite tu correo existente, elige **Iniciar sesión para aceptar** en la página de invitación y usa el **selector de iglesia** en la barra superior para cambiar entre ellas.
+
+### ¿Puedo responder a una asignación sin iniciar sesión? [#faq-response-link]
+
+Sí. Los correos de asignación y los enlaces de acción de WhatsApp incluyen un **enlace de respuesta** privado para confirmar o rechazar directamente sin escribir contraseña. Para registrar indisponibilidades, pedir cambios o traspasos o ajustar preferencias, inicia sesión en Advenia.

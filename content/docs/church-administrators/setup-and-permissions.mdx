@@ -1,0 +1,123 @@
+---
+pageId: church-administrators-setup-and-permissions
+slug: church-administrators/setup-and-permissions
+title: Church settings, preferences, and permissions
+description: Configure Church name, country, time zone, and default language, understand Church administrator permissions and boundaries, and diagnose missing actions using Church selection and role access.
+release: "0.1.0"
+---
+
+## Goal [#goal]
+
+Verify your Church's core details and regional defaults (name, country, time zone, and default language), understand what **Church administrators** can and cannot do compared with **Ministry leaders** and **Instance administrators**, and quickly diagnose why an expected menu or button is missing.
+
+## Prerequisites [#prerequisites]
+
+- The **Instance administrator** (such as **Daniel Costa** at `advenia.example.org`) has created your Church and invited you as its first **Church administrator**.
+- You accepted your [Invitation](/en/docs/getting-started/join-a-church) and signed in on a desktop computer (as **Helena Rocha** at **Hope Central Church**).
+
+## Permissions [#permissions]
+
+Only a **Church administrator** with an active **Link** in the selected Church can change **Church settings**, register or invite people across the whole Church, create or delete Ministries, plan Services, publish the **Privacy notice**, configure WhatsApp, and request a **Church export**.
+
+Notice two deliberate boundaries:
+
+- **Instance administrator (Daniel Costa):** Creates, deactivates, imports, and deletes Churches, changes a Church's web address (slug), and configures Instance-wide email and WhatsApp providers. Inside a Church, an Instance administrator has read-only visibility unless explicitly named a Church administrator of that Church—and **never** sees private people notes, Unavailability reasons, Swap reasons, or Church exports.
+- **Ministry leader (Rafael Mendes, Camila Silva):** Manages Positions, participants, Drafts, published Schedules, and Reports **only for the Ministries they lead**. Leading one Ministry never grants access to another Ministry, **Services** planning, or **Church settings**.
+- **Church office (for example, Head Elder or Deaconess):** Informative only—it never grants permissions in Advenia.
+
+## Step-by-step instructions [#steps]
+
+### 1. Confirm you are in the right Church [#check-active-church]
+
+1. Look at the top of the left sidebar (above **Home**). Verify it displays your Church name (for example, **Hope Central Church**).
+2. If you serve in more than one Church on the same Instance, click the Church switcher in the top bar and select the Church you want to administer.
+3. Confirm the administrative links appear in the left sidebar: **People**, **Services**, **Schedules**, **Ministries**, **Privacy notice**, **Church settings**, **Delivery log**, **Reports**, **Church audit log**, and **Church webhooks**.
+
+### 2. Review and save Church details and regional defaults [#church-details]
+
+1. Select **Church settings** in the left sidebar. The page opens on the **General** tab (beside **WhatsApp** and **Export**).
+2. Under **Settings**, check four fields:
+    - **Name:** The local Church name displayed on every screen, notification, and printable notice-board sheet (for example, **Hope Central Church**).
+    - **Country:** Sets the default phone country prefix when registering people and guides privacy defaults (for example, **Brazil**).
+    - **Time zone:** Sets the local clock for every Service, confirmation deadline, and Reminder (for example, **America/Sao_Paulo**). Choosing the exact time zone prevents off-by-one-hour mistakes during daylight-saving transitions.
+    - **Default language:** The language used for people in your Church who have not chosen a personal language preference, and for **Default Ministries** added from the catalog (for example, **English**, **Português (Brasil)**, or **Español (Latinoamérica)**).
+3. Select **Save settings** to apply your changes.
+
+<AnnotatedScreenshot
+    screenId="church-admin-settings"
+    locale="en"
+    alt="Church settings page for Helena Rocha at Hope Central Church showing General, WhatsApp, and Export tabs, Name, Country, Time zone, Default language, Save settings button, and Confirmation deadline card."
+    caption="Church settings for Hope Central Church showing the General, WhatsApp, and Export tabs alongside core Church details and confirmation deadline settings."
+    annotations={[
+        {
+            number: 1,
+            x: 27,
+            y: 20,
+            label: "General, WhatsApp, and Export tabs",
+            description: "Switch between core Church preferences, WhatsApp connection settings, and Church export for moving Instances.",
+        },
+        {
+            number: 2,
+            x: 34,
+            y: 44,
+            label: "Church details and regional defaults",
+            description:
+                "Name, Country, Time zone, and Default language govern Service hours, phone prefixes, and default message language.",
+        },
+        {
+            number: 3,
+            x: 24,
+            y: 73,
+            label: "Save settings",
+            description: "Saves changes to your Church name, country, time zone, or default language immediately.",
+        },
+        {
+            number: 4,
+            x: 35,
+            y: 89,
+            label: "Confirmation deadline (and Reminders/Privacy below)",
+            description:
+                "Scroll down on the General tab to configure deadlines, reminders, Data protection contact, Consent, and retention.",
+        },
+    ]}
+/>
+
+### 3. Check Church attention on Home [#church-attention]
+
+1. Select **Home** in the left sidebar whenever you sign in.
+2. Check **Church attention** for Church-wide items that only a Church administrator can resolve:
+    - **Services needing time zone review** (`View all Services`) — Occurs if a time-zone or daylight-saving rule makes a Service start or end time skipped or repeated.
+    - **Ministries with no active leader** (`View all Ministries`) — Prompts you to appoint a Ministry leader.
+    - **Active Persons awaiting Consent** (`Review people`) — Prompts you to follow up on pending Consent requests.
+    - **WhatsApp disconnected** (`Reconnect WhatsApp`) — Alerts you if your Church's WhatsApp connection dropped.
+3. Below **Church attention**, you also see **Ministry attention** split into **Ministries you lead** (for example, Helena Rocha leads **Music** and **Preaching**) and **Other church ministries**, so you can spot unpublished Drafts or unreplaced declines anywhere in the Church.
+
+## Observable success [#observable-success]
+
+- Saving Church details displays **Settings saved** and immediately reflects the updated name, country, time zone, or default language on **Church settings** and new **Services**.
+- When no Church-wide action is overdue, **Church attention** on **Home** shows **Everything Church-wide is up to date.**
+
+## Common problems and recovery [#common-problems]
+
+- **I cannot see Church settings, People, or Services in the left sidebar:**
+    1. Check the Church name at the top of the left sidebar—you may have opened a different Church where you are a regular Member rather than a Church administrator.
+    2. Confirm you accepted your Invitation **with the Church administrator role**, or ask an existing Church administrator to open **People → [Your name] → Access** and select **Make Church administrator**. (If the Church currently has no active Church administrator, the **Instance administrator**, Daniel Costa, must first name himself Church administrator of the Church before promoting you.)
+    3. Verify your account was not deactivated in that Church. Deactivating a **Link** removes Church administrator and Ministry leader roles automatically; reactivating requires granting the role again.
+- **Church settings opens read-only with "Only this Church's administrators can change these settings":** You are signed in as an **Instance administrator** inspecting the Church read-only. Ask a Church administrator to make the change, or name yourself a Church administrator if the Church currently has no active administrator.
+- **I want to change our Church's web address (for example, `/hope-central`):** Only an **Instance administrator** can change a Church's address, and **old links and bookmarks are not redirected**—coordinate with Daniel Costa before changing it and share the new address with everyone.
+
+## Next steps [#next-steps]
+
+- Register your congregation and send Invitations in [Registering people, Invitations, and managing access](/en/docs/church-administrators/people-and-invitations).
+- Create your Church's Ministries and appoint leaders in [Creating Ministries and appointing Ministry leaders](/en/docs/church-administrators/ministries-and-leaders).
+- Need a quick reference for role boundaries? See [User roles](/en/docs/getting-started/user-roles) and the [Glossary](/en/docs/glossary).
+
+## Frequently asked questions [#faq]
+
+### Does changing the Church's Default language change the screen language for everyone? [#faq-default-language]
+
+No. People who have already chosen their own language in personal settings keep their personal choice. **Default language** applies to people without a personal language preference, to notifications sent to people without a Login, and to **Default Ministries** added from the catalog.
+
+### Can our Church have more than one Church administrator? [#faq-multiple-admins]
+
+Yes—and it is strongly recommended to have at least two (for example, an elder and the church clerk) so the Church is never stuck if one person travels or steps down. Advenia always requires at least one active Church administrator per Church.
