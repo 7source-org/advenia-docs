@@ -73,3 +73,10 @@ export function getSiteRouteMap(): PageRouteMap {
 export function getPageAlternates(pageId: string): Partial<Record<RouteLocale, string>> {
     return getSiteRouteMap()[pageId] ?? {};
 }
+
+/** Address of a guide in one language. An unknown guide stops the build instead of publishing a broken link. */
+export function getDocsPath(pageId: string, locale: RouteLocale): string {
+    const path = getPageAlternates(pageId)[locale];
+    if (!path) throw new Error(`There is no "${pageId}" guide in "${locale}".`);
+    return path;
+}

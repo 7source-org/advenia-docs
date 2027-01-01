@@ -1,0 +1,121 @@
+/*
+ * Colors of the public site. The Acolhida tokens give the brand palette. These tokens say where the site uses it,
+ * so each rule names a role and the dark theme only changes values here.
+ */
+:root {
+    --page: #ffffff;
+    --paper: #ffffff;
+    --panel: #f1f5fe;
+    --panel-quiet: #f5f6fa;
+    --text-quiet: #46536f;
+    --royal: #2457d6;
+    --royal-deep: #1c47b5;
+    --royal-strong: #2457d6;
+    --royal-text: #2457d6;
+    --on-royal-quiet: #eaf0ff;
+    --night: #14254d;
+    --mist: #dce6fb;
+    --mist-deep: #c5d6fb;
+    --mist-ink: #1a3f9e;
+    --tag: #dce6fb;
+    --neutral: #eef0f5;
+    --placeholder: #dfe7f7;
+    --glow: #8fb0fa;
+    --rule: #dbe4f7;
+    --rule-strong: #cfdaf3;
+    --confirmed: #1b7a4b;
+    --confirmed-soft: #e2f4ea;
+    --confirmed-ink: #17693f;
+    --declined: #c22a2a;
+    --declined-soft: #fce6e6;
+    --declined-ink: #a81f1f;
+    --pending: #5b6b8c;
+    --pending-soft: #fcefd8;
+    --pending-ink: #7a4a00;
+    --footer: #0e1a36;
+    --footer-panel: #1a2a54;
+    --focus-ring: #14254d;
+    --card-shadow: 0 1px 2px #14254d14, 0 18px 44px #14254d24;
+    --card-shadow-small: 0 1px 2px #14254d14, 0 8px 22px #14254d1c;
+    --bubble-shadow: 0 2px 8px #14254d14;
+    --board-shadow: 0 18px 44px #14254d33;
+
+    /* Tiles and avatars use only the state colors of the product. */
+    --tile-blue: #dce6fb;
+    --tile-blue-ink: #1a3f9e;
+    --tile-green: #e2f4ea;
+    --tile-green-ink: #17693f;
+    --tile-red: #fce6e6;
+    --tile-red-ink: #a81f1f;
+    --tile-navy: #dfe5f2;
+    --tile-navy-ink: #14254d;
+
+    /* The embrace, from the back hand to the front hand. */
+    --embrace-1: #3264dc;
+    --embrace-2: #3f6fe2;
+    --embrace-3: #4a78e8;
+
+    /* The street in the cost section. */
+    --sky: #dce6fb;
+    --ground: #8fb0fa;
+    --street-roof: #14254d;
+    --street-wall: #ffffff;
+    --street-side: #b7ccfa;
+    --street-box: #2457d6;
+    --street-lid: #14254d;
+    --street-sign: #ffffff;
+}
+
+.dark {
+    --page: #0e1a36;
+    --paper: #101d3e;
+    --panel: #152449;
+    --panel-quiet: #152449;
+    --text-quiet: #aebbd8;
+    --royal: #1d439f;
+    --royal-deep: #16347f;
+    --royal-strong: #2f5fd8;
+    --royal-text: #93b3ff;
+    --night: #0a1329;
+    --mist: #1c2f5d;
+    --mist-deep: #263e78;
+    --mist-ink: #b9ccff;
+    --tag: #22397a;
+    --neutral: #2a3a63;
+    --placeholder: #2a3f73;
+    --glow: #3c66c9;
+    --rule: #2a3f73;
+    --rule-strong: #2a3f73;
+    --confirmed-soft: #14402f;
+    --confirmed-ink: #7fdcab;
+    --declined-soft: #46202a;
+    --declined-ink: #ff9d9d;
+    --pending-soft: #3f3014;
+    --pending-ink: #f4be6a;
+    --footer: #0a1329;
+    --footer-panel: #152449;
+    --focus-ring: #93b3ff;
+    --card-shadow: 0 0 0 1px #2a3f73, 0 14px 34px #0006;
+    --card-shadow-small: 0 0 0 1px #2a3f73, 0 14px 34px #0006;
+    --bubble-shadow: none;
+    --board-shadow: 0 18px 44px #0006;
+    --tile-blue: #22397a;
+    --tile-blue-ink: #c5d5ff;
+    --tile-green: #14402f;
+    --tile-green-ink: #8fe3b6;
+    --tile-red: #46202a;
+    --tile-red-ink: #ffabab;
+    --tile-navy: #2a3a63;
+    --tile-navy-ink: #dfe8fd;
+    --embrace-1: #2249a8;
+    --embrace-2: #264fb0;
+    --embrace-3: #2a55b9;
+    --sky: #16264d;
+    --ground: #3c66c9;
+    --street-roof: #5b82e6;
+    --street-wall: #eef3ff;
+    --street-side: #b9ccf5;
+    --street-box: #2f5fd8;
+    --street-lid: #8fb0fa;
+    --street-sign: #0a1329;
+}

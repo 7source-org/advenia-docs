@@ -21,21 +21,6 @@ export interface PageMetadataInput extends PageIdentity {
     indexable?: boolean;
 }
 
-export const HOME_METADATA_BY_LOCALE: Record<RouteLocale, { title: string; description: string }> = {
-    en: {
-        title: "Advenia — Ministry scheduling for local Churches",
-        description: "Free, open-source, self-hosted software by 7Source for organizing Seventh-day Adventist Church Ministry Schedules.",
-    },
-    pt: {
-        title: "Advenia — Escalas de ministérios para igrejas locais",
-        description: "Software livre, gratuito e auto-hospedado da 7Source para organizar escalas de ministérios em igrejas adventistas.",
-    },
-    es: {
-        title: "Advenia — Turnos de ministerios para iglesias locales",
-        description: "Software libre, gratuito y autohospedado de 7Source para organizar turnos de ministerios en iglesias adventistas.",
-    },
-};
-
 export function resolveSiteUrl(env: Record<string, string | undefined> = process.env): string {
     const raw = env.NEXT_PUBLIC_SITE_URL?.trim();
     if (!raw) return DEFAULT_SITE_URL;
