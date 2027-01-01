@@ -1,0 +1,42 @@
+.not-found {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    background: var(--royal);
+    color: #fff;
+    --focus-ring: #fff;
+}
+
+.not-found main {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    padding-block: clamp(56px, 12vh, 130px) 260px;
+    text-align: center;
+}
+
+.not-found h1 {
+    max-width: 16ch;
+    margin-inline: auto;
+    font-size: clamp(36px, 5vw, 62px);
+}
+
+.not-found p {
+    max-width: 46ch;
+    margin: 20px auto 30px;
+    color: var(--on-royal-quiet);
+    font-size: clamp(18px, 1.6vw, 21px);
+}
+
+.not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* This page has no pause button, so nothing moves. */
+.not-found .embrace__layer {
+    animation: none;
+}
