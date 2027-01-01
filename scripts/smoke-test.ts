@@ -5,6 +5,7 @@ import {
     verifyEntryPointRedirects,
     verifyPermanentRedirects,
     verifySearchApiQueries,
+    waitForSite,
     type HttpCheckContext,
 } from "../src/lib/verification/http-checks";
 import { extractHtmlMetadata, parseSitemapUrls } from "../src/lib/verification/site-checks";
@@ -27,6 +28,8 @@ const ctx: HttpCheckContext = {
 };
 
 async function runSmokeTests() {
+    await waitForSite(ctx);
+
     const corePages: Array<{ path: string; expectedLang: string }> = [
         { path: "/en", expectedLang: "en" },
         { path: "/pt", expectedLang: "pt-BR" },

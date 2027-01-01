@@ -27,6 +27,17 @@ export async function fetchNoRedirect(ctx: HttpCheckContext, pathname: string, e
     });
 }
 
+/** While a deployment starts, Vercel answers every address with its own waiting page and status 200. Waits for the site itself. */
+export async function waitForSite(ctx: HttpCheckContext, { timeoutMs = 90_000, intervalMs = 2000 } = {}): Promise<void> {
+    const deadline = Date.now() + timeoutMs;
+    for (;;) {
+        const answer = await fetchNoRedirect(ctx, "/robots.txt").catch(() => null);
+        if (answer?.ok && answer.headers.get("content-type")?.startsWith("text/plain")) return;
+        assertCheck(Date.now() < deadline, `${ctx.baseUrl} did not serve the site within ${timeoutMs / 1000} seconds`);
+        await new Promise((resolve) => setTimeout(resolve, intervalMs));
+    }
+}
+
 export async function verifyEntryPointRedirects(ctx: HttpCheckContext): Promise<void> {
     const fallbackEn = await fetchNoRedirect(ctx, "/", { "accept-language": "de-DE,fr;q=0.8" });
     assertCheck(
