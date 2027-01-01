@@ -110,7 +110,7 @@ describe("reconcileOpenApiContract", () => {
         expect(result.manifest.excludedRoutes).toHaveLength(4);
     });
 
-    it("replaces an example with the current product version", () => {
+    it("replaces an example that shows any product version", () => {
         const rawDocument = makeMinimalRawDocument();
         rawDocument.components = {
             ...rawDocument.components,
@@ -120,7 +120,7 @@ describe("reconcileOpenApiContract", () => {
             rawDocument,
             discoveredRoutes: SAMPLE_ROUTES,
             webhookEvents: {},
-            releaseLabel: "0.1.0",
+            releaseLabel: "0.1.1",
             sourceRevision: "7f1fcc96cbf10f93fcabc3629d52612dba3a84b2",
             extractedAt: "2026-12-17",
         });
