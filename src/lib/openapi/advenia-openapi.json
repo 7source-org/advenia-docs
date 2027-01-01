@@ -2,7 +2,7 @@
     "openapi": "3.1.0",
     "info": {
         "title": "Advenia API",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "description": "Read-only reference for Advenia's versioned `/api/v1` contract, operational health/metrics endpoints, and outgoing Standard Webhooks. Authenticate `/api/v1` requests with a personal API key in the `x-api-key` header."
     },
     "servers": [

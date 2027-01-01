@@ -1,12 +1,12 @@
 {
     "schemaVersion": 1,
-    "verifiedAt": "2026-12-31",
+    "verifiedAt": "2027-01-01",
     "product": {
         "name": "Advenia",
-        "releaseLabel": "0.1.0",
+        "releaseLabel": "0.1.1",
         "releaseChannel": "stable",
-        "sourceRevision": "7f1fcc96cbf10f93fcabc3629d52612dba3a84b2",
-        "packageVersion": "0.1.0",
+        "sourceRevision": "96a25f77020a510c0230b0db7bf5ea6b34139cba",
+        "packageVersion": "0.1.1",
         "supportedLocales": ["en", "pt-BR", "es-419"],
         "assistantShipped": true
     },
@@ -17,17 +17,17 @@
             "importance": "essential",
             "status": "verified",
             "url": "https://github.com/7source-org/advenia",
-            "checkedAt": "2026-12-31",
-            "evidence": "The public repository returns HTTP 200 without signing in, and tag v0.1.0 points to the pinned revision."
+            "checkedAt": "2027-01-01",
+            "evidence": "The public repository returns HTTP 200 without signing in, and tag v0.1.1 points to the pinned revision."
         },
         {
             "id": "license",
             "label": "Apache License 2.0 and NOTICE files",
             "importance": "essential",
             "status": "verified",
-            "url": "https://github.com/7source-org/advenia/blob/v0.1.0/LICENSE",
-            "checkedAt": "2026-12-31",
-            "evidence": "The Apache-2.0 LICENSE and NOTICE files of tag v0.1.0 return HTTP 200 without signing in."
+            "url": "https://github.com/7source-org/advenia/blob/v0.1.1/LICENSE",
+            "checkedAt": "2027-01-01",
+            "evidence": "The Apache-2.0 LICENSE and NOTICE files of tag v0.1.1 return HTTP 200 without signing in."
         },
         {
             "id": "installation-artifacts",
@@ -35,8 +35,8 @@
             "importance": "essential",
             "status": "verified",
             "url": "https://hub.docker.com/r/7source/advenia",
-            "checkedAt": "2026-12-30",
-            "evidence": "Images 7source/advenia:0.1.0 and 7source/advenia:0.1.0-migrate pulled without signing in, for linux/amd64 and linux/arm64, and started from an empty database."
+            "checkedAt": "2027-01-01",
+            "evidence": "Images 7source/advenia:0.1.1 and 7source/advenia:0.1.1-migrate are served without signing in, for linux/amd64 and linux/arm64. The release workflow started both from an empty database on each platform before publishing them."
         },
         {
             "id": "support-channels",
@@ -44,7 +44,7 @@
             "importance": "essential",
             "status": "verified",
             "url": "https://github.com/7source-org/advenia/issues",
-            "checkedAt": "2026-12-31",
+            "checkedAt": "2027-01-01",
             "evidence": "The public issue tracker returns HTTP 200 without signing in."
         },
         {
